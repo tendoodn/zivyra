@@ -1,3 +1,5 @@
+import {vietChart} from './vn-profile.mjs';
+import {solarClock} from './solar-clock.mjs';
 import {astro} from 'iztro';
 import {validateBirth} from './birth-contract.mjs';
 import {solarToVn,vnToSolar,solarToCn,cnToSolar,shiftDay,CALENDAR_VERSION} from './calendar-vn.mjs';
@@ -13,14 +15,20 @@ export function normalizeBirth(raw) {
   const b=validateBirth(raw);
   const cn=b.calendar==='lunar-cn-reference';
   if(b.utcOffsetMinutes!==(cn?480:420))throw new Error('HOLD: chỉ hỗ trợ UTC+7 Việt Nam hoặc UTC+8 tham chiếu Trung Quốc; múi giờ khác chưa kiểm chứng');
-  if(b.trueSolar)throw new Error('HOLD: hiệu chỉnh giờ mặt trời thật chưa kiểm chứng');
+  const profile=raw.profile===undefined?'iztro':raw.profile;
+  if(!['vn','iztro'].includes(profile)||cn&&profile==='vn')throw Error('HOLD: hồ sơ an sao không tương thích với lịch');
+  if(b.trueSolar&&profile!=='vn')throw new Error('HOLD: hiệu chỉnh giờ mặt trời thật chưa kiểm chứng');
   if(!cn&&(b.year<(b.calendar==='solar'?1976:1975)||b.year>2050))throw new Error('HOLD: lịch Việt chỉ hỗ trợ 1976–2050');
   const d={year:b.year,month:b.month,day:b.day,leapMonth:b.leapMonth??false};
   const convert=cn?solarToCn:solarToVn;
   const solar=b.calendar==='solar'?{year:b.year,month:b.month,day:b.day}:(cn?cnToSolar(d):vnToSolar(d));
-  const adjustedSolar=b.clockHour===23&&b.lateZi==='next-day'?shiftDay(solar,1):solar;
+  const correction=b.trueSolar?solarClock(solar,b):null;
+  const hour=correction?.hour??b.clockHour;
+  const local=shiftDay(solar,correction?.dayOffset??0);
+  if(!cn)solarToVn(local);
+  const adjustedSolar=hour===23&&b.lateZi==='next-day'?shiftDay(local,1):local;
   const lunar=convert(adjustedSolar);
-  const branch=Math.floor((b.clockHour+1)/2)%12;
+  const branch=Math.floor((hour+1)/2)%12;
   const effective={...lunar};
   if(lunar.leapMonth&&b.leapPolicy!=='origin-month'){
     effective.leapMonth=false;
@@ -29,7 +37,7 @@ export function normalizeBirth(raw) {
     }
   }
   return {solar,adjustedSolar,lunar,effective,branch,clockHour:b.clockHour,clockMinute:b.clockMinute,offset:b.utcOffsetMinutes,
-    calendarProfile:cn?'CN_REFERENCE':'VN_UTC7_CANDIDATE', policyId:'r02-reference:'+b.lateZi+':'+b.leapPolicy,
+    calendarProfile:cn?'CN_REFERENCE':'VN_UTC7_CANDIDATE', profile,correction,policyId:(profile==='vn'?'vn-r03:'+(correction?'noaa:':'civil:'):'r02-reference:')+b.lateZi+':'+b.leapPolicy,
     genderForChart:b.genderForChart,lateZi:b.lateZi,leapPolicy:b.leapPolicy};
 }
 function assertChart(p) {
@@ -44,6 +52,7 @@ function assertChart(p) {
 /** Candidate natal DTO. No horoscope(), system clock, remote data, or interpretation. */
 export function generateChart(raw){
   const n=normalizeBirth(raw), l=n.effective;
+  if(n.profile==='vn')return {...vietChart(n),calendarVersion:CALENDAR_VERSION};
   // The dependency internally maps lunar tuples to Chinese solar dates. Fail closed if tuple does not exist.
   // Never pass the Vietnamese Gregorian date into bySolar; never silently clamp day 30.
   let surrogate;

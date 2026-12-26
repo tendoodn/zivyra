@@ -1,0 +1,132 @@
++ git status -sb
+## dev/zivyra-r01-foundation...origin/dev/zivyra-r01-foundation
++ git log -3 '--format=%H %T %P'
+dff6576999e203e54c657591ef11b6bcbe3f5565 e5f6e083ff5d963268d85dbbda69c85e6dc40a5b 3135bfccadd2fa9152afe6086710fb4f9bdb11a1
+3135bfccadd2fa9152afe6086710fb4f9bdb11a1 1266a6e5dde25c91c8c8165d699551d0740381bd 048daec203f9073a12246fadf579318942d650bf
+048daec203f9073a12246fadf579318942d650bf b33f3ef8da857729f8b73bcce984530fe06fc40d f32fc374d776a659c96e91f780de3daa1e987d95
++ git ls-remote origin refs/heads/main refs/heads/dev/zivyra-r01-foundation
+dff6576999e203e54c657591ef11b6bcbe3f5565	refs/heads/dev/zivyra-r01-foundation
+048daec203f9073a12246fadf579318942d650bf	refs/heads/main
++ git ls-remote https://github.com/Renhuai123/ziwei-doushu.git HEAD
+048daec203f9073a12246fadf579318942d650bf	HEAD
++ node -v
+v24.22.3
++ npm -v
+11.19.1
++ npm ci --ignore-scripts --no-fund --no-audit
+
+added 10 packages in 2s
++ npm run dataset:check
+
+> zivyra-foundation@0.2.0 dataset:check
+> node src/check-dataset.mjs
+
+{
+  "count": 66,
+  "totalBytes": 38577854830,
+  "shards": 60,
+  "mode": "METADATA_ONLY",
+  "interpretationEnabled": false,
+  "licenseStatus": "HOLD"
+}
++ npm test
+
+> zivyra-foundation@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ valid calendar contract does not generate chart (2.023925ms)
+✔ invalid Gregorian date rejected (0.649542ms)
+✔ unknown hour rejected (0.299043ms)
+✔ timezone must be explicit (0.547944ms)
+✔ clock time does not accept 24 (0.368779ms)
+✔ true solar requires longitude (1.013303ms)
+✔ VN lunar remains gated (1.137639ms)
+✔ lunar day 31 rejected (0.23653ms)
+✔ mandatory leap policy (0.890792ms)
+✔ Independent calendar {"year":1985,"month":1,"day":21} (81.233569ms)
+✔ Independent calendar {"year":1985,"month":3,"day":21} (3.51033ms)
+✔ Independent calendar {"year":2007,"month":2,"day":17} (12.909396ms)
+✔ Independent calendar {"year":2030,"month":2,"day":2} (17.484581ms)
+✔ Independent calendar {"year":2025,"month":1,"day":29} (9.809641ms)
+✔ Independent calendar {"year":2025,"month":2,"day":28} (0.13351ms)
+✔ Independent calendar {"year":2025,"month":3,"day":29} (0.12359ms)
+✔ Independent calendar {"year":2025,"month":7,"day":25} (0.169389ms)
+✔ Independent calendar {"year":2026,"month":2,"day":17} (2.99251ms)
+✔ Independent calendar {"year":2026,"month":3,"day":19} (0.215554ms)
+✔ Independent calendar {"year":2026,"month":4,"day":17} (0.101011ms)
+✔ VN/CN divergence: 1985 month, 2007 day, 2030 day (17.554652ms)
+✔ all civil days 1976–2050 round-trip internal consistency (388.368132ms)
+✔ invalid leap month and day 30 explicitly rejected (0.489593ms)
+✔ historical civil date and future unsupported range HOLD (0.509606ms)
+✔ pinned catalog exactly 66 assets, 60 shards, sum (2.806534ms)
+✔ wrong tag rejected (0.438693ms)
+✔ missing asset rejected (0.684863ms)
+✔ duplicate rejected (0.188708ms)
+✔ path traversal rejected (0.127595ms)
+✔ invalid digest rejected (0.108949ms)
+✔ missing asset (22.872774ms)
+✔ valid checksum (7.85742ms)
+✔ size mismatch (3.860047ms)
+✔ hash mismatch (9.506843ms)
+✔ symlink rejected (5.016929ms)
+✔ integrity cannot enable interpretation (30.352107ms)
+✔ VN lunar tuple used even on a VN/CN different day (142.182334ms)
+✔ clock boundary 22:59 (0.256891ms)
+✔ clock boundary 23:0 (0.37321ms)
+✔ clock boundary 23:59 (0.275388ms)
+✔ clock boundary 0:0 (0.125626ms)
+✔ clock boundary 0:59 (0.142535ms)
+✔ clock boundary 1:0 (0.236042ms)
+✔ current-day policy does not increment (0.257898ms)
+✔ leap split 15 (12.641603ms)
+✔ leap split 16 (0.452616ms)
+✔ leap prev-month 16 (0.250897ms)
+✔ leap next-month 1 (0.1223ms)
+✔ leap origin-month 16 (0.075355ms)
+✔ unsupported mappings, unknown time, offset, true solar fail closed (0.558117ms)
+✔ 24 chart invariant cases, deterministic A-B-A (1326.767397ms)
+✔ CN reference explicit and not mislabeled VN (34.701997ms)
+✔ VN day 30 absent from CN reference rejected, not clamped (20.158242ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3023.614124
++ npm run build
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  880.7kb
+  .dist-staging/app.js       6.4kb
+
+⚡ Done in 341ms
++ sha256sum -c evidence/r02-build-sha256.txt
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/app.js: OK
+dist/index.html: OK
+dist/styles.css: OK
+dist/worker.js: OK
++ python scripts/browser-qa.py
+Chromium 156.0.8078.79
+PASS 1440px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 1440px clear, invalid date and unknown time
+PASS 360px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 360px clear, invalid date and unknown time
++ for tz in UTC Asia/Ho_Chi_Minh America/Los_Angeles
++ TZ=UTC
++ node scripts/determinism.mjs
+30a684275e813d21f1eabce9b4b593fa4bc2d5a5dd634caf02b428007da7e65c
++ for tz in UTC Asia/Ho_Chi_Minh America/Los_Angeles
++ TZ=Asia/Ho_Chi_Minh
++ node scripts/determinism.mjs
+30a684275e813d21f1eabce9b4b593fa4bc2d5a5dd634caf02b428007da7e65c
++ for tz in UTC Asia/Ho_Chi_Minh America/Los_Angeles
++ TZ=America/Los_Angeles
++ node scripts/determinism.mjs
+30a684275e813d21f1eabce9b4b593fa4bc2d5a5dd634caf02b428007da7e65c

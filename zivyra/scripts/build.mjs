@@ -11,6 +11,7 @@ for(const [base,entry] of Object.entries(lock.packages)){
  if(!content)throw new Error('Missing license: '+p.name);
  notices+='\n--- '+p.name+' '+p.version+' ('+p.license+') ---\n'+content+'\n';
 }
+notices+='\n--- Vietnamese profile adapted from doanguyen/lasotuvi ace8379 \n'+await readFile('docs/lasotuvi-MIT.txt','utf8');
 await rm(staging,{recursive:true,force:true});
 await mkdir(staging,{recursive:true});
 await build({entryPoints:{app:'web/app.mjs',worker:'web/worker.mjs'},bundle:true,outdir:staging,format:'esm',platform:'browser',target:['es2022'],minify:true,legalComments:'eof',logLevel:'info'});
