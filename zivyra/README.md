@@ -1,24 +1,25 @@
-# ZIVYRA R02 — Core & Application Foundation (candidate)
-Independent Vietnamese Zi Wei Dou Shu application, Oriental Zen (Thiên Thư). This subdirectory is isolated from the upstream fork.
-Baseline: upstream 048daec203f9073a12246fadf579318942d650bf; R01 development checkpoint 3135bfccadd2fa9152afe6086710fb4f9bdb11a1.
+# ZIVYRA — Thiên Thư
 
-## Run locally
-Node >=22, npm pinned lockfile. No GitHub Actions or hosting required.
+Thấu hiểu bản mệnh – Khai mở tương lai.
+
+Bản phát triển để thử nghiệm văn hóa. Độc lập AutoTax. FREE ONLY, automation OFF. Chưa nghiệm thu nghiệp vụ, chưa có release candidate hoặc triển khai. Xem [checkpoint](CHECKPOINT.md), [khôi phục](SESSION-RECOVERY.md), [QA R03–R08](docs/R08-QA.md) và [quyền dữ liệu](docs/R04.md).
+
+## Chạy tại máy
+
+Node 22.15+ có Zstd, đã thử trên Node 24.22.3. Từ thư mục zivyra trong repository, dùng lock riêng.
 ```sh
-cd zivyra
-npm ci --ignore-scripts --no-audit --no-fund
+npm ci --ignore-scripts --no-fund --no-audit
 npm test
 npm run dataset:check
 npm run build
-python -m http.server 8080 --bind 127.0.0.1 --directory dist
+python -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
-Open http://127.0.0.1:8080. The simple static server does not apply Cloudflare headers; for local CSP browser QA use scripts/browser-qa.py (Python Playwright and an installed Chromium, CHROMIUM_PATH optionally set). R02 serves locally without external APIs; a service worker/PWA and offline reload from a hosted origin are not implemented. Do not distribute dist as production.
 
-## Implementation
-- src/calendar-vn.mjs: independent astronomical civil-day conversion UTC+7 (1976–2050 civil dates only; pre-unification historical time zones HOLD). CN reference uses lunar-javascript. Civil boundary and leap policy explicit.
-- src/engine.mjs: fixed iztro profile with normalized lunar tuple, 12 palaces, 14 majors, tứ hóa, opposite, borrowed stars, decade ranges; no current-age or prediction calls. Reject if representability or invariants fail. VN surrogate reference is NOT a validated independent Vietnamese placement engine; read docs/R02-QA.md.
-- web/: original local-first static HTML/CSS/ES modules, isolated fresh Worker for each submission, candidate labels, no network/storage/analytics, responsive layout. Untranslated stars have explicit fallback. CSP in web/_headers. 
-- R01 source/catalog unchanged; complete corpus 66 assets / 60 shards / 38.58 GB remains metadata only. No real payload, no license clearance/no interpretation. 
-- docs/R02-QA.md, docs/R02-INTEGRATION.md, docs/MASTER-PROMPT.md and evidence/: handoff and gates.
+Mở http://127.0.0.1:3000/ trên cùng máy. Server Python cơ bản không áp dụng _headers. Chạy bash scripts/local-qa.sh với Python Playwright và Chromium để thử CSP, build lặp lại, offline và tải tệp. Có thể đặt CHROMIUM_PATH và QA_DIR. Kết quả ảnh QA mặc định trong evidence/browser-local bị loại khỏi Git. Chạy npm audit riêng nếu có mạng. Bộ kiểm thử SQL có lock riêng dưới [infra](infra/README.md). Không áp dụng SQL cho dự án thật.
 
-FREE ONLY. Automation OFF. No changes to external services, upstream source, main, deployment, domains, payments, or account settings. No credentials committed. Candidate for engineering review only.
+## Phạm vi
+
+- HTML/CSS/JS, esbuild, Worker mới cho từng lần lập. Lịch Việt UTC+7 thử nghiệm 1976–2050, hồ sơ Việt doanguyen/lasotuvi hoặc iztro 2.6.1. Tham chiếu lịch Trung Quốc dùng UTC+8 và iztro. Giờ mặt trời tùy chọn có giới hạn. [Quy ước và nguồn](docs/R03.md).
+- Mặc định web chọn Việt. API generateChart vẫn dùng iztro khi thiếu profile. Không dùng đầu ra hai hồ sơ để tra trực tiếp khóa Ouranic. Không sử dụng AI. Tách dữ kiện an sao và phần gợi ý chiêm nghiệm.
+- Không gửi thông tin sinh qua mạng. Cache chỉ chứa shell tĩnh. Ghim giữ ở RAM. Chỉ lưu IndexedDB khi có thao tác lưu, không mã hóa riêng. Xóa bản lưu riêng với xóa màn hình. Tệp xuất có thể chứa thông tin nhạy cảm.
+- Lịch sử R01–R02 trong docs/NEXT.md, docs/R02-*.md và evidence/r02-*. Phiên mới trong evidence/session. Không thay đổi mã upstream, CI, main, dịch vụ, thanh toán hoặc cấu hình tài khoản.

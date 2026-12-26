@@ -1,0 +1,182 @@
+# ZIVYRA — Checkpoint R03–R08
+
+Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
+
+Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
+
+## R03 · 20 tệp
+
+An sao Việt trực tiếp và quy ước giờ riêng. PASS 85 test. HOLD nguồn chuẩn độc lập ngoài bản Python, sai khác trường phái và lịch sử vùng. Tiếp tục thẩm định.
+
+- HEAD `d68498fcdf1fa5f3225ca9e40afe2d731af5aff2`
+- Tree `46ec30650996766ab2391ac1d029c6e2748ba3c6`
+- Parent `dff6576999e203e54c657591ef11b6bcbe3f5565`
+- [Test](evidence/session/r03-test.log) · [Build](evidence/session/r03-build.log) · R03.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R03.md`
+- `docs/lasotuvi-MIT.txt`
+- `evidence/session/baseline.log`
+- `evidence/session/calendar.log`
+- `evidence/session/r03-build.log`
+- `evidence/session/r03-test.log`
+- `evidence/session/r03-tz.log`
+- `evidence/session/timezone.log`
+- `evidence/session/upstream-archive.log`
+- `scripts/build.mjs`
+- `scripts/check-calendar.mjs`
+- `scripts/determinism.mjs`
+- `scripts/reference-vn.py`
+- `src/engine.mjs`
+- `src/solar-clock.mjs`
+- `src/vn-profile.mjs`
+- `src/vn-tables.mjs`
+- `tests/fixtures/vn.json`
+- `tests/vn.test.mjs`
+- `web/labels.mjs`
+
+## R04 · 9 tệp
+
+Chỉ mục Zstd có giới hạn, truy vấn chính xác. PASS 87 test. HOLD 60 shard. Cần duyệt quyền trích dẫn và dung lượng trước thử shard.
+
+- HEAD `c45c79756023a32d9c2177be867bbd6ea578a95b`
+- Tree `81d7241883527928fd8a7b167f0a6b5c5b45b462`
+- Parent `d68498fcdf1fa5f3225ca9e40afe2d731af5aff2`
+- [Test](evidence/session/r04-test.log) · [Build](evidence/session/r04-build.log) · R04.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R04.md`
+- `evidence/session/r04-bench.log`
+- `evidence/session/r04-build.log`
+- `evidence/session/r04-index.log`
+- `evidence/session/r04-test.log`
+- `scripts/bench.mjs`
+- `scripts/release-qa.mjs`
+- `src/offline-index.mjs`
+- `tests/index.test.mjs`
+
+## R05 · 5 tệp
+
+Luận giải cơ bản tự biên soạn, không AI. PASS 88 test. HOLD duyệt thuật ngữ. Mở rộng tổ hợp và phụ tinh.
+
+- HEAD `440399272e98ade85e6222fb295b7f290d8daab1`
+- Tree `7c901a4e3c33ffd83b62c856d80d8253d32c33a6`
+- Parent `c45c79756023a32d9c2177be867bbd6ea578a95b`
+- [Test](evidence/session/r05-test.log) · [Build](evidence/session/r05-build.log) · R05.patch
+
+Tệp thay đổi trong zivyra/
+
+- `evidence/session/r05-build.log`
+- `evidence/session/r05-test.log`
+- `src/interpretation.mjs`
+- `src/knowledge.mjs`
+- `tests/reading.test.mjs`
+
+## R06 · 16 tệp
+
+Bàn số, lưu tùy chọn, ghim so sánh, PNG/PDF và offline. PASS 88 test và 3 viewport. HOLD cài PWA và thử thiết bị thật.
+
+- HEAD `6dd4bb5bcd403695710a7514af12073a17ca2c8e`
+- Tree `0bdf42c6f001f07fdaeeee97dc4e8fb671fce517`
+- Parent `440399272e98ade85e6222fb295b7f290d8daab1`
+- [Test](evidence/session/r06-test.log) · [Build](evidence/session/r06-build.log) · R06.patch
+
+Tệp thay đổi trong zivyra/
+
+- `.gitignore`
+- `evidence/session/r06-browser.log`
+- `evidence/session/r06-build.log`
+- `evidence/session/r06-test.log`
+- `evidence/session/verified-upstream.log`
+- `scripts/browser-qa.py`
+- `scripts/build.mjs`
+- `web/_headers`
+- `web/app.mjs`
+- `web/export.mjs`
+- `web/icon.svg`
+- `web/index.html`
+- `web/library.mjs`
+- `web/manifest.webmanifest`
+- `web/styles.css`
+- `web/sw.js`
+
+## R07 · 9 tệp
+
+SQL dự thảo chỉ cho giao diện, adapter opt-in. PASS 88 test và 2 kiểm tra riêng. HOLD kết nối, Auth thật và mọi thao tác từ xa.
+
+- HEAD `e9f279925590f07fb4d90c75b9d90011d5f3bf5b`
+- Tree `262a3192bfa52bd363950c6aad1606bf617e2407`
+- Parent `6dd4bb5bcd403695710a7514af12073a17ca2c8e`
+- [Test](evidence/session/r07-test.log) · [Build](evidence/session/r07-build.log) · R07.patch
+
+Tệp thay đổi trong zivyra/
+
+- `evidence/session/r07-build.log`
+- `evidence/session/r07-rls.log`
+- `evidence/session/r07-test.log`
+- `infra/README.md`
+- `infra/package-lock.json`
+- `infra/package.json`
+- `infra/preferences.draft.sql`
+- `infra/preferences.mjs`
+- `infra/rls.test.mjs`
+
+## R08 · 46 tệp
+
+Ghim i18next đã vá, kiểm build và riêng tư. PASS 90 test và 2 kiểm tra riêng. HOLD phát hành. Cần xử lý các cổng ở QA trước RC.
+
+- HEAD `5518346316fb4dbbb61610bdf8eed3f6bcfc6d54`
+- Tree `a54ef1e18b66d28ffa4037f216149aadeb70e14b`
+- Parent `e9f279925590f07fb4d90c75b9d90011d5f3bf5b`
+- [Test](evidence/session/r08-test.log) · [Build](evidence/session/r08-build.log) · R08.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R08-QA.md`
+- `evidence/session/r06-harness-initial.log`
+- `evidence/session/r08-audit-before.log`
+- `evidence/session/r08-browser.log`
+- `evidence/session/r08-build.log`
+- `evidence/session/r08-cross.log`
+- `evidence/session/r08-digests.log`
+- `evidence/session/r08-extra.log`
+- `evidence/session/r08-pdf.log`
+- `evidence/session/r08-test.log`
+- `evidence/session/r08-upgrade.log`
+- `evidence/session/r08-verification.log`
+- `infra/README.md`
+- `infra/preferences.draft.sql`
+- `infra/preferences.mjs`
+- `infra/rls.test.mjs`
+- `package-lock.json`
+- `package.json`
+- `scripts/bench.mjs`
+- `scripts/browser-qa.py`
+- `scripts/build.mjs`
+- `scripts/check-calendar.mjs`
+- `scripts/compare-profiles.mjs`
+- `scripts/determinism.mjs`
+- `scripts/local-qa.sh`
+- `scripts/reference-digest.mjs`
+- `scripts/release-qa.mjs`
+- `scripts/solar-qa.mjs`
+- `scripts/verify-dist.mjs`
+- `src/engine.mjs`
+- `src/interpretation.mjs`
+- `src/knowledge.mjs`
+- `src/offline-index.mjs`
+- `src/solar-clock.mjs`
+- `src/vn-profile.mjs`
+- `src/vn-tables.mjs`
+- `tests/index.test.mjs`
+- `tests/reading.test.mjs`
+- `tests/vn.test.mjs`
+- `web/app.mjs`
+- `web/export.mjs`
+- `web/index.html`
+- `web/labels.mjs`
+- `web/library.mjs`
+- `web/styles.css`
+- `web/sw.js`
