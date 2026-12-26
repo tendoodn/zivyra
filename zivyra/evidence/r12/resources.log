@@ -1,0 +1,62 @@
++ node --test tests/index.test.mjs
+✔ release key is exact and hour is unpadded (3.767212ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (94.542566ms)
+SQLite forced interruption at 47, reused 40 verified 100 index bytes 65536
+✔ kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 100 without source (210.634051ms)
+✔ tampered frame, directory corruption and linked files fail closed (75.991759ms)
+✔ wrong digest cannot publish, uncommitted tail rolled back and changed prefix refused (125.520099ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 641.66752
++ node scripts/bench.mjs
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 1263.570741,
+  reopenMs: 2.404088000000229,
+  readAndCheckMs: 924.4156869999997,
+  peakKiB: 189512
+}
++ node scripts/bench.mjs --grid
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 3852.578745,
+  reopenMs: 90.18732699999964,
+  readAndCheckMs: 3052.1083390000003,
+  peakKiB: 138980
+}
++ df -B1 .
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 1175105536 6796029952  15% /
++ du -sb src web scripts tests dist
+52293	src
+49021	web
+39321	scripts
+104297	tests
+981468	dist
++ npm audit
+found 0 vulnerabilities
++ cd infra
++ npm test
+
+> test
+> node --test rls.test.mjs
+
+✔ Local PostgreSQL with simulated auth.uid, explicit grants, cross-account isolation and rollback (25374.210947ms)
+✔ adapter denies missing consent and only serializes theme (1.612285ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26242.742805
++ npm audit
+found 0 vulnerabilities

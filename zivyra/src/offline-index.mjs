@@ -3,16 +3,21 @@ import { createHash } from 'node:crypto';
 import { createZstdDecompress, constants, zstdCompressSync, zstdDecompressSync } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
 import { createReadStream } from 'node:fs';
-import { open } from 'node:fs/promises';
+import { open, lstat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { verifyAsset } from './catalog.mjs';
+import { TAG, verifyAsset } from './catalog.mjs';
 
 const pad = (x) => String(x).padStart(2, '0');
 const chartKey = /^[0-5]\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|30)-([0-9]|1[01])-(male|female)$/;
 export function pointer(row, branch, gender) {
   const k = [row.jz, row.lm, row.ld].map(pad).join('-');
   const key = k + '-' + branch + '-' + gender;
-  if (![row.jz, row.lm, row.ld, branch].every(Number.isInteger) || k !== row.k || !chartKey.test(key))
+  if (
+    typeof gender !== 'string' ||
+    ![row.jz, row.lm, row.ld, branch].every(Number.isInteger) ||
+    k !== row.k ||
+    !chartKey.test(key)
+  )
     throw Error('Invalid final-edition key');
   return key;
 }
@@ -86,50 +91,210 @@ export async function calendarIndex(root, asset) {
   };
 }
 
-// One shard per immutable staging file. Preserve every byte of each source record.
-// Return the reader only after the full scan (including duplicate and checksum checks).
-export async function frameIndex(path, digest, output, shard, rawSize, expectedRows = 8640) {
-  const offsets = new Map(),
-    file = await open(output, 'wx+', 0o600);
-  let offset = 0;
+// One private local SQLite file per immutable shard and policy. The synthetic
+// default never denotes permission to read or import release content.
+const maxLine = 16 * 1024 * 1024;
+const maxFrame = 17 * 1024 * 1024;
+const checksum = (data) => createHash('sha256').update(data).digest('hex');
+function descriptor({ digest, shard, rawSize, expectedRows = 8640, policy = 'synthetic-v1' }) {
+  if (
+    !Number.isInteger(shard) ||
+    shard < 0 ||
+    shard > 59 ||
+    !Number.isInteger(expectedRows) ||
+    expectedRows < 1 ||
+    expectedRows > 8640 ||
+    !Number.isSafeInteger(rawSize) ||
+    rawSize < 1 ||
+    rawSize > expectedRows * (maxLine + 1) ||
+    typeof digest !== 'string' ||
+    !/^sha256:[a-f0-9]{64}$/.test(digest) ||
+    typeof policy !== 'string' ||
+    !/^[a-zA-Z0-9_.:+-]{1,160}$/.test(policy)
+  )
+    throw Error('Invalid index descriptor');
+  return JSON.stringify({
+    format: 1,
+    release: TAG,
+    engine: 'ouranic-v3.2',
+    policy,
+    digest,
+    shard,
+    rawSize,
+    expectedRows,
+  });
+}
+async function connect(output, readOnly) {
+  const info = await lstat(output);
+  if (!info.isFile() || info.nlink !== 1 || (info.mode & 0o077) !== 0) throw Error('Unsafe index path');
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(output, { readOnly });
   try {
-    const stats = await scan(
-      path,
-      digest,
-      async (row, line) => {
-        if (
-          !chartKey.test(row.k) ||
-          !row.k.startsWith(pad(shard) + '-') ||
-          offsets.size >= expectedRows ||
-          offsets.has(row.k)
-        )
-          throw Error('Wrong or duplicate chart');
-        const frame = zstdCompressSync(line);
-        const { bytesWritten } = await file.write(frame, 0, frame.length, offset);
-        if (bytesWritten !== frame.length) throw Error('Short write');
-        offsets.set(row.k, [offset, frame.length]);
-        offset += frame.length;
-      },
-      16 * 1024 * 1024,
-      rawSize,
+    db.exec(
+      'PRAGMA trusted_schema=OFF; PRAGMA cache_size=-4096; PRAGMA mmap_size=0; PRAGMA temp_store=FILE;',
     );
-    if (stats.count !== expectedRows || stats.total !== rawSize) throw Error('Incomplete shard');
+    if (!readOnly) db.exec('PRAGMA synchronous=FULL; BEGIN IMMEDIATE;');
+    return db;
+  } catch (err) {
+    db.close();
+    throw err;
+  }
+}
+const loadFrame = (db) =>
+  db.prepare('SELECT frame FROM records WHERE k=? AND length(frame) BETWEEN 1 AND ?');
+function decode(stmt, key, size, sha) {
+  const value = stmt.get(key, maxFrame);
+  if (!value) throw Error('Missing or oversized frame');
+  const bytes = zstdDecompressSync(value.frame, {
+    maxOutputLength: size,
+    params: { [constants.ZSTD_d_windowLogMax]: 25 },
+  });
+  if (bytes.length !== size || checksum(bytes) !== sha) throw Error('Frame integrity mismatch');
+  return bytes;
+}
+const manifest = (db) => db.prepare('SELECT spec, seal FROM manifest WHERE id=1').get();
+function directory(db, spec) {
+  const hash = createHash('sha256').update(spec);
+  const { expectedRows, rawSize, shard } = JSON.parse(spec);
+  const entries = new Map();
+  let total = 0;
+  // Only the small key directory is loaded. No contents are inflated on open.
+  for (const { seq, k, size, sha } of db
+    .prepare('SELECT seq,k,size,sha FROM records ORDER BY seq')
+    .iterate()) {
+    if (
+      entries.size >= expectedRows ||
+      seq !== entries.size ||
+      !chartKey.test(k) ||
+      !k.startsWith(pad(shard) + '-') ||
+      entries.has(k) ||
+      size < 1 ||
+      size > maxLine ||
+      !/^[a-f0-9]{64}$/.test(sha)
+    )
+      throw Error('Invalid directory');
+    hash.update(JSON.stringify([seq, k, size, sha]));
+    entries.set(k, { size, sha });
+    total += size + 1;
+  }
+  if (entries.size !== expectedRows || total !== rawSize) throw Error('Incomplete shard');
+  return { seal: hash.digest('hex'), entries, stats: { count: entries.size, total } };
+}
+
+export async function openFrameIndex(output, options) {
+  const spec = descriptor(options);
+  const db = await connect(output, true);
+  try {
+    const header = manifest(db);
+    if (!header?.seal || header.spec !== spec) throw Error('Incomplete or mismatched index');
+    const { entries, stats, seal } = directory(db, spec);
+    if (header.seal !== seal) throw Error('Directory integrity mismatch');
+    const frames = loadFrame(db);
     return {
       stats,
-      bytes: offset,
-      close: () => file.close(),
+      bytes: (await lstat(output)).size,
+      close: async () => db.close(),
       async read(key) {
-        if (!offsets.has(key)) return null;
-        const [start, length] = offsets.get(key),
-          buf = Buffer.alloc(length);
-        if ((await file.read(buf, 0, length, start)).bytesRead !== length) throw Error('Short read');
-        const row = JSON.parse(zstdDecompressSync(buf, { maxOutputLength: 16 * 1024 * 1024 }).toString());
+        const entry = entries.get(key);
+        if (!entry) return null;
+        const bytes = decode(frames, key, entry.size, entry.sha);
+        const row = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
         if (row.k !== key) throw Error('Wrong record');
         return row;
       },
     };
-  } catch (e) {
-    await file.close();
-    throw e;
+  } catch (err) {
+    db.close();
+    throw err;
   }
+}
+
+// Preserve the R04 API. Recovery replays the compressed input from byte zero,
+// checking each prior frame against the original line before skipping its write.
+export async function frameIndex(
+  path,
+  digest,
+  output,
+  shard,
+  rawSize,
+  expectedRows = 8640,
+  { policy = 'synthetic-v1', resume = false, batch = 32, onProgress } = {},
+) {
+  const opts = { digest, shard, rawSize, expectedRows, policy };
+  const spec = descriptor(opts);
+  if (!Number.isInteger(batch) || batch < 1 || batch > 8640) throw Error('Invalid batch size');
+  if (typeof resume !== 'boolean' || typeof output !== 'string' || !output || output === ':memory:')
+    throw Error('Invalid index options');
+  if (!resume) {
+    const handle = await open(output, 'wx', 0o600);
+    await handle.close();
+  }
+  const db = await connect(output, false);
+  let reused = 0;
+  try {
+    if (!resume || !db.prepare('SELECT 1 FROM sqlite_schema LIMIT 1').get()) {
+      db.exec(`CREATE TABLE manifest(id INTEGER PRIMARY KEY CHECK(id=1),spec TEXT NOT NULL,seal TEXT) STRICT;
+    CREATE TABLE records(seq INTEGER PRIMARY KEY,k TEXT UNIQUE NOT NULL,size INTEGER NOT NULL,sha TEXT NOT NULL,frame BLOB NOT NULL) STRICT;`);
+      db.prepare('INSERT INTO manifest VALUES(1,?,NULL)').run(spec);
+    }
+    const header = manifest(db);
+    if (!header || header.spec !== spec || header.seal !== null)
+      throw Error('Existing index complete or mismatched');
+    const previous = db.prepare('SELECT count(*) AS n FROM records').get().n;
+    if (previous > expectedRows) throw Error('Invalid resume length');
+    const prior = db.prepare('SELECT k,size,sha FROM records WHERE seq=?');
+    const frames = loadFrame(db);
+    const insert = db.prepare('INSERT INTO records VALUES(?,?,?,?,?)');
+    const keys = new Set();
+    const stats = await scan(
+      path,
+      digest,
+      async (row, line) => {
+        const key = row?.k;
+        const seq = keys.size;
+        if (
+          typeof key !== 'string' ||
+          !chartKey.test(key) ||
+          !key.startsWith(pad(shard) + '-') ||
+          seq >= expectedRows ||
+          keys.has(key)
+        )
+          throw Error('Wrong or duplicate chart');
+        keys.add(key);
+        const sha = checksum(line);
+        if (seq < previous) {
+          const saved = prior.get(seq);
+          if (
+            saved?.k !== key ||
+            saved.size !== line.length ||
+            saved.sha !== sha ||
+            !decode(frames, key, line.length, sha).equals(line)
+          )
+            throw Error('Resume source mismatch');
+          reused++;
+        } else {
+          insert.run(seq, key, line.length, sha, zstdCompressSync(line));
+          if (keys.size % batch === 0 && keys.size < expectedRows) {
+            db.exec('COMMIT; BEGIN IMMEDIATE;');
+            if (
+              manifest(db).seal !== null ||
+              db.prepare('SELECT count(*) AS n FROM records').get().n !== keys.size
+            )
+              throw Error('Concurrent writer');
+          }
+        }
+        if (onProgress) await onProgress(keys.size);
+      },
+      maxLine,
+      rawSize,
+    );
+    if (stats.count !== expectedRows || stats.total !== rawSize) throw Error('Incomplete shard');
+    // Publish the final batch and directory checksum only after scan verified SHA-256.
+    const { seal } = directory(db, spec);
+    db.prepare('UPDATE manifest SET seal=? WHERE id=1').run(seal);
+    db.exec('COMMIT;');
+  } finally {
+    db.close();
+  }
+  return { ...(await openFrameIndex(output, opts)), reused };
 }

@@ -1,0 +1,72 @@
++ sha256sum tests/fixtures/horoscope.json tests/fixtures/published.mjs tests/fixtures/vn.json evidence/release-assets.json
+2bf019f7529c23562f47e8f01b367b4b7fc7d90ba5645e663e6d3a0dc63d6dfb  tests/fixtures/horoscope.json
+d193250fc9dc2d0fcd8b48419134d702658d679a66aab1d1f6626c929ef42347  tests/fixtures/published.mjs
+8b62bd43ca568129ef17f9c8ebd0595bcb83cc614cd92f3400d36747ba448fa3  tests/fixtures/vn.json
+32ae9a68c8dfc8fad3d3d3bfeb6695b6b9cc5dcc4b05f2f9b461d6dfa7d785c0  evidence/release-assets.json
++ git diff --exit-code d432cc8 -- tests/fixtures/vn.json tests/fixtures/horoscope.json evidence/release-assets.json
++ for tz in UTC Asia/Ho_Chi_Minh America/Los_Angeles
++ TZ=UTC
++ node --test tests/boundaries.test.mjs
+Solar boundaries incl. both policies {
+  accepted: 14250,
+  held: 900,
+  back: 356,
+  forward: 490,
+  maxError: 39.983360072248615
+}
+✔ 24 month changes and leap 15/16: civil and lunar entry, 6 times, 2 Zi and 4 leap policies (556.320392ms)
+✔ late and early Zi reproduce frozen Python placements for the same target day (109.07979ms)
+✔ solar midnight and Zi at 25 boundaries against independent solar hour angle (484.816318ms)
+✔ solar HOLD at the edges and near midnight, 23h and 01h (1.068087ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2514.273979
++ for tz in UTC Asia/Ho_Chi_Minh America/Los_Angeles
++ TZ=Asia/Ho_Chi_Minh
++ node --test tests/boundaries.test.mjs
+Solar boundaries incl. both policies {
+  accepted: 14250,
+  held: 900,
+  back: 356,
+  forward: 490,
+  maxError: 39.983360072248615
+}
+✔ 24 month changes and leap 15/16: civil and lunar entry, 6 times, 2 Zi and 4 leap policies (512.607158ms)
+✔ late and early Zi reproduce frozen Python placements for the same target day (191.932704ms)
+✔ solar midnight and Zi at 25 boundaries against independent solar hour angle (1393.280547ms)
+✔ solar HOLD at the edges and near midnight, 23h and 01h (1.346248ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4175.740548
++ for tz in UTC Asia/Ho_Chi_Minh America/Los_Angeles
++ TZ=America/Los_Angeles
++ node --test tests/boundaries.test.mjs
+Solar boundaries incl. both policies {
+  accepted: 14250,
+  held: 900,
+  back: 356,
+  forward: 490,
+  maxError: 39.983360072248615
+}
+✔ 24 month changes and leap 15/16: civil and lunar entry, 6 times, 2 Zi and 4 leap policies (899.824441ms)
+✔ late and early Zi reproduce frozen Python placements for the same target day (451.846107ms)
+✔ solar midnight and Zi at 25 boundaries against independent solar hour angle (1845.106037ms)
+✔ solar HOLD at the edges and near midnight, 23h and 01h (3.44696ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5226.139393
