@@ -1,0 +1,15 @@
+
+> test
+> node --test rls.test.mjs
+
+✔ Local PostgreSQL with simulated auth.uid, explicit grants, cross-account isolation and rollback (6432.07468ms)
+✔ adapter denies missing consent and only serializes theme (1.679656ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6683.53662
+found 0 vulnerabilities
