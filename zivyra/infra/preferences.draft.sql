@@ -10,6 +10,8 @@ grant select, delete on public.zivyra_preferences to authenticated;
 grant insert (theme), update (theme) on public.zivyra_preferences to authenticated;
 create policy own_preferences on public.zivyra_preferences
   for all to authenticated
-  using ((select auth.uid()) = user_id)
-  with check ((select auth.uid()) = user_id);
+  using ((select auth.uid()) = user_id
+    and (select auth.jwt() -> 'is_anonymous') = 'false'::jsonb)
+  with check ((select auth.uid()) = user_id
+    and (select auth.jwt() -> 'is_anonymous') = 'false'::jsonb);
 commit;

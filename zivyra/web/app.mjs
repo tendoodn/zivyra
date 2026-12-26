@@ -1,156 +1,399 @@
-import {chapters,period} from '../src/interpretation.mjs';
-import {meaning} from '../src/knowledge.mjs';
-import {library} from './library.mjs';
-import {download} from './export.mjs';
-let current=null,sourceInput=null,pinned=null,reading=null;
-const pillar=p=>STEM_VN[p.stem]+' '+BRANCH_VN[p.branch];
-import {BRANCH_VN,STEM_VN,vn} from './labels.mjs';
-const $=id=>document.getElementById(id), form=$('birth'), fields=form.elements;
-let worker=null, timer=null;
-const node=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
-const fmt=d=>[d.day,d.month,d.year].join('/');
+import { chapters, period } from '../src/interpretation.mjs';
+import { meaning } from '../src/knowledge.mjs';
+import { library } from './library.mjs';
+import { download } from './export.mjs';
+let current = null,
+  sourceInput = null,
+  pinned = null,
+  reading = null;
+const pillar = (p) => STEM_VN[p.stem] + ' ' + BRANCH_VN[p.branch];
+import { BRANCH_VN, STEM_VN, vn } from './labels.mjs';
+const $ = (id) => document.getElementById(id),
+  form = $('birth'),
+  fields = form.elements;
+let worker = null,
+  timer = null;
+const node = (tag, txt, cls) => {
+  const n = document.createElement(tag);
+  if (txt !== undefined) n.textContent = txt;
+  if (cls) n.className = cls;
+  return n;
+};
+const fmt = (d) => [d.day, d.month, d.year].join('/');
 
-function showDetail(p){const detail=$('detail');detail.replaceChildren(node('h3',vn(p.id)+' · '+STEM_VN[p.stem]+' '+BRANCH_VN[p.branch]));
-  const chapter=reading?.[p.branch];
-  if(chapter){
-    detail.append(node('strong',chapter.topic),...chapter.lines.map(x=>node('p',x)),
-       node('p','Tam hợp cùng '+chapter.trine.map(vn).join(' và ')+'. Xung chiếu từ '+vn(chapter.opposite)+'.'),
-       node('p',chapter.source,'hint'));
-    if(p.tuan||p.triet)detail.append(node('p',[p.tuan?'Tuần':'',p.triet?'Triệt':''].filter(Boolean).join(' · ')));
+function showDetail(p) {
+  const detail = $('detail');
+  detail.replaceChildren(node('h3', vn(p.id) + ' · ' + STEM_VN[p.stem] + ' ' + BRANCH_VN[p.branch]));
+  const chapter = reading?.[p.branch];
+  if (chapter) {
+    detail.append(
+      node('strong', chapter.topic),
+      ...chapter.lines.map((x) => node('p', x)),
+      node(
+        'p',
+        'Tam hợp cùng ' +
+          chapter.trine.map(vn).join(' và ') +
+          '. Xung chiếu từ ' +
+          vn(chapter.opposite) +
+          '.',
+      ),
+      node('p', chapter.source, 'hint'),
+    );
+    if (p.tuan || p.triet)
+      detail.append(node('p', [p.tuan ? 'Tuần' : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' · ')));
   }
-  const list=node('div',undefined,'stars');
-  for(const s of p.stars){
-    const text=[vn(s.id),vn(s.brightness),s.transformation?'Hóa '+vn(s.transformation):'',vn(s.markerBrightness)].filter(Boolean).join(' · ');
-    const item=node('details');
-    item.append(node('summary',text),node('p',meaning(s.ref)??'Chưa có diễn giải đã duyệt cho sao này.','hint'));
+  const list = node('div', undefined, 'stars');
+  for (const s of p.stars) {
+    const text = [
+      vn(s.id),
+      vn(s.brightness),
+      s.transformation ? 'Hóa ' + vn(s.transformation) : '',
+      vn(s.markerBrightness),
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    const item = node('details');
+    item.append(
+      node('summary', text),
+      node('p', meaning(s.ref) ?? 'Chưa có diễn giải đã duyệt cho sao này.', 'hint'),
+    );
     list.append(item);
   }
   detail.append(list);
-  if(p.borrowedStars.length)detail.append(node('p','Mượn đối cung: '+p.borrowedStars.map(vn).join(', ')));
-  detail.append(node('p','Đại hạn: '+p.decade.join('–')));}
-function render(c,input){
-  current=c;sourceInput=input;reading=chapters(c);
-  $('facts').textContent=(c.canChi?['Năm','Tháng','Ngày','Giờ'].map((k,i)=>k+' '+pillar(Object.values(c.canChi)[i])).join(' · '):'iztro · Chỉ tham chiếu, chưa có luận giải.')+
-    (c.normalized.correction?' · Giờ mặt trời '+[c.normalized.correction.hour,c.normalized.correction.minute,c.normalized.correction.second].map(v=>String(v).padStart(2,'0')).join(':'):'');
-  $('timeline').hidden=!reading;
-  if(reading)updatePeriod();
+  if (p.borrowedStars.length)
+    detail.append(node('p', 'Mượn đối cung: ' + p.borrowedStars.map(vn).join(', ')));
+  detail.append(node('p', 'Đại hạn: ' + p.decade.join('–')));
+}
+function render(c, input) {
+  current = c;
+  sourceInput = input;
+  reading = chapters(c);
+  $('facts').textContent =
+    (c.canChi
+      ? ['Năm', 'Tháng', 'Ngày', 'Giờ']
+          .map((k, i) => k + ' ' + pillar(Object.values(c.canChi)[i]))
+          .join(' · ')
+      : 'iztro · Chỉ tham chiếu, chưa có luận giải.') +
+    (c.normalized.correction
+      ? ' · Giờ mặt trời ' +
+        [c.normalized.correction.hour, c.normalized.correction.minute, c.normalized.correction.second]
+          .map((v) => String(v).padStart(2, '0'))
+          .join(':')
+      : '');
+  $('timeline').hidden = !reading;
+  if (reading) {
+    for (const p of [...c.palaces].sort((a, b) => a.decade[0] - b.decade[0])) {
+      const b = node('button', p.decade.join('–'), 'secondary');
+      b.type = 'button';
+      b.dataset.branch = p.branch;
+      b.onclick = () => {
+        $('age').value = p.decade[0];
+        updatePeriod();
+      };
+      $('decades').append(b);
+    }
+    updatePeriod();
+  }
   compare();
 
-  $('placeholder').hidden=true;$('result').hidden=false;$('clear').hidden=false;$('status').textContent='Đã tạo lá số tham chiếu.';
-  const n=c.normalized;
-  $('normalized').textContent='Dương '+fmt(n.solar)+' · Ngày an sao '+fmt(n.adjustedSolar)+' · Âm '+fmt(n.lunar)+(n.lunar.leapMonth?' (nhuận)':'')+' · Giờ '+BRANCH_VN[n.branch]+' · '+(n.calendarProfile==='CN_REFERENCE'?'Lịch Trung Quốc tham chiếu':'Lịch Việt UTC+7 thử nghiệm')+' · Quy tắc giờ Tý: '+(n.lateZi==='next-day'?'sang ngày':'giữ ngày')+(n.lunar.leapMonth?' · Tháng an sao '+n.effective.month+(n.effective.leapMonth?' nhuận':''):'');
-  const board=$('board');board.replaceChildren();const center=node('div',undefined,'center');center.append(node('strong',STEM_VN[c.yearStem]+' '+BRANCH_VN[c.yearBranch]),node('p',vn(c.fiveElementsClass)),node('span',c.soul?'Mệnh chủ: '+vn(c.soul):c.polarity+' · Mệnh '+c.natalElement),node('span',c.body?'Thân chủ: '+vn(c.body):'Hồ sơ Việt · thử nghiệm'));board.append(center);
-  for(const p of c.palaces){
-    const b=node('button',undefined,'palace'+(p.isMenh?' menh':''));b.type='button';b.dataset.branch=p.branch;b.setAttribute('aria-pressed','false');
-    b.append(node('span',vn(p.id)+(p.isThan?' · Thân':''),'palace-title'),node('span',STEM_VN[p.stem]+' '+BRANCH_VN[p.branch]+' · '+p.decade.join('–'),'palace-meta'));
-    const majors=p.stars.filter(s=>s.type==='major');for(const s of majors)b.append(node('span',vn(s.id)+(s.transformation?' · '+vn(s.transformation):''),'star'));
-    if(!majors.length)b.append(node('span','Vô chính diệu','palace-meta'));
-    b.addEventListener('click',()=>{for(const x of board.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));showDetail(p);});board.append(b);
+  $('placeholder').hidden = true;
+  $('result').hidden = false;
+  $('clear').hidden = false;
+  $('status').textContent = 'Đã tạo lá số tham chiếu.';
+  const n = c.normalized;
+  $('normalized').textContent =
+    'Dương ' +
+    fmt(n.solar) +
+    ' · Ngày an sao ' +
+    fmt(n.adjustedSolar) +
+    ' · Âm ' +
+    fmt(n.lunar) +
+    (n.lunar.leapMonth ? ' (nhuận)' : '') +
+    ' · Giờ ' +
+    BRANCH_VN[n.branch] +
+    ' · ' +
+    (n.calendarProfile === 'CN_REFERENCE' ? 'Lịch Trung Quốc tham chiếu' : 'Lịch Việt UTC+7 thử nghiệm') +
+    ' · Quy tắc giờ Tý: ' +
+    (n.lateZi === 'next-day' ? 'sang ngày' : 'giữ ngày') +
+    (n.lunar.leapMonth
+      ? ' · Tháng an sao ' + n.effective.month + (n.effective.leapMonth ? ' nhuận' : '')
+      : '');
+  const board = $('board');
+  board.replaceChildren();
+  const center = node('div', undefined, 'center');
+  center.append(
+    node('strong', STEM_VN[c.yearStem] + ' ' + BRANCH_VN[c.yearBranch]),
+    node('p', vn(c.fiveElementsClass)),
+    node('span', c.soul ? 'Mệnh chủ: ' + vn(c.soul) : c.polarity + ' · Mệnh ' + c.natalElement),
+    node('span', c.body ? 'Thân chủ: ' + vn(c.body) : 'Hồ sơ Việt · thử nghiệm'),
+  );
+  board.append(center);
+  for (const p of c.palaces) {
+    const b = node('button', undefined, 'palace' + (p.isMenh ? ' menh' : ''));
+    b.type = 'button';
+    b.dataset.branch = p.branch;
+    b.setAttribute('aria-pressed', 'false');
+    b.append(
+      node('span', vn(p.id) + (p.isThan ? ' · Thân' : ''), 'palace-title'),
+      node('span', STEM_VN[p.stem] + ' ' + BRANCH_VN[p.branch] + ' · ' + p.decade.join('–'), 'palace-meta'),
+    );
+    const majors = p.stars.filter((s) => s.type === 'major');
+    for (const s of majors)
+      b.append(node('span', vn(s.id) + (s.transformation ? ' · ' + vn(s.transformation) : ''), 'star'));
+    if (!majors.length) b.append(node('span', 'Vô chính diệu', 'palace-meta'));
+    b.addEventListener('click', () => {
+      for (const x of board.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+      showDetail(p);
+    });
+    board.append(b);
   }
   board.querySelector('.menh').click();
 }
-function stop(){if(worker)worker.terminate();worker=null;clearTimeout(timer);form.querySelector('button[type=submit]').disabled=false;}
-function clearResult(){stop();current=null;sourceInput=null;reading=null;
- for(const key of ['facts','period','compare','notice'])$(key).replaceChildren();
- $('age').value='1';$('result').hidden=true;$('clear').hidden=false;$('placeholder').hidden=false;$('board').replaceChildren();$('detail').replaceChildren();$('normalized').textContent='';$('status').textContent='Chưa có lá số. Điền thông tin để bắt đầu.';$('error').hidden=true;}
-function fail(message){stop();$('error').textContent=message;$('error').hidden=false;$('status').textContent='Chưa lập được lá số.';}
-fields.calendar.addEventListener('change',()=>{$('leap-row').hidden=fields.calendar.value==='solar';if(fields.calendar.value==='solar')fields.leapMonth.checked=false;fields.utcOffsetMinutes.value='';});
-fields.unknownTime.addEventListener('change',()=>{for(const key of ['clockHour','clockMinute'])fields[key].disabled=fields.unknownTime.checked;});
-$('clear').addEventListener('click',()=>{pinned=null;clearResult();$('clear').hidden=true;$('saved').replaceChildren();$('erase').hidden=true;form.reset();fields.calendar.dispatchEvent(new Event('change'));fields.unknownTime.dispatchEvent(new Event('change'));});
-form.addEventListener('submit',e=>{e.preventDefault();clearResult();if(fields.unknownTime.checked){fail('Chưa biết giờ sinh: không thể lập một lá số duy nhất.');return;}
-  const data={calendar:fields.calendar.value,year:Number(fields.year.value),month:Number(fields.month.value),day:Number(fields.day.value),clockHour:Number(fields.clockHour.value),clockMinute:Number(fields.clockMinute.value),genderForChart:fields.genderForChart.value,utcOffsetMinutes:Number(fields.utcOffsetMinutes.value),unknownTime:false,profile:fields.profile.value,trueSolar:fields.trueSolar.checked,longitude:fields.trueSolar.checked?fields.longitude.valueAsNumber:undefined,leapMonth:fields.leapMonth.checked,lateZi:fields.lateZi.value,leapPolicy:fields.leapPolicy.value};
-  try{worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});form.querySelector('button[type=submit]').disabled=true;$('status').textContent='Đang an sao trên thiết bị…';const active=worker;worker.onmessage=({data:response})=>{if(active!==worker)return;stop();if(response.ok)render(response.chart,data);else fail(response.message);};worker.onerror=()=>fail('Engine không hoạt động. Hãy thử lại.');timer=setTimeout(()=>fail('Engine quá thời gian xử lý.'),15000);worker.postMessage(data);}catch{fail('Không thể khởi động engine.');}
+function stop() {
+  if (worker) worker.terminate();
+  worker = null;
+  clearTimeout(timer);
+  form.querySelector('button[type=submit]').disabled = false;
+}
+function clearResult() {
+  stop();
+  current = null;
+  sourceInput = null;
+  reading = null;
+  for (const key of ['facts', 'period', 'compare', 'notice', 'decades']) $(key).replaceChildren();
+  $('age').value = '1';
+  $('result').hidden = true;
+  $('clear').hidden = false;
+  $('placeholder').hidden = false;
+  $('board').replaceChildren();
+  $('detail').replaceChildren();
+  $('normalized').textContent = '';
+  $('status').textContent = 'Chưa có lá số. Điền thông tin để bắt đầu.';
+  $('error').hidden = true;
+}
+function fail(message) {
+  stop();
+  $('error').textContent = message;
+  $('error').hidden = false;
+  $('status').textContent = 'Chưa lập được lá số.';
+}
+fields.calendar.addEventListener('change', () => {
+  $('leap-row').hidden = fields.calendar.value === 'solar';
+  if (fields.calendar.value === 'solar') fields.leapMonth.checked = false;
+  fields.utcOffsetMinutes.value = '';
+});
+fields.unknownTime.addEventListener('change', () => {
+  for (const key of ['clockHour', 'clockMinute']) fields[key].disabled = fields.unknownTime.checked;
+});
+$('clear').addEventListener('click', () => {
+  pinned = null;
+  clearResult();
+  $('clear').hidden = true;
+  $('saved').replaceChildren();
+  $('erase').hidden = true;
+  form.reset();
+  fields.calendar.dispatchEvent(new Event('change'));
+  fields.unknownTime.dispatchEvent(new Event('change'));
+});
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  clearResult();
+  if (fields.unknownTime.checked) {
+    fail('Chưa biết giờ sinh: không thể lập một lá số duy nhất.');
+    return;
+  }
+  const data = {
+    calendar: fields.calendar.value,
+    year: Number(fields.year.value),
+    month: Number(fields.month.value),
+    day: Number(fields.day.value),
+    clockHour: Number(fields.clockHour.value),
+    clockMinute: Number(fields.clockMinute.value),
+    genderForChart: fields.genderForChart.value,
+    utcOffsetMinutes: Number(fields.utcOffsetMinutes.value),
+    unknownTime: false,
+    profile: fields.profile.value,
+    trueSolar: fields.trueSolar.checked,
+    longitude: fields.trueSolar.checked ? fields.longitude.valueAsNumber : undefined,
+    leapMonth: fields.leapMonth.checked,
+    lateZi: fields.lateZi.value,
+    leapPolicy: fields.leapPolicy.value,
+  };
+  try {
+    worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    form.querySelector('button[type=submit]').disabled = true;
+    $('status').textContent = 'Đang an sao trên thiết bị…';
+    const active = worker;
+    worker.onmessage = ({ data: response }) => {
+      if (active !== worker) return;
+      stop();
+      if (response.ok) render(response.chart, data);
+      else fail(response.message);
+    };
+    worker.onerror = () => active === worker && fail('Engine không hoạt động. Hãy thử lại.');
+    timer = setTimeout(() => fail('Engine quá thời gian xử lý.'), 15000);
+    worker.postMessage(data);
+  } catch {
+    fail('Không thể khởi động engine.');
+  }
 });
 
-function updatePeriod(){
- const age=$('age').valueAsNumber, panel=$('period');
- if(!current||!Number.isInteger(age)||age<1||age>120){panel.textContent='Chọn tuổi nguyên từ 1 đến 120.';return;}
- const a=period(current,age);
- const at=b=>vn(current.palaces[b].id)+' ('+BRANCH_VN[b]+')';
- panel.replaceChildren(node('p','Năm âm '+a.year+' · '+pillar(a)),
-    node('p',a.decade===null?'Chưa vào đại hạn đầu tiên.':'Đại hạn '+current.palaces[a.decade].decade.join('–')+' · '+at(a.decade)+' · '+a.decadeTopic),
-    node('p','Tiểu hạn · '+at(a.minor)+' · '+a.minorTopic),
-    node('p','Lưu niên · Thái Tuế tại '+at(a.branch)+' · '+a.annualTopic));
+function updatePeriod() {
+  const age = $('age').valueAsNumber,
+    panel = $('period');
+  if (!current || !Number.isInteger(age) || age < 1 || age > 120) {
+    for (const b of $('decades').children) b.setAttribute('aria-pressed', 'false');
+    panel.textContent = 'Chọn tuổi nguyên từ 1 đến 120.';
+    return;
+  }
+  const a = period(current, age);
+  for (const button of $('decades').children)
+    button.setAttribute('aria-pressed', String(button.dataset.branch === String(a.decade)));
+  const at = (b) => vn(current.palaces[b].id) + ' (' + BRANCH_VN[b] + ')';
+  panel.replaceChildren(
+    node('p', 'Năm âm ' + a.year + ' · ' + pillar(a)),
+    node(
+      'p',
+      a.decade === null
+        ? 'Chưa vào đại hạn đầu tiên.'
+        : 'Đại hạn ' +
+            current.palaces[a.decade].decade.join('–') +
+            ' · ' +
+            at(a.decade) +
+            ' · ' +
+            a.decadeTopic,
+    ),
+    node('p', 'Tiểu hạn · ' + at(a.minor) + ' · ' + a.minorTopic),
+    node('p', 'Lưu niên · Thái Tuế tại ' + at(a.branch) + ' · ' + a.annualTopic),
+  );
 }
-$('age').addEventListener('input',updatePeriod);
-function describe(p){
- return [BRANCH_VN[p.branch],...p.stars.filter(s=>s.type==='major').map(s=>vn(s.id))].join(' · ');
+$('age').addEventListener('input', updatePeriod);
+function describe(p) {
+  return [BRANCH_VN[p.branch], ...p.stars.filter((s) => s.type === 'major').map((s) => vn(s.id))].join(
+    ' · ',
+  );
 }
-function compare(){
- const area=$('compare');area.replaceChildren();
- $('pin').textContent=pinned?'Bỏ ghim':'Ghim để so sánh';
- if(!pinned)return;
- if(pinned===current){area.append(node('p','Đã ghim trong bộ nhớ. Lập hoặc mở lá số khác để đối chiếu.'));return;}
- const table=node('table');
- const row=(tag,...values)=>{const tr=node('tr');tr.append(...values.map(v=>node(tag,v)));table.append(tr);};
- const profile=c=>c.normalized.profile==='vn'?'Việt':'iztro';
- row('th','Cung','Đã ghim · '+profile(pinned),'Hiện tại · '+profile(current));
- for(const p of current.palaces)row('td',vn(p.id),describe(pinned.palaces.find(x=>x.id===p.id)),describe(p));
- area.append(node('h3','Đối chiếu vị trí và chính tinh'),table);
+function compare() {
+  const area = $('compare');
+  area.replaceChildren();
+  $('pin').textContent = pinned ? 'Bỏ ghim' : 'Ghim để so sánh';
+  if (!pinned) return;
+  if (pinned === current) {
+    area.append(node('p', 'Đã ghim trong bộ nhớ. Lập hoặc mở lá số khác để đối chiếu.'));
+    return;
+  }
+  const table = node('table');
+  const row = (tag, ...values) => {
+    const tr = node('tr');
+    tr.append(...values.map((v) => node(tag, v)));
+    table.append(tr);
+  };
+  const profile = (c) => (c.normalized.profile === 'vn' ? 'Việt' : 'iztro');
+  row('th', 'Cung', 'Đã ghim · ' + profile(pinned), 'Hiện tại · ' + profile(current));
+  for (const p of current.palaces)
+    row('td', vn(p.id), describe(pinned.palaces.find((x) => x.id === p.id)), describe(p));
+  area.append(node('h3', 'Đối chiếu vị trí và chính tinh'), table);
 }
-$('pin').onclick=()=>{pinned=pinned?null:current;compare();};
-$('mode').onclick=()=>{
- const dark=document.documentElement.classList.toggle('dark');
- $('mode').setAttribute('aria-pressed',String(dark));$('mode').textContent=dark?'Giấy sáng':'Mực tối';
+$('pin').onclick = () => {
+  pinned = pinned ? null : current;
+  compare();
 };
-function setPolicy(){
- const cn=fields.calendar.value==='lunar-cn-reference';
- if(cn)fields.profile.value='iztro';
- fields.profile.disabled=cn;
- fields.trueSolar.disabled=fields.profile.value!=='vn';
- if(fields.trueSolar.disabled)fields.trueSolar.checked=false;
- fields.longitude.disabled=$('lon').hidden=!fields.trueSolar.checked;
- fields.longitude.required=fields.trueSolar.checked;
+$('mode').onclick = () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  $('mode').setAttribute('aria-pressed', String(dark));
+  $('mode').textContent = dark ? 'Giấy sáng' : 'Mực tối';
+};
+function setPolicy() {
+  const cn = fields.calendar.value === 'lunar-cn-reference';
+  if (cn) fields.profile.value = 'iztro';
+  fields.profile.disabled = cn;
+  fields.trueSolar.disabled = fields.profile.value !== 'vn';
+  if (fields.trueSolar.disabled) fields.trueSolar.checked = false;
+  fields.longitude.disabled = $('lon').hidden = !fields.trueSolar.checked;
+  fields.longitude.required = fields.trueSolar.checked;
 }
-for(const k of ['calendar','profile','trueSolar'])fields[k].addEventListener('change',setPolicy);
+for (const k of ['calendar', 'profile', 'trueSolar']) fields[k].addEventListener('change', setPolicy);
 
-function action(id,fn){
- $(id).onclick=async()=>{
-   $(id).disabled=true;
-   try{await fn();}catch{$('notice').textContent='Thao tác chưa hoàn tất. Kiểm tra quyền và dung lượng trên thiết bị.';}
-   finally{$(id).disabled=false;}
- };
+function action(id, fn) {
+  $(id).onclick = async () => {
+    $(id).disabled = true;
+    try {
+      await fn();
+    } catch {
+      $('notice').textContent = 'Thao tác chưa hoàn tất. Kiểm tra quyền và dung lượng trên thiết bị.';
+    } finally {
+      $(id).disabled = false;
+    }
+  };
 }
-for(const format of ['pdf','png'])action(format,()=>download(current,format));
-action('save',async()=>{
- const key=await library('save',sourceInput);
- $('notice').textContent='Đã lưu bản '+key+' trên thiết bị.';
- if($('privacy').open)await listSaved();
+for (const format of ['pdf', 'png']) action(format, () => download(current, format));
+action('save', async () => {
+  const key = await library('save', sourceInput);
+  $('notice').textContent = 'Đã lưu bản ' + key + ' trên thiết bị.';
+  if ($('privacy').open) await listSaved();
 });
-async function listSaved(){
- const keys=await library('list');
- $('erase').hidden=!keys.length;
- $('saved').replaceChildren();
- if(!keys.length)$('saved').textContent='Chưa có bản lưu.';
- for(const key of keys){
-   const row=node('div',undefined,'tools');
-   for(const [label,fn] of [['Mở bản '+key,async()=>{
-     const data=await library('read',key);
-     if(!data)throw Error('Missing record');
-     form.reset();
-     for(const [k,v] of Object.entries(data)){
-       const f=fields.namedItem(k);
-       if(!f||v===undefined)continue;
-       if(f.type==='checkbox')f.checked=v;else f.value=v;
-     }
-     fields.unknownTime.dispatchEvent(new Event('change'));
-     $('leap-row').hidden=fields.calendar.value==='solar';setPolicy();form.requestSubmit();
-   }],['Xóa bản '+key,async()=>{await library('remove',key);await listSaved();$('notice').textContent='Đã xóa bản lưu.'; }]]){
-     const button=node('button',label,'secondary');button.type='button';
-     button.onclick=()=>fn().catch(()=>{$('notice').textContent='Không thể truy cập bản lưu.';});
-     row.append(button);
-   }
-   $('saved').append(row);
- }
+async function listSaved() {
+  const keys = await library('list');
+  $('erase').hidden = !keys.length;
+  $('saved').replaceChildren();
+  if (!keys.length) $('saved').textContent = 'Chưa có bản lưu.';
+  for (const key of keys) {
+    const row = node('div', undefined, 'tools');
+    for (const [label, fn] of [
+      [
+        'Mở bản ' + key,
+        async () => {
+          const data = await library('read', key);
+          if (!data) throw Error('Missing record');
+          form.reset();
+          for (const [k, v] of Object.entries(data)) {
+            const f = fields.namedItem(k);
+            if (!f || v === undefined) continue;
+            if (f.type === 'checkbox') f.checked = v;
+            else f.value = v;
+          }
+          fields.unknownTime.dispatchEvent(new Event('change'));
+          $('leap-row').hidden = fields.calendar.value === 'solar';
+          setPolicy();
+          form.requestSubmit();
+        },
+      ],
+      [
+        'Xóa bản ' + key,
+        async () => {
+          await library('remove', key);
+          await listSaved();
+          $('notice').textContent = 'Đã xóa bản lưu.';
+        },
+      ],
+    ]) {
+      const button = node('button', label, 'secondary');
+      button.type = 'button';
+      button.onclick = () =>
+        fn().catch(() => {
+          $('notice').textContent = 'Không thể truy cập bản lưu.';
+        });
+      row.append(button);
+    }
+    $('saved').append(row);
+  }
 }
-action('list',listSaved);
-action('erase',async()=>{
- if(confirm('Xóa tất cả thông tin sinh đã lưu trên thiết bị này?')){
-   await library('erase');$('clear').click();await listSaved();
- }
+action('list', listSaved);
+action('erase', async () => {
+  if (confirm('Xóa tất cả thông tin sinh đã lưu trên thiết bị này?')) {
+    await library('erase');
+    $('clear').click();
+    await listSaved();
+  }
 });
-if('serviceWorker' in navigator){
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
- .then(()=>{$('offline').textContent='Đã sẵn sàng dùng ngoại tuyến.';})
- .catch(()=>{$('offline').textContent='Chưa thể lưu ứng dụng ngoại tuyến.';});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .register('./sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then(() => {
+      $('offline').textContent = 'Đã sẵn sàng dùng ngoại tuyến.';
+    })
+    .catch(() => {
+      $('offline').textContent = 'Chưa thể lưu ứng dụng ngoại tuyến.';
+    });
 }

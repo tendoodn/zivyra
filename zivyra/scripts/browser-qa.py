@@ -22,13 +22,17 @@ with sync_playwright() as p:
     print('Chromium',browser.version)
     for width,height in [(1440,1000),(768,1024),(360,800)]:
         context=browser.new_context(viewport={'width':width,'height':height})
-        requests=[];errors=[]
+        requests=[];errors=[];unexpected=[]
+        allowed={origin+'/'+name for name in ['','app.js','worker.js','sw.js','styles.css','index.html','NOTICE.txt','manifest.webmanifest','icon.svg']}
+        context.on('request',lambda req:unexpected.append('unexpected path or method') if req.url not in allowed or req.method!='GET' or req.post_data else None)
         context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
         page=context.new_page()
         page.on('request',lambda req:requests.append(req.url))
         page.on('pageerror',lambda err:errors.append(str(err)))
         page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
-        page.goto(origin)
+        response=page.goto(origin)
+        assert "script-src 'self'" in response.headers['content-security-policy']
+        assert "form-action 'none'" in response.headers['content-security-policy']
         def fill(day='17'):
             for key,val in {'day':day,'month':'2','year':'2007','clockHour':'12','clockMinute':'0'}.items():page.locator(f'[name={key}]').fill(val)
             page.select_option('[name=genderForChart]','male'); page.select_option('[name=utcOffsetMinutes]','420')
@@ -49,6 +53,9 @@ with sync_playwright() as p:
         assert page.evaluate("indexedDB.databases().then(d=>d.length===0)")
         page.locator('#mode').click()
         assert page.locator('html.dark').count()==1
+        assert page.locator('#decades button').count()==12
+        page.locator('#decades button').nth(1).click()
+        assert page.locator('#age').input_value()=='15'
         page.locator('#age').fill('19')
         assert '2025' in page.locator('#period').inner_text()
         page.locator('#detail summary').first.click()
@@ -98,6 +105,48 @@ with sync_playwright() as p:
         assert not errors,errors
         assert all(url.startswith(origin+'/') and '?' not in url for url in requests)
         assert not page.evaluate('localStorage.length || sessionStorage.length')
+        page.locator('#clear').click()
+        fill('1')
+        page.locator('[name=month]').fill('10')
+        page.locator('[name=year]').fill('1978')
+        page.locator('[type=submit]').click()
+        page.get_by_text('Âm 30/8/1978',exact=False).wait_for(timeout=8000)
+        page.select_option('[name=profile]','iztro')
+        page.locator('[type=submit]').click()
+        page.locator('#error:not([hidden])').wait_for(timeout=8000)
+        assert 'HOLD' in page.locator('#error').inner_text()
+        page.select_option('[name=calendar]','lunar-cn-reference')
+        fill('1')
+        page.locator('[name=month]').fill('1')
+        page.select_option('[name=utcOffsetMinutes]','480')
+        page.locator('[type=submit]').click()
+        page.locator('#result:not([hidden])').wait_for(timeout=10000)
+        assert '18/2/2007' in page.locator('#normalized').inner_text()
+        assert page.locator('#timeline').is_hidden()
+        page.locator('#clear').click()
+        assert page.locator('#board').inner_text()=='' and page.locator('#normalized').inner_text()==''
+        assert not unexpected and not errors,(unexpected,errors)
+        print(f'PASS {width}px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist')
+        # Feed an inert markup sentinel through the real worker-to-DOM path.
+        page.evaluate("""() => {
+          const Original = window.Worker;
+          window.Worker = class extends Original {
+            constructor(...args) {
+              super(...args);
+              this.addEventListener('message', ({data}) => {
+                if (data.ok) for (const palace of data.chart.palaces)
+                  palace.stars[0].id = '<em id="qa-markup">sentinel</em>';
+              });
+            }
+          };
+        }""")
+        fill()
+        page.locator('[type=submit]').click()
+        page.locator('#result:not([hidden])').wait_for(timeout=10000)
+        assert 'sentinel' in page.locator('#detail').inner_text()
+        assert page.locator('#qa-markup').count()==0
+        assert not unexpected and not errors,(unexpected,errors)
+        print(f'PASS {width}px worker markup rendered as text only')
         context.close()
     browser.close()
 server.shutdown()

@@ -1,0 +1,16 @@
+# npm audit report
+
+i18next  <26.3.4
+Severity: moderate
+i18next deepExtend recurses into inherited built-ins, allowing corruption of shared built-in objects (DoS) - https://github.com/advisories/GHSA-6jcc-5g8w-32mx
+fix available via `npm audit fix --force`
+Will install iztro@2.7.1, which is outside the stated dependency range
+node_modules/i18next
+  iztro  <=2.6.5
+  Depends on vulnerable versions of i18next
+  node_modules/iztro
+
+2 moderate severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix --force

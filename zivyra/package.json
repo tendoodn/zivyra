@@ -14,7 +14,7 @@
   },
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=22.15"
   },
   "devDependencies": {
     "esbuild": "0.25.12"
@@ -22,6 +22,7 @@
   "overrides": {
     "@babel/runtime": "7.29.7",
     "lunar-lite": "0.2.8",
-    "lunar-typescript": "1.8.6"
+    "lunar-typescript": "1.8.6",
+    "i18next": "26.3.4"
   }
 }

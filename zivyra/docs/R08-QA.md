@@ -1,0 +1,24 @@
+# ZIVYRA — QA R03–R08
+
+**Kết luận** · PASS các phép thử cục bộ dưới đây. HOLD nghiệm thu nghiệp vụ, nhập dữ liệu luận giải thật, hạ tầng thật và release candidate. Không có triển khai hay xác nhận production.
+
+Các log dưới đây nằm trong [evidence/session](../evidence/session). Bản R02 được chạy lại trước sửa. Node 24.22.3, npm 11.19.1, Chromium headless 156.0.8078.79, Linux. Không CI. Mỗi mốc có rNN-test.log và rNN-build.log. Số test tích lũy gồm test gộp.
+
+| Mốc | Đã làm và đã chạy | Giới hạn và việc tiếp theo |
+|---|---|---|
+| R02 | baseline.log, 53/53, khớp sáu tệp build, 2 viewport, 3 múi giờ | Mốc gốc được bảo toàn. |
+| R03 | 85/85. [Chi tiết quy ước và nguồn](R03.md). 27.394 ngày khớp HND, 54 ngày công bố riêng biệt tính cả R02, 28 fixture so với Python. R08 thêm 1.440 ca bất biến. | Cần chuyên gia Việt và nguồn độc lập khác cho bảng sao, độ sáng, Thai/Dưỡng, Mệnh chủ/Thân chủ, giờ sát ranh, lịch sử vùng, lưu tinh. |
+| R04 | 87/87. [Ma trận giấy phép và tài nguyên](R04.md). Xác minh 4/66 tệp, 0/60 shard. Chỉ mục thật quét 2.488.070 dòng, 27.394 dòng giữ tạm. r08-extra.log ghi thời gian, RSS và benchmark giả lập. | Cần phân loại trích dẫn theo trường, so khớp chính sách Ouranic và duyệt thử 1 shard. Dự kiến 0 USD nếu có máy, mạng, ổ cục bộ phù hợp. Chờ quyết định tài nguyên. |
+| R05 | 88/88. Tách dữ liệu gợi ý trong knowledge, tổng hợp ở interpretation, không sửa DTO. 14 chính tinh, 14 phụ tinh, 12 chủ đề, 4 dấu hóa, vài tổ hợp, tam hợp và xung chiếu. | Nội dung tự biên soạn để chiêm nghiệm. Còn thiếu nhiều phụ tinh, cách cục và thẩm định. Không dịch kho thật. AI chưa triển khai, không gọi mô hình. |
+| R06 | 88/88. Chọn hồ sơ Việt mặc định trên web, giữ API mặc định iztro. Thử màn hình sáng và tối, từng cung, sao, so sánh, lưu theo thao tác, mở và xóa, offline, xuất tệp. | So sánh theo cung và chính tinh. PDF một trang A4 là ảnh, không có lớp văn bản. Cả PNG và PDF là lược đồ, không xuất toàn bộ chương. Chưa thử cài đặt PWA trên máy thật, trợ năng đầy đủ, Safari/Firefox, máy yếu và cập nhật phiên bản qua mạng. |
+| R07 | 88/88 và 2/2 riêng ở infra. Schema chỉ lưu giao diện. [Ghi chú](../infra/README.md). R08 bổ sung từ chối claim ẩn danh và thiếu claim. | PostgreSQL PGlite với auth.uid và auth.jwt mô phỏng. Chưa xác minh JWT thật, refresh, phiên đã thu hồi, PostgREST, Auth, quyền truy cập, tài khoản, tên miền Pages hay hạn mức thực tế. Không thử giao dịch. |
+| R08 | 90/90, thêm 2/2 infra. r08-verification.log và r08-extra.log. Hai build tại cùng môi trường giống SHA-256 cho 9 tệp. 961.455 byte. 3 múi giờ cùng digest hai hồ sơ. | Gate phát hành HOLD. Không suy diễn toàn bộ lịch, an sao, bảo mật hay hiệu năng thiết bị từ kiểm tra mẫu. |
+
+## Những điểm cần xem khi nghiệm thu
+
+- JS đối chiếu Python lấy từ mã ngoài ghim SHA. Cùng nguồn quy tắc nên đây là phép kiểm chuyển thể. r08-cross.log đối chiếu thêm hai triển khai VN và iztro, khớp phần chung 26/26 ca biểu diễn được. Mẫu 24 và 25 (01/10/1978 và 21/03/1985) bị chặn ở iztro. Không so phụ tinh và bảng độ sáng khác phái trong phép này. r08-extra.log tái tạo byte fixture từ Python. 27.394 buổi trưa tại 16°B, 105°Đ lệch tối đa 48,40 giây giữa NOAA xấp xỉ và góc giờ Mặt Trời của Astronomy Engine. Không phải phép đo đài thiên văn.
+- Upstream 048daec chạy typecheck và 27/27 lệnh hồi quy trong clone tách biệt. upstream-archive.log ghi lỗi thiếu Git ở lần đầu, verified-upstream.log là lần chạy lại hoàn tất. Không đồng nghĩa với đồng nhất bảng QS hay dataset.
+- r06-harness-initial.log ghi Playwright bị CSP chặn eval. Đã sửa bộ kiểm thử sang chờ phần tử, giữ chặn eval. r08-browser.log chạy ba viewport 1440/768/360. Kiểm tra chuỗi đánh dấu từ Worker hiển thị dưới dạng văn bản, CSP qua server cục bộ, đường dẫn GET tĩnh, không query, IndexedDB chưa mở trước thao tác, cache chỉ chứa 8 URL tĩnh. connect-src self phục vụ shell ngoại tuyến. Không kiểm toán toàn thiết bị. Thông tin lưu cục bộ không mã hóa riêng. Xóa kết quả chỉ xóa màn hình và ghim, xóa bản lưu qua mục Riêng tư. Tệp tải xuống do người dùng quản lý.
+- r08-pdf.log đọc bằng Poppler, kiểm tra bằng mắt một bản A4 và ảnh màn hình. PNG 1488 × 2105. Không đưa ảnh QA vào Git. Minh họa SVG tự dựng. NOTICE.txt có giấy phép thư viện và MIT doanguyen. Không đóng gói corpus, dữ liệu thử hay adapter hạ tầng.
+- npm audit lúc đầu báo 2 mục vừa do i18next và iztro. Chủ động override i18next 26.3.4 ngoài dải iztro 2.6.1, giữ iztro theo R02. r08-upgrade.log ghi digest 120 ca hồi quy trùng trước/sau. Đây không phải mẫu chuẩn độc lập. npm audit lần cuối báo 0 cho app và infra. Cần theo dõi tương thích ngoài mẫu. Node tối thiểu nâng lên 22.15 cho Zstd trong bộ công cụ QA.
+- Bảo lưu HOLD nếu nguồn không đủ. Các cổng chưa đạt không có tỷ lệ hoàn thành suy đoán. Tiến độ toàn dự án là bản phát triển cục bộ có luồng lập và đọc cơ bản, chưa sẵn sàng phát hành.

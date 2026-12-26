@@ -1,0 +1,26 @@
++ npm ls i18next
+zivyra-foundation@0.2.0 /workspace/repo/zivyra
+└─┬ iztro@2.6.1
+  └── i18next@23.16.8
+
++ node scripts/reference-digest.mjs
++ cat ../../scratch/pre
+120 882aafa33ab975f31bba681bca12a34a06ae2630a6ac31e6c45ab763749bec24
++ npm pkg set overrides.i18next=26.3.4
++ npm install --ignore-scripts --no-audit --no-fund
+
+removed 1 package, and changed 1 package in 2s
++ npm ci --ignore-scripts --no-audit --no-fund
+
+added 9 packages in 1s
++ npm ls i18next
+zivyra-foundation@0.2.0 /workspace/repo/zivyra
+└─┬ iztro@2.6.1
+  └── i18next@26.3.4 overridden
+
++ node scripts/reference-digest.mjs
++ cat ../../scratch/post
+120 882aafa33ab975f31bba681bca12a34a06ae2630a6ac31e6c45ab763749bec24
++ diff ../../scratch/pre ../../scratch/post
++ npm audit
+found 0 vulnerabilities
