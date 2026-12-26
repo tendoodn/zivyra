@@ -4,6 +4,8 @@ from threading import Thread
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import os
+qa=Path(os.environ.get('QA_DIR','evidence/browser-local')).resolve()
+qa.mkdir(exist_ok=True,parents=True)
 os.chdir(Path(__file__).resolve().parents[1]/'dist')
 class Handler(SimpleHTTPRequestHandler):
     def end_headers(self):
@@ -18,7 +20,7 @@ origin=f'http://127.0.0.1:{server.server_port}'
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH', '/usr/bin/chromium'),headless=True)
     print('Chromium',browser.version)
-    for width,height in [(1440,1000),(360,800)]:
+    for width,height in [(1440,1000),(768,1024),(360,800)]:
         context=browser.new_context(viewport={'width':width,'height':height})
         requests=[];errors=[]
         context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
@@ -41,8 +43,48 @@ with sync_playwright() as p:
         assert all(url.startswith(origin+'/') and '?' not in url for url in requests),requests
         assert page.evaluate('localStorage.length===0 && sessionStorage.length===0')
         assert not errors,errors
-        page.screenshot(path=f'../evidence/r02-{width}.png',full_page=True)
+        page.screenshot(path=str(qa/f'light-{width}.png'),full_page=True)
         print(f'PASS {width}px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage')
+        page.get_by_text("Đã sẵn sàng dùng ngoại tuyến.",exact=True).wait_for(timeout=5000)
+        assert page.evaluate("indexedDB.databases().then(d=>d.length===0)")
+        page.locator('#mode').click()
+        assert page.locator('html.dark').count()==1
+        page.locator('#age').fill('19')
+        assert '2025' in page.locator('#period').inner_text()
+        page.locator('#detail summary').first.click()
+        assert page.locator('#detail details[open]').count()==1
+        for ext in ['png','pdf']:
+            with page.expect_download() as event:
+                page.locator('#'+ext).click()
+            path=qa/f'chart-{width}.{ext}'
+            event.value.save_as(path)
+            assert path.read_bytes().startswith(b'%PDF' if ext=='pdf' else b'\x89PNG')
+            if ext=='png':
+                import struct
+                assert struct.unpack('>II',path.read_bytes()[16:24])==(1488,2105)
+        page.locator('#save').click()
+        page.locator("#notice").filter(has_text="Đã lưu").wait_for(timeout=5000)
+        page.locator('#pin').click()
+        fill('18')
+        page.locator('[type=submit]').click()
+        page.locator('#compare table').wait_for(timeout=10000)
+        assert page.locator('#compare tr').count()==13
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.screenshot(path=str(qa/f'dark-{width}.png'),full_page=True)
+        print(f'PASS {width}px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison')
+        context.set_offline(True)
+        response=page.reload()
+        assert response.from_service_worker
+        page.locator('#privacy summary').click()
+        page.locator('#list').click()
+        page.get_by_text('Mở bản 1',exact=True).click()
+        page.locator('#result:not([hidden])').wait_for(timeout=15000)
+        assert '1/1/2007' in page.locator('#normalized').inner_text()
+        page.get_by_text('Xóa bản 1',exact=True).click()
+        page.get_by_text('Chưa có bản lưu.',exact=True).wait_for(timeout=5000)
+        assert page.evaluate("""async()=>{const c=await caches.open((await caches.keys()).find(k=>k.startsWith('zivyra-shell-')));
+             return (await c.keys()).every(r=>!new URL(r.url).search)&&(await c.keys()).length===8}""")
+        print(f'PASS {width}px offline service-worker reload, IndexedDB restore, offline chart and delete')
         page.get_by_role('button',name='Xóa kết quả').click()
         assert page.locator('#result').is_hidden()
         assert page.locator('[name=year]').input_value()==''
@@ -53,6 +95,9 @@ with sync_playwright() as p:
         assert 'Chưa biết giờ sinh' in page.locator('#error').inner_text()
         assert page.locator('#result').is_hidden()
         print(f'PASS {width}px clear, invalid date and unknown time')
+        assert not errors,errors
+        assert all(url.startswith(origin+'/') and '?' not in url for url in requests)
+        assert not page.evaluate('localStorage.length || sessionStorage.length')
         context.close()
     browser.close()
 server.shutdown()

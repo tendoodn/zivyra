@@ -6,3 +6,4 @@ data/
 
 dist/
 .dist-staging/
+evidence/browser-local/

@@ -1,0 +1,57 @@
+import {vn,STEM_VN,BRANCH_VN} from './labels.mjs';
+// One A4 page. Embed a raster to preserve Vietnamese glyphs without remote fonts.
+async function pdf(canvas){
+ const image=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));
+ const bytes=await image.arrayBuffer(), parts=[], offsets=[0];
+ let length=0;
+ function write(s){
+   const data=typeof s==='string'?new TextEncoder().encode(s):s;
+   parts.push(data);length+=data.byteLength;
+ }
+ function obj(s){offsets.push(length);write(offsets.length-1+' 0 obj\n'+s+'\nendobj\n');}
+ write('%PDF-1.4\n');
+ obj('<< /Type /Catalog /Pages 2 0 R >>');
+ obj('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ obj('<< /Type /Page /Parent 2 0 R /Resources << /XObject << /P 5 0 R >> >> /MediaBox [0 0 595 842] /Contents 4 0 R >>');
+ const stream='q 595 0 0 842 0 0 cm /P Do Q\n';
+ obj('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
+ offsets.push(length);
+ write('5 0 obj\n<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.byteLength+' >>\nstream\n');
+ write(bytes);write('\nendstream\nendobj\n');
+ const xref=length;
+ write('xref\n0 6\n0000000000 65535 f \n');
+ for(const n of offsets.slice(1))write(String(n).padStart(10,'0')+' 00000 n \n');
+ write('trailer\n<< /Root 1 0 R /Size 6 >>\nstartxref\n'+xref+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'});
+}
+export async function download(chart,format){
+ const canvas=document.createElement('canvas');canvas.width=1488;canvas.height=2105;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#f7f3e8';ctx.fillRect(0,0,1488,2105);
+ function line(s,x,y,size,color='#292822',width=1360){
+   ctx.fillStyle=color;ctx.font=size+'px Georgia, serif';ctx.fillText(s,x,y,width);
+ }
+ const red='#963f36',n=chart.normalized;
+ line('Z I V Y R A    /    T H I Ê N   T H Ư',64,100,27,red);
+ line('Bàn số   ·   '+STEM_VN[chart.yearStem]+' '+BRANCH_VN[chart.yearBranch]+'   ·   '+vn(chart.fiveElementsClass),64,180,52);
+ line(chart.engineVersion+'   /   '+chart.policyId+'   /   '+n.calendarProfile,64,242,25);
+ line('Giờ '+BRANCH_VN[n.branch]+'   ·   '+(n.genderForChart==='male'?'Nam':'Nữ')+'   ·   Lược đồ chính tinh và tứ hóa',64,290,26);
+ const order=[5,6,7,8,4,-1,-1,9,3,-1,-1,10,2,1,0,11];
+ order.forEach((branch,i)=>{
+   if(branch<0)return;
+   const p=chart.palaces[branch],x=64+i%4*340,y=365+Math.floor(i/4)*365;
+   ctx.strokeStyle='#b49a65';ctx.strokeRect(x,y,340,365);
+   const row=(s,dy,size=25,c)=>line(s,x+20,y+dy,size,c,300);
+   row(vn(p.id)+(p.isThan?' · Thân':''),58,31,red);
+   row(STEM_VN[p.stem]+' '+BRANCH_VN[branch]+'   /   '+p.decade.join('–'),103,22);
+   const stars=p.stars.filter(s=>s.type==='major'||s.transformation);
+   if(!stars.some(s=>s.type==='major'))row('Vô chính diệu',146,22);
+   stars.forEach((s,j)=>row(vn(s.id)+(s.transformation?' · Hóa '+vn(s.transformation):''),185+32*j,23));
+ });
+ line('Thiên Thư',558,1100,77,red);
+ line('Bản thử nghiệm   ·   Chỉ dùng để chiêm nghiệm văn hóa',64,1940,29,red);
+ line('Đã lược ngày sinh và giờ đồng hồ. Lá số vẫn là dữ liệu riêng tư.',64,1990,24);
+ const blob=format==='pdf'?await pdf(canvas):await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zivyra.'+format;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
