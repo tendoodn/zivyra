@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R10
+# ZIVYRA — Checkpoint R03–R12
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R10** [Báo cáo PASS, WAIT và tài nguyên](docs/R10-QA.md) · [Nguồn đối chiếu R09](docs/R09-QA.md) · [Prompt tiếp tục R11](SESSION-RECOVERY.md). R09–R10 ở cuối tệp. Mỗi mốc có một patch trong gói tương ứng.
+**Mới nhất · R12** [Tiến độ và tài nguyên](docs/R12-QA.md) · [Giờ Tý và đối chiếu trường phái](docs/R11-QA.md) · [Prompt R13](SESSION-RECOVERY.md). Hai mốc mới ở cuối tệp. Từng bản diff kèm gói bàn giao.
 
 Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
 
@@ -240,3 +240,57 @@ Tệp thay đổi trong zivyra/
 ## Bàn giao tài liệu sau R10
 
 Commit con trực tiếp của R10 chỉ sửa AGENTS.md, README.md, docs/MASTER-PROMPT.md, SESSION-RECOVERY.md và CHECKPOINT.md. Không thay đổi tệp chạy. Xem SHA, tree, parent và xác minh remote trong HANDOFF.md đính kèm hoặc dùng git log -1 --format='%H %T %P' sau khi khôi phục. Bản diff gộp R09–R10 gồm cả tài liệu.
+
+## R11 · 15 tệp
+
+PASS 99/99. Kiểm tra giờ Tý, giao tháng và năm, nhuận, hiệu chỉnh mặt trời và sao mang hóa. Giữ riêng hai nguồn. WAIT chuyên gia và lịch sử vùng. Tiếp theo thử phục hồi chỉ mục. Hai lần build 9/9 tệp trùng, 981.468 byte. Chromium 1440, 768, 360 và PWA. Chưa deploy, chưa RC. HOLD nghiệp vụ, dữ liệu và dịch vụ thật.
+
+- HEAD `b2b227bacc0d0f988890434c1a5db45abddc753c`
+- Tree `0a283393974d7ead9e17fef327ab65232f6e401f`
+- Parent `d432cc8897dae91093d712a7d4d2729e08c19c3e`
+- [Test và build](evidence/r11/verification.log) · [SHA build](evidence/r11/dist.log) · [QA và quyết định](docs/R11-QA.md) · R11.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R11-QA.md`
+- `evidence/r11/baseline.log`
+- `evidence/r11/browser-initial.log`
+- `evidence/r11/dist.log`
+- `evidence/r11/pwa.log`
+- `evidence/r11/verification.log`
+- `scripts/browser-qa.py`
+- `src/horoscope-reference.mjs`
+- `tests/boundaries.test.mjs`
+- `tests/fixtures/published.mjs`
+- `tests/horoscope.test.mjs`
+- `tests/vn.test.mjs`
+- `web/app.mjs`
+- `web/index.html`
+- `web/styles.css`
+
+## R12 · 11 tệp
+
+PASS 102/102 và 2/2 infra. Chỉ mục SQLite có phục hồi, tra đủ 8.640 khóa mô phỏng. WAIT quyền, dung lượng và benchmark shard thật. Tiếp theo thử giới hạn đĩa và chuyển phiên bản. Hai lần build 9/9 tệp trùng, 981.468 byte. Chromium 1440, 768, 360 và PWA. Chưa deploy, chưa RC. HOLD nghiệp vụ, dữ liệu và dịch vụ thật.
+
+- HEAD `9c75263101f272f9a3e0be34b8f4ed9a7dd9a23b`
+- Tree `b624512bcce10f849fdc9642a7dc1c001ab95df4`
+- Parent `b2b227bacc0d0f988890434c1a5db45abddc753c`
+- [Test và build](evidence/r12/verification.log) · [SHA build](evidence/r12/dist.log) · [QA và quyết định](docs/R12-QA.md) · R12.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R12-QA.md`
+- `evidence/r12/catalog.log`
+- `evidence/r12/dist.log`
+- `evidence/r12/fixtures.log`
+- `evidence/r12/pwa.log`
+- `evidence/r12/resources.log`
+- `evidence/r12/upstream.log`
+- `evidence/r12/verification.log`
+- `scripts/bench.mjs`
+- `src/offline-index.mjs`
+- `tests/index.test.mjs`
+
+## Bàn giao tài liệu sau R12
+
+Commit con trực tiếp cập nhật README.md, CHECKPOINT.md, SESSION-RECOVERY.md, docs/MASTER-PROMPT.md và docs/R04.md. Xem SHA cuối, tree, parent, log push, tệp thay đổi, patch rời và gộp trong HANDOFF.md kèm gói. Mốc đầu phiên là d432cc8897dae91093d712a7d4d2729e08c19c3e, tree bd18a7f3b94b9da778c58baaf51ed2e1e24ac868.

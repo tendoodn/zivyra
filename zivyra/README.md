@@ -2,7 +2,7 @@
 
 Thấu hiểu bản mệnh – Khai mở tương lai.
 
-Bản phát triển để thử nghiệm văn hóa. Độc lập AutoTax. FREE ONLY, automation OFF. Chưa nghiệm thu nghiệp vụ, chưa có release candidate hoặc triển khai. Xem [checkpoint](CHECKPOINT.md), [khôi phục](SESSION-RECOVERY.md), [QA R03–R08](docs/R08-QA.md), [đối chiếu R09](docs/R09-QA.md), [tiến độ và tài nguyên R10](docs/R10-QA.md) và [quyền dữ liệu](docs/R04.md).
+Bản phát triển để thử nghiệm văn hóa. Độc lập AutoTax. FREE ONLY, automation OFF. Chưa nghiệm thu nghiệp vụ, chưa có release candidate hoặc triển khai. Xem [checkpoint](CHECKPOINT.md), [khôi phục](SESSION-RECOVERY.md), [QA R03–R08](docs/R08-QA.md), [đối chiếu R09](docs/R09-QA.md), [R10](docs/R10-QA.md), [giờ Tý R11](docs/R11-QA.md), [tiến độ và tài nguyên R12](docs/R12-QA.md) và [quyền dữ liệu](docs/R04.md).
 
 ## Chạy tại máy
 
@@ -23,4 +23,8 @@ Mở http://127.0.0.1:3000/ trên cùng máy. Server Python cơ bản không áp
 - Mặc định web chọn Việt. API generateChart vẫn dùng iztro khi thiếu profile. Không dùng đầu ra hai hồ sơ để tra trực tiếp khóa Ouranic. Không sử dụng AI. Tách dữ kiện an sao và phần gợi ý chiêm nghiệm.
 - Mở mục đối chiếu bên dưới tuổi mụ để xem các khác biệt với littleduckcoding/horoscope và 17 lưu tinh. Nguồn thứ hai giữ tháng nhuận gốc. Phần đối chiếu không tham gia lời luận. Khi sửa dữ liệu, cần an sao lại. Cập nhật ngoại tuyến có hiệu lực sau khi đóng toàn bộ thẻ.
 - Không gửi thông tin sinh qua mạng. Cache chỉ chứa shell tĩnh. Ghim giữ ở RAM. Chỉ lưu IndexedDB khi có thao tác lưu, không mã hóa riêng. Xóa bản lưu riêng với xóa màn hình. Tệp xuất có thể chứa thông tin nhạy cảm.
-- Lịch sử R01–R02 trong docs/NEXT.md, docs/R02-*.md và evidence/r02-*. Log các mốc tiếp theo ở evidence/session, evidence/r09, evidence/r10. Không thay đổi mã upstream, CI, main, dịch vụ, thanh toán hoặc cấu hình tài khoản.
+- Lịch sử R01–R02 trong docs/NEXT.md, docs/R02-*.md và evidence/r02-*. Log các mốc tiếp theo ở evidence/session, evidence/r09, evidence/r10, evidence/r11, evidence/r12. Không thay đổi mã upstream, CI, main, dịch vụ, thanh toán hoặc cấu hình tài khoản.
+
+## Dữ liệu có sẵn trong repo
+
+Dùng Node 24 như môi trường QA. Các mẫu tổng hợp đã đóng băng trong tests/fixtures. Bộ thử giờ mặt trời dùng astronomy-engine đã khóa phiên bản. Chạy `node --test tests/boundaries.test.mjs tests/horoscope.test.mjs tests/index.test.mjs` để kiểm nhanh. Chạy `node scripts/bench.mjs --grid` cho 8.640 khóa giả lập và `node scripts/bench.mjs` cho 24 dòng lớn. Cả hai dùng tệp tạm, không cần tải dữ liệu. Không dùng kết quả này làm căn cứ cấp phép hoặc suy ra tương thích kho upstream.
