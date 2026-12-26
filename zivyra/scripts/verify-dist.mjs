@@ -51,3 +51,5 @@ for (const [path, item] of Object.entries(lock.packages)) {
     assert.ok(notices.includes(path.split('node_modules/').at(-1) + ' ' + item.version));
 }
 console.log('PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices');
+assert.match(notices, /littleduckcoding\/horoscope 16b26221/);
+assert.ok(notices.includes(await readFile('docs/horoscope-Apache-2.0.txt', 'utf8')));

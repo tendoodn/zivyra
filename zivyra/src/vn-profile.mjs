@@ -35,22 +35,12 @@ function pillars(n) {
     hour: pair(2 * day.stem + n.branch, n.branch),
   };
 }
-function placements({ m, d, h, y, s, menh, than, dir, cuc }) {
+export function majorPositions(d, cuc) {
   const steps = Math.ceil(d / cuc),
     gap = steps * cuc - d;
   const zi = 1 + steps + (gap % 2 ? -gap : gap),
     fu = 4 - zi;
-  const loc = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0][s],
-    ma = 2 - 3 * y;
-  const khoi = [1, 0, 11, 9, 7, 0, 7, 6, 5, 3][s];
-  const co = 2 + 3 * Math.floor((y + 1) / 3);
-  const ring = (start, step) => Array.from({ length: 12 }, (_, i) => start + i * step);
-  // ace8379 App.py orders Thai at -1 and Dưỡng at -2. Disputed, see R03 QA.
-  const life = ring([8, 11, 5, 8, 2][cuc - 2], dir);
-  [life[10], life[11]] = [life[11], life[10]];
-  // Keep the source's stable 1-based IDs. Hóa markers are attached to their stars below.
   return [
-    null,
     zi,
     zi + 4,
     zi - 5,
@@ -65,6 +55,21 @@ function placements({ m, d, h, y, s, menh, than, dir, cuc }) {
     fu + 5,
     fu + 6,
     fu + 10,
+  ].map(wrap);
+}
+function placements({ m, d, h, y, s, menh, than, dir, cuc }) {
+  const loc = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0][s],
+    ma = 2 - 3 * y;
+  const khoi = [1, 0, 11, 9, 7, 0, 7, 6, 5, 3][s];
+  const co = 2 + 3 * Math.floor((y + 1) / 3);
+  const ring = (start, step) => Array.from({ length: 12 }, (_, i) => start + i * step);
+  // ace8379 App.py orders Thai at -1 and Dưỡng at -2. Disputed, see R03 QA.
+  const life = ring([8, 11, 5, 8, 2][cuc - 2], dir);
+  [life[10], life[11]] = [life[11], life[10]];
+  // Keep the source's stable 1-based IDs. Hóa markers are attached to their stars below.
+  return [
+    null,
+    ...majorPositions(d, cuc),
     ...ring(y, 1),
     ...ring(loc, dir),
     ...life,

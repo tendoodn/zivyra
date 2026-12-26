@@ -1,0 +1,189 @@
+
+> zivyra-foundation@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ valid calendar contract does not generate chart (2.587625ms)
+✔ invalid Gregorian date rejected (0.739312ms)
+✔ unknown hour rejected (0.448432ms)
+✔ timezone must be explicit (0.56686ms)
+✔ clock time does not accept 24 (0.548307ms)
+✔ true solar requires longitude (0.478562ms)
+✔ VN lunar remains gated (0.639169ms)
+✔ lunar day 31 rejected (0.982021ms)
+✔ mandatory leap policy (0.778998ms)
+✔ Independent calendar {"year":1985,"month":1,"day":21} (45.336912ms)
+✔ Independent calendar {"year":1985,"month":3,"day":21} (0.33125ms)
+✔ Independent calendar {"year":2007,"month":2,"day":17} (34.760723ms)
+✔ Independent calendar {"year":2030,"month":2,"day":2} (11.60853ms)
+✔ Independent calendar {"year":2025,"month":1,"day":29} (35.690883ms)
+✔ Independent calendar {"year":2025,"month":2,"day":28} (0.269423ms)
+✔ Independent calendar {"year":2025,"month":3,"day":29} (0.212938ms)
+✔ Independent calendar {"year":2025,"month":7,"day":25} (0.179078ms)
+✔ Independent calendar {"year":2026,"month":2,"day":17} (5.034323ms)
+✔ Independent calendar {"year":2026,"month":3,"day":19} (0.224485ms)
+✔ Independent calendar {"year":2026,"month":4,"day":17} (0.146633ms)
+✔ VN/CN divergence: 1985 month, 2007 day, 2030 day (12.90919ms)
+✔ all civil days 1976–2050 round-trip internal consistency (423.116663ms)
+✔ invalid leap month and day 30 explicitly rejected (0.437309ms)
+✔ historical civil date and future unsupported range HOLD (1.674902ms)
+✔ pinned catalog exactly 66 assets, 60 shards, sum (10.938193ms)
+✔ wrong tag rejected (0.325199ms)
+✔ missing asset rejected (0.493658ms)
+✔ duplicate rejected (0.351417ms)
+✔ path traversal rejected (0.475468ms)
+✔ invalid digest rejected (0.221297ms)
+✔ missing asset (10.819676ms)
+✔ valid checksum (9.404207ms)
+✔ size mismatch (3.568294ms)
+✔ hash mismatch (19.187054ms)
+✔ symlink rejected (8.946827ms)
+✔ integrity cannot enable interpretation (8.837033ms)
+✔ VN lunar tuple used even on a VN/CN different day (175.882362ms)
+✔ clock boundary 22:59 (0.401523ms)
+✔ clock boundary 23:0 (0.440006ms)
+✔ clock boundary 23:59 (0.197063ms)
+✔ clock boundary 0:0 (0.415868ms)
+✔ clock boundary 0:59 (0.261375ms)
+✔ clock boundary 1:0 (0.166591ms)
+✔ current-day policy does not increment (0.610951ms)
+✔ leap split 15 (12.693258ms)
+✔ leap split 16 (0.35213ms)
+✔ leap prev-month 16 (0.149485ms)
+✔ leap next-month 1 (0.099518ms)
+✔ leap origin-month 16 (0.073157ms)
+✔ unsupported mappings, unknown time, offset, true solar fail closed (0.455728ms)
+✔ 24 chart invariant cases, deterministic A-B-A (1015.953729ms)
+✔ CN reference explicit and not mislabeled VN (34.119246ms)
+✔ VN day 30 absent from CN reference rejected, not clamped (9.713944ms)
+✔ 100 independent Python charts including every major at every branch (353.036054ms)
+✔ 17 annual placements over 60 years for a fixed birth and a moving birth (8.934627ms)
+✔ no implicit target year or Chinese comparison (0.986028ms)
+✔ two Python sources on 28 shared cases: preserve known differences (0.875756ms)
+✔ release key is exact and hour is unpadded (1.530049ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (47.664885ms)
+✔ local reading remains separate, source-labelled and profile-specific (134.159777ms)
+✔ VN reference Python #0 (60.897556ms)
+✔ VN reference Python #1 (48.889001ms)
+✔ VN reference Python #2 (12.433495ms)
+✔ VN reference Python #3 (4.47432ms)
+✔ VN reference Python #4 (4.438164ms)
+✔ VN reference Python #5 (4.700669ms)
+✔ VN reference Python #6 (4.394165ms)
+✔ VN reference Python #7 (3.692934ms)
+✔ VN reference Python #8 (3.234166ms)
+✔ VN reference Python #9 (3.29104ms)
+✔ VN reference Python #10 (5.830934ms)
+✔ VN reference Python #11 (3.162446ms)
+✔ VN reference Python #12 (3.605245ms)
+✔ VN reference Python #13 (21.167513ms)
+✔ VN reference Python #14 (5.046301ms)
+✔ VN reference Python #15 (2.587425ms)
+✔ VN reference Python #16 (2.359489ms)
+✔ VN reference Python #17 (2.580484ms)
+✔ VN reference Python #18 (4.020584ms)
+✔ VN reference Python #19 (4.00053ms)
+✔ VN reference Python #20 (2.876564ms)
+✔ VN reference Python #21 (2.852882ms)
+✔ VN reference Python #22 (2.355621ms)
+✔ VN reference Python #23 (2.503048ms)
+✔ VN reference Python #24 (5.682867ms)
+✔ VN reference Python #25 (0.221731ms)
+✔ VN reference Python #26 (7.982214ms)
+✔ VN reference Python #27 (0.565959ms)
+✔ VN year change, early, late Zi and leap policy (1.323427ms)
+✔ NOAA explicit longitude moves across midnight before Zi policy (0.537273ms)
+✔ Published Vietnamese month starts and fifteenths 2025 (2.541355ms)
+✔ Published Vietnamese month starts and fifteenths 2026 (2.538985ms)
+✔ all 60 year pairs, gender and hour directions, complete major and transformation invariants (295.865387ms)
+✔ solar correction and late Zi cannot escape the civil support window (6.764651ms)
+ℹ tests 94
+ℹ suites 0
+ℹ pass 94
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4581.778678
+
+> zivyra-foundation@0.2.0 dataset:check
+> node src/check-dataset.mjs
+
+{
+  "count": 66,
+  "totalBytes": 38577854830,
+  "shards": 60,
+  "mode": "METADATA_ONLY",
+  "interpretationEnabled": false,
+  "licenseStatus": "HOLD"
+}
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  883.1kb
+  .dist-staging/app.js      29.6kb
+
+⚡ Done in 212ms
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  883.1kb
+  .dist-staging/app.js      29.6kb
+
+⚡ Done in 217ms
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
+NOTICE.txt 20754 gzip 5060
+_headers 372 gzip 220
+app.js 30322 gzip 11189
+icon.svg 282 gzip 209
+index.html 11069 gzip 3725
+manifest.webmanifest 242 gzip 209
+styles.css 10383 gzip 2829
+sw.js 851 gzip 464
+worker.js 904328 gzip 278702
+total bytes 978603
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
+UTC
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+Asia/Ho_Chi_Minh
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+America/Los_Angeles
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+NOAA vs Astronomy Engine solar angle, one local noon per civil day { count: 27394, maxSeconds: 48.397775512047986 }
+iztro not representable: fixture 24
+iztro not representable: fixture 25
+Cross-profile shared features only (12 palaces, body, soul palace, decades and majors) { matched: 26, blocked: 2, different: 0 }
+120 882aafa33ab975f31bba681bca12a34a06ae2630a6ac31e6c45ab763749bec24
+Chromium 156.0.8078.79
+PASS 1440px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 1440px separate reference, age bounds and 17 annual stars
+PASS 1440px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 1440px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 1440px clear, invalid date and unknown time
+PASS 1440px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 1440px worker markup rendered as text only
+PASS 768px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 768px separate reference, age bounds and 17 annual stars
+PASS 768px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 768px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 768px clear, invalid date and unknown time
+PASS 768px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 768px worker markup rendered as text only
+PASS 360px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 360px separate reference, age bounds and 17 annual stars
+PASS 360px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 360px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 360px clear, invalid date and unknown time
+PASS 360px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 360px worker markup rendered as text only

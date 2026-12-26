@@ -58,6 +58,19 @@ with sync_playwright() as p:
         assert page.locator('#age').input_value()=='15'
         page.locator('#age').fill('19')
         assert '2025' in page.locator('#period').inner_text()
+        page.locator('#reference summary').click()
+        page.locator('#reference li').first.wait_for(timeout=5000)
+        assert page.locator('#reference li').count()==17
+        assert 'Thái Tuế · Tỵ' in page.locator('#reference-body').inner_text()
+        assert page.locator('#reference tr').count()==9
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#reference').screenshot(path=str(qa/f'reference-{width}.png'))
+        page.locator('#age').fill('121')
+        assert page.locator('#reference-body').inner_text()==''
+        page.locator('#age').fill('20')
+        assert 'Thái Tuế · Ngọ' in page.locator('#reference-body').inner_text()
+        page.locator('#reference summary').click()
+        print(f'PASS {width}px separate reference, age bounds and 17 annual stars')
         page.locator('#detail summary').first.click()
         assert page.locator('#detail details[open]').count()==1
         for ext in ['png','pdf']:

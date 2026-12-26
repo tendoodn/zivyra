@@ -1,3 +1,4 @@
+import { referenceNatal, flowStars } from '../src/horoscope-reference.mjs';
 import { chapters, period } from '../src/interpretation.mjs';
 import { meaning } from '../src/knowledge.mjs';
 import { library } from './library.mjs';
@@ -161,6 +162,8 @@ function clearResult() {
   sourceInput = null;
   reading = null;
   for (const key of ['facts', 'period', 'compare', 'notice', 'decades']) $(key).replaceChildren();
+  $('reference').open = false;
+  $('reference-body').replaceChildren();
   $('age').value = '1';
   $('result').hidden = true;
   $('clear').hidden = false;
@@ -238,7 +241,55 @@ form.addEventListener('submit', (e) => {
   }
 });
 
+function comparisonTable() {
+  const table = node('table');
+  const row = (tag, ...values) => {
+    const tr = node('tr');
+    tr.append(...values.map((v) => node(tag, v)));
+    table.append(tr);
+  };
+  return { table, row };
+}
+function showReference(age) {
+  const out = $('reference-body');
+  out.replaceChildren();
+  if (!$('reference').open || !reading) return;
+  const r = referenceNatal(current.normalized);
+  if (!r) return;
+  const { table, row } = comparisonTable();
+  row('th', 'Vị trí', 'Bàn số', 'Đối chiếu');
+  const pair = (label, p, b) => row('td', label, BRANCH_VN[p.branch], BRANCH_VN[b]);
+  pair(
+    'Mệnh',
+    current.palaces.find((p) => p.isMenh),
+    r.menh,
+  );
+  pair(
+    'Thân',
+    current.palaces.find((p) => p.isThan),
+    r.than,
+  );
+  const year = r.year + age - 1;
+  const stars = flowStars(r, year);
+  for (const [i, id] of [49, 50, 94, 93, 92, 95].entries()) {
+    const palace = current.palaces.find((p) => p.stars.some((s) => s.ref === id || s.marker === id));
+    pair(vn('vn-' + id), palace, [r.thai, r.duong, ...r.hoa][i]);
+  }
+  const list = node('ul', undefined, 'stars');
+  for (const star of stars) list.append(node('li', star.name + ' · ' + BRANCH_VN[star.branch]));
+  out.append(
+    table,
+    node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
+    node('p', [r.napAm, r.cuc, r.relation].join(' · ')),
+    node('p', 'Mệnh chủ ' + r.soul + ' · Thân chủ ' + r.body),
+    node('h4', 'Lưu tinh năm ' + year + ' · ' + age + ' tuổi mụ'),
+    list,
+  );
+}
+$('reference').addEventListener('toggle', updatePeriod);
 function updatePeriod() {
+  $('reference-body').replaceChildren();
+  if (!reading) return;
   const age = $('age').valueAsNumber,
     panel = $('period');
   if (!current || !Number.isInteger(age) || age < 1 || age > 120) {
@@ -247,6 +298,7 @@ function updatePeriod() {
     return;
   }
   const a = period(current, age);
+  showReference(age);
   for (const button of $('decades').children)
     button.setAttribute('aria-pressed', String(button.dataset.branch === String(a.decade)));
   const at = (b) => vn(current.palaces[b].id) + ' (' + BRANCH_VN[b] + ')';
@@ -282,12 +334,7 @@ function compare() {
     area.append(node('p', 'Đã ghim trong bộ nhớ. Lập hoặc mở lá số khác để đối chiếu.'));
     return;
   }
-  const table = node('table');
-  const row = (tag, ...values) => {
-    const tr = node('tr');
-    tr.append(...values.map((v) => node(tag, v)));
-    table.append(tr);
-  };
+  const { table, row } = comparisonTable();
   const profile = (c) => (c.normalized.profile === 'vn' ? 'Việt' : 'iztro');
   row('th', 'Cung', 'Đã ghim · ' + profile(pinned), 'Hiện tại · ' + profile(current));
   for (const p of current.palaces)

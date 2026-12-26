@@ -180,6 +180,15 @@
                 >Chọn tuổi từ 1 đến 120<input id="age" type="number" min="1" max="120" value="1"
               /></label>
               <div id="period" aria-live="polite"></div>
+              <details id="reference">
+                <summary>Đối chiếu hai nguồn Việt và 17 lưu tinh</summary>
+                <p class="hint">
+                  Bàn số dùng lasotuvi. Cột đối chiếu và lưu tinh dùng littleduckcoding/horoscope
+                  (16b2622), giữ nguyên tháng nhuận sau khi quy đổi giờ sinh và lịch Việt UTC+7.
+                  Phần này chờ thẩm định, không thay đổi lá số hay lời luận.
+                </p>
+                <div id="reference-body" aria-live="polite"></div>
+              </details>
             </div>
             <div class="tools">
               <button id="save" class="secondary">Lưu trên máy</button

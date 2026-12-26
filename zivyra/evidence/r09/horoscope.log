@@ -1,0 +1,14 @@
+16b26221bd385c970f6dc17b55841da202c69216
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK
++ python -B scripts/reference-horoscope.py ../../scratch/r09/littleduckcoding
++ cmp - tests/fixtures/horoscope.json
++ sha256sum tests/fixtures/horoscope.json
+2bf019f7529c23562f47e8f01b367b4b7fc7d90ba5645e663e6d3a0dc63d6dfb  tests/fixtures/horoscope.json
++ sha256sum docs/horoscope-Apache-2.0.txt
+c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  docs/horoscope-Apache-2.0.txt
++ echo PASS
+PASS

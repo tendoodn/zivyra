@@ -21,6 +21,11 @@ for (const [base, entry] of Object.entries(lock.packages)) {
 notices +=
   '\n--- Vietnamese profile adapted from doanguyen/lasotuvi ace8379 \n' +
   (await readFile('docs/lasotuvi-MIT.txt', 'utf8'));
+notices +=
+  '\n--- Comparison rules adapted from https://github.com/littleduckcoding/horoscope ' +
+  '16b26221bd385c970f6dc17b55841da202c69216 (Apache-2.0) ---\n' +
+  'ZIVYRA changes: JS port of selected natal and annual rules, zero-based branches, shared major positions and Vietnamese spelling.\n' +
+  (await readFile('docs/horoscope-Apache-2.0.txt', 'utf8'));
 await rm(staging, { recursive: true, force: true });
 await mkdir(staging, { recursive: true });
 await build({
