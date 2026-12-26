@@ -1,6 +1,8 @@
-# ZIVYRA — Checkpoint R03–R08
+# ZIVYRA — Checkpoint R03–R10
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
+
+**Mới nhất · R10** [Báo cáo PASS, WAIT và tài nguyên](docs/R10-QA.md) · [Nguồn đối chiếu R09](docs/R09-QA.md) · [Prompt tiếp tục R11](SESSION-RECOVERY.md). R09–R10 ở cuối tệp. Mỗi mốc có một patch trong gói tương ứng.
 
 Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
 
@@ -180,3 +182,61 @@ Tệp thay đổi trong zivyra/
 - `web/library.mjs`
 - `web/styles.css`
 - `web/sw.js`
+
+## R09 · 17 tệp
+
+Đối chiếu hai nguồn Việt, 100 ca và 2.040 vị trí lưu tinh. Tách trường phái. WAIT thẩm định các khác biệt. Tiếp theo bảo vệ thao tác sửa thông tin và offline. PASS 94/94, hai lần build, Chromium ba kích thước. Nghiệp vụ, toàn kho, cloud và phát hành HOLD. Chưa deploy.
+
+- HEAD `388353964beda19ad62a80d3ac6b91023c15bf77`
+- Tree `b317a830f57d96a6f0862464a79c8beea0794fac`
+- Parent `35fc6fb7273dff9af9eb7d8657fa9c85de7e0f2d`
+- [Test và build](evidence/r09/verification.log) · [SHA build](evidence/r09/dist.log) · [QA và quyết định](docs/R09-QA.md) · R09.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R09-QA.md`
+- `docs/horoscope-Apache-2.0.txt`
+- `evidence/r09/baseline.log`
+- `evidence/r09/dist.log`
+- `evidence/r09/horoscope.log`
+- `evidence/r09/index.log`
+- `evidence/r09/verification.log`
+- `scripts/browser-qa.py`
+- `scripts/build.mjs`
+- `scripts/reference-horoscope.py`
+- `scripts/verify-dist.mjs`
+- `src/horoscope-reference.mjs`
+- `src/vn-profile.mjs`
+- `tests/fixtures/horoscope.json`
+- `tests/horoscope.test.mjs`
+- `web/app.mjs`
+- `web/index.html`
+
+## R10 · 13 tệp
+
+Ẩn kết quả cũ, hủy Worker khi sửa, giữ ghim. Cập nhật PWA theo phạm vi và chờ đóng các thẻ. 3/3 vòng nâng cấp cục bộ PASS. WAIT thiết bị thật. Tiếp theo thử giờ Tý và phục hồi chỉ mục tổng hợp. PASS 94/94, hai lần build, Chromium ba kích thước. Nghiệp vụ, toàn kho, cloud và phát hành HOLD. Chưa deploy.
+
+- HEAD `5235edd2580fbf4188e43fe6f0ae077d40eb8ec0`
+- Tree `140322b07efa74cf136c1015401a5f8181eb319b`
+- Parent `388353964beda19ad62a80d3ac6b91023c15bf77`
+- [Test và build](evidence/r10/verification.log) · [SHA build](evidence/r10/dist.log) · [QA và quyết định](docs/R10-QA.md) · R10.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R10-QA.md`
+- `evidence/r10/dist.log`
+- `evidence/r10/harness-initial.log`
+- `evidence/r10/harness-second.log`
+- `evidence/r10/pwa.log`
+- `evidence/r10/resources.log`
+- `evidence/r10/upstream.log`
+- `evidence/r10/verification.log`
+- `scripts/browser-qa.py`
+- `scripts/pwa-qa.py`
+- `web/app.mjs`
+- `web/index.html`
+- `web/sw.js`
+
+## Bàn giao tài liệu sau R10
+
+Commit con trực tiếp của R10 chỉ sửa AGENTS.md, README.md, docs/MASTER-PROMPT.md, SESSION-RECOVERY.md và CHECKPOINT.md. Không thay đổi tệp chạy. Xem SHA, tree, parent và xác minh remote trong HANDOFF.md đính kèm hoặc dùng git log -1 --format='%H %T %P' sau khi khôi phục. Bản diff gộp R09–R10 gồm cả tài liệu.
