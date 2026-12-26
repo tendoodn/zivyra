@@ -1,0 +1,15 @@
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  888.2kb
+  .dist-staging/app.js       8.5kb
+
+⚡ Done in 321ms
+20e4ee0a24b1df30a1b46df9fcfdce0d22aa3a44c8bea9e648dbbaf30fbabbcb  dist/NOTICE.txt
+1e0f8b168a7265bff7e0b66e569001c2af965d2995103c17b1ca0462fdeda76f  dist/_headers
+057f20ea98bdb770a5ec4cd13d50aa291ee8327813c92250d00475ad4001f713  dist/app.js
+ff6eeed8a48c94df267b556c5e9904c7110320a000b47ae037f682532bdca254  dist/index.html
+4303ae81dcc3fe9e6e81728123d614d2aa86ab80d9349c1c4b07283c66e26d46  dist/styles.css
+6b149848e362e13622f40b59d614e1760235067752d78b7c1861253614c1d6ac  dist/worker.js
