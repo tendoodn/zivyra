@@ -1,4 +1,4 @@
-import { referenceNatal, flowStars } from '../src/horoscope-reference.mjs';
+import { compareNatal, flowStars } from '../src/horoscope-reference.mjs';
 import { chapters, period } from '../src/interpretation.mjs';
 import { meaning } from '../src/knowledge.mjs';
 import { library } from './library.mjs';
@@ -65,22 +65,43 @@ function showDetail(p) {
     detail.append(node('p', 'Mượn đối cung: ' + p.borrowedStars.map(vn).join(', ')));
   detail.append(node('p', 'Đại hạn: ' + p.decade.join('–')));
 }
+function timeNote(n) {
+  const clock = (...v) => v.map((x) => String(x).padStart(2, '0')).join(':');
+  const solar = n.correction;
+  const hour = solar?.hour ?? n.clockHour;
+  const steps = [];
+  if (solar) {
+    const when = ['hôm trước', 'cùng ngày', 'hôm sau'][solar.dayOffset + 1];
+    steps.push(
+      'Giờ sinh ' +
+        clock(n.clockHour, n.clockMinute) +
+        ' → giờ mặt trời xấp xỉ ' +
+        clock(solar.hour, solar.minute, solar.second) +
+        ' ' +
+        when +
+        '.',
+    );
+  }
+  if (hour === 23)
+    steps.push(n.lateZi === 'next-day' ? 'Tý muộn tính sang ngày kế tiếp.' : 'Tý muộn giữ nguyên ngày.');
+  if (hour === 0) steps.push('Tý đầu ngày giữ nguyên ngày.');
+  if (n.lunar.leapMonth && n.leapPolicy === 'split')
+    steps.push(
+      n.lunar.day <= 15
+        ? 'Nửa đầu tháng nhuận dùng tháng gốc.'
+        : 'Từ ngày 16 tháng nhuận, an sao theo tháng kế tiếp.',
+    );
+  return steps.join(' ');
+}
 function render(c, input) {
   current = c;
   sourceInput = input;
   reading = chapters(c);
-  $('facts').textContent =
-    (c.canChi
-      ? ['Năm', 'Tháng', 'Ngày', 'Giờ']
-          .map((k, i) => k + ' ' + pillar(Object.values(c.canChi)[i]))
-          .join(' · ')
-      : 'iztro · Chỉ tham chiếu, chưa có luận giải.') +
-    (c.normalized.correction
-      ? ' · Giờ mặt trời ' +
-        [c.normalized.correction.hour, c.normalized.correction.minute, c.normalized.correction.second]
-          .map((v) => String(v).padStart(2, '0'))
-          .join(':')
-      : '');
+  $('facts').textContent = c.canChi
+    ? ['Năm', 'Tháng', 'Ngày', 'Giờ']
+        .map((k, i) => k + ' ' + pillar(Object.values(c.canChi)[i]))
+        .join(' · ')
+    : 'iztro · Chỉ tham chiếu, chưa có luận giải.';
   $('timeline').hidden = !reading;
   if (reading) {
     for (const p of [...c.palaces].sort((a, b) => a.decade[0] - b.decade[0])) {
@@ -119,6 +140,8 @@ function render(c, input) {
     (n.lunar.leapMonth
       ? ' · Tháng an sao ' + n.effective.month + (n.effective.leapMonth ? ' nhuận' : '')
       : '');
+  $('clock-note').textContent = timeNote(n);
+  $('clock-note').hidden = !$('clock-note').textContent;
   const board = $('board');
   board.replaceChildren();
   const center = node('div', undefined, 'center');
@@ -161,7 +184,8 @@ function clearResult() {
   current = null;
   sourceInput = null;
   reading = null;
-  for (const key of ['facts', 'period', 'compare', 'notice', 'decades']) $(key).replaceChildren();
+  for (const key of ['facts', 'clock-note', 'period', 'compare', 'notice', 'decades'])
+    $(key).replaceChildren();
   $('reference').open = false;
   $('reference-body').replaceChildren();
   $('age').value = '1';
@@ -261,27 +285,25 @@ function showReference(age) {
   const out = $('reference-body');
   out.replaceChildren();
   if (!$('reference').open || !reading) return;
-  const r = referenceNatal(current.normalized);
-  if (!r) return;
+  const comparison = compareNatal(current);
+  if (!comparison) return;
+  const { ref: r, rows } = comparison;
   const { table, row } = comparisonTable();
   row('th', 'Vị trí', 'Bàn số', 'Đối chiếu');
-  const pair = (label, p, b) => row('td', label, BRANCH_VN[p.branch], BRANCH_VN[b]);
-  pair(
-    'Mệnh',
-    current.palaces.find((p) => p.isMenh),
-    r.menh,
-  );
-  pair(
-    'Thân',
-    current.palaces.find((p) => p.isThan),
-    r.than,
+  const label = (b, host) => [BRANCH_VN[b], host].filter(Boolean).join(' · ');
+  for (const item of rows) {
+    row('td', item.name, label(item.main, item.host), label(item.reference, item.otherHost));
+    if (item.different) table.lastElementChild.className = 'different';
+  }
+  const diff = rows.filter((x) => x.different).map((x) => x.name);
+  out.append(
+    node(
+      'p',
+      diff.length ? 'Khác vị trí hoặc sao mang hóa ở ' + diff.join(', ') + '.' : 'Tám mục trùng nhau.',
+    ),
   );
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
-  for (const [i, id] of [49, 50, 94, 93, 92, 95].entries()) {
-    const palace = current.palaces.find((p) => p.stars.some((s) => s.ref === id || s.marker === id));
-    pair(vn('vn-' + id), palace, [r.thai, r.duong, ...r.hoa][i]);
-  }
   const list = node('ul', undefined, 'stars');
   for (const star of stars) list.append(node('li', star.name + ' · ' + BRANCH_VN[star.branch]));
   out.append(

@@ -114,35 +114,15 @@ test('NOAA explicit longitude moves across midnight before Zi policy', () => {
   for (const change of [{ longitude: 100 }, { clockMinute: 14 }, { longitude: undefined }])
     assert.throws(() => generateChart({ ...input, ...change }));
 });
-// First days and fifteenths, transcribed from amlichvn.net/en/calendar/{2025,2026}/
-const published = [
-  [
-    2025,
-    '0129 0212 0228 0314 0329 0412 0428 0512 0527 0610 0625 0709 0725 0808 0823 0906 0922 1006 1021 1104 1120 1204 1220 0103 0119 0202',
-  ],
-  [
-    2026,
-    '0217 0303 0319 0402 0417 0501 0517 0531 0615 0629 0714 0728 0813 0827 0911 0925 1010 1024 1109 1123 1209 1223 0108 0122',
-  ],
-];
-for (const [year, dates] of published)
+import { publishedDates } from './fixtures/published.mjs';
+for (const year of [2025, 2026])
   test('Published Vietnamese month starts and fifteenths ' + year, () => {
-    dates.split(' ').forEach((md, i) => {
-      const k = Math.floor(i / 2) + 1;
-      const l = {
-        year,
-        month: k - Number(year === 2025 && k >= 7),
-        day: i % 2 ? 15 : 1,
-        leapMonth: year === 2025 && k === 7,
-      };
-      const s = {
-        year: year + Number(i > 20 && Number(md) < 300),
-        month: +md.slice(0, 2),
-        day: +md.slice(2),
-      };
-      assert.deepEqual(solarToVn(s), l);
-      assert.deepEqual(vnToSolar(l), s);
-    });
+    const dates = publishedDates.filter((row) => row.lunar.year === year);
+    assert.equal(dates.length, year === 2025 ? 26 : 24);
+    for (const { solar, lunar } of dates) {
+      assert.deepEqual(solarToVn(solar), lunar);
+      assert.deepEqual(vnToSolar(lunar), solar);
+    }
   });
 test('all 60 year pairs, gender and hour directions, complete major and transformation invariants', () => {
   const kinds = new Set();

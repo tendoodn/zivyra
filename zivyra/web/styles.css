@@ -95,6 +95,10 @@ table {
   overflow-wrap: anywhere;
   font-size: 14px;
 }
+tr.different td:first-child {
+  color: var(--red);
+  font-weight: 600;
+}
 th,
 td {
   padding: 8px 4px;

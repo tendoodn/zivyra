@@ -1,0 +1,248 @@
++ git status -sb
+## dev/zivyra-r01-foundation...origin/dev/zivyra-r01-foundation
++ git log -1 '--format=%H %T %P'
+d432cc8897dae91093d712a7d4d2729e08c19c3e bd18a7f3b94b9da778c58baaf51ed2e1e24ac868 5235edd2580fbf4188e43fe6f0ae077d40eb8ec0
++ git ls-remote origin refs/heads/main refs/heads/dev/zivyra-r01-foundation
+d432cc8897dae91093d712a7d4d2729e08c19c3e	refs/heads/dev/zivyra-r01-foundation
+048daec203f9073a12246fadf579318942d650bf	refs/heads/main
++ git rev-parse '048daec^{tree}'
+b33f3ef8da857729f8b73bcce984530fe06fc40d
++ node -v
+v24.22.3
++ npm -v
+11.19.1
++ npm ci --ignore-scripts --no-fund --no-audit
+
+added 9 packages in 1s
++ npm audit
+found 0 vulnerabilities
++ QA_DIR=../../scratch/r11/baseline
++ bash scripts/local-qa.sh
+
+> zivyra-foundation@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ valid calendar contract does not generate chart (1.276103ms)
+✔ invalid Gregorian date rejected (0.305648ms)
+✔ unknown hour rejected (0.36837ms)
+✔ timezone must be explicit (0.153747ms)
+✔ clock time does not accept 24 (0.287085ms)
+✔ true solar requires longitude (0.138235ms)
+✔ VN lunar remains gated (0.151518ms)
+✔ lunar day 31 rejected (0.111621ms)
+✔ mandatory leap policy (0.455825ms)
+✔ Independent calendar {"year":1985,"month":1,"day":21} (58.793667ms)
+✔ Independent calendar {"year":1985,"month":3,"day":21} (0.921476ms)
+✔ Independent calendar {"year":2007,"month":2,"day":17} (35.718651ms)
+✔ Independent calendar {"year":2030,"month":2,"day":2} (22.408645ms)
+✔ Independent calendar {"year":2025,"month":1,"day":29} (11.471637ms)
+✔ Independent calendar {"year":2025,"month":2,"day":28} (0.238601ms)
+✔ Independent calendar {"year":2025,"month":3,"day":29} (0.135838ms)
+✔ Independent calendar {"year":2025,"month":7,"day":25} (0.129575ms)
+✔ Independent calendar {"year":2026,"month":2,"day":17} (2.897907ms)
+✔ Independent calendar {"year":2026,"month":3,"day":19} (0.321354ms)
+✔ Independent calendar {"year":2026,"month":4,"day":17} (0.140272ms)
+✔ VN/CN divergence: 1985 month, 2007 day, 2030 day (13.650125ms)
+✔ all civil days 1976–2050 round-trip internal consistency (315.587314ms)
+✔ invalid leap month and day 30 explicitly rejected (0.481441ms)
+✔ historical civil date and future unsupported range HOLD (0.374461ms)
+✔ pinned catalog exactly 66 assets, 60 shards, sum (2.503402ms)
+✔ wrong tag rejected (0.381869ms)
+✔ missing asset rejected (0.389368ms)
+✔ duplicate rejected (0.167775ms)
+✔ path traversal rejected (0.213971ms)
+✔ invalid digest rejected (0.192063ms)
+✔ missing asset (8.310131ms)
+✔ valid checksum (7.542654ms)
+✔ size mismatch (2.483239ms)
+✔ hash mismatch (3.74745ms)
+✔ symlink rejected (3.105441ms)
+✔ integrity cannot enable interpretation (7.789421ms)
+✔ VN lunar tuple used even on a VN/CN different day (193.582779ms)
+✔ clock boundary 22:59 (0.620062ms)
+✔ clock boundary 23:0 (0.264675ms)
+✔ clock boundary 23:59 (0.175267ms)
+✔ clock boundary 0:0 (0.122425ms)
+✔ clock boundary 0:59 (0.110737ms)
+✔ clock boundary 1:0 (0.16768ms)
+✔ current-day policy does not increment (0.214438ms)
+✔ leap split 15 (13.416574ms)
+✔ leap split 16 (0.672451ms)
+✔ leap prev-month 16 (0.293291ms)
+✔ leap next-month 1 (0.257864ms)
+✔ leap origin-month 16 (0.188784ms)
+✔ unsupported mappings, unknown time, offset, true solar fail closed (0.740204ms)
+✔ 24 chart invariant cases, deterministic A-B-A (816.58713ms)
+✔ CN reference explicit and not mislabeled VN (26.562112ms)
+✔ VN day 30 absent from CN reference rejected, not clamped (10.569583ms)
+✔ 100 independent Python charts including every major at every branch (337.464045ms)
+✔ 17 annual placements over 60 years for a fixed birth and a moving birth (18.2291ms)
+✔ no implicit target year or Chinese comparison (4.177341ms)
+✔ two Python sources on 28 shared cases: preserve known differences (0.807174ms)
+✔ release key is exact and hour is unpadded (3.507903ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (117.834995ms)
+✔ local reading remains separate, source-labelled and profile-specific (308.499947ms)
+✔ VN reference Python #0 (124.437548ms)
+✔ VN reference Python #1 (35.35397ms)
+✔ VN reference Python #2 (19.838687ms)
+✔ VN reference Python #3 (10.834003ms)
+✔ VN reference Python #4 (11.89157ms)
+✔ VN reference Python #5 (9.07814ms)
+✔ VN reference Python #6 (7.732186ms)
+✔ VN reference Python #7 (7.38433ms)
+✔ VN reference Python #8 (7.722153ms)
+✔ VN reference Python #9 (7.338346ms)
+✔ VN reference Python #10 (7.763035ms)
+✔ VN reference Python #11 (9.661594ms)
+✔ VN reference Python #12 (5.650295ms)
+✔ VN reference Python #13 (13.22288ms)
+✔ VN reference Python #14 (7.309926ms)
+✔ VN reference Python #15 (8.221373ms)
+✔ VN reference Python #16 (9.397098ms)
+✔ VN reference Python #17 (8.726268ms)
+✔ VN reference Python #18 (8.754864ms)
+✔ VN reference Python #19 (5.133983ms)
+✔ VN reference Python #20 (10.847173ms)
+✔ VN reference Python #21 (6.934ms)
+✔ VN reference Python #22 (7.334163ms)
+✔ VN reference Python #23 (5.299902ms)
+✔ VN reference Python #24 (12.574078ms)
+✔ VN reference Python #25 (0.359342ms)
+✔ VN reference Python #26 (17.020223ms)
+✔ VN reference Python #27 (1.132242ms)
+✔ VN year change, early, late Zi and leap policy (3.005861ms)
+✔ NOAA explicit longitude moves across midnight before Zi policy (4.336636ms)
+✔ Published Vietnamese month starts and fifteenths 2025 (8.52929ms)
+✔ Published Vietnamese month starts and fifteenths 2026 (8.461273ms)
+✔ all 60 year pairs, gender and hour directions, complete major and transformation invariants (515.60966ms)
+✔ solar correction and late Zi cannot escape the civil support window (12.104935ms)
+ℹ tests 94
+ℹ suites 0
+ℹ pass 94
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5115.337384
+
+> zivyra-foundation@0.2.0 dataset:check
+> node src/check-dataset.mjs
+
+{
+  "count": 66,
+  "totalBytes": 38577854830,
+  "shards": 60,
+  "mode": "METADATA_ONLY",
+  "interpretationEnabled": false,
+  "licenseStatus": "HOLD"
+}
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  883.1kb
+  .dist-staging/app.js      30.1kb
+
+⚡ Done in 177ms
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  883.1kb
+  .dist-staging/app.js      30.1kb
+
+⚡ Done in 144ms
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
+NOTICE.txt 20754 gzip 5060
+_headers 372 gzip 220
+app.js 30850 gzip 11356
+icon.svg 282 gzip 209
+index.html 11083 gzip 3728
+manifest.webmanifest 242 gzip 209
+styles.css 10383 gzip 2829
+sw.js 1677 gzip 821
+worker.js 904328 gzip 278702
+total bytes 979971
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
+UTC
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+Asia/Ho_Chi_Minh
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+America/Los_Angeles
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+NOAA vs Astronomy Engine solar angle, one local noon per civil day { count: 27394, maxSeconds: 48.397775512047986 }
+iztro not representable: fixture 24
+iztro not representable: fixture 25
+Cross-profile shared features only (12 palaces, body, soul palace, decades and majors) { matched: 26, blocked: 2, different: 0 }
+120 882aafa33ab975f31bba681bca12a34a06ae2630a6ac31e6c45ab763749bec24
+Chromium 156.0.8078.79
+PASS 1440px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 1440px separate reference, age bounds and 17 annual stars
+PASS 1440px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 1440px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 1440px clear, invalid date and unknown time
+PASS 1440px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 1440px stale result and in-flight edit invalidation, pin preserved
+PASS 1440px worker markup rendered as text only
+PASS 768px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 768px separate reference, age bounds and 17 annual stars
+PASS 768px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 768px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 768px clear, invalid date and unknown time
+PASS 768px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 768px stale result and in-flight edit invalidation, pin preserved
+PASS 768px worker markup rendered as text only
+PASS 360px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 360px separate reference, age bounds and 17 annual stars
+PASS 360px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 360px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 360px clear, invalid date and unknown time
+PASS 360px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 360px stale result and in-flight edit invalidation, pin preserved
+PASS 360px worker markup rendered as text only
++ sha256sum -c evidence/r10/dist.log
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
++ timeout 60 python -u scripts/pwa-qa.py
+PASS migrate exact legacy shell and preserve unrelated caches
+PASS failed worker asset 503 leaves active shell intact without broken cache
+PASS pending notice and version A held until both tabs close, A retired on activation
+PASS offline launch of version B after update despite long HTTP max-age, 8 static entries
++ cd infra
++ npm ci --ignore-scripts --no-fund --no-audit
+
+added 1 package in 1s
++ npm test
+
+> test
+> node --test rls.test.mjs
+
+✔ Local PostgreSQL with simulated auth.uid, explicit grants, cross-account isolation and rollback (7462.966052ms)
+✔ adapter denies missing consent and only serializes theme (2.916892ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7710.015759
++ npm audit
+found 0 vulnerabilities

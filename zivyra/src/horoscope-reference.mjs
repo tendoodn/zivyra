@@ -126,3 +126,34 @@ export function flowStars(ref, year) {
   ];
   return annualIds.map((id, i) => ({ name: names[id], branch: wrap(branches[i]) }));
 }
+
+// A transformation may land in the same palace on a different host star.
+export function compareNatal(chart) {
+  const ref = referenceNatal(chart.normalized);
+  if (!ref) return null;
+  const rows = [];
+  const add = (name, main, reference, host = null, otherHost = null) => {
+    rows.push({
+      name,
+      main,
+      reference,
+      host,
+      otherHost,
+      different: main !== reference || host !== otherHost,
+    });
+  };
+  const palaces = chart.palaces;
+  add('Mệnh', palaces.find((p) => p.isMenh).branch, ref.menh);
+  add('Thân', palaces.find((p) => p.isThan).branch, ref.than);
+  for (const [i, id] of [49, 50].entries()) {
+    const palace = palaces.find((p) => p.stars.some((s) => s.ref === id));
+    add(names[id], palace.branch, [ref.thai, ref.duong][i]);
+  }
+  const hosts = changes[(ref.year - 4) % 10];
+  for (const [i, id] of [94, 93, 92, 95].entries()) {
+    const palace = palaces.find((p) => p.stars.some((s) => s.marker === id));
+    const star = palace.stars.find((s) => s.marker === id);
+    add(names[id], palace.branch, ref.hoa[i], names[star.ref], names[hosts[i]]);
+  }
+  return { ref, rows };
+}
