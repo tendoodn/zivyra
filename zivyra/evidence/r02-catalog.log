@@ -1,0 +1,13 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> zivyra-foundation@0.2.0 dataset:check
+> node src/check-dataset.mjs
+
+{
+  "count": 66,
+  "totalBytes": 38577854830,
+  "shards": 60,
+  "mode": "METADATA_ONLY",
+  "interpretationEnabled": false,
+  "licenseStatus": "HOLD"
+}

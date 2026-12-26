@@ -3,3 +3,6 @@ data/
 *.jsonl.zst
 *.sqlite*
 .env*
+
+dist/
+.dist-staging/

@@ -1,0 +1,66 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> zivyra-foundation@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ valid calendar contract does not generate chart (1.010794ms)
+✔ invalid Gregorian date rejected (0.30145ms)
+✔ unknown hour rejected (0.145817ms)
+✔ timezone must be explicit (0.133131ms)
+✔ clock time does not accept 24 (0.098733ms)
+✔ true solar requires longitude (0.138703ms)
+✔ VN lunar remains gated (0.088219ms)
+✔ lunar day 31 rejected (0.115572ms)
+✔ mandatory leap policy (0.12783ms)
+✔ Independent calendar {"year":1985,"month":1,"day":21} (58.166419ms)
+✔ Independent calendar {"year":1985,"month":3,"day":21} (0.141794ms)
+✔ Independent calendar {"year":2007,"month":2,"day":17} (13.851886ms)
+✔ Independent calendar {"year":2030,"month":2,"day":2} (12.186305ms)
+✔ Independent calendar {"year":2025,"month":1,"day":29} (10.489951ms)
+✔ Independent calendar {"year":2025,"month":2,"day":28} (0.137554ms)
+✔ Independent calendar {"year":2025,"month":3,"day":29} (0.065534ms)
+✔ Independent calendar {"year":2025,"month":7,"day":25} (0.099516ms)
+✔ Independent calendar {"year":2026,"month":2,"day":17} (2.485427ms)
+✔ Independent calendar {"year":2026,"month":3,"day":19} (0.225389ms)
+✔ Independent calendar {"year":2026,"month":4,"day":17} (0.066052ms)
+✔ VN/CN divergence: 1985 month, 2007 day, 2030 day (15.882078ms)
+✔ all civil days 1976–2050 round-trip internal consistency (324.351761ms)
+✔ invalid leap month and day 30 explicitly rejected (0.350786ms)
+✔ historical civil date and future unsupported range HOLD (0.358468ms)
+✔ pinned catalog exactly 66 assets, 60 shards, sum (1.683249ms)
+✔ wrong tag rejected (0.198214ms)
+✔ missing asset rejected (0.368563ms)
+✔ duplicate rejected (0.204185ms)
+✔ path traversal rejected (0.213333ms)
+✔ invalid digest rejected (0.326123ms)
+✔ missing asset (7.576ms)
+✔ valid checksum (6.957499ms)
+✔ size mismatch (6.147915ms)
+✔ hash mismatch (2.123957ms)
+✔ symlink rejected (2.59606ms)
+✔ integrity cannot enable interpretation (3.708663ms)
+✔ VN lunar tuple used even on a VN/CN different day (155.240163ms)
+✔ clock boundary 22:59 (0.228639ms)
+✔ clock boundary 23:0 (0.153422ms)
+✔ clock boundary 23:59 (0.18136ms)
+✔ clock boundary 0:0 (0.085727ms)
+✔ clock boundary 0:59 (0.067406ms)
+✔ clock boundary 1:0 (0.082296ms)
+✔ current-day policy does not increment (0.091159ms)
+✔ leap split 15 (14.136005ms)
+✔ leap split 16 (0.254812ms)
+✔ leap prev-month 16 (0.076894ms)
+✔ leap next-month 1 (0.051644ms)
+✔ leap origin-month 16 (0.040551ms)
+✔ unsupported mappings, unknown time, offset, true solar fail closed (0.375194ms)
+✔ 24 chart invariant cases, deterministic A-B-A (796.023207ms)
+✔ CN reference explicit and not mislabeled VN (27.602296ms)
+✔ VN day 30 absent from CN reference rejected, not clamped (9.045186ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1402.748878

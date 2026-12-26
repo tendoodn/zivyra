@@ -1,0 +1,4 @@
+Node v24.24.0; npm 11.21.3; Linux x64; Chromium 143.0.7499.0 (temporary QA-only package, not bundled).
+All production runtime dependencies pinned; iztro and transitives align with upstream lock. No upstream checkout, no upstream typecheck/test.
+Initial license gathering assumed hoisted packages; overrides caused nested paths and build failed. Fixed by reading actual lock package paths, then rebuilt and reran browser QA. Final logs reflect completed checks.
+No actual dataset bytes; no network calls from app; no service deployment or provider charges initiated by R02.

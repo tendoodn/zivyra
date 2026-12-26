@@ -1,0 +1,15 @@
+# R02 future integration boundary — PROPOSED, NOT EXECUTED
+ZIVYRA is a separate product. Owner has designated a separate Supabase project and Cloudflare account; exact private connection selectors stay in private handoff, not this public repository. Confirm identity, project reference, free-plan limits and permission before any future operation. Current R02 contains no auth SDK, credentials, network calls, payment adapters, cloud writes or deployment commands.
+
+## Cloudflare Pages (Owner target zivyra.pages.dev)
+Manual static build target is this directory's dist/. Do not enable Git integration/CI, create Pages project, upload, register a domain or change DNS now. Future explicit approval: verify account and hostname availability (not yet verified), review free plan limits, choose manual upload + rollback checkpoint, confirm CSP on actual response, cache/no-store policies, TLS, smoke tests and no billing. No Pages Functions required for candidate chart; charts local only. web/_headers is copied into build; if later adding Pages Functions, independently attach security headers to their responses. Source: https://developers.cloudflare.com/pages/configuration/headers/
+
+## Supabase candidate plan
+Auth for optional customer registration and login; anonymous local chart stays usable. No chart data cloud by default. Proposed data boundaries (names not yet final):
+- public.profiles: user_id references auth.users, minimal optional display preference; authenticated owner SELECT/UPDATE only; no editable role fields.
+- private.orders / payment_events: integer amount and currency, explicit pending/paid/refunded states, immutable provider event ID + idempotency, never store card data, no personal birth info. Public read-only own order summary only after review; no direct browser writes to status or entitlement.
+- entitlements: server-controlled, user can read own grants; no rights derived from user metadata or client receipt. Payment adapter OFF until provider, fees, refund and webhook verification approved.
+- Explicit grants and RLS for every exposed table; own-row USING and WITH CHECK, no anon reads, no cross-account IDs; avoid SECURITY DEFINER and exposed privileged functions. Test anon, user A/B, ownership swap, malicious JWT, replay, duplicate payment and rollback on local DB before any real migration.
+- Publishable key only in browser after activation; never service_role/secret in bundle. No secret fetch now. Set narrow allowed CSP connect-src only after endpoint verification. No production SQL/SMTP/OTP/SePay/Brevo API now. Validate FREE ONLY provider terms before any enablement, no assumption of zero payment cost.
+- No chart storage by default. Future opt-in local IndexedDB with separate consent, export, delete, retention; account deletion and minimal legally required billing records need Owner/legal review.
+References: https://supabase.com/docs/guides/database/postgres/row-level-security ; https://supabase.com/docs/guides/getting-started/api-keys ; https://supabase.com/changelog.md . No live integration/RLS test result; proposal only.

@@ -1,9 +1,27 @@
 {
   "name": "zivyra-foundation",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "dataset:check": "node src/check-dataset.mjs"
+  },
   "type": "module",
-  "engines": {"node": ">=22"},
-  "scripts": {"test":"node --test tests/*.test.mjs","dataset:check":"node src/check-dataset.mjs"},
-  "dependencies": {}
+  "dependencies": {
+    "astronomy-engine": "2.1.19",
+    "iztro": "2.6.1",
+    "lunar-javascript": "1.7.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "overrides": {
+    "@babel/runtime": "7.29.7",
+    "lunar-lite": "0.2.8",
+    "lunar-typescript": "1.8.6"
+  }
 }

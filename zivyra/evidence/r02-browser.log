@@ -1,0 +1,5 @@
+Chromium 143.0.7499.0
+PASS 1440px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 1440px clear, invalid date and unknown time
+PASS 360px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 360px clear, invalid date and unknown time
