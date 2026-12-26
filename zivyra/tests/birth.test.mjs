@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateBirth} from '../src/birth-contract.mjs';
+const good={calendar:'solar',year:2024,month:2,day:29,clockHour:23,clockMinute:0,unknownTime:false,genderForChart:'male',utcOffsetMinutes:420,trueSolar:false,lateZi:'next-day',leapPolicy:'split'};
+test('valid calendar contract does not generate chart',()=>assert.equal(validateBirth(good).engineStatus,'HOLD_UNVERIFIED'));
+test('invalid Gregorian date rejected',()=>assert.throws(()=>validateBirth({...good,year:2023})));
+test('unknown hour rejected',()=>assert.throws(()=>validateBirth({...good,unknownTime:true})));
+test('timezone must be explicit',()=>assert.throws(()=>validateBirth({...good,utcOffsetMinutes:undefined})));
+test('clock time does not accept 24',()=>assert.throws(()=>validateBirth({...good,clockHour:24})));
+test('true solar requires longitude',()=>assert.throws(()=>validateBirth({...good,trueSolar:true})));
+test('VN lunar remains gated',()=>assert.equal(validateBirth({...good,calendar:'lunar-vn',day:15,leapMonth:false}).calendarStatus,'HOLD_VN_CALENDAR'));
+test('lunar day 31 rejected',()=>assert.throws(()=>validateBirth({...good,calendar:'lunar-vn',day:31,leapMonth:false})));
+test('mandatory leap policy',()=>assert.throws(()=>validateBirth({...good,leapPolicy:undefined})));

@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,mkdtemp,writeFile,symlink,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {validateCatalog,verifyAsset,verifyCatalog} from '../src/catalog.mjs';
+const catalog = JSON.parse(await readFile(new URL('../evidence/release-assets.json',import.meta.url),'utf8'));
+const fixture = {name:'synthetic.dat',size:3,digest:'sha256:'+createHash('sha256').update('abc').digest('hex')};
+async function inTemp(fn){const p=await mkdtemp(join(tmpdir(),'zivyra-test-'));try{await fn(p)}finally{await rm(p,{recursive:true,force:true})}}
+test('pinned catalog exactly 66 assets, 60 shards, sum',()=>assert.deepEqual(validateCatalog(catalog),{count:66,totalBytes:38577854830,shards:60}));
+test('wrong tag rejected',()=>assert.throws(()=>validateCatalog({...catalog,tag:'v6.0'})));
+test('missing asset rejected',()=>assert.throws(()=>validateCatalog({...catalog,assets:catalog.assets.slice(1)})));
+test('duplicate rejected',()=>assert.throws(()=>validateCatalog({assets:[fixture,fixture]},{fixture:true})));
+test('path traversal rejected',()=>assert.throws(()=>validateCatalog({assets:[{...fixture,name:'../x'}]},{fixture:true})));
+test('invalid digest rejected',()=>assert.throws(()=>validateCatalog({assets:[{...fixture,digest:'sha256:fake'}]},{fixture:true})));
+test('missing asset',()=>inTemp(async p=>assert.equal((await verifyAsset(p,fixture)).status,'MISSING')));
+test('valid checksum',()=>inTemp(async p=>{await writeFile(join(p,fixture.name),'abc');assert.equal((await verifyAsset(p,fixture)).status,'VERIFIED')}));
+test('size mismatch',()=>inTemp(async p=>{await writeFile(join(p,fixture.name),'x');assert.equal((await verifyAsset(p,fixture)).status,'SIZE_MISMATCH')}));
+test('hash mismatch',()=>inTemp(async p=>{await writeFile(join(p,fixture.name),'xyz');assert.equal((await verifyAsset(p,fixture)).status,'HASH_MISMATCH')}));
+test('symlink rejected',()=>inTemp(async p=>{await writeFile(join(p,'target'),'abc');await symlink(join(p,'target'),join(p,fixture.name));assert.equal((await verifyAsset(p,fixture)).status,'UNSAFE')}));
+test('integrity cannot enable interpretation',()=>inTemp(async p=>{await writeFile(join(p,fixture.name),'abc');let r=await verifyCatalog(p,{assets:[fixture]},{fixture:true});assert.equal(r.verified,1);assert.equal(r.interpretationEnabled,false);assert.equal(r.licenseStatus,'HOLD')}));

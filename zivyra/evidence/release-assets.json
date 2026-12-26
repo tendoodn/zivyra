@@ -1,0 +1,473 @@
+{
+  "repo": "Renhuai123/ziwei-doushu",
+  "tag": "final-edition",
+  "releaseId": 480246450,
+  "publishedAt": "2026-12-14T20:54:10Z",
+  "source": "https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition",
+  "assets": [
+    {
+      "name": "global-true-solar-time.jsonl.zst",
+      "size": 999250,
+      "digest": "sha256:dc90e2051a21c82aae13518c9bbc905286d4ed9dea7a681c92f3b8ca608974cc",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/global-true-solar-time.jsonl.zst",
+      "id": 873866034
+    },
+    {
+      "name": "jiazi-00-jiazi.jsonl.zst",
+      "size": 654639549,
+      "digest": "sha256:e6d4fd22ec57a256a074e5bffcacc0749dab120630969c8c3f08d7739f6dab71",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-00-jiazi.jsonl.zst",
+      "id": 875029502
+    },
+    {
+      "name": "jiazi-01-yichou.jsonl.zst",
+      "size": 652163047,
+      "digest": "sha256:5fa2f9ec0e751e65aaaa03e695a906788172eb76818fd72cdac15eb30635c3a8",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-01-yichou.jsonl.zst",
+      "id": 874917077
+    },
+    {
+      "name": "jiazi-02-bingyin.jsonl.zst",
+      "size": 654041690,
+      "digest": "sha256:27e899a5c995db34a367d22bab7df14651d923b8a576bd5c6069990c7281e225",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-02-bingyin.jsonl.zst",
+      "id": 874855095
+    },
+    {
+      "name": "jiazi-03-dingmao.jsonl.zst",
+      "size": 649187495,
+      "digest": "sha256:9d2fd82243737966b74e5c4db29c295b67f36091c60fdeded1dd7bef1321cdee",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-03-dingmao.jsonl.zst",
+      "id": 874981423
+    },
+    {
+      "name": "jiazi-04-wuchen.jsonl.zst",
+      "size": 620099302,
+      "digest": "sha256:0f6007e85ee91936d1444bc8be1a78cca343b2df8c99d935cd6dc9c2baf43159",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-04-wuchen.jsonl.zst",
+      "id": 874931727
+    },
+    {
+      "name": "jiazi-05-jisi.jsonl.zst",
+      "size": 640909097,
+      "digest": "sha256:cc36320117ee451a43cca5ce1ce9db91e0861720d761d0e72fc1a4f28dfb5d33",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-05-jisi.jsonl.zst",
+      "id": 874903574
+    },
+    {
+      "name": "jiazi-06-gengwu.jsonl.zst",
+      "size": 646832396,
+      "digest": "sha256:b8de8d56d7c8099874af1649bf801420b05f5512bfc8cff80dc287164395cd72",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-06-gengwu.jsonl.zst",
+      "id": 874821663
+    },
+    {
+      "name": "jiazi-07-xinwei.jsonl.zst",
+      "size": 638760791,
+      "digest": "sha256:58a65c90630d3fc9f107b9eb077c06497a889e63ecaecf703970ecf533a120a7",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-07-xinwei.jsonl.zst",
+      "id": 875086847
+    },
+    {
+      "name": "jiazi-08-renshen.jsonl.zst",
+      "size": 644512353,
+      "digest": "sha256:f53e27e8633e3d3e4448f6421f4ba1d1d98ee202cd547d6b34521b03555dd168",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-08-renshen.jsonl.zst",
+      "id": 875635901
+    },
+    {
+      "name": "jiazi-09-guiyou.jsonl.zst",
+      "size": 628304226,
+      "digest": "sha256:bc67f66b63d1b922336f05a0dac7d2ee1c04f3355c57b3fbbd76b80ef2b2813e",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-09-guiyou.jsonl.zst",
+      "id": 875725028
+    },
+    {
+      "name": "jiazi-10-jiaxu.jsonl.zst",
+      "size": 654100991,
+      "digest": "sha256:5fa95002555ea65b8aca7ca1970b13738bb2d1b1f368896840f3a80ce71ae8c8",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-10-jiaxu.jsonl.zst",
+      "id": 875687291
+    },
+    {
+      "name": "jiazi-11-yihai.jsonl.zst",
+      "size": 650700021,
+      "digest": "sha256:a9f8ae7093b4d4243227e54d048c9851ad2bf182a4edd8bf7cc04d8acd9d0842",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-11-yihai.jsonl.zst",
+      "id": 875757802
+    },
+    {
+      "name": "jiazi-12-bingzi.jsonl.zst",
+      "size": 653543776,
+      "digest": "sha256:02b01afe749ab69b7e42a92f6e017e74d4d4d6ac4ffc11bbbfce58c492076d37",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-12-bingzi.jsonl.zst",
+      "id": 875747217
+    },
+    {
+      "name": "jiazi-13-dingchou.jsonl.zst",
+      "size": 649328289,
+      "digest": "sha256:6777b8d54573181bad04e35d153bef1604a3e2ea0f8ad9f74a61ce41781e0ef5",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-13-dingchou.jsonl.zst",
+      "id": 875787636
+    },
+    {
+      "name": "jiazi-14-wuyin.jsonl.zst",
+      "size": 619794106,
+      "digest": "sha256:49d52a115d751553e3b33a6a503b03f44f28af04dcf4efff154f9948718f3a8e",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-14-wuyin.jsonl.zst",
+      "id": 875767250
+    },
+    {
+      "name": "jiazi-15-jimao.jsonl.zst",
+      "size": 640272981,
+      "digest": "sha256:ee4d88e8e3fa630d9fe6c954a2b83bb509c5e1fdd481e3de80af3b6285270356",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-15-jimao.jsonl.zst",
+      "id": 875776039
+    },
+    {
+      "name": "jiazi-16-gengchen.jsonl.zst",
+      "size": 646938142,
+      "digest": "sha256:bea5019b0d13da9afd50136a05326c74114864bd19a97b928240c51126d38f36",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-16-gengchen.jsonl.zst",
+      "id": 876425065
+    },
+    {
+      "name": "jiazi-17-xinsi.jsonl.zst",
+      "size": 636037711,
+      "digest": "sha256:9ee9dd65fc0ab95811c5734a72a5b2ce87ea6c825fb08111c4e3fa06cb27a54b",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-17-xinsi.jsonl.zst",
+      "id": 876451870
+    },
+    {
+      "name": "jiazi-18-renwu.jsonl.zst",
+      "size": 645472514,
+      "digest": "sha256:ca16050741e11e93e8176006f6dc34ec4b6ddf48449e186c7e22b32792db3d08",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-18-renwu.jsonl.zst",
+      "id": 876417099
+    },
+    {
+      "name": "jiazi-19-guiwei.jsonl.zst",
+      "size": 625066153,
+      "digest": "sha256:009c6c15b4795f4ca6d4e9d960be45ffc29b3fa986ccf114bcbe915bfa87246e",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-19-guiwei.jsonl.zst",
+      "id": 876434860
+    },
+    {
+      "name": "jiazi-20-jiashen.jsonl.zst",
+      "size": 652374197,
+      "digest": "sha256:2e6905cb4146efbb09148a653a6d683066b5b8426ff88bc688cc5c04ae2b1c74",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-20-jiashen.jsonl.zst",
+      "id": 876459621
+    },
+    {
+      "name": "jiazi-21-yiyou.jsonl.zst",
+      "size": 651577175,
+      "digest": "sha256:66f9494733ea48e8d07127d9ade001947026411fa1bdda9760259347a49ee529",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-21-yiyou.jsonl.zst",
+      "id": 876467664
+    },
+    {
+      "name": "jiazi-22-bingxu.jsonl.zst",
+      "size": 653087107,
+      "digest": "sha256:c80ed6f9fdddd565855a887d84d70f3c96a4321c290ad20d30b6de7cf20b2d88",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-22-bingxu.jsonl.zst",
+      "id": 876442765
+    },
+    {
+      "name": "jiazi-23-dinghai.jsonl.zst",
+      "size": 648013511,
+      "digest": "sha256:ff95ae279557986ad1babafcf1a2895477a6c3bee804f7c174bbc9b7301cddea",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-23-dinghai.jsonl.zst",
+      "id": 876477231
+    },
+    {
+      "name": "jiazi-24-wuzi.jsonl.zst",
+      "size": 620652758,
+      "digest": "sha256:50815ba7928a14530378a1b88158996efc17dfac4c11c49de100c5e325886e4f",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-24-wuzi.jsonl.zst",
+      "id": 877310802
+    },
+    {
+      "name": "jiazi-25-jichou.jsonl.zst",
+      "size": 638711568,
+      "digest": "sha256:ac6a2d6982ba6f0fd56d8325d6cf5cdd1fa7d670c8a4c04dfb445d5eb64ed21a",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-25-jichou.jsonl.zst",
+      "id": 877280683
+    },
+    {
+      "name": "jiazi-26-gengyin.jsonl.zst",
+      "size": 646175282,
+      "digest": "sha256:7d9c5d8cc2cf1eef3b4f5110e42a894cc4ae8fc039088b3653e60b9ddc95aa63",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-26-gengyin.jsonl.zst",
+      "id": 877298991
+    },
+    {
+      "name": "jiazi-27-xinmao.jsonl.zst",
+      "size": 637783304,
+      "digest": "sha256:f6544b84916a5c4387d0601e111323da7db213df063f0225dd07d1c8af58cd6d",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-27-xinmao.jsonl.zst",
+      "id": 877374717
+    },
+    {
+      "name": "jiazi-28-renchen.jsonl.zst",
+      "size": 645488925,
+      "digest": "sha256:1868f0bd70591374fe6fd9b10560f7799389c89ee76ad8285964b15127f151ae",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-28-renchen.jsonl.zst",
+      "id": 877320784
+    },
+    {
+      "name": "jiazi-29-guisi.jsonl.zst",
+      "size": 626235523,
+      "digest": "sha256:7e7c165ae057f092501fc2cc1617a27602e16ec476efc3b381d8af9faf13905d",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-29-guisi.jsonl.zst",
+      "id": 877330100
+    },
+    {
+      "name": "jiazi-30-jiawu.jsonl.zst",
+      "size": 651891409,
+      "digest": "sha256:e96e6b818e82143925301d6a50ddc5218fc2b7b1057efe2f37b3f7180eda593a",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-30-jiawu.jsonl.zst",
+      "id": 877351790
+    },
+    {
+      "name": "jiazi-31-yiwei.jsonl.zst",
+      "size": 651003915,
+      "digest": "sha256:4c5e53adbcd269b19eeb9870a891b3b6ea7d0355dd09e01646eb45a7b6783f74",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-31-yiwei.jsonl.zst",
+      "id": 877393238
+    },
+    {
+      "name": "jiazi-32-bingshen.jsonl.zst",
+      "size": 653952356,
+      "digest": "sha256:a38f7088c2f372d0ca947a4eda1b35bbcab2d8b359b9151a249c2a06e9dd6102",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-32-bingshen.jsonl.zst",
+      "id": 878316493
+    },
+    {
+      "name": "jiazi-33-dingyou.jsonl.zst",
+      "size": 649733588,
+      "digest": "sha256:76797bbf132b9839d3a2db0bbe100a1b4ea837d792698ff854ede4f20c0bf108",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-33-dingyou.jsonl.zst",
+      "id": 878171501
+    },
+    {
+      "name": "jiazi-34-wuxu.jsonl.zst",
+      "size": 622020112,
+      "digest": "sha256:de743e412234153af9a4c01e42b700492ed6e4b1095e085fee4c400ffb7f1669",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-34-wuxu.jsonl.zst",
+      "id": 878283905
+    },
+    {
+      "name": "jiazi-35-jihai.jsonl.zst",
+      "size": 642118471,
+      "digest": "sha256:ec4516716e2c8cb76f3521381fa17c99be22c97b9bb2b16973df4552ee8987a2",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-35-jihai.jsonl.zst",
+      "id": 878118482
+    },
+    {
+      "name": "jiazi-36-gengzi.jsonl.zst",
+      "size": 648660867,
+      "digest": "sha256:be197d4312d6c2013c20c60a929eeed8367958225d72ea04e1242fec97b69b68",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-36-gengzi.jsonl.zst",
+      "id": 878225111
+    },
+    {
+      "name": "jiazi-37-xinchou.jsonl.zst",
+      "size": 639480752,
+      "digest": "sha256:df7a7d113b3f08e9c50813c38a69050e6aa383749f3bdda007b167708cc6ffe5",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-37-xinchou.jsonl.zst",
+      "id": 878355544
+    },
+    {
+      "name": "jiazi-38-renyin.jsonl.zst",
+      "size": 644680164,
+      "digest": "sha256:0ffc447a7281a3189da2a05dd86ab8f2ff5fd679537e2ce435aafb684077eff1",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-38-renyin.jsonl.zst",
+      "id": 878334342
+    },
+    {
+      "name": "jiazi-39-guimao.jsonl.zst",
+      "size": 627428664,
+      "digest": "sha256:4dce386b429af755619d90d1307d08a8c6e2c124876e1cdae832ce100f8abaa2",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-39-guimao.jsonl.zst",
+      "id": 878382459
+    },
+    {
+      "name": "jiazi-40-jiachen.jsonl.zst",
+      "size": 655085949,
+      "digest": "sha256:4a1722e2ac849db61726c2990d386059db7889d1106a62073e9b68d05eb7d1e9",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-40-jiachen.jsonl.zst",
+      "id": 879329224
+    },
+    {
+      "name": "jiazi-41-yisi.jsonl.zst",
+      "size": 652784302,
+      "digest": "sha256:f8f99e60bb37743ea68cabc1412c3e47527c1e3d08f4700c5eb35defef8ec486",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-41-yisi.jsonl.zst",
+      "id": 879399179
+    },
+    {
+      "name": "jiazi-42-bingwu.jsonl.zst",
+      "size": 654770806,
+      "digest": "sha256:9c166a984da4a70f186dadd67c2d556100c01e37f60d94c8afa8513e1abe61db",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-42-bingwu.jsonl.zst",
+      "id": 879290153
+    },
+    {
+      "name": "jiazi-43-dingwei.jsonl.zst",
+      "size": 648433414,
+      "digest": "sha256:c4d87eba29359d5b9807d7c63882c73b2f304ab098c34b3d9b1e9e0e08d11a27",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-43-dingwei.jsonl.zst",
+      "id": 879379211
+    },
+    {
+      "name": "jiazi-44-wushen.jsonl.zst",
+      "size": 621036582,
+      "digest": "sha256:90d4cf6fe7e748d889216e322f20b6911e39796a5a53392887c341d2beedb8db",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-44-wushen.jsonl.zst",
+      "id": 879466917
+    },
+    {
+      "name": "jiazi-45-jiyou.jsonl.zst",
+      "size": 642652639,
+      "digest": "sha256:b60aa5b901ef7f71b8c4f5c15e086f3c7ec9853ad45a9d43776adcb14244bd4c",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-45-jiyou.jsonl.zst",
+      "id": 879411376
+    },
+    {
+      "name": "jiazi-46-gengxu.jsonl.zst",
+      "size": 647368889,
+      "digest": "sha256:37a7e28a42f9810f45f06a68dfce39050556499d9f7bf462a06abaf85c53b8b6",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-46-gengxu.jsonl.zst",
+      "id": 879553438
+    },
+    {
+      "name": "jiazi-47-xinhai.jsonl.zst",
+      "size": 638774103,
+      "digest": "sha256:a5532675ccd40b2d890e1c86f4ffaa8e957e4048c4c5bee98fe2f4256bcaeb0d",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-47-xinhai.jsonl.zst",
+      "id": 879582293
+    },
+    {
+      "name": "jiazi-48-renzi.jsonl.zst",
+      "size": 646355007,
+      "digest": "sha256:53335da3d422b4ac21ffc68a5ffbd0a28cf9bb4eea66a4a89ddc23a73e248cca",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-48-renzi.jsonl.zst",
+      "id": 880991901
+    },
+    {
+      "name": "jiazi-49-guichou.jsonl.zst",
+      "size": 627978770,
+      "digest": "sha256:6228689fa216af9a1f33c23da3052c1284aa611e153a1deb92f60c167c0ab83a",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-49-guichou.jsonl.zst",
+      "id": 880830900
+    },
+    {
+      "name": "jiazi-50-jiayin.jsonl.zst",
+      "size": 651494568,
+      "digest": "sha256:203034b877de0dc2c018bfc58c65aa8ab164d4218b13450992fec6c409ccd669",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-50-jiayin.jsonl.zst",
+      "id": 880886624
+    },
+    {
+      "name": "jiazi-51-yimao.jsonl.zst",
+      "size": 652174822,
+      "digest": "sha256:ac01597a4ed55d9add65a989f688be6bbab2106caf70d915126e8b2cee8aa83f",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-51-yimao.jsonl.zst",
+      "id": 880940497
+    },
+    {
+      "name": "jiazi-52-bingchen.jsonl.zst",
+      "size": 654009753,
+      "digest": "sha256:4c283f3db61d1e368af7414f156adf22b9c92abf9f32bf57b361804164e77717",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-52-bingchen.jsonl.zst",
+      "id": 881043282
+    },
+    {
+      "name": "jiazi-53-dingsi.jsonl.zst",
+      "size": 649253890,
+      "digest": "sha256:ed0ccaacd6cf5b8cf58576334e8884c49d1671d8f0902348121773bf7749687d",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-53-dingsi.jsonl.zst",
+      "id": 881074842
+    },
+    {
+      "name": "jiazi-54-wuwu.jsonl.zst",
+      "size": 621105946,
+      "digest": "sha256:d73c2d911679fc237e7468f94d918e8aa2d4ece611b4c49b7f257a9238fd0b2d",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-54-wuwu.jsonl.zst",
+      "id": 881103753
+    },
+    {
+      "name": "jiazi-55-jiwei.jsonl.zst",
+      "size": 641768110,
+      "digest": "sha256:566bb21a9484f58e015f11e538e3186be38ec481f69c0ea75832d5aec6941cc7",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-55-jiwei.jsonl.zst",
+      "id": 881118615
+    },
+    {
+      "name": "jiazi-56-gengshen.jsonl.zst",
+      "size": 647063226,
+      "digest": "sha256:63e611a2ccc0f9bcd5f2377f09995155c2b8fddec8889b96c8ae0a77fb7fcbf3",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-56-gengshen.jsonl.zst",
+      "id": 881659961
+    },
+    {
+      "name": "jiazi-57-xinyou.jsonl.zst",
+      "size": 638196861,
+      "digest": "sha256:0742c747fc2853af47c2ae93d2641a86607668f0565466c1afc1c5f7b3d7bd93",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-57-xinyou.jsonl.zst",
+      "id": 881686146
+    },
+    {
+      "name": "jiazi-58-renxu.jsonl.zst",
+      "size": 645395558,
+      "digest": "sha256:773624349abc8d209cf01354c38c6fa9a8894b633a466e626bd22601edf456de",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-58-renxu.jsonl.zst",
+      "id": 881671777
+    },
+    {
+      "name": "jiazi-59-guihai.jsonl.zst",
+      "size": 626455595,
+      "digest": "sha256:66cb9d38479a3b7aac0f62cdf54ebb815c9ab0996ef2ec57e448cc779427c2b5",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/jiazi-59-guihai.jsonl.zst",
+      "id": 881678829
+    },
+    {
+      "name": "MANIFEST.json",
+      "size": 22998,
+      "digest": "sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/MANIFEST.json",
+      "id": 881696994
+    },
+    {
+      "name": "query-offline.mjs",
+      "size": 14408,
+      "digest": "sha256:634e6a187fe0a67f1256bc47c8a39ab5d35039465fbcaf77bb3e17142a80488c",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/query-offline.mjs",
+      "id": 873866402
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 5981,
+      "digest": "sha256:31193611db0b86d70a5b0e94fbe6d13961d4f283ec0dcf2aa872775f9b9326f1",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/SHA256SUMS.txt",
+      "id": 881696990
+    },
+    {
+      "name": "solar-to-universal-bc4713-ad2099.jsonl.zst",
+      "size": 12865633,
+      "digest": "sha256:518f7a660ee88772dabea29cc1bb358389f013b16352bd84acd8ea089c26e8a2",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/solar-to-universal-bc4713-ad2099.jsonl.zst",
+      "id": 873865241
+    },
+    {
+      "name": "yangzhai-64-tianji.json.zst",
+      "size": 13492,
+      "digest": "sha256:55491eab19682625449c069279afec54c9d5e254e2ba79f210e09612ba094e41",
+      "url": "https://github.com/Renhuai123/ziwei-doushu/releases/download/final-edition/yangzhai-64-tianji.json.zst",
+      "id": 873866226
+    }
+  ],
+  "licenseScope": "release notes: CC BY 4.0 for self-developed interpretation text, structure and index; third-party lecture quotations excluded/restricted; GeoNames attribution; actual manifest not retrieved",
+  "availability": "METADATA_ONLY"
+}
