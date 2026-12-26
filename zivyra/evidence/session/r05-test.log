@@ -1,0 +1,112 @@
+
+> zivyra-foundation@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ valid calendar contract does not generate chart (1.76615ms)
+✔ invalid Gregorian date rejected (0.584169ms)
+✔ unknown hour rejected (0.41684ms)
+✔ timezone must be explicit (0.321123ms)
+✔ clock time does not accept 24 (0.552957ms)
+✔ true solar requires longitude (0.227625ms)
+✔ VN lunar remains gated (0.212861ms)
+✔ lunar day 31 rejected (0.225478ms)
+✔ mandatory leap policy (0.642977ms)
+✔ Independent calendar {"year":1985,"month":1,"day":21} (117.121516ms)
+✔ Independent calendar {"year":1985,"month":3,"day":21} (0.327338ms)
+✔ Independent calendar {"year":2007,"month":2,"day":17} (17.262345ms)
+✔ Independent calendar {"year":2030,"month":2,"day":2} (15.872236ms)
+✔ Independent calendar {"year":2025,"month":1,"day":29} (10.173247ms)
+✔ Independent calendar {"year":2025,"month":2,"day":28} (0.379255ms)
+✔ Independent calendar {"year":2025,"month":3,"day":29} (0.150946ms)
+✔ Independent calendar {"year":2025,"month":7,"day":25} (0.91829ms)
+✔ Independent calendar {"year":2026,"month":2,"day":17} (8.567718ms)
+✔ Independent calendar {"year":2026,"month":3,"day":19} (0.453266ms)
+✔ Independent calendar {"year":2026,"month":4,"day":17} (0.200401ms)
+✔ VN/CN divergence: 1985 month, 2007 day, 2030 day (17.300321ms)
+✔ all civil days 1976–2050 round-trip internal consistency (422.425464ms)
+✔ invalid leap month and day 30 explicitly rejected (0.695729ms)
+✔ historical civil date and future unsupported range HOLD (0.974524ms)
+✔ pinned catalog exactly 66 assets, 60 shards, sum (3.787452ms)
+✔ wrong tag rejected (0.994698ms)
+✔ missing asset rejected (0.456545ms)
+✔ duplicate rejected (0.171624ms)
+✔ path traversal rejected (0.125678ms)
+✔ invalid digest rejected (0.173956ms)
+✔ missing asset (15.905937ms)
+✔ valid checksum (17.665965ms)
+✔ size mismatch (2.41475ms)
+✔ hash mismatch (16.448722ms)
+✔ symlink rejected (3.185347ms)
+✔ integrity cannot enable interpretation (5.879581ms)
+✔ VN lunar tuple used even on a VN/CN different day (177.02115ms)
+✔ clock boundary 22:59 (0.540492ms)
+✔ clock boundary 23:0 (0.504542ms)
+✔ clock boundary 23:59 (0.238125ms)
+✔ clock boundary 0:0 (0.167994ms)
+✔ clock boundary 0:59 (0.145679ms)
+✔ clock boundary 1:0 (0.148516ms)
+✔ current-day policy does not increment (0.82881ms)
+✔ leap split 15 (12.643035ms)
+✔ leap split 16 (0.344483ms)
+✔ leap prev-month 16 (0.270832ms)
+✔ leap next-month 1 (0.13945ms)
+✔ leap origin-month 16 (0.21148ms)
+✔ unsupported mappings, unknown time, offset, true solar fail closed (0.382374ms)
+✔ 24 chart invariant cases, deterministic A-B-A (960.62355ms)
+✔ CN reference explicit and not mislabeled VN (81.044657ms)
+✔ VN day 30 absent from CN reference rejected, not clamped (26.851823ms)
+✔ release key is exact and hour is unpadded (7.56264ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (55.852849ms)
+✔ local reading remains separate, source-labelled and profile-specific (136.462941ms)
+✔ VN reference Python #0 (53.632894ms)
+✔ VN reference Python #1 (6.497563ms)
+✔ VN reference Python #2 (11.402382ms)
+✔ VN reference Python #3 (4.539974ms)
+✔ VN reference Python #4 (6.441869ms)
+✔ VN reference Python #5 (6.698212ms)
+✔ VN reference Python #6 (3.339781ms)
+✔ VN reference Python #7 (34.205425ms)
+✔ VN reference Python #8 (3.110568ms)
+✔ VN reference Python #9 (3.166018ms)
+✔ VN reference Python #10 (2.357758ms)
+✔ VN reference Python #11 (3.099936ms)
+✔ VN reference Python #12 (2.748716ms)
+✔ VN reference Python #13 (3.089445ms)
+✔ VN reference Python #14 (2.73011ms)
+✔ VN reference Python #15 (3.055499ms)
+✔ VN reference Python #16 (4.646817ms)
+✔ VN reference Python #17 (2.78319ms)
+✔ VN reference Python #18 (3.398184ms)
+✔ VN reference Python #19 (2.918183ms)
+✔ VN reference Python #20 (3.394289ms)
+✔ VN reference Python #21 (3.031136ms)
+✔ VN reference Python #22 (3.048126ms)
+✔ VN reference Python #23 (2.595398ms)
+✔ VN reference Python #24 (4.996164ms)
+✔ VN reference Python #25 (0.407625ms)
+✔ VN reference Python #26 (5.643762ms)
+✔ VN reference Python #27 (0.907186ms)
+✔ VN year change, early, late Zi and leap policy (1.278046ms)
+✔ NOAA explicit longitude moves across midnight before Zi policy (1.472896ms)
+✔ Published Vietnamese month starts and fifteenths 2025 (5.421374ms)
+✔ Published Vietnamese month starts and fifteenths 2026 (30.285719ms)
+ℹ tests 88
+ℹ suites 0
+ℹ pass 88
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3888.916003
+
+> zivyra-foundation@0.2.0 dataset:check
+> node src/check-dataset.mjs
+
+{
+  "count": 66,
+  "totalBytes": 38577854830,
+  "shards": 60,
+  "mode": "METADATA_ONLY",
+  "interpretationEnabled": false,
+  "licenseStatus": "HOLD"
+}
