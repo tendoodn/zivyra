@@ -86,6 +86,10 @@ with sync_playwright() as p:
         page.locator("#notice").filter(has_text="Đã lưu").wait_for(timeout=5000)
         page.locator('#pin').click()
         fill('18')
+        assert page.locator('#result').is_hidden()
+        assert page.locator('#board').inner_text()=='' and page.locator('#reference-body').inner_text()==''
+        assert all(page.locator('#'+x).is_hidden() for x in ['save','png','pdf'])
+        assert 'Thông tin đã đổi' in page.locator('#status').inner_text()
         page.locator('[type=submit]').click()
         page.locator('#compare table').wait_for(timeout=10000)
         assert page.locator('#compare tr').count()==13
@@ -125,6 +129,7 @@ with sync_playwright() as p:
         page.locator('[type=submit]').click()
         page.get_by_text('Âm 30/8/1978',exact=False).wait_for(timeout=8000)
         page.select_option('[name=profile]','iztro')
+        assert page.locator('#result').is_hidden()
         page.locator('[type=submit]').click()
         page.locator('#error:not([hidden])').wait_for(timeout=8000)
         assert 'HOLD' in page.locator('#error').inner_text()
@@ -140,6 +145,19 @@ with sync_playwright() as p:
         assert page.locator('#board').inner_text()=='' and page.locator('#normalized').inner_text()==''
         assert not unexpected and not errors,(unexpected,errors)
         print(f'PASS {width}px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist')
+        # Edit in the same task before the worker can reply.
+        fill()
+        page.evaluate("""() => {
+          const form = document.querySelector('#birth');
+          form.requestSubmit();
+          if (!form.querySelector('[type=submit]').disabled) throw Error('worker did not start');
+          form.elements.day.value='18';
+          form.elements.day.dispatchEvent(new Event('input',{bubbles:true}));
+        }""")
+        assert page.locator('[type=submit]').is_enabled()
+        assert page.locator('#result').is_hidden()
+        assert 'Thông tin đã đổi' in page.locator('#status').inner_text()
+        print(f'PASS {width}px stale result and in-flight edit invalidation, pin preserved')
         # Feed an inert markup sentinel through the real worker-to-DOM path.
         page.evaluate("""() => {
           const Original = window.Worker;

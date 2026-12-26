@@ -1,0 +1,53 @@
++ df -B1 .
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 1154957312 6816178176  15% /
++ du -sb dist src web tests evidence ../../scratch/meta
+979971	dist
+45186	src
+47962	web
+88372	tests
+4183994	evidence
+12909020	../../scratch/meta
++ node scripts/bench.mjs
+Synthetic repetitive ASCII, not representative compression { count: 24, total: 109200844 } { indexMs: 1517.453617, read24Ms: 487.6501850000004, peakKiB: 166232 }
++ for f in ../../scratch/r10/qa/*.pdf
++ pdfinfo ../../scratch/r10/qa/chart-1440.pdf
++ grep -E '^(Pages|Page size|File size|PDF version)'
+Pages:           1
+Page size:       595 x 842 pts (A4)
+File size:       226816 bytes
+PDF version:     1.4
++ for f in ../../scratch/r10/qa/*.pdf
++ pdfinfo ../../scratch/r10/qa/chart-360.pdf
++ grep -E '^(Pages|Page size|File size|PDF version)'
+Pages:           1
+Page size:       595 x 842 pts (A4)
+File size:       226816 bytes
+PDF version:     1.4
++ for f in ../../scratch/r10/qa/*.pdf
++ pdfinfo ../../scratch/r10/qa/chart-768.pdf
++ grep -E '^(Pages|Page size|File size|PDF version)'
+Pages:           1
+Page size:       595 x 842 pts (A4)
+File size:       226816 bytes
+PDF version:     1.4
++ npm audit
+found 0 vulnerabilities
++ cd infra
++ npm test
+
+> test
+> node --test rls.test.mjs
+
+✔ Local PostgreSQL with simulated auth.uid, explicit grants, cross-account isolation and rollback (11414.52982ms)
+✔ adapter denies missing consent and only serializes theme (3.678665ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11917.376013
++ npm audit
+found 0 vulnerabilities

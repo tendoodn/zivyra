@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/repo/zivyra/scripts/pwa-qa.py", line 77, in <module>
+    assert cache_keys() == keep | {prefix+'A'}, cache_keys()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'zivyra-shell-bbbbbbbbbbbbbbbbbbbb', 'zivyra-shell-%2Fother%2F:A', 'zivyra-shell-%2Fapp%2F:dcda1d50491a869220c9', 'unrelated'}

@@ -198,6 +198,13 @@ $('clear').addEventListener('click', () => {
   fields.calendar.dispatchEvent(new Event('change'));
   fields.unknownTime.dispatchEvent(new Event('change'));
 });
+function invalidateResult() {
+  if (!current && !worker && $('error').hidden) return;
+  clearResult();
+  $('status').textContent = 'Thông tin đã đổi. Hãy an sao lại để xem, lưu hoặc xuất lá số.';
+}
+form.addEventListener('input', invalidateResult);
+form.addEventListener('change', invalidateResult);
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   clearResult();
@@ -392,6 +399,7 @@ async function listSaved() {
         async () => {
           const data = await library('read', key);
           if (!data) throw Error('Missing record');
+          clearResult();
           form.reset();
           for (const [k, v] of Object.entries(data)) {
             const f = fields.namedItem(k);
@@ -437,8 +445,16 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker
     .register('./sw.js')
     .then(() => navigator.serviceWorker.ready)
-    .then(() => {
-      $('offline').textContent = 'Đã sẵn sàng dùng ngoại tuyến.';
+    .then((registration) => {
+      const status = () => {
+        $('offline').textContent = registration.waiting
+          ? 'Đã tải bản mới. Đóng tất cả thẻ ZIVYRA rồi mở lại để cập nhật.'
+          : 'Đã sẵn sàng dùng ngoại tuyến.';
+      };
+      const observe = () => registration.installing?.addEventListener('statechange', status);
+      registration.addEventListener('updatefound', observe);
+      observe();
+      status();
     })
     .catch(() => {
       $('offline').textContent = 'Chưa thể lưu ứng dụng ngoại tuyến.';
