@@ -2,7 +2,7 @@
 
 Thấu hiểu bản mệnh – Khai mở tương lai.
 
-Bản phát triển để thử nghiệm văn hóa. Độc lập AutoTax. FREE ONLY, automation OFF. Chưa nghiệm thu nghiệp vụ, chưa có release candidate hoặc triển khai. Xem [checkpoint](CHECKPOINT.md), [khôi phục](SESSION-RECOVERY.md), [QA R03–R08](docs/R08-QA.md), [đối chiếu R09](docs/R09-QA.md), [R10](docs/R10-QA.md), [giờ Tý R11](docs/R11-QA.md), [R12](docs/R12-QA.md), [R13](docs/R13-QA.md), [tra cứu R14](docs/R14-QA.md), [SQLite R15](docs/R15-QA.md), [R16](docs/R16-QA.md), [R17](docs/R17-QA.md), [R18](docs/R18-QA.md), [R19](docs/R19-QA.md), [tiến độ và tài nguyên R20](docs/R20-QA.md) và [quyền dữ liệu](docs/R04.md).
+Bản phát triển để thử nghiệm văn hóa. Độc lập AutoTax. FREE ONLY, automation OFF. Chưa nghiệm thu nghiệp vụ, chưa có release candidate. [Xem bản thử trực tiếp](https://zivyra.pages.dev/). Xem [checkpoint](CHECKPOINT.md), [khôi phục](SESSION-RECOVERY.md), [QA R03–R08](docs/R08-QA.md), [đối chiếu R09](docs/R09-QA.md), [R10](docs/R10-QA.md), [giờ Tý R11](docs/R11-QA.md), [R12](docs/R12-QA.md), [R13](docs/R13-QA.md), [tra cứu R14](docs/R14-QA.md), [SQLite R15](docs/R15-QA.md), [R16](docs/R16-QA.md), [R17](docs/R17-QA.md), [R18](docs/R18-QA.md), [R19](docs/R19-QA.md), [R20](docs/R20-QA.md), [tiến độ và tài nguyên R21](docs/R21-QA.md) và [quyền dữ liệu](docs/R04.md).
 
 ## Chạy tại máy
 
@@ -23,7 +23,7 @@ Mở http://127.0.0.1:3000/ trên cùng máy. Server Python cơ bản không áp
 - Mặc định web chọn Việt. API generateChart vẫn dùng iztro khi thiếu profile. Không dùng đầu ra hai hồ sơ để tra trực tiếp khóa Ouranic. Không sử dụng AI. Tách dữ kiện an sao và phần gợi ý chiêm nghiệm.
 - Mở mục đối chiếu bên dưới tuổi mụ để xem các khác biệt với littleduckcoding/horoscope và 17 lưu tinh. Nguồn thứ hai giữ tháng nhuận gốc. Phần đối chiếu không tham gia lời luận. Khi sửa dữ liệu, cần an sao lại. Cập nhật ngoại tuyến có hiệu lực sau khi đóng toàn bộ thẻ.
 - Không gửi thông tin sinh qua mạng. Cache chỉ chứa shell tĩnh. Ghim giữ ở RAM. Chỉ lưu IndexedDB khi có thao tác lưu, không mã hóa riêng. Xóa bản lưu riêng với xóa màn hình. Tệp xuất có thể chứa thông tin nhạy cảm.
-- Lịch sử R01–R02 trong docs/NEXT.md, docs/R02-*.md và evidence/r02-*. Log các mốc tiếp theo ở evidence/session, evidence/r09, evidence/r10, evidence/r11 đến evidence/r20. Không thay đổi mã upstream, CI, main, dịch vụ, thanh toán hoặc cấu hình tài khoản.
+- Lịch sử R01–R02 trong docs/NEXT.md, docs/R02-*.md và evidence/r02-*. Log các mốc tiếp theo ở evidence/session, evidence/r09, evidence/r10, evidence/r11 đến evidence/r21. Không thay đổi mã upstream, CI, main, dịch vụ, thanh toán hoặc cấu hình tài khoản.
 
 ## Dữ liệu có sẵn trong repo
 
@@ -54,3 +54,11 @@ Chỉ trong thư mục QA riêng, `await snapshotIndex(root, active, { reserveBy
 Trong Tra cứu, chọn **Vòng Bác Sĩ** để xem Lộc Tồn và 12 sao theo thứ tự, hoặc **Xung chiếu** để xem bảy cặp ở hai đầu trục. Trong phần so sánh, dấu — chỉ dữ liệu độ sáng bị thiếu. Quan Phủ ở cuối vòng Bác Sĩ, Quan Phù thuộc vòng Thái Tuế. [Bảng thống kê](evidence/r20/wealth.csv) và [hướng dẫn kiểm lại](docs/R20-QA.md).
 
 SQLite cục bộ dùng Node 24.22.3. Truyền `maxBytes` để giới hạn tổng dung lượng các tệp của snapshot, `reserveBytes` để chừa chỗ trống. Mỗi thư mục có phạm vi riêng. Muốn đọc lại bản sao ở thư mục mới, gọi `const reader = await openActive(folder, indexSource(active))`. Giữ `reader.version` cho lần chuyển hoặc rollback tại đó, đóng bằng `await reader.close()` sau khi đọc. `snapshotStatus(folder, active)` trả pending, absent hoặc published theo dấu công bố. Kiểm nội dung bằng `reader.verifyAll()`. Sau gián đoạn, giữ nguyên thư mục pending và tạo lại bản sao từ nguồn tốt.
+
+## Vòng Thái Tuế và bản xem thử R21
+
+Chọn **Tra cứu → Vòng Thái Tuế** để xem 12 sao theo chi năm sinh. Ở phần đối chiếu dưới tuổi mụ, mở **Vòng Thái Tuế · sao gốc và lưu tinh**. Đổi tuổi để xem ba lưu tinh đổi cung theo năm. Tử Phù và tên Tử Phủ trong horoscope cùng ở vị trí thứ sáu. Bốn nhóm tam hợp bổ sung là gợi ý chiêm nghiệm.
+
+Bản thử công khai tại [zivyra.pages.dev](https://zivyra.pages.dev/) dùng Pages Direct Upload, không tự triển khai khi push. Đã đóng gói phông tiếng Việt cục bộ theo [SIL OFL](docs/NotoSerif-OFL.txt). Đóng hết tab rồi mở lại nếu trình duyệt vẫn dùng bản ngoại tuyến cũ.
+
+Để xác minh bản sao SQLite đã công bố, dùng `await verifySnapshot(folder, indexSource(b), indexSource(a))` với B đang hoạt động và A là bản trước đã biết. Truyền null thay cho A khi biết chỉ có một bản. Hàm trả về phiên bản B gắn với thư mục để dùng khi rollback. Nếu lỗi, giữ bản hỏng để kiểm tra và tạo lại trong thư mục mới từ nguồn đã xác minh.

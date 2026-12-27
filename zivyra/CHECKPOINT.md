@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R20
+# ZIVYRA — Checkpoint R03–R21
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R20** [QA và tài nguyên](docs/R20-QA.md) · [Lộc Tồn và Bác Sĩ](evidence/r20/wealth.csv) · [Mức sáng](evidence/r20/stars.csv) · [Prompt R21](SESSION-RECOVERY.md). Xem hai mốc cuối tệp.
+**Mới nhất · R21** [Trang thử nghiệm công khai](https://zivyra.pages.dev/) · [QA, tiến độ và tài nguyên](docs/R21-QA.md) · [Vòng Thái Tuế](evidence/r21/cycle.csv) · [Prompt R22](SESSION-RECOVERY.md). Xem hai mốc cuối tệp.
 
 Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
 
@@ -574,3 +574,69 @@ Tệp thay đổi trong zivyra/
 ## Bàn giao tài liệu sau R20
 
 Mốc đầu phiên cce039f9de9016d144e31bcab593f58ae05e8c26, tree e44e621a9b4c729af0ab8f00dc10dbad09881846. Commit con chỉ cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md và docs/MASTER-PROMPT.md. SHA, tree, parent, xác minh remote, danh sách tệp và diff từng mốc nằm trong HANDOFF.md, git.log và patches/ đi kèm. Xác minh từ Git bằng git log -2 --format='%H %T %P %s'.
+
+## R21 · 50 tệp
+
+PASS 189/189 ứng dụng, 2/2 hạ tầng local, typecheck và 27/27 lệnh upstream. 61.344 vị trí Thái Tuế trùng, tách 30.672 vị trí lưu tinh. 109 mục, 32 đồng cung, 7 xung chiếu, 7 giáp, 7 nhóm tam hợp. SQLite 28/28 gồm mười trường hợp hỏng tệp sau công bố. Build 1.065.808 byte, 10/10 SHA lặp lại. Louis yêu cầu triển khai bản thử tại zivyra.pages.dev. Pages đã chạy, kiểm HTTPS 9/9 tài nguyên cùng header, lập lại lá số khi offline ở 360 và 1440 px. FAIL hiển thị tiêu đề đã xử lý bằng WOFF2 cục bộ. Đã kiểm đúng phông ở Chrome sáng và tối ba kích thước. WAIT Louis kiểm trên thiết bị, R22 vòng Tràng Sinh. HOLD chuyên môn, trường phái, quyền dữ liệu, RLS thật, RC. 4/66 tài sản, 0/60 shard. 2 CPU, RAM 8 GiB, ổ trống khoảng 6,5 GB. Không dùng dịch vụ trả phí.
+
+- HEAD `1ff9af2608308f1ddac3a7ac4102e24b93e93e67`
+- Tree `6b231f38d23bbe444213a0fa77e624bcb7104fca`
+- Parent `00757e74f004028fff9401f816492e0717dbcf7e`
+- [Nhật ký QA và build](evidence/r21/final.log) · [PWA](evidence/r21/font-browser.log) · [Cloudflare](evidence/r21/pages-font.json) · [Phông thật](evidence/r21/live-type.log) · [Diff](https://github.com/tendoodn/zivyra/commit/1ff9af2608308f1ddac3a7ac4102e24b93e93e67.patch)
+
+Thay đổi trong zivyra/
+
+- `docs/NotoSerif-OFL.txt`
+- `docs/R21-QA.md`
+- `evidence/r21/baseline.log`
+- `evidence/r21/context.log`
+- `evidence/r21/cycle.csv`
+- `evidence/r21/dist.log`
+- `evidence/r21/expanded.log`
+- `evidence/r21/export.log`
+- `evidence/r21/final.log`
+- `evidence/r21/font-browser.log`
+- `evidence/r21/font.log`
+- `evidence/r21/git-base.log`
+- `evidence/r21/held.log`
+- `evidence/r21/implementation.log`
+- `evidence/r21/index.log`
+- `evidence/r21/infra.log`
+- `evidence/r21/inventory.log`
+- `evidence/r21/live-type.log`
+- `evidence/r21/pages-font.json`
+- `evidence/r21/pre-font.log`
+- `evidence/r21/public-font.log`
+- `evidence/r21/recheck.log`
+- `evidence/r21/references.log`
+- `evidence/r21/stress.log`
+- `evidence/r21/target.log`
+- `evidence/r21/upstream.log`
+- `evidence/r21/verification.log`
+- `evidence/r21/web-live.log`
+- `scripts/audit-context.py`
+- `scripts/audit-thai-tue.py`
+- `scripts/browser-qa.py`
+- `scripts/build.mjs`
+- `scripts/pwa-qa.py`
+- `scripts/reference-minors.py`
+- `scripts/verify-dist.mjs`
+- `src/horoscope-reference.mjs`
+- `src/knowledge.mjs`
+- `src/offline-index.mjs`
+- `src/vn-tables.mjs`
+- `tests/fixtures/thai-tue.json`
+- `tests/index.test.mjs`
+- `tests/reading.test.mjs`
+- `tests/thai-tue.test.mjs`
+- `web/_headers`
+- `web/app.mjs`
+- `web/export.mjs`
+- `web/index.html`
+- `web/serif-vi.woff2`
+- `web/styles.css`
+- `web/sw.js`
+
+## Bàn giao tài liệu sau R21
+
+Mốc đầu phiên 00757e74f004028fff9401f816492e0717dbcf7e, tree d105d130b86e2f94c7831e9c7b78c91a6127811f. Commit con cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md và docs/MASTER-PROMPT.md. Xác minh bằng git log -2 --format='%H %T %P %s'. Gói bàn giao chứa HANDOFF.md, git.log, danh sách tệp và diff từng mốc trong patches/.
