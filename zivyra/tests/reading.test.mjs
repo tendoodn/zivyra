@@ -135,13 +135,17 @@ test('three trine rules use the actual frozen branches, never borrowed or opposi
       const expectedTrines = trines.filter(([refs]) =>
         refs.every((id) => positions[id - 1] % 4 === index % 4),
       );
-      assert.equal(chapter.groups.length, expectedPairs.length + expectedTrines.length);
+      assert.equal(
+        chapter.groups.filter((g) => g.kind !== 'Giáp cung').length,
+        expectedPairs.length + expectedTrines.length,
+      );
       for (const group of chapter.groups)
         for (const member of group.members) {
           assert.equal(member.branch, positions[member.ref - 1]);
           assert.equal(member.name, names[member.ref]);
           if (group.kind === 'Đồng cung') assert.equal(member.branch, index);
-          else assert.equal(member.branch % 4, index % 4);
+          else if (group.kind === 'Tam hợp') assert.equal(member.branch % 4, index % 4);
+          else assert.ok([(index + 1) % 12, (index + 11) % 12].includes(member.branch));
         }
     }
     for (const [j, [refs, text]] of trines.entries()) {

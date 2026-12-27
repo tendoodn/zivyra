@@ -341,16 +341,87 @@ function version(root, options) {
   };
 }
 export const framePath = (root, options) => version(root, options).file;
-const currentVersion = (db) => db.prepare('SELECT active,previous FROM versions WHERE id=1').get();
-export async function openActive(root, options) {
-  const { spec, channel, file } = version(root, options);
-  const db = await connect(channel, true);
+// R17 channels have exactly three columns and no user_version. Read those as
+// generation zero. Upgrade only inside a successful switch transaction.
+function currentVersion(db) {
+  const revision = db.prepare('PRAGMA user_version').get().user_version;
+  const columns = db
+    .prepare('PRAGMA table_info(versions)')
+    .all()
+    .map((c) => c.name)
+    .join(',');
+  const legacy = revision === 0 && columns === 'id,active,previous';
+  if (!legacy && !(revision === 1 && columns === 'id,active,previous,generation'))
+    throw Error('Unsupported index channel');
+  const state = db.prepare('SELECT * FROM versions WHERE id=1').get();
+  if (!legacy && !state) throw Error('Missing index generation');
+  if (legacy && state) state.generation = 0;
+  if (state && (!Number.isSafeInteger(state.generation) || state.generation < (legacy ? 0 : 1)))
+    throw Error('Invalid index generation');
+  return { state, legacy };
+}
+
+// Only SQLite can replay a hot journal. Refuse a visibly truncated first
+// segment before SQLite can discard it. This is not a full integrity check.
+// The registry uses the default rollback journal (DELETE), never WAL.
+async function checkJournal(channel) {
+  const path = channel + '-journal';
+  let file;
   try {
-    if (currentVersion(db)?.active !== spec) throw Error('Requested version is not active');
-    return await openFrameIndex(file, options);
+    const info = await lstat(path);
+    if (!info.isFile() || info.nlink !== 1 || (info.mode & 0o077) !== 0)
+      throw Error('Unsafe registry journal');
+    file = await open(path, 'r');
+    const buf = Buffer.alloc(28);
+    const { bytesRead } = await file.read(buf, 0, 28, 0);
+    // SQLite also creates an empty or zeroed header while a transaction is pending.
+    if (buf.subarray(0, 8).every((v) => v === 0)) return;
+    const count = buf.readUInt32BE(8),
+      sector = buf.readUInt32BE(20),
+      size = buf.readUInt32BE(24);
+    if (
+      bytesRead !== 28 ||
+      buf.subarray(0, 8).toString('hex') !== 'd9d505f920a163d7' ||
+      sector < 512 ||
+      size < 512 ||
+      size > 65536 ||
+      (await file.stat()).size < sector + count * (size + 8)
+    )
+      throw Error('Damaged registry journal');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  } finally {
+    await file?.close();
+  }
+}
+
+async function readChannel(channel, readOnly) {
+  const db = await connect(channel, readOnly);
+  try {
+    if (readOnly) db.exec('BEGIN;');
+    else if (db.prepare('PRAGMA quick_check(1)').get().quick_check !== 'ok')
+      throw Error('Damaged registry');
+    return currentVersion(db).state;
   } finally {
     db.close();
   }
+}
+
+export async function openActive(root, options) {
+  const { spec, channel, file } = version(root, options);
+  const { generation } = options;
+  await checkJournal(channel);
+  let state;
+  try {
+    state = await readChannel(channel, true);
+  } catch (error) {
+    if (error.errcode !== 776) throw error; // SQLITE_READONLY_ROLLBACK
+    await checkJournal(channel);
+    state = await readChannel(channel, false);
+  }
+  if (state?.active !== spec) throw Error('Requested version is not active');
+  if (generation !== undefined && generation !== state.generation) throw Error('Stale index reader');
+  return { ...(await openFrameIndex(file, JSON.parse(spec))), generation: state.generation };
 }
 
 // A single transaction records the active and previous versions. Callers must
@@ -359,6 +430,10 @@ export async function switchIndex(root, from, to, { rollback = false, reserveByt
   if (typeof rollback !== 'boolean') throw Error('Invalid rollback option');
   const target = version(root, to);
   const expected = from === null ? null : version(root, from);
+  // Snapshot before the first await, including the token used by retries.
+  const generation = from === null ? null : from.generation;
+  if (expected && (!Number.isSafeInteger(generation) || generation < 0))
+    throw Error('Expected index generation required');
   if ((expected && expected.channel !== target.channel) || expected?.spec === target.spec)
     throw Error('Incompatible index transition');
   // Measure free space with all retained versions already on disk.
@@ -372,17 +447,30 @@ export async function switchIndex(root, from, to, { rollback = false, reserveByt
     } catch (err) {
       if (err.code !== 'EEXIST') throw err;
     }
+    await checkJournal(target.channel);
     const db = await connect(target.channel, false);
     try {
       db.exec(
         'CREATE TABLE IF NOT EXISTS versions(id INTEGER PRIMARY KEY CHECK(id=1),active TEXT NOT NULL,previous TEXT) STRICT;',
       );
-      const state = currentVersion(db);
-      if (state?.active !== expected?.spec) throw Error('Stale index transition');
+      const { state, legacy } = currentVersion(db);
+      if (state?.active !== expected?.spec || (state && state.generation !== generation))
+        throw Error('Stale index transition');
       if (rollback && state?.previous !== target.spec) throw Error('Not the previous version');
-      db.prepare('INSERT OR REPLACE INTO versions VALUES(1,?,?)').run(target.spec, state?.active ?? null);
+      const next = (generation ?? 0) + 1;
+      if (!Number.isSafeInteger(next)) throw Error('Index generation exhausted');
+      if (legacy)
+        db.exec(
+          'ALTER TABLE versions ADD COLUMN generation INTEGER NOT NULL DEFAULT 0 CHECK(generation>=0); PRAGMA user_version=1;',
+        );
+      db.prepare('INSERT OR REPLACE INTO versions(id,active,previous,generation) VALUES(1,?,?,?)').run(
+        target.spec,
+        state?.active ?? null,
+        next,
+      );
       await checkReserve(target.channel, reserveBytes);
       db.exec('COMMIT;');
+      return Object.freeze({ ...JSON.parse(target.spec), generation: next });
     } finally {
       db.close();
     }

@@ -47,6 +47,11 @@ with sync_playwright() as p:
         assert 'Tử Vi (Ngọ)' in proof.inner_text() and 'Thiên Phủ (Tuất)' in proof.inner_text()
         assert 'Vũ Khúc (Dần)' in proof.inner_text() and 'Thiên Tướng (Dần)' in proof.inner_text()
         proof.screenshot(path=str(qa/f'group-{width}.png'))
+        page.locator('.palace[data-branch="10"]').click()
+        proof.locator('summary').click()
+        assert 'Giáp cung' in proof.inner_text()
+        assert 'Thiên Khôi (Dậu)' in proof.inner_text() and 'Thiên Việt (Hợi)' in proof.inner_text()
+        proof.screenshot(path=str(qa/f'flanks-{width}.png'))
         page.locator('.palace').nth(2).click()
         assert page.locator('#detail h3').count()==1
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -83,6 +88,14 @@ with sync_playwright() as p:
         majors.locator('summary').click()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#reference').screenshot(path=str(qa/f'reference-{width}.png'))
+        minors=page.locator('#minor-comparison')
+        minors.locator('summary').click()
+        assert minors.locator('tr').count()==15
+        assert 'Khác vị trí ở Thiên Khôi, Thiên Việt' in minors.inner_text()
+        assert 'Khác độ sáng ở Văn Xương.' in minors.inner_text()
+        assert 'Thìn · Hãm' in minors.inner_text() and 'Thìn · Đắc' in minors.inner_text()
+        minors.screenshot(path=str(qa/f'minors-{width}.png'))
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#age').fill('121')
         assert page.locator('#reference-body').inner_text()==''
         page.locator('#age').fill('20')
@@ -146,6 +159,10 @@ with sync_playwright() as p:
         assert 'chưa kết luận cách cục' in page.locator('#lexicon-rule').inner_text()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#lexicon').screenshot(path=str(qa/f'lexicon-{width}.png'))
+        page.select_option('#star-kind',label='Giáp cung')
+        page.locator('#star-search').fill('van xuong')
+        assert page.locator('#matches details').count()==1
+        assert 'Văn Khúc' in page.locator('#matches').inner_text()
         page.locator('#lexicon summary').first.click()
         print(f'PASS {width}px offline glossary without chart, accents, groups and markup')
         page.locator('#privacy summary').click()
@@ -224,6 +241,15 @@ with sync_playwright() as p:
         second=majors.locator('table').last
         assert 'Mộc tam cục' in second.inner_text() and 'Kim tứ cục' in second.inner_text()
         assert '14 sao đổi cung' in majors.inner_text()
+        minors.locator('summary').click()
+        assert minors.locator('table').count()==2
+        delta=minors.locator('table').last
+        assert delta.locator('tr').count()==5
+        assert 'Tả Phù' in delta.inner_text() and 'Bát Tọa' in delta.inner_text()
+        assert 'Văn Xương' not in delta.inner_text()
+        assert 'Mùi' in delta.inner_text() and 'Thân' in delta.inner_text()
+        minors.screenshot(path=str(qa/f'minor-leap-{width}.png'))
+        print(f'PASS {width}px 14 minor stars, separate leap shifts, grade differences and flanking pairs')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert 'Ngọ · Thiên Phủ' in khoa.inner_text() and 'Mùi · Tả Phù' in khoa.inner_text()
         page.locator('#clear').click()

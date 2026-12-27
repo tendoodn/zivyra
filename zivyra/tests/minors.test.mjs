@@ -1,0 +1,155 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { generateChart } from '../src/engine.mjs';
+import { compareNatal } from '../src/horoscope-reference.mjs';
+import { publishedDates } from './fixtures/published.mjs';
+import { chapters } from '../src/interpretation.mjs';
+import { flanks, lookup } from '../src/knowledge.mjs';
+import fixtures from './fixtures/minors.json' with { type: 'json' };
+import originals from './fixtures/vn.json' with { type: 'json' };
+import majors from './fixtures/majors.json' with { type: 'json' };
+
+const { ids, rows } = fixtures;
+const branches = 'Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi'.split(' ');
+const policies = ['origin-month', 'prev-month', 'split', 'next-month'];
+function decode(series, h) {
+  const code = series[h];
+  assert.match(code, /^[0-9AB]{14}[ĐH]{2}$/);
+  return ids.map((id, i) => ({
+    branch: parseInt(code[i], 12),
+    grade: id === 57 ? code[14] : id === 58 ? code[15] : null,
+  }));
+}
+test('frozen Python vectors cover R17, published month 12, and all 12 hours', () => {
+  const inputSet = new Set(majors.map(({ input: [y, m, d, , g] }) => [y, m, d, g].join()));
+  for (const { solar, lunar } of publishedDates.filter((x) => x.lunar.month === 12)) {
+    const input = [solar.year, solar.month, solar.day, lunar.day === 1 ? 1 : -1].join();
+    inputSet.add(input);
+    assert.deepEqual(rows.find((r) => r.input.join() === input).lunar, [lunar.year, 12, lunar.day, 0]);
+  }
+  assert.equal(rows.length, 215);
+  assert.deepEqual(new Set(rows.map((r) => r.input.join())), inputSet);
+  assert.equal(new Set(rows.map((r) => r.lunar[1])).size, 12);
+  assert.equal(rows.filter((x) => x.next).length, 119);
+  for (const row of rows) {
+    assert.equal(row.origin.length, 12);
+    assert.equal(row.reference.length, 12);
+    assert.equal(row.next?.length, row.lunar[3] ? 12 : undefined);
+  }
+  for (const {
+    input: [y, m, d, h, g, policy],
+    positions,
+    brightness,
+  } of originals) {
+    const row = rows.find((r) => r.input.join() === [y, m, d, g].join());
+    const series = policy === 'split' ? row.next : row.origin;
+    assert.deepEqual(
+      decode(series, h),
+      ids.map((id) => ({
+        branch: positions[id - 1],
+        grade: brightness[id - 1] === '-' ? null : brightness[id - 1],
+      })),
+    );
+  }
+});
+
+for (const [h, branch] of branches.entries())
+  test('14 minor stars from two Python programs · ' + branch, () => {
+    for (const {
+      input: [year, month, day, gender],
+      lunar: [ly, lm, ld, leap],
+      origin,
+      reference,
+      next,
+    } of rows) {
+      const base = decode(origin, h),
+        other = decode(reference, h);
+      for (const leapPolicy of policies) {
+        const shifted = Boolean(
+          leap && (leapPolicy === 'next-month' || (leapPolicy === 'split' && ld >= 16)),
+        );
+        const selected = shifted ? decode(next, h) : base;
+        const chart = generateChart({
+          year,
+          month,
+          day,
+          clockHour: h * 2,
+          clockMinute: 0,
+          genderForChart: gender === 1 ? 'male' : 'female',
+          calendar: 'solar',
+          profile: 'vn',
+          unknownTime: false,
+          trueSolar: false,
+          utcOffsetMinutes: 420,
+          lateZi: 'next-day',
+          leapPolicy,
+        });
+        assert.deepEqual(chart.normalized.lunar, {
+          year: ly,
+          month: lm,
+          day: ld,
+          leapMonth: Boolean(leap),
+        });
+        assert.equal(chart.normalized.branch, h);
+        assert.equal(chart.normalized.effective.month, lm + Number(shifted));
+        const result = compareNatal(chart);
+        if (leapPolicy === 'origin-month' || (leapPolicy === 'next-month' && shifted)) {
+          const reading = chapters(chart);
+          for (const [a, b, text] of flanks) {
+            const x = selected[ids.indexOf(a)].branch,
+              y = selected[ids.indexOf(b)].branch;
+            // Independent directed distance on the two frozen branches.
+            const gap = (y - x + 12) % 12;
+            const expected = gap === 2 ? [(x + 1) % 12] : gap === 10 ? [(y + 1) % 12] : [];
+            assert.deepEqual(
+              reading.flatMap((r, i) => (r.lines.includes(text) ? [i] : [])),
+              expected,
+            );
+            assert.deepEqual(
+              reading.flatMap((r, i) =>
+                r.groups.some(
+                  (g) => g.kind === 'Giáp cung' && g.members[0].ref === a && g.members[1].ref === b,
+                )
+                  ? [i]
+                  : [],
+              ),
+              expected,
+            );
+          }
+        }
+        assert.equal(result.shifted, shifted);
+        assert.deepEqual(
+          result.minors.map((x) => x.id),
+          ids,
+        );
+        for (const [i, r] of result.minors.entries()) {
+          assert.deepEqual(r.main, selected[i]);
+          assert.deepEqual(r.origin, base[i]);
+          assert.deepEqual(r.reference, other[i]);
+          assert.equal(r.schoolMoved, base[i].branch !== other[i].branch);
+          assert.equal(r.monthMoved, selected[i].branch !== base[i].branch);
+          assert.equal(
+            r.schoolGradeChanged,
+            base[i].grade === null ? null : base[i].grade !== other[i].grade,
+          );
+        }
+      }
+    }
+  });
+
+test('six flanking pairs in the glossary, never two stars on the same side', () => {
+  assert.equal(lookup('', 'Giáp cung').length, 6);
+  assert.equal(lookup('ta phu', 'Giáp cung').length, 1);
+  assert.equal(lookup('van khuc', 'Giáp cung').length, 1);
+  assert.deepEqual(
+    flanks.map(([a, b]) => [a, b]),
+    [
+      [61, 62],
+      [57, 58],
+      [59, 60],
+      [63, 64],
+      [65, 66],
+      [67, 68],
+    ],
+  );
+});

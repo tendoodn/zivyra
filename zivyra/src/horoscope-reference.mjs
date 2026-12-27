@@ -97,6 +97,9 @@ function compareMajors(current, original, ref) {
   return { main, origin, reference, stars };
 }
 
+// horoscope uses these tables for both natal and annual Khôi / Việt.
+const khoi = [1, 0, 11, 11, 1, 0, 6, 6, 3, 3];
+const viet = [7, 8, 9, 9, 7, 8, 2, 2, 5, 5];
 export function referenceNatal(n) {
   if (n.profile !== 'vn') return null;
   // Reuse UTC+7 and birth-time normalization, retain the original leap month.
@@ -118,9 +121,19 @@ export function referenceNatal(n) {
     ...[null, ...major],
     57: wrap(10 - h),
     58: wrap(4 + h),
+    59: khoi[s],
+    60: viet[s],
     61: wrap(m + 3),
     62: wrap(11 - m),
+    63: wrap(4 + y),
+    64: wrap(10 - y),
+    84: wrap(6 + h),
+    85: wrap(2 + h),
   };
+  positions[65] = wrap(positions[61] + day - 1);
+  positions[66] = wrap(positions[62] - day + 1);
+  positions[67] = wrap(positions[57] + day - 2);
+  positions[68] = wrap(positions[58] - day + 2);
   return {
     year,
     menh,
@@ -158,8 +171,8 @@ export function flowStars(ref, year) {
     loc,
     loc + 1,
     loc - 1,
-    [1, 0, 11, 11, 1, 0, 6, 6, 3, 3][s],
-    [7, 8, 9, 9, 7, 8, 2, 2, 5, 5][s],
+    khoi[s],
+    viet[s],
     ...transformed(ref.positions, s),
   ];
   return annualIds.map((id, i) => ({ name: names[id], branch: wrap(branches[i]) }));
@@ -178,6 +191,39 @@ function project(palaces) {
     rows.push({ branch: palace.branch, host: id < 92 ? null : names[palace.stars.find(matches).ref] });
   }
   return rows;
+}
+const minorIds = [61, 62, 57, 58, 59, 60, 63, 64, 65, 66, 67, 68, 84, 85];
+// horoscope sao.py uses 1-based enum TI = Tý, TY = Tỵ.
+// A missing grade stays null, including when both sources omit it.
+const referenceGrades = { 57: 'HĐHHĐĐHĐHĐĐH', 58: 'ĐĐHHĐHHĐHHĐĐ' };
+function compareMinors(chart, original, ref) {
+  function selected(board) {
+    const values = new Map();
+    for (const { branch, stars } of board.palaces)
+      for (const s of stars)
+        if (minorIds.includes(s.ref))
+          values.set(s.ref, { branch, grade: gradeCode.get(s.brightness) ?? null });
+    return values;
+  }
+  const current = selected(chart);
+  const base = chart === original ? current : selected(original);
+  return minorIds.map((id) => {
+    const main = current.get(id),
+      origin = base.get(id);
+    const branch = ref.positions[id];
+    const reference = { branch, grade: referenceGrades[id]?.[branch] ?? null };
+    return {
+      id,
+      name: names[id],
+      main,
+      origin,
+      reference,
+      monthMoved: main.branch !== origin.branch,
+      schoolMoved: origin.branch !== branch,
+      schoolGradeChanged:
+        origin.grade === null || reference.grade === null ? null : origin.grade !== reference.grade,
+    };
+  });
 }
 export function compareNatal(chart) {
   const n = chart.normalized;
@@ -208,5 +254,12 @@ export function compareNatal(chart) {
       schoolChanged: original.branch !== reference || original.host !== otherHost,
     };
   });
-  return { ref, rows, stem, shifted, majors: compareMajors(chart, original, ref) };
+  return {
+    ref,
+    rows,
+    stem,
+    shifted,
+    majors: compareMajors(chart, original, ref),
+    minors: compareMinors(chart, original, ref),
+  };
 }

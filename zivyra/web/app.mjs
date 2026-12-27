@@ -33,11 +33,13 @@ function searchStars() {
   const kind = $('star-kind').value;
   const rows = lookup($('star-search').value, kind);
   $('lexicon-rule').textContent =
-    kind === 'Đồng cung'
-      ? 'Hai sao phải cùng ở một cung trên bàn số.'
-      : kind === 'Tam hợp'
-        ? 'Tìm đủ các sao trong một cung và hai cung tam hợp của nó. Chỉ xét vị trí, chưa kết luận cách cục.'
-        : '';
+    kind === 'Giáp cung'
+      ? 'Hai sao nằm ở hai cung kề hai bên cung đang xét. Chỉ xét vị trí, chưa kết luận cách cục.'
+      : kind === 'Đồng cung'
+        ? 'Hai sao phải cùng ở một cung trên bàn số.'
+        : kind === 'Tam hợp'
+          ? 'Tìm đủ các sao trong một cung và hai cung tam hợp của nó. Chỉ xét vị trí, chưa kết luận cách cục.'
+          : '';
   $('match-count').textContent = rows.length
     ? rows.length + ' mục · Chọn tên để đọc gợi ý.'
     : 'Không tìm thấy tên phù hợp.';
@@ -370,9 +372,50 @@ function showMajors({ majors: { main, origin, reference, stars }, shifted }) {
   }
   return group;
 }
+function showMinors({ minors, stem, shifted }) {
+  const group = node('details');
+  group.id = 'minor-comparison';
+  const { table, row } = comparisonTable();
+  const position = ({ branch, grade }) =>
+    [BRANCH_VN[branch], vn(gradeId[grade])].filter(Boolean).join(' · ');
+  const moved = minors.filter((s) => s.schoolMoved);
+  const graded = minors.filter((s) => s.schoolGradeChanged);
+  group.append(
+    node('summary', '14 phụ tinh theo giờ, tháng và năm'),
+    node('h4', 'Tháng gốc · Can ' + STEM_VN[stem]),
+    node(
+      'p',
+      moved.length
+        ? 'Khác vị trí ở ' + moved.map((s) => s.name).join(', ') + '.'
+        : 'Cả 14 vị trí đều khớp.',
+    ),
+    node(
+      'p',
+      graded.length
+        ? 'Khác độ sáng ở ' + graded.map((s) => s.name).join(', ') + '.'
+        : 'Độ sáng Văn Xương và Văn Khúc khớp.',
+    ),
+    node('p', 'Chỉ Xương và Khúc có độ sáng trong cả hai nguồn. Khác biệt chờ thẩm định.', 'hint'),
+  );
+  row('th', 'Phụ tinh', 'lasotuvi', 'horoscope');
+  for (const s of minors) {
+    row('td', s.name, position(s.origin), position(s.reference));
+    if (s.schoolMoved || s.schoolGradeChanged) table.lastElementChild.className = 'different';
+  }
+  group.append(table);
+  if (shifted) {
+    const delta = comparisonTable();
+    delta.row('th', 'Sao đổi cung', 'Tháng gốc', 'Bàn số');
+    for (const s of minors.filter((s) => s.monthMoved))
+      delta.row('td', s.name, position(s.origin), position(s.main));
+    group.append(node('h4', 'Chỉ đổi tháng trong lasotuvi'), delta.table);
+  }
+  return group;
+}
 function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
+  const minorsExpanded = $('minor-comparison')?.open;
   out.replaceChildren();
   if (!$('reference').open || !reading) return;
   const comparison = compareNatal(current);
@@ -380,6 +423,8 @@ function showReference(age) {
   const { ref: r, rows } = comparison;
   const majors = showMajors(comparison);
   majors.open = Boolean(expanded);
+  const minors = showMinors(comparison);
+  minors.open = Boolean(minorsExpanded);
   const { table, row } = comparisonTable();
   row('th', 'Vị trí', 'Bàn số', 'Đối chiếu');
   const label = (b, host) => [BRANCH_VN[b], host].filter(Boolean).join(' · ');
@@ -445,6 +490,7 @@ function showReference(age) {
   out.append(
     table,
     majors,
+    minors,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),
     ...(comparison.majors.origin.relation !== r.relation

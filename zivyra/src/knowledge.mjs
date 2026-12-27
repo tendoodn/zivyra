@@ -159,7 +159,7 @@ export function lookup(query = '', kind = '') {
   const key = fold(typed);
   const matches = (entry) =>
     typed === key ? entry.key.includes(key) : entry.name.toLowerCase().includes(typed);
-  if (kind === 'Đồng cung' || kind === 'Tam hợp')
+  if (kind === 'Đồng cung' || kind === 'Tam hợp' || kind === 'Giáp cung')
     return combinations.filter((entry) => entry.kind === kind && matches(entry));
   return dictionary
     .filter((entry) => (!kind || kind === entry.kind) && matches(entry))
@@ -216,11 +216,37 @@ export const trines = [
     'Tử Vi, Thiên Phủ, Vũ Khúc và Thiên Tướng trong nhóm tam hợp. Khi phụ trách việc chung, bạn sẽ chia trách nhiệm và nguồn lực sao cho mọi người cùng hiểu?',
   ],
 ];
+// Only geometry from the primary chart. No ranking or claim of thành cách.
+export const flanks = [
+  [
+    61,
+    62,
+    'Tả Phù và Hữu Bật giáp cung. Trong việc này, ai có thể phối hợp với bạn và phần nào bạn muốn tự đảm nhận?',
+  ],
+  [57, 58, 'Văn Xương và Văn Khúc giáp cung. Bạn muốn học thêm điều gì và sẽ diễn đạt lại bằng cách nào?'],
+  [
+    59,
+    60,
+    'Thiên Khôi và Thiên Việt giáp cung. Bạn sẽ hỏi ai để nghe hai góc nhìn khác nhau trước khi quyết định?',
+  ],
+  [
+    63,
+    64,
+    'Long Trì và Phượng Các giáp cung. Cách đón tiếp và lời cảm ơn có thể giúp buổi gặp gỡ thêm ý nghĩa ra sao?',
+  ],
+  [
+    65,
+    66,
+    'Tam Thai và Bát Tọa giáp cung. Việc nào cần một nếp sinh hoạt đều đặn và một nơi làm việc phù hợp?',
+  ],
+  [67, 68, 'Ân Quang và Thiên Quý giáp cung. Bạn muốn đáp lại sự giúp đỡ đã nhận bằng việc cụ thể nào?'],
+];
 function combination(ids, kind, text) {
   const name = ids.map((id) => names[id]).join(' · ');
   return { name, key: fold(name), kind, text };
 }
 const combinations = [
   ...pairs.map(([a, b, text]) => combination([a, b], 'Đồng cung', text)),
+  ...flanks.map(([a, b, text]) => combination([a, b], 'Giáp cung', text)),
   ...trines.map(([ids, text]) => combination(ids, 'Tam hợp', text)),
 ];

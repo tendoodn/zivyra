@@ -1,0 +1,51 @@
++ python -B scripts/audit-elements.py ../../vn ../../r09/littleduckcoding
+HOLD R17 row (zero-based) 21 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 53 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 90 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 99 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 140 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 141 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 142 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 143 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 152 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 153 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 154 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 155 Bản Mệnh sinh Cục / Mệnh khắc Cục
+natal class cases lasotuvi horoscope
+Kim Kim 8 equal equal
+Kim Mộc 6 controls controls
+Kim Thủy 15 generates generates
+Kim Hỏa 7 controlled-by controlled-by
+Kim Thổ 10 generated-by generated-by
+Mộc Kim 3 controlled-by controlled-by
+Mộc Mộc 4 equal equal
+Mộc Thủy 9 generated-by generated-by
+Mộc Hỏa 1 generates generates
+Mộc Thổ 3 controls controls
+Thủy Kim 8 generated-by generated-by
+Thủy Mộc 2 generates generates
+Thủy Thủy 4 equal equal
+Thủy Hỏa 12 generates controls
+Thủy Thổ 6 controlled-by controlled-by
+Hỏa Kim 11 controls controls
+Hỏa Mộc 12 generated-by generated-by
+Hỏa Thủy 7 controlled-by controlled-by
+Hỏa Hỏa 10 equal equal
+Hỏa Thổ 12 generates generates
+Thổ Kim 11 generates generates
+Thổ Mộc 12 controlled-by controlled-by
+Thổ Thủy 12 controls controls
+Thổ Hỏa 8 generated-by generated-by
+Thổ Thổ 19 equal equal
+sinhKhac non-reciprocal unordered pairs [('Thủy', 'Hỏa')]
+horoscope non-reciprocal unordered pairs []
+distinct pairs 25 cases 212 HOLD 12
++ cd ../../r09/littleduckcoding
++ python -B -m unittest discover -s tests -p test_nguhanh.py -v
+test_ngu_hanh_tuong_khac (test_nguhanh.TestNguHanh.test_ngu_hanh_tuong_khac) ... ok
+test_ngu_hanh_tuong_sinh (test_nguhanh.TestNguHanh.test_ngu_hanh_tuong_sinh) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

@@ -1,0 +1,80 @@
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A →|legacy R17|hot rollback|exhausted generation' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (3379.481119ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1754.038176ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (757.933147ms)
+✔ legacy R17 registry reads generation zero and upgrades only on commit (335.100505ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (613.56586ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (396.648278ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7656.891696
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A →|legacy R17|hot rollback|exhausted generation' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1398.660559ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1381.765942ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (565.529072ms)
+✔ legacy R17 registry reads generation zero and upgrades only on commit (793.507962ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (857.382751ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (607.329331ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5898.767663
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A →|legacy R17|hot rollback|exhausted generation' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1197.255259ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1552.096413ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (750.129915ms)
+✔ legacy R17 registry reads generation zero and upgrades only on commit (844.703972ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (737.718545ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (591.803948ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6070.604077
++ node scripts/bench.mjs
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 2063.6831270000002,
+  reopenMs: 0.7536589999999705,
+  readAndCheckMs: 622.9340229999998,
+  peakKiB: 209816
+}
++ node scripts/bench.mjs --grid
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 6287.497225,
+  reopenMs: 73.84309699999994,
+  readAndCheckMs: 2206.3527479999993,
+  peakKiB: 139708
+}
++ echo PASS
+PASS

@@ -6,7 +6,7 @@ import charts from './fixtures/horoscope.json' with { type: 'json' };
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm, stat, symlink } from 'node:fs/promises';
+import { mkdtemp, writeFile, readFile, readdir, rm, stat, symlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { zstdCompressSync } from 'node:zlib';
 import {
@@ -311,11 +311,10 @@ test('explicit version switch and rollback, with stale, partial and damaged cand
     assert.ifError(child.error);
     assert.equal(child.signal, 'SIGKILL', child.stderr.toString());
   }
-  const a = await stage('A');
-  await switchIndex(root, null, a);
+  const a = await switchIndex(root, null, await stage('A'));
   const pinned = await openActive(root, a);
   try {
-    const b = await stage('B'),
+    const b = { ...(await stage('B')), generation: 2 },
       failed = await stage('unfinished', true);
     await assert.rejects(switchIndex(root, a, failed), /Incomplete/);
     await assert.rejects(switchIndex(root, a, { ...b, policy: 'other' }), /Incompatible/);
@@ -341,8 +340,8 @@ test('explicit version switch and rollback, with stale, partial and damaged cand
     }
     await assert.rejects(switchIndex(root, b, c));
     await check(b, 'B');
-    await switchIndex(root, b, a, { rollback: true });
-    await check(a, 'A');
+    const restored = await switchIndex(root, b, a, { rollback: true });
+    await check(restored, 'A');
     await assert.rejects(openActive(root, b), /not active/);
     await assert.rejects(switchIndex(root, b, a), /Stale/);
   } finally {
@@ -352,19 +351,19 @@ test('explicit version switch and rollback, with stale, partial and damaged cand
 
 test('free-space reserve covers retained versions, activation and rollback', async (t) => {
   const { root, stage, check } = await versions(t);
-  const a = await stage('A'),
+  let a = await stage('A'),
     b = await stage('B');
   const blocked = { reserveBytes: Number.MAX_SAFE_INTEGER };
   await assert.rejects(switchIndex(root, null, a, blocked), /Disk reserve/);
-  await switchIndex(root, null, a, { reserveBytes: 1 });
+  a = await switchIndex(root, null, a, { reserveBytes: 1 });
   await assert.rejects(switchIndex(root, a, b, { reserveBytes: -1 }), /Invalid disk reserve/);
   await assert.rejects(switchIndex(root, a, b, blocked), /Disk reserve/);
   await check(a, 'A');
-  await switchIndex(root, a, b);
+  b = await switchIndex(root, a, b);
   await assert.rejects(switchIndex(root, b, a, { ...blocked, rollback: true }), /Disk reserve/);
   await assert.rejects(switchIndex(root, b, a, { rollback: 'false' }), /Invalid rollback/);
   await check(b, 'B');
-  await switchIndex(root, b, a, { rollback: true, reserveBytes: 1 });
+  a = await switchIndex(root, b, a, { rollback: true, reserveBytes: 1 });
   await check(a, 'A');
 });
 
@@ -373,10 +372,10 @@ for (const crash of [false, true])
     'two processes switch A concurrently, first writer ' + (crash ? 'killed' : 'committed'),
     async (t) => {
       const { root, stage, check, rows } = await versions(t);
-      const a = await stage('A'),
+      const a = await switchIndex(root, null, await stage('A')),
         b = await stage('B'),
         c = await stage('C');
-      await switchIndex(root, null, a);
+
       const pinned = await openActive(root, a);
       const children = [];
       async function start(role, target, status) {
@@ -406,12 +405,12 @@ for (const crash of [false, true])
         await check(crash ? a : b, crash ? 'A' : 'B');
         await writeFile(join(root, 'contender'), 'retry');
         assert.deepEqual(await second.done, [crash ? 0 : 3, null]);
-        const winner = crash ? c : b;
+        const winner = { ...(crash ? c : b), generation: 2 };
         await check(winner, crash ? 'C' : 'B');
         await assert.rejects(openActive(root, crash ? b : c), /not active/);
         for (const r of rows) assert.deepEqual(await pinned.read(r.k), { ...r, tag: 'A' });
-        await switchIndex(root, winner, a, { rollback: true });
-        await check(a, 'A');
+        const restored = await switchIndex(root, winner, a, { rollback: true });
+        await check(restored, 'A');
         console.log(
           'SQLITE_BUSY, pinned 100,',
           crash ? 'SIGKILL then C' : 'B then stale C refused',
@@ -425,3 +424,136 @@ for (const crash of [false, true])
       }
     },
   );
+
+async function registry(root) {
+  const paths = (await readdir(root)).filter((s) => s.startsWith('channel-') && s.endsWith('.sqlite'));
+  assert.equal(paths.length, 1);
+  return join(root, paths[0]);
+}
+
+test('A → B → A never revives a stale activation, rollback or reader request', async (t) => {
+  const { root, stage, check, rows } = await versions(t);
+  const a = await stage('A'),
+    b = await stage('B'),
+    c = await stage('C');
+  const a1 = await switchIndex(root, null, a);
+  const pinned = await openActive(root, a1);
+  try {
+    assert.equal(pinned.generation, 1);
+    const b2 = await switchIndex(root, a1, b);
+    const a3 = await switchIndex(root, b2, a, { rollback: true });
+    assert.deepEqual([a1.generation, b2.generation, a3.generation], [1, 2, 3]);
+    await assert.rejects(switchIndex(root, a1, c), /Stale/);
+    await assert.rejects(switchIndex(root, a1, b, { rollback: true }), /Stale/);
+    await assert.rejects(openActive(root, a1), /Stale/);
+    for (const generation of [undefined, null, '3', 3.5, -1, Number.MAX_SAFE_INTEGER + 1])
+      await assert.rejects(switchIndex(root, { ...a, generation }, c), /generation/);
+    await check(a3, 'A');
+    const reader = await openActive(root, a);
+    assert.equal(reader.generation, 3);
+    await reader.close();
+    const c4 = await switchIndex(root, { ...a, generation: reader.generation }, c);
+    assert.equal(c4.generation, 4);
+    await check(c4, 'C');
+    for (const row of rows) assert.deepEqual(await pinned.read(row.k), { ...row, tag: 'A' });
+    console.log('A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned');
+  } finally {
+    await pinned.close();
+  }
+});
+
+test('legacy R17 registry reads generation zero and upgrades only on commit', async (t) => {
+  const { root, stage, check } = await versions(t);
+  const a = await stage('A'),
+    b = await stage('B');
+  await switchIndex(root, null, a);
+  const path = await registry(root);
+  const db = new DatabaseSync(path);
+  try {
+    db.exec('ALTER TABLE versions DROP COLUMN generation; PRAGMA user_version=0;');
+  } finally {
+    db.close();
+  }
+  const old = await openActive(root, a);
+  assert.equal(old.generation, 0);
+  await old.close();
+  await assert.rejects(switchIndex(root, { ...a, generation: 1 }, b), /Stale/);
+  await check({ ...a, generation: 0 }, 'A');
+  const now = await switchIndex(root, { ...a, generation: 0 }, b);
+  assert.equal(now.generation, 1);
+  await check(now, 'B');
+  const future = new DatabaseSync(path);
+  try {
+    future.exec('PRAGMA user_version=2');
+  } finally {
+    future.close();
+  }
+  await assert.rejects(openActive(root, b), /Unsupported/);
+  await assert.rejects(switchIndex(root, now, a), /Unsupported/);
+});
+
+test('hot rollback journal after spilled pages, truncated copy refused and intact journal replayed', async (t) => {
+  const { root, stage, check } = await versions(t);
+  const a = await switchIndex(root, null, await stage('A'));
+  const b = await stage('B');
+  const path = await registry(root);
+  const before = await readFile(path);
+  // Force uncommitted pages out of SQLite's cache, then stop without closing.
+  const script = `
+   import {DatabaseSync} from 'node:sqlite';
+   const db=new DatabaseSync(${JSON.stringify(path)});
+   db.exec("PRAGMA synchronous=FULL; PRAGMA cache_size=3; BEGIN IMMEDIATE; UPDATE versions SET active='incomplete',generation=2; CREATE TABLE spill(x BLOB); INSERT INTO spill VALUES(zeroblob(262144));");
+   process.kill(process.pid,'SIGKILL');
+ `;
+  const child = spawnSync(process.execPath, ['--input-type=module', '-e', script], { timeout: 15000 });
+  assert.ifError(child.error);
+  assert.equal(child.signal, 'SIGKILL', child.stderr.toString());
+  const journal = path + '-journal';
+  const good = await readFile(journal);
+  assert.equal(good.subarray(0, 8).toString('hex'), 'd9d505f920a163d7');
+  const dirty = await readFile(path);
+  assert.ok(dirty.includes('incomplete'));
+  await writeFile(journal, good.subarray(0, 28));
+  await assert.rejects(openActive(root, a), /Damaged registry journal/);
+  await assert.rejects(switchIndex(root, a, b), /Damaged registry journal/);
+  assert.deepEqual(await readFile(path), dirty);
+  // Simulate restoring an exact backup of the journal from this transaction.
+  await writeFile(journal, good);
+  await check(a, 'A');
+  assert.deepEqual(await readFile(path), before);
+  await assert.rejects(stat(journal), { code: 'ENOENT' });
+  const current = await switchIndex(root, a, b);
+  assert.equal(current.generation, 2);
+  await check(current, 'B');
+  console.log(
+    'Spill bytes',
+    dirty.length,
+    'journal bytes',
+    good.length,
+    'byte-exact recovery, B2 activated',
+  );
+});
+
+test('registry refuses missing, zero or exhausted generation and snapshots read requests', async (t) => {
+  const { root, stage, check } = await versions(t);
+  const a = await switchIndex(root, null, await stage('A')),
+    b = await stage('B');
+  const request = { ...a, generation: 0 };
+  const pending = openActive(root, request);
+  request.generation = 1;
+  await assert.rejects(pending, /Stale/);
+  const path = await registry(root);
+  const db = new DatabaseSync(path);
+  try {
+    db.exec('UPDATE versions SET generation=9007199254740991');
+    const last = { ...a, generation: Number.MAX_SAFE_INTEGER };
+    await assert.rejects(switchIndex(root, last, b), /exhausted/);
+    await check(last, 'A');
+    db.exec('UPDATE versions SET generation=0');
+    await assert.rejects(openActive(root, a), /Invalid index generation/);
+    db.exec('DELETE FROM versions');
+    await assert.rejects(switchIndex(root, null, b), /Missing index generation/);
+  } finally {
+    db.close();
+  }
+});
