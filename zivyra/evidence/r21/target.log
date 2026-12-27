@@ -1,0 +1,49 @@
++ node --test tests/thai-tue.test.mjs tests/wealth.test.mjs tests/reading.test.mjs tests/horoscope.test.mjs
+Differences across 100 inputs (sameBranch counts individual markers) { houses: 1, life: 100, major: 0, branch: 15, host: 16, sameBranch: 1 }
+✔ 100 independent Python charts including every major at every branch (1455.123884ms)
+✔ 17 annual placements over 60 years for a fixed birth and a moving birth (29.899226ms)
+✔ no implicit target year or Chinese comparison (1.934921ms)
+✔ two Python sources on 28 shared cases: preserve known differences (4.440911ms)
+✔ school comparison against frozen placements, including same-branch transformations (76.938517ms)
+✔ local reading remains separate, source-labelled and profile-specific (272.669872ms)
+✔ offline glossary covers the 105 actual stars and four distinct markers (3.094576ms)
+✔ 32 same-palace prompts are conditional on both frozen Python positions (315.851337ms)
+✔ every observed pair of majors has one prompt and glossary entry (6.73087ms)
+✔ seven trine rules use the actual frozen branches, never borrowed or opposing stars (42.3026ms)
+✔ Thái Tuế sources preserve twelve identities, Tử Phù spelling and separate Quan Phủ control (96.975714ms)
+✔ Thái Tuế Python vs JS · Dương nam (4023.84283ms)
+✔ Thái Tuế Python vs JS · Âm nam (1541.242161ms)
+✔ Thái Tuế Python vs JS · Dương nữ (1637.17342ms)
+✔ Thái Tuế Python vs JS · Âm nữ (1414.260606ms)
+✔ Thái Tuế glossary separates similarly named stars and records the second spelling (1.109518ms)
+✔ four natal trines use frozen members, no substitution by an annual star or the other Quan (512.251392ms)
+✔ Lộc Tồn anchor and twelve distinct members, Quan Phù control, same 213 dates as R19 (18.435022ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Dương nam (2570.094868ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Âm nam (2072.570715ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Dương nữ (1494.114404ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Âm nữ (1093.766953ms)
+✔ paired gender reversal leaves the anchor, Bác Sĩ and Phi Liêm fixed (31.990117ms)
+✔ opposing pairs require both natal branches and appear only at the two ends (603.826029ms)
+✔ offline cycle order and alternate spellings keep the two Quan stars distinct (0.675633ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22958.422755
++ node scripts/verify-dist.mjs
+NOTICE.txt 20754 gzip 5060
+_headers 372 gzip 220
+app.js 73413 gzip 23836
+icon.svg 282 gzip 209
+index.html 12374 gzip 4060
+manifest.webmanifest 242 gzip 209
+styles.css 10719 gzip 2922
+sw.js 1677 gzip 820
+worker.js 904456 gzip 278765
+total bytes 1024289
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
++ echo PASS
+PASS

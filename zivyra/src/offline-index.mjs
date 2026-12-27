@@ -219,6 +219,8 @@ export async function openFrameIndex(output, options) {
       close: async () => db.close(),
       read: async (key) => read(key),
       verifyAll() {
+        if (db.prepare('PRAGMA quick_check(1)').get().quick_check !== 'ok')
+          throw Error('Damaged frame database');
         for (const key of entries.keys()) read(key);
         return entries.size;
       },
@@ -494,6 +496,44 @@ export async function openActive(root, options) {
   };
 }
 
+// A published marker is not proof of integrity. Require independent descriptors
+// for both slots, including an explicit null for a single-version snapshot.
+// Read only: never trigger a write or repair inside a questionable copy.
+export async function verifySnapshot(root, active, previous) {
+  const expected = version(root, active);
+  const prior = previous === null ? null : version(root, previous);
+  const { generation, scope } = active;
+  if (prior && (prior.channel !== expected.channel || prior.spec === expected.spec))
+    throw Error('Incompatible snapshot pair');
+  const local = await directoryScope(root);
+  const checkState = async () => {
+    if (await present(join(root, 'registry.pending'))) throw Error('Incomplete snapshot');
+    await checkJournal(expected.channel);
+    const state = await readChannel(expected.channel, true);
+    if (!state || state.active !== expected.spec || state.previous !== (prior?.spec ?? null))
+      throw Error('Unexpected snapshot versions');
+    if (
+      (generation !== undefined || scope !== undefined) &&
+      (generation !== state.generation || scope !== local)
+    )
+      throw Error('Stale snapshot reader');
+    return state.generation;
+  };
+  const start = await checkState();
+  for (const slot of [expected, prior]) {
+    if (!slot) continue;
+    const reader = await openFrameIndex(slot.file, JSON.parse(slot.spec));
+    try {
+      reader.verifyAll();
+    } finally {
+      await reader.close();
+    }
+  }
+  if ((await directoryScope(root)) !== local || (await checkState()) !== start)
+    throw Error('Snapshot changed during verification');
+  return pin(expected.spec, start, local);
+}
+
 // A single transaction records the active and previous versions. Callers must
 // name both the expected current version and the desired target, including for undo.
 export async function switchIndex(root, from, to, { rollback = false, reserveBytes = 0 } = {}) {
@@ -517,11 +557,23 @@ export async function switchIndex(root, from, to, { rollback = false, reserveByt
   const candidate = await openFrameIndex(target.file, JSON.parse(target.spec));
   try {
     candidate.verifyAll();
-    try {
-      const handle = await open(target.channel, 'wx', 0o600);
-      await handle.close();
-    } catch (err) {
-      if (err.code !== 'EEXIST') throw err;
+    // Rollback keeps the outgoing frame as the next undo candidate.
+    // Do not rotate a corrupt active file into that position.
+    if (rollback && expected) {
+      const outgoing = await openFrameIndex(expected.file, JSON.parse(expected.spec));
+      try {
+        outgoing.verifyAll();
+      } finally {
+        await outgoing.close();
+      }
+    }
+    if (!expected) {
+      try {
+        const handle = await open(target.channel, 'wx', 0o600);
+        await handle.close();
+      } catch (err) {
+        if (err.code !== 'EEXIST') throw err;
+      }
     }
     await checkJournal(target.channel);
     const db = await connect(target.channel, false);

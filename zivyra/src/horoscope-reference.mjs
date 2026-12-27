@@ -1,7 +1,7 @@
 // Adapted from littleduckcoding/horoscope 16b2622 (Apache-2.0, docs/horoscope-Apache-2.0.txt).
 // Changed to JS with zero-based branches and explicit years. Comparison only.
 import { gradeId, majorPositions, vietChart } from './vn-profile.mjs';
-import { names, grades, bacSiCycle } from './vn-tables.mjs';
+import { names, grades, bacSiCycle, thaiTueCycle } from './vn-tables.mjs';
 
 const wrap = (n) => ((n % 12) + 12) % 12;
 const elements = ['Mộc', 'Hỏa', 'Thổ', 'Kim', 'Thủy'];
@@ -119,7 +119,6 @@ export function referenceNatal(n) {
   const major = majorPositions(day, num);
   const positions = {
     ...[null, ...major],
-    19: wrap(y + 4), // SaoQuanPhuf · Quan Phù belongs to Thái Tuế
     27: locTon[s],
     51: wrap(locTon[s] - 1),
     52: wrap(locTon[s] + 1),
@@ -139,6 +138,10 @@ export function referenceNatal(n) {
     84: wrap(6 + h),
     85: wrap(2 + h),
   };
+  // SaoThaiTue through SaoTrucPhu. The flow year never enters natal positions.
+  thaiTueCycle.forEach((id, i) => {
+    positions[id] = wrap(y + i);
+  });
   // SaoBacSy co-locates with SaoLocTon. SaoQuanPhur (38) ends the cycle.
   bacSiCycle.forEach((id, i) => {
     positions[id] = wrap(locTon[s] + dir * i);
@@ -188,7 +191,7 @@ export function flowStars(ref, year) {
     viet[s],
     ...transformed(ref.positions, s),
   ];
-  return annualIds.map((id, i) => ({ name: names[id], branch: wrap(branches[i]) }));
+  return annualIds.map((id, i) => ({ ref: id, name: names[id], branch: wrap(branches[i]) }));
 }
 
 // A different month and a different transformation table can affect the same row.
@@ -208,10 +211,12 @@ function project(palaces) {
 const minorIds = [61, 62, 57, 58, 59, 60, 63, 64, 65, 66, 67, 68, 84, 85];
 const maleficIds = [53, 54, 52, 51, 56, 55];
 const wealthIds = [27, ...bacSiCycle];
-const comparedIds = [...minorIds, ...maleficIds, ...wealthIds, 19];
+const comparedIds = [...minorIds, ...maleficIds, ...wealthIds, ...thaiTueCycle];
 // horoscope sao.py uses 1-based enum TI = Tý, TY = Tỵ.
 // A missing grade stays null, including when both sources omit it.
 const referenceGrades = {
+  17: 'HHĐĐHHHHĐĐHH',
+  23: 'HHĐĐHHHHĐĐHH',
   27: 'M-MM-ĐM-BB-Đ',
   30: 'HHĐĐHHHHĐĐHH',
   36: 'HHĐĐHHHHĐĐHH',
@@ -267,12 +272,13 @@ function compareMinors(chart, original, ref) {
     if (ring[0] !== stars[0][side].branch) return null;
     return [1, -1].find((d) => ring.every((v, i) => v === wrap(ring[0] + d * i))) ?? null;
   }
+  const thaiTue = thaiTueCycle.map(compare);
   const wealth = {
     stars,
-    control: compare(19),
+    control: thaiTue.find((s) => s.id === 19),
     directions: { main: direction('main'), origin: direction('origin'), reference: direction('reference') },
   };
-  return { minors, malefics: maleficIds.map(compare), khoiViet, wealth };
+  return { minors, malefics: maleficIds.map(compare), khoiViet, wealth, thaiTue };
 }
 export function compareNatal(chart) {
   const n = chart.normalized;

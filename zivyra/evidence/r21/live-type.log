@@ -1,0 +1,7 @@
+light 360 [{'familyName': 'Zivyra Serif', 'postScriptName': 'ZivyraSerif-Regular', 'isCustomFont': True, 'glyphCount': 19}]
+dark 360 [{'familyName': 'Zivyra Serif', 'postScriptName': 'ZivyraSerif-Regular', 'isCustomFont': True, 'glyphCount': 19}]
+light 768 [{'familyName': 'Zivyra Serif', 'postScriptName': 'ZivyraSerif-Regular', 'isCustomFont': True, 'glyphCount': 19}]
+dark 768 [{'familyName': 'Zivyra Serif', 'postScriptName': 'ZivyraSerif-Regular', 'isCustomFont': True, 'glyphCount': 19}]
+light 1440 [{'familyName': 'Zivyra Serif', 'postScriptName': 'ZivyraSerif-Regular', 'isCustomFont': True, 'glyphCount': 19}]
+dark 1440 [{'familyName': 'Zivyra Serif', 'postScriptName': 'ZivyraSerif-Regular', 'isCustomFont': True, 'glyphCount': 19}]
+PASS

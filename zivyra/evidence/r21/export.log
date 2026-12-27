@@ -1,0 +1,9 @@
++ python -B scripts/reference-minors.py /workspace/scratch/vn /workspace/scratch/r09/littleduckcoding --thai-tue
++ python -m json.tool ../new.json
++ mv ../new.json tests/fixtures/thai-tue.json
++ wc -c tests/fixtures/thai-tue.json
+78852 tests/fixtures/thai-tue.json
++ sha256sum tests/fixtures/thai-tue.json
+335b8c72a1c1b2ea772eee422d93fada83dcc7d927efc0e0cc6c9f22005b3ae4  tests/fixtures/thai-tue.json
++ echo PASS
+PASS

@@ -1,0 +1,141 @@
++ cd ../../scratch/upstream-qa
++ git log -1 '--format=%H %T'
+048daec203f9073a12246fadf579318942d650bf b33f3ef8da857729f8b73bcce984530fe06fc40d
++ npm run typecheck
+
+> ziwei-master@0.1.0 typecheck
+> tsc --noEmit
+
++ npm test
+
+> ziwei-master@0.1.0 test
+> tsx scripts/regression/pan-integrity.test.ts && tsx scripts/regression/dst-cn.test.ts && tsx scripts/regression/clock-adjust.test.ts && tsx scripts/regression/chart-entry.test.ts && tsx scripts/regression/sizhu-lichun-boundary.test.ts && tsx scripts/regression/hongluan-tianxi.test.ts && tsx scripts/regression/famous-hour-consistency.test.ts && tsx scripts/regression/iztro-time-index-boundary.test.ts && tsx scripts/regression/solar-date-exists.test.ts && tsx scripts/regression/gender-validation.test.ts && tsx scripts/regression/natal-dual-sihua-same-palace.test.ts && tsx scripts/regression/neutral-naming.test.ts && tsx scripts/regression/leap-policy-validation.test.ts && tsx scripts/regression/form-true-solar-day.test.ts && tsx scripts/regression/form-equation-of-time.test.tsx && tsx scripts/regression/birth-year-range.test.tsx && tsx scripts/regression/birthform-birthinfo-consistency.test.ts && tsx scripts/regression/heming-refresh.test.ts && tsx scripts/regression/heming-stream.test.ts && tsx scripts/regression/patterns-sihua-bonus.test.ts && tsx scripts/regression/palace-minor-stars.test.tsx && tsx scripts/regression/patterns-dinggui.test.ts && tsx scripts/regression/patterns-dingfu.test.ts && tsx scripts/regression/patterns-dingpin.test.ts && tsx scripts/regression/patterns-dingza.test.ts && tsx scripts/regression/chart-demo-layout.test.tsx && tsx scripts/regression/shier-shen.test.ts
+
+
+排盘完整性回归 — 768 个采样命盘
+
+
+采样统计: 机梁同宫盘 134 个(均验证辰/戌), 紫府盘 768 个(均验证对称)
+
+✅ 排盘完整性回归全过 (768 盘 × 7 条紫微铁律)
+
+  ✅ 1930-1995 逐日差分全一致（比对 24106 天，其中 5802 天属夏令时）
+  ✅ 36 组区间的四个边界日全部正确
+  ✅ 表外年份（含用户问到的 1992）一律不命中
+  ✅ 辅助函数（年份表 / 区间文案）与金标准表一致
+  ✅ 1986 夏令时前一天
+  ✅ 1986 夏令时首日
+  ✅ ★1988 起始日：金标准 4/10（IANA 记 4/17，按铁律取金标准）
+  ✅ 1988 分歧区间内（IANA 认为尚未开始）
+  ✅ 1991 末代夏令时最后一天
+  ✅ 1991 夏令时结束次日
+  ✅ ★1992 已无夏令时（用户问的区间上界，实际 1991 年止）
+
+✅ 全部通过：与金标准逐日一致，边界与表外年份均正确。
+✓ 中国大陆夏令时（+9:00 对 +8:00）→ 减 60
+✓ 美东夏令时（-4:00 对 -5:00）→ 减 60
+✓ 马来西亚 1982 年前（+7:30 对 +8:00）→ 加 30
+✓ 14:30 减 60 → 13:30
+✓ 1:05 减 60 → 0:05
+✓ 0:30 减 60 跨到前一天 → null
+✓ 8:15 加 30 → 8:45
+✓ 23:45 加 30 跨到后一天 → null
+✓ 时没填 → null
+✓ 平移 0 分钟 → null
+✓ formatClock 补零
+✓ 国内不传 utcOffsetMinutes 与传 480 结果一致
+✓ 纽约经度修正 +4 分钟
+
+✓ 钟表时间平移回归全部通过
+✓ 零回归：无经度无钟点 → 盘面与 generateChart 一致
+✓ 一致性：东经 80°，2025-06-15 01:30 → 06-14 亥（真太阳时跨到前一日）
+✓ 期望值：东经 80°，2025-06-15 01:30 → 06-14 亥（真太阳时跨到前一日）
+✓ 一致性：香港（114.17°），2025-12-31 23:00 → 12-31 亥（真太阳时 22:34，不换日）
+✓ 期望值：香港（114.17°），2025-12-31 23:00 → 12-31 亥（真太阳时 22:34，不换日）
+✓ 一致性：乌鲁木齐（87.6°），2025-06-15 00:30 → 06-14 亥（真太阳时为前一日晚间）
+✓ 期望值：乌鲁木齐（87.6°），2025-06-15 00:30 → 06-14 亥（真太阳时为前一日晚间）
+✓ 一致性：东经 135°，2025-06-15 22:30 → 06-16 子（真太阳时已过 23:00，晚子时换日）
+✓ 期望值：东经 135°，2025-06-15 22:30 → 06-16 子（真太阳时已过 23:00，晚子时换日）
+✓ 一致性：经度 135°，2025-06-15 23:30
+✓ 一致性：经度 135°，2025-06-15 00:30
+✓ 一致性：经度 135°，2025-06-15 01:30
+✓ 一致性：经度 120°，2025-06-15 23:30
+✓ 一致性：经度 120°，2025-06-15 00:30
+✓ 一致性：经度 120°，2025-06-15 01:30
+✓ 一致性：经度 100°，2025-06-15 23:30
+✓ 一致性：经度 100°，2025-06-15 00:30
+✓ 一致性：经度 100°，2025-06-15 01:30
+✓ 一致性：经度 80°，2025-06-15 23:30
+✓ 一致性：经度 80°，2025-06-15 00:30
+✓ 一致性：经度 80°，2025-06-15 01:30
+✓ 一致性：月末向前跨日：2025-01-31 01:30，东经 80°
+✓ 一致性：月末向后跨日：2025-03-31 22:30，东经 135°
+✓ 一致性：年末向前跨日：2025-12-31 01:30，东经 80°
+✓ 一致性：年初向前跨年：2026-01-01 01:30，东经 80°
+✓ 一致性：闰年 2 月末向后跨日：2024-02-29 22:30，东经 135°
+✓ 一致性：平年 2 月末向后跨日：2025-02-28 22:30，东经 135°
+✓ utcOffsetMinutes 经 opts 透传：纽约 01:30 不换日
+✓ utcOffsetMinutes 经 clock 透传：结果同 opts
+✓ utcOffsetMinutes 优先级：clock 高于 opts
+✓ 不传 utcOffsetMinutes → 仍按东八区（与既有行为一致，且与传参结果不同）
+✓ lateZishi 默认 next-day：真太阳时 23:30 换日
+✓ lateZishi current-day：晚子时不换日
+✓ extractClock：从 origInput 取出钟点
+✓ extractClock：无 origInput → null
+✓ 非法钟点（25 时）→ 抛错，不静默出错盘
+
+✓ 真太阳时入口回归：36 通过 / 0 失败
+  ✅ 会员案例 节气四柱年柱=癸未（立春前，不是甲申）
+  ✅ 会员案例 节气四柱月柱=乙丑（连带修正，不是丙寅）
+  ✅ 会员案例 非节气四柱年柱=甲申（农历正月初一口径，保持不变）
+  ✅ 2004-02-03 丑时（立春前一天）节气年柱=癸未
+  ✅ 2004-02-05 丑时（立春后一天）节气年柱=甲申
+  ✅ 2004-02-04 丑时(立春前) → 癸未
+  ✅ 2004-02-04 亥时(立春后) → 甲申
+  ✅ 非节气日 1990-06-15 午时 节气四柱稳定=庚午/壬午/辛亥/甲午
+  ✅ 日柱不受立春边界影响（会员案例=癸丑）
+  ✅ 时柱不受立春边界影响（会员案例丑时=癸丑）
+
+[sizhu-lichun-boundary] 10 项断言全部通过
+✓ 甲寅案例与十二年支红鸾天喜映射、唯一性及对宫关系回归通过
+✅ 样本时辰一致性：11 条样本 hour 均在 0–11，其中 11 条带时辰注释且与索引一致
+iztro hour-index boundary regression passed
+solar date existence regression passed
+gender validation regression passed
+✓ natal dual-sihua same palace (戊年·默认四化表) is valid, not a display bug
+[neutral-naming] 5493 个文件检查通过：没有第三方排盘软件的名称与拼音
+① 无效 policy 当场拒绝
+  ✅ 7 个无效值全部 RangeError 且信息点名 leapMonth policy
+② 显式 undefined 走默认 prev-month
+  ✅ 默认口径可用
+③ 四口径与神谕表逐项一致（闰六月上/下半月各一天）
+  ✅ 四口径 × 两日期全部与神谕表一致
+④ generateChart 端到端（合法 policy 排盘并回写 leapMonthPolicy）
+  ✅ 四口径端到端排盘正常，leapMonthPolicy 回写一致
+⑤ 闰月三十日在 prev-month / next-month 下保留三十日
+  ✅ 闰月三十日保留三十日，1944 闰四月三十两种口径主星与 iztro 原盘一致
+⑥ 闰月三十日在 origin-month 下排得出盘
+  ✅ 14 个生日全部排出，农历日为三十
+
+✅ 全部通过：无效 policy 当场拒绝，四口径互异且与定义一致。
+form true-solar day rollover regression passed
+Web form equation-of-time regression passed: preview, submission, rollover and sharing
+[birth-year-range] 1900–2050 可选，2027 年以后 96 张盘全部排出
+✅ BirthForm→BirthInfo 转换一致性：单一实现 + 晚子时边界（跨月/跨年）均正确
+Heming edited-form request regression passed
+Heming SSE byte-fragment regressions passed
+✓ 格局四化加分项按 siHua 判定（触发盘数：杀破狼 61、机月同梁 44、府相朝垣 6、阳梁昌禄 7）
+PalaceCell renders all stars in 3 charts, including 18 minor stars
+patterns-dinggui: 27 条（可实现 23 / 无解 4 / 存疑 2），实测平均 0.26 个/盘，单条最高 4.9%
+patterns-dingfu: 6 条（可实现 4 / 无解 2），实测平均 0.05 个/盘，单条最高 1.7%
+patterns-dingpin: 8 条（可实现 5 / 存疑 3 / 无解 0），实测平均 0.15 个/盘，单条最高 6.6%
+✓ 结构 8 条（5 derivable / 3 disputed / 0 unreachable），注文与序号逐字核对
+✓ 大限架构 720+ 盘：12 限 × 10 年 × 宫支互异 × 首限起岁=五行局数
+✓ 黄金正例 9 例全中，age 过滤与 getCurrentDingZa 等价
+✓ 双口径闸门全过（水上驾星均值 34.6 交替窗/盘）
+Chart demo has one real time navigation and bounded-panel/scroll-child styles
+✓ 岁前/将前/博士十二神公式单元 + 展示层渲染回归通过
++ git status -sb
+## HEAD (no branch)
++ echo PASS
+PASS

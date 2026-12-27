@@ -2,7 +2,7 @@
 const scope = self.registration.scope;
 const prefix = 'zivyra-shell-' + encodeURIComponent(new URL(scope).pathname) + ':';
 const cacheName = prefix + '__VERSION__';
-const shell = [
+const legacyShell = [
   './',
   'index.html',
   'styles.css',
@@ -12,6 +12,8 @@ const shell = [
   'icon.svg',
   'NOTICE.txt',
 ].map((path) => new URL(path, scope).href);
+
+const shell = [...legacyShell, new URL('serif-vi.woff2', scope).href];
 
 async function install() {
   const cache = await caches.open(cacheName);
@@ -27,7 +29,7 @@ async function belongsHere(name) {
   // Before R10, versions had no scope in their name. Check their actual requests.
   if (!/^zivyra-shell-[0-9a-f]{20}$/.test(name)) return false;
   const entries = await (await caches.open(name)).keys();
-  return entries.length === shell.length && entries.every((r) => shell.includes(r.url));
+  return entries.length === legacyShell.length && entries.every((r) => legacyShell.includes(r.url));
 }
 async function activate() {
   for (const name of await caches.keys()) {

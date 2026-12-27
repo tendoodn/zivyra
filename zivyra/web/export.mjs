@@ -42,6 +42,8 @@ async function pdf(canvas) {
   return new Blob(parts, { type: 'application/pdf' });
 }
 export async function download(chart, format) {
+  const face = getComputedStyle(document.documentElement).getPropertyValue('--serif').trim();
+  await document.fonts.ready;
   const canvas = document.createElement('canvas');
   canvas.width = 1488;
   canvas.height = 2105;
@@ -50,7 +52,7 @@ export async function download(chart, format) {
   ctx.fillRect(0, 0, 1488, 2105);
   function line(s, x, y, size, color = '#292822', width = 1360) {
     ctx.fillStyle = color;
-    ctx.font = size + 'px Georgia, serif';
+    ctx.font = size + 'px ' + face;
     ctx.fillText(s, x, y, width);
   }
   const red = '#963f36',

@@ -1,0 +1,57 @@
+✔ release key is exact and hour is unpadded (4.755096ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (310.369438ms)
+SQLite forced interruption at 47, reused 40 verified 100 index bytes 65536
+✔ kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 100 without source (458.279189ms)
+✔ tampered frame, directory corruption and linked files fail closed (168.695446ms)
+✔ wrong digest cannot publish, uncommitted tail rolled back and changed prefix refused (273.017119ms)
+✔ first batch SIGKILL leaves a private stage with zero reusable rows (352.961652ms)
+SQLITE_FULL 13, byte limit 32768 progress 36 reused 30 recovered 100
+✔ SQLITE_FULL rolls back only the pending batch and recovers with a larger budget (186.195862ms)
+SIGKILL before switch COMMIT kept A, after kept B, interrupted rollback kept B
+✔ explicit version switch and rollback, with stale, partial and damaged candidates (1794.448887ms)
+✔ free-space reserve covers retained versions, activation and rollback (478.823874ms)
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1141.025292ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1018.623929ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (822.761941ms)
+✔ legacy R17 registry reads generation zero and upgrades only on commit (468.965196ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (479.369922ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (400.080895ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (840.997458ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (834.121031ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (538.483487ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (804.96754ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (890.456427ms)
+✔ directory scope prevents replay across identical snapshot generations (628.901949ms)
+SQLite snapshot bytes registry, active, previous [ 8192, 69632, 69632 ] limit 147456
+✔ snapshot byte budget covers registry and both versions down to the last byte (840.043751ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (415.422837ms)
+✔ published snapshot requires both trusted versions, checks stale pins and verifies an isolated rollback (732.317149ms)
+✔ published single snapshot accepts explicit null only and cannot invent an earlier version (418.88232ms)
+✔ published snapshot with a lost registry stays absent after a rollback request (675.403895ms)
+Published snapshot active missing refused; registry unchanged
+Published snapshot active short refused; registry unchanged
+Published snapshot active substituted refused; registry unchanged
+Published snapshot active page refused; registry unchanged
+Published snapshot active frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · active (1357.17033ms)
+Published snapshot previous missing refused; registry unchanged
+Published snapshot previous short refused; registry unchanged
+Published snapshot previous substituted refused; registry unchanged
+Published snapshot previous page refused; registry unchanged
+Published snapshot previous frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · previous (1357.336447ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18975.999155

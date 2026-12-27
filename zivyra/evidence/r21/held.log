@@ -1,0 +1,5 @@
++ tee /workspace/scratch/r21/expanded.log
++ python -B scripts/audit-elements.py /workspace/scratch/vn /workspace/scratch/r09/littleduckcoding
++ cmp evidence/r20/expanded.log -
++ echo PASS
+PASS

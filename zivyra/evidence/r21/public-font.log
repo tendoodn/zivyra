@@ -1,0 +1,11 @@
+HTTPS https://zivyra.pages.dev/
+HTTP 200, headers and bytes match NOTICE.txt 25083 cc6069e3ce91e26ecc9ba9b190224744738796cef620326a61af0952d894d6ee
+HTTP 200, headers and bytes match app.js 73512 64f0069dc8a5ee73ff42c9fb28a5d1c96d243570823f577b5cc4aa6c50bb8a6b
+HTTP 200, headers and bytes match icon.svg 282 5298e526073929813b609bd820b188f4aa793e04e1548d31d4ba44d776c048b6
+HTTP 200, headers and bytes match index.html 12465 a16eb7cafab33a790772f2118dea70a84621f970ebe0789e718c1a1933892c5d
+HTTP 200, headers and bytes match manifest.webmanifest 242 e027a8574e52e903782ba928c72d9ce8b0464c26587c22beaee66b3f7e4e6438
+HTTP 200, headers and bytes match serif-vi.woff2 36600 f412734a2af6f668dfc270a774222e6328ed46e069616ca897823bf715d53ba6
+HTTP 200, headers and bytes match styles.css 10984 aa55638cd3cfd3a7769756d6ff676004aafce2b90b9b90047b4cf66b3943f374
+HTTP 200, headers and bytes match sw.js 1767 9e2aa42844ec29f0f2ff686e26ed45b8178b1067bf67d100f71c51fd90ba677e
+HTTP 200, headers and bytes match worker.js 904456 2f58a4176dd9e639d0d79f734cd9ee6d4d461d9e3e61535640e38a81c9a2ef3c
+PASS

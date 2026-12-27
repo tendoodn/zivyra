@@ -1,4 +1,4 @@
-"""Offline R18–R20 exporter. See docs/R20-QA.md for input and licenses."""
+"""Offline R18–R21 exporter. See docs/R21-QA.md for input and licenses."""
 import json
 from pathlib import Path
 import subprocess
@@ -11,6 +11,7 @@ parser.add_argument('other', type=Path)
 profile = parser.add_mutually_exclusive_group()
 profile.add_argument('--malefics', action='store_true')
 profile.add_argument('--wealth', action='store_true')
+profile.add_argument('--thai-tue', action='store_true')
 args = parser.parse_args()
 vn, other = args.vn.resolve(), args.other.resolve()
 for root, rev in [(vn, 'ace8379a3ea033674e8a9096f5b98a9e2041eace'),
@@ -43,6 +44,11 @@ if args.wealth:
     ids = [27, 109, *range(28, 39), 19]
     names = ('LocTon BacSy LucSi ThanhLong TieuHao TuongQuan TauThu PhiLiem '
              'HiThan BenhPhu DaiHao PhucBinh QuanPhur QuanPhuf').split()
+if args.thai_tue:
+    # QuanPhuf (19) belongs to this cycle. QuanPhur (38) is the control.
+    ids = [*range(15, 27), 38]
+    names = ('ThaiTue ThieuDuong TangMon ThieuAm QuanPhuf TuPhu TuePha LongDuc '
+             'BachHo PhucDuc DieuKhach TrucPhu QuanPhur').split()
 classes = [getattr(sao, 'Sao'+name) for name in names]
 
 
@@ -51,7 +57,9 @@ def encode(values):
     pos, grades = zip(*values)
     if any(x not in range(12) for x in pos):
         raise ValueError('Invalid branch')
-    if args.wealth:
+    if args.wealth or args.thai_tue:
+        if len(values) != len(ids) or any(g and g not in ('Đ','H','M','B','V') for g in grades):
+            raise ValueError('Unknown identity or grade')
         return ''.join('0123456789AB'[i] for i in pos) + ''.join(v or '-' for v in grades)
     if [i for i, grade in enumerate(grades) if grade] != graded:
         raise ValueError('Unexpected brightness coverage')
@@ -63,19 +71,25 @@ def first(day, month, year, h, gender):
     stars = {}
     for house in board.thapNhiCung[1:]:
         for star in house.cungSao:
+            if args.thai_tue and star['saoID'] in ids and star['saoID'] in stars:
+                raise ValueError('Duplicate star identity')
             stars[star['saoID']] = (house.cungSo-1, star['saoDacTinh'])
             star['saoDacTinh'] = None
     return encode([stars[key] for key in ids])
 
 
-def second(date, h, gender):
+def observe(date, h, gender, year, stars):
     birth = SolarDate(*date, 2*h, 0)
     results = []
-    for star in classes:
+    for star in stars:
         star.trang_thai = TrangThai.NONE
-        branch = star.an_sao(birth, cur_year=2024, gender=gender)-1
+        branch = star.an_sao(birth, cur_year=year, gender=gender)-1
         results.append((branch, star.trang_thai.value))
-    return encode(results)
+    return results
+
+
+def second(date, h, gender, year=2024):
+    return encode(observe(date, h, gender, year, classes))
 
 
 def project(vector):
@@ -89,7 +103,7 @@ def project(vector):
                   reference=[second((y, m, d), h, gender) for h in range(12)])
     if leap:
         result['next'] = [first(day, month % 12+1, year+int(month == 12), h, gender) for h in range(12)]
-    if args.wealth:
+    if args.wealth or args.thai_tue:
         # Lossless only after checking each source across all 12 hours.
         for key in ('origin', 'reference', 'next'):
             if key not in result:
@@ -98,6 +112,19 @@ def project(vector):
             if len(series) != 12 or len(set(series)) != 1:
                 raise ValueError(f'{key}: retain hourly variation before exporting')
             result[key] = series[0]
+    if args.thai_tue:
+        # Contrast two explicit observation years. No current-clock inputs.
+        flow = (sao.SaoLuuThaiTue, sao.SaoLuuTangMon, sao.SaoLuuBachHo)
+        result['annual'] = []
+        for age in (1, 2):
+            target = year + age - 1
+            samples = [[branch for branch, _ in observe((y,m,d), h, gender, target, flow)]
+                       for h in range(12)]
+            if any(value != samples[0] for value in samples):
+                raise ValueError('Annual placements depend on hour')
+            result['annual'].append([target, *samples[0]])
+            if second((y,m,d), 0, gender, target) != result['reference']:
+                raise ValueError('Observation year changed a natal placement')
     return result
 
 
@@ -106,10 +133,14 @@ inputs = json.loads(Path('tests/fixtures/majors.json').read_text())
 vectors = dict.fromkeys((y, m, d, g) for y, m, d, _, g in (row['input'] for row in inputs))
 # Month 12 is absent from R17. Four solar anchors in published.mjs, with synthetic genders.
 vectors.update(dict.fromkeys([(2026, 1, 19, 1), (2026, 2, 2, -1), (2027, 1, 8, 1), (2027, 1, 22, -1)]))
-if args.malefics or args.wealth:
+if args.malefics or args.wealth or args.thai_tue:
     # Reuse civil dates only. Both genders for each distinct date.
     dates = dict.fromkeys(key[:3] for key in vectors)
     vectors = [(*date, g) for date in dates for g in (1, -1)]
-print('{"ids":'+json.dumps(ids)+',"rows":[')
+if args.thai_tue:
+    print(json.dumps({'ids': ids, 'labels': [c.name for c in classes],
+                      'annualIds': [15,17,23]}, ensure_ascii=False)[:-1]+',"rows":[')
+else:
+    print('{"ids":'+json.dumps(ids)+',"rows":[')
 print(',\n'.join(json.dumps(project(v), ensure_ascii=False, separators=(',', ':')) for v in vectors))
 print(']}')

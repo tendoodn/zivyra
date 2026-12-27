@@ -1,0 +1,119 @@
++ for i in 1 2 3
++ node --test '--test-name-pattern=published|SIGKILL during second|directory scope|concurrently' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (2465.717266ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1710.200341ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (1033.707642ms)
+✔ directory scope prevents replay across identical snapshot generations (896.533576ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (969.385443ms)
+✔ published snapshot requires both trusted versions, checks stale pins and verifies an isolated rollback (793.017651ms)
+✔ published single snapshot accepts explicit null only and cannot invent an earlier version (615.285692ms)
+✔ published snapshot with a lost registry stays absent after a rollback request (510.997614ms)
+Published snapshot active missing refused; registry unchanged
+Published snapshot active short refused; registry unchanged
+Published snapshot active substituted refused; registry unchanged
+Published snapshot active page refused; registry unchanged
+Published snapshot active frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · active (1713.948948ms)
+Published snapshot previous missing refused; registry unchanged
+Published snapshot previous short refused; registry unchanged
+Published snapshot previous substituted refused; registry unchanged
+Published snapshot previous page refused; registry unchanged
+Published snapshot previous frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · previous (2036.518497ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13591.868335
++ for i in 1 2 3
++ node --test '--test-name-pattern=published|SIGKILL during second|directory scope|concurrently' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1684.604704ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1811.899527ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (1568.169025ms)
+✔ directory scope prevents replay across identical snapshot generations (1077.862211ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (946.310936ms)
+✔ published snapshot requires both trusted versions, checks stale pins and verifies an isolated rollback (1361.731554ms)
+✔ published single snapshot accepts explicit null only and cannot invent an earlier version (767.721039ms)
+✔ published snapshot with a lost registry stays absent after a rollback request (727.929403ms)
+Published snapshot active missing refused; registry unchanged
+Published snapshot active short refused; registry unchanged
+Published snapshot active substituted refused; registry unchanged
+Published snapshot active page refused; registry unchanged
+Published snapshot active frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · active (1719.352514ms)
+Published snapshot previous missing refused; registry unchanged
+Published snapshot previous short refused; registry unchanged
+Published snapshot previous substituted refused; registry unchanged
+Published snapshot previous page refused; registry unchanged
+Published snapshot previous frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · previous (1616.876399ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13643.258487
++ for i in 1 2 3
++ node --test '--test-name-pattern=published|SIGKILL during second|directory scope|concurrently' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1413.079569ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1524.520762ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (966.467078ms)
+✔ directory scope prevents replay across identical snapshot generations (608.393739ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (790.044375ms)
+✔ published snapshot requires both trusted versions, checks stale pins and verifies an isolated rollback (838.71692ms)
+✔ published single snapshot accepts explicit null only and cannot invent an earlier version (477.421847ms)
+✔ published snapshot with a lost registry stays absent after a rollback request (513.155929ms)
+Published snapshot active missing refused; registry unchanged
+Published snapshot active short refused; registry unchanged
+Published snapshot active substituted refused; registry unchanged
+Published snapshot active page refused; registry unchanged
+Published snapshot active frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · active (1883.634398ms)
+Published snapshot previous missing refused; registry unchanged
+Published snapshot previous short refused; registry unchanged
+Published snapshot previous substituted refused; registry unchanged
+Published snapshot previous page refused; registry unchanged
+Published snapshot previous frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · previous (2104.259157ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11481.048858
++ node scripts/bench.mjs
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 2919.820542,
+  reopenMs: 1.0778510000000097,
+  readAndCheckMs: 2397.222207,
+  peakKiB: 168580
+}
++ node scripts/bench.mjs --grid
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 6403.059036999999,
+  reopenMs: 226.68387900000016,
+  readAndCheckMs: 3049.7434459999986,
+  peakKiB: 130660
+}
++ echo PASS
+PASS

@@ -19,6 +19,7 @@ import {
   switchIndex,
   snapshotIndex,
   snapshotStatus,
+  verifySnapshot,
   indexSource,
 } from '../src/offline-index.mjs';
 import { tmpdir } from 'node:os';
@@ -873,3 +874,102 @@ test('snapshot cleanup retains foreign files, pending marker and published sibli
   }
   await check(b, 'B');
 });
+
+test('published snapshot requires both trusted versions, checks stale pins and verifies an isolated rollback', async (t) => {
+  const { root, a, b, check } = await stagedPair(t);
+  const dir = await snapshotIndex(root, b);
+  const srcA = indexSource(a),
+    srcB = indexSource(b);
+  const pin = await verifySnapshot(dir, srcB, srcA);
+  assert.equal(pin.generation, 2);
+  await assert.rejects(verifySnapshot(dir, b, srcA), /Stale/);
+  await assert.rejects(verifySnapshot(dir, srcB, null), /Unexpected/);
+  await assert.rejects(verifySnapshot(dir, srcB, srcB), /Incompatible/);
+  const rolled = await switchIndex(dir, pin, srcA, { rollback: true });
+  assert.deepEqual(await verifySnapshot(dir, rolled, srcB), rolled);
+  const back = await switchIndex(dir, rolled, srcB, { rollback: true });
+  assert.equal(back.generation, 4);
+  await assert.rejects(verifySnapshot(dir, pin, srcA), /Stale/);
+  assert.deepEqual(await verifySnapshot(dir, back, srcA), back);
+  await check(b, 'B');
+});
+test('published single snapshot accepts explicit null only and cannot invent an earlier version', async (t) => {
+  const { root, stage } = await versions(t);
+  const a = await switchIndex(root, null, await stage('A'));
+  const dir = await snapshotIndex(root, a);
+  const ok = await verifySnapshot(dir, indexSource(a), null);
+  assert.equal(ok.generation, 1);
+  await assert.rejects(verifySnapshot(dir, ok, await stage('B')), /Unexpected/);
+});
+test('published snapshot with a lost registry stays absent after a rollback request', async (t) => {
+  const { root, a, b, check } = await stagedPair(t);
+  const dir = await snapshotIndex(root, b);
+  const pin = await verifySnapshot(dir, indexSource(b), indexSource(a));
+  await rm(await registry(dir));
+  await assert.rejects(verifySnapshot(dir, pin, indexSource(a)), { code: 'ENOENT' });
+  await assert.rejects(switchIndex(dir, pin, indexSource(a), { rollback: true }), { code: 'ENOENT' });
+  assert.equal(await snapshotStatus(dir, b), 'absent');
+  await check(b, 'B');
+});
+for (const slot of ['active', 'previous']) {
+  test(
+    'published snapshot refuses missing, truncated, substituted, damaged page and altered last record · ' +
+      slot,
+    async (t) => {
+      const { root, a, b, rows, check } = await stagedPair(t);
+      const srcA = indexSource(a),
+        srcB = indexSource(b);
+      for (const fault of ['missing', 'short', 'substituted', 'page', 'frame']) {
+        const dir = await snapshotIndex(root, b);
+        const pin = await verifySnapshot(dir, srcB, srcA);
+        const channel = await registry(dir),
+          before = await readFile(channel);
+        const file = framePath(dir, slot === 'active' ? b : a);
+        const bytes = await readFile(file);
+        if (fault === 'missing') await rm(file);
+        if (fault === 'short') await writeFile(file, bytes.subarray(0, -4096));
+        if (fault === 'substituted')
+          await writeFile(file, await readFile(framePath(dir, slot === 'active' ? a : b)));
+        if (fault === 'page') {
+          const size = bytes.readUInt16BE(16);
+          assert.ok(size >= 512 && bytes.length >= size * 2);
+          bytes.fill(0, size, 2 * size);
+          await writeFile(file, bytes);
+        }
+        if (fault === 'frame') {
+          const db = new DatabaseSync(file);
+          try {
+            assert.equal(
+              db.prepare("UPDATE records SET frame=X'00' WHERE seq=?").run(rows.length - 1).changes,
+              1,
+            );
+          } finally {
+            db.close();
+          }
+        }
+        const after = fault === 'missing' ? null : await readFile(file);
+        assert.equal(await snapshotStatus(dir, b), 'published');
+        await assert.rejects(verifySnapshot(dir, pin, srcA));
+        await assert.rejects(switchIndex(dir, pin, srcA, { rollback: true }));
+        assert.deepEqual(await readFile(channel), before);
+        if (after) assert.deepEqual(await readFile(file), after);
+        else await assert.rejects(stat(file), { code: 'ENOENT' });
+        if (slot === 'previous') {
+          const active = await openActive(dir, pin);
+          try {
+            assert.equal(active.verifyAll(), rows.length);
+          } finally {
+            await active.close();
+          }
+        }
+        await check(b, 'B');
+        console.log('Published snapshot', slot, fault, 'refused; registry unchanged');
+      }
+      const fresh = await snapshotIndex(root, b);
+      const restored = await verifySnapshot(fresh, srcB, srcA);
+      const rollback = await switchIndex(fresh, restored, srcA, { rollback: true });
+      await verifySnapshot(fresh, rollback, srcB);
+      await check(b, 'B');
+    },
+  );
+}

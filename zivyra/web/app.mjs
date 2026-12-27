@@ -33,17 +33,19 @@ function searchStars() {
   const kind = $('star-kind').value;
   const rows = lookup($('star-search').value, kind);
   $('lexicon-rule').textContent =
-    kind === 'Vòng Bác Sĩ'
-      ? 'Lộc Tồn định vị Bác Sĩ. Mười hai sao trong vòng được liệt kê theo thứ tự an. Quan Phủ ở cuối vòng, còn Quan Phù thuộc vòng Thái Tuế.'
-      : kind === 'Xung chiếu'
-        ? 'Hai sao ở hai cung đối diện, cách nhau sáu cung. Chỉ xét vị trí, chưa kết luận cách cục.'
-        : kind === 'Giáp cung'
-          ? 'Hai sao nằm ở hai cung kề hai bên cung đang xét. Chỉ xét vị trí, chưa kết luận cách cục.'
-          : kind === 'Đồng cung'
-            ? 'Hai sao phải cùng ở một cung trên bàn số.'
-            : kind === 'Tam hợp'
-              ? 'Tìm đủ các sao trong một cung và hai cung tam hợp của nó. Chỉ xét vị trí, chưa kết luận cách cục.'
-              : '';
+    kind === 'Vòng Thái Tuế'
+      ? 'Mười hai sao gốc theo chi năm sinh. Quan Phù thuộc vòng này, Quan Phủ thuộc vòng Bác Sĩ. Đổi tuổi mụ chỉ đổi lưu tinh.'
+      : kind === 'Vòng Bác Sĩ'
+        ? 'Lộc Tồn định vị Bác Sĩ. Mười hai sao trong vòng được liệt kê theo thứ tự an. Quan Phủ ở cuối vòng, còn Quan Phù thuộc vòng Thái Tuế.'
+        : kind === 'Xung chiếu'
+          ? 'Hai sao ở hai cung đối diện, cách nhau sáu cung. Chỉ xét vị trí, chưa kết luận cách cục.'
+          : kind === 'Giáp cung'
+            ? 'Hai sao nằm ở hai cung kề hai bên cung đang xét. Chỉ xét vị trí, chưa kết luận cách cục.'
+            : kind === 'Đồng cung'
+              ? 'Hai sao phải cùng ở một cung trên bàn số.'
+              : kind === 'Tam hợp'
+                ? 'Tìm đủ các sao trong một cung và hai cung tam hợp của nó. Chỉ xét vị trí, chưa kết luận cách cục.'
+                : '';
   $('match-count').textContent = rows.length
     ? rows.length + ' mục · Chọn tên để đọc gợi ý.'
     : 'Không tìm thấy tên phù hợp.';
@@ -449,6 +451,56 @@ function showMinors({ minors: other, stem, shifted, malefics, ref, khoiViet }, s
   }
   return group;
 }
+function cycleTable(stars) {
+  const position = ({ branch, grade }) => BRANCH_VN[branch] + ' · ' + (grade ? vn(gradeId[grade]) : '—');
+  const { table, row } = comparisonTable();
+  row('th', 'Sao', 'lasotuvi', 'horoscope');
+  for (const star of stars) {
+    row('td', star.name, position(star.origin), position(star.reference));
+    if (star.schoolMoved || star.schoolGradeChanged) table.lastElementChild.className = 'different';
+  }
+  return table;
+}
+function showThaiTue({ thaiTue, shifted, ref }, year, annual) {
+  const group = node('details');
+  group.id = 'thai-tue-comparison';
+  const matches = thaiTue.filter((s) => !s.schoolMoved).length;
+  group.append(
+    node('summary', 'Vòng Thái Tuế · sao gốc và lưu tinh'),
+    node('h4', 'Sao gốc · Năm sinh âm ' + ref.year),
+    node('p', matches + '/12 vị trí trùng ở tháng gốc. Vòng đi thuận từ chi năm sinh, ở cả nam và nữ.'),
+    cycleTable(thaiTue),
+    node('p', 'Dấu — chỉ mức sáng chưa được ghi. Chỉ horoscope ghi độ sáng Tang Môn và Bạch Hổ.', 'hint'),
+    node(
+      'p',
+      'Sao thứ sáu được ghi là Tử Phù trong lasotuvi, Tử Phủ trong horoscope. Quan Phù ở vị trí thứ năm, khác Quan Phủ của vòng Bác Sĩ.',
+      'hint',
+    ),
+  );
+  if (shifted) {
+    const moved = thaiTue.filter((s) => s.monthMoved);
+    group.append(
+      node(
+        'p',
+        moved.length
+          ? 'Đổi cung khi chuyển tháng an sao ở ' + moved.map((s) => s.name).join(', ') + '.'
+          : 'Chuyển tháng an sao giữ nguyên 12 vị trí.',
+      ),
+    );
+  }
+  const { table, row } = comparisonTable();
+  row('th', 'Sao', 'Gốc ' + ref.year, 'Lưu ' + year);
+  for (const star of thaiTue) {
+    const flow = annual.find((f) => f.ref === star.id);
+    if (flow) row('td', star.name, BRANCH_VN[star.reference.branch], BRANCH_VN[flow.branch]);
+  }
+  group.append(
+    node('h4', 'Lưu tinh · Năm xem ' + year),
+    node('p', 'Ba lưu tinh từ horoscope được tính lại khi đổi tuổi mụ. Sao gốc giữ nguyên trên bàn số.'),
+    table,
+  );
+  return group;
+}
 function showWealth({ wealth: { stars, control, directions }, shifted, stem }) {
   const group = node('details');
   group.id = 'wealth-comparison';
@@ -456,7 +508,6 @@ function showWealth({ wealth: { stars, control, directions }, shifted, stem }) {
   const match = stars.filter((s) => !s.schoolMoved).length;
   const comparable = stars.filter((s) => s.schoolGradeChanged !== null);
   const absent = stars.filter((s) => Boolean(s.origin.grade) !== Boolean(s.reference.grade));
-  const position = ({ branch, grade }) => BRANCH_VN[branch] + ' · ' + (grade ? vn(gradeId[grade]) : '—');
   group.append(
     node('summary', 'Lộc Tồn và vòng Bác Sĩ'),
     node(
@@ -483,13 +534,7 @@ function showWealth({ wealth: { stars, control, directions }, shifted, stem }) {
     ),
     node('p', 'Dấu — chỉ ô thiếu độ sáng. Giữ riêng dữ liệu của từng nguồn.', 'hint'),
   );
-  const { table, row } = comparisonTable();
-  row('th', 'Sao', 'lasotuvi', 'horoscope');
-  for (const star of stars) {
-    row('td', star.name, position(star.origin), position(star.reference));
-    if (star.schoolMoved || star.schoolGradeChanged) table.lastElementChild.className = 'different';
-  }
-  group.append(table);
+  group.append(cycleTable(stars));
   if (absent.length)
     group.append(node('p', 'Chỉ một nguồn ghi độ sáng của ' + absent.map((s) => s.name).join(', ') + '.'));
   group.append(
@@ -519,6 +564,7 @@ function showWealth({ wealth: { stars, control, directions }, shifted, stem }) {
 function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
+  const thaiTueExpanded = $('thai-tue-comparison')?.open;
   const wealthExpanded = $('wealth-comparison')?.open;
   const sixExpanded = $('malefic-comparison')?.open;
   const minorsExpanded = $('minor-comparison')?.open;
@@ -595,6 +641,8 @@ function showReference(age) {
   out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
+  const thaiTue = showThaiTue(comparison, year, stars);
+  thaiTue.open = Boolean(thaiTueExpanded);
   const list = node('ul', undefined, 'stars');
   for (const star of stars) list.append(node('li', star.name + ' · ' + BRANCH_VN[star.branch]));
   out.append(
@@ -603,6 +651,7 @@ function showReference(age) {
     minors,
     six,
     wealth,
+    thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),
     ...(comparison.majors.origin.relation !== r.relation

@@ -1,5 +1,5 @@
 // Original Vietnamese editorial prompts, not excerpts or translations from Ouranic.
-import { names, bacSiCycle } from './vn-tables.mjs';
+import { names, bacSiCycle, thaiTueCycle } from './vn-tables.mjs';
 export const source = 'ZIVYRA · Gợi ý tự biên soạn để chiêm nghiệm · chờ thẩm định';
 const meanings = {
   1: 'Tử Vi gợi vai trò điều phối. Khi cùng làm một việc, bạn thường nhận phần nào và trao quyền cho ai?',
@@ -166,17 +166,20 @@ export function lookup(query = '', kind = '') {
   const key = fold(typed);
   const matches = (entry) =>
     typed === key ? entry.key.includes(key) : entry.name.toLowerCase().includes(typed);
-  if (kind === 'Vòng Bác Sĩ')
-    return [27, ...bacSiCycle]
+  if (kind === 'Vòng Bác Sĩ' || kind === 'Vòng Thái Tuế') {
+    const cycle = kind === 'Vòng Thái Tuế' ? thaiTueCycle : bacSiCycle;
+    return (cycle === bacSiCycle ? [27, ...cycle] : cycle)
       .map((id) => dictionary[id - 1])
-      .filter(matches)
+      .filter((entry) => matches(entry) || (entry.ref === 20 && typed === 'tử phủ'))
       .map((entry) => ({
         ref: entry.ref,
         name: entry.name,
-        kind:
-          entry.ref === 27 ? 'Sao định vị' : 'Vòng Bác Sĩ · ' + (bacSiCycle.indexOf(entry.ref) + 1) + '/12',
-        text: meaning(entry.ref),
+        kind: entry.ref === 27 ? 'Sao định vị' : kind + ' · ' + (cycle.indexOf(entry.ref) + 1) + '/12',
+        text:
+          meaning(entry.ref) +
+          (entry.ref === 20 ? ' Nguồn horoscope ghi “Tử Phủ” ở vị trí thứ sáu của vòng.' : ''),
       }));
+  }
   if (kind === 'Xung chiếu' || kind === 'Đồng cung' || kind === 'Tam hợp' || kind === 'Giáp cung')
     return combinations.filter((entry) => entry.kind === kind && matches(entry));
   return dictionary
@@ -243,6 +246,22 @@ export const trines = [
   [
     [1, 7, 4, 11],
     'Tử Vi, Thiên Phủ, Vũ Khúc và Thiên Tướng trong nhóm tam hợp. Khi phụ trách việc chung, bạn sẽ chia trách nhiệm và nguồn lực sao cho mọi người cùng hiểu?',
+  ],
+  [
+    [15, 19, 23],
+    'Thái Tuế, Quan Phù và Bạch Hổ nằm trên ba cung tam hợp. Khi cần lên tiếng, bạn sẽ kiểm chứng sự việc và giữ bình tĩnh ra sao?',
+  ],
+  [
+    [16, 20, 24],
+    'Thiếu Dương, Tử Phù và Phúc Đức nằm trên ba cung tam hợp. Trước khi nhận việc mới, bạn muốn hoàn tất lời hứa nào với gia đình?',
+  ],
+  [
+    [17, 21, 25],
+    'Tang Môn, Tuế Phá và Điếu Khách nằm trên ba cung tam hợp. Khi bất đồng với người đang buồn, bạn có thể lắng nghe điều gì trước khi trả lời?',
+  ],
+  [
+    [18, 22, 26],
+    'Thiếu Âm, Long Đức và Trực Phù nằm trên ba cung tam hợp. Bạn sẽ nói thẳng mà vẫn giữ sự tế nhị bằng cách nào?',
   ],
 ];
 // Only geometry from the primary chart. No ranking or claim of thành cách.

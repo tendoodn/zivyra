@@ -23,7 +23,7 @@ with sync_playwright() as p:
     for width,height in [(1440,1000),(768,1024),(360,800)]:
         context=browser.new_context(viewport={'width':width,'height':height})
         requests=[];errors=[];unexpected=[]
-        allowed={origin+'/'+name for name in ['','app.js','worker.js','sw.js','styles.css','index.html','NOTICE.txt','manifest.webmanifest','icon.svg']}
+        allowed={origin+'/'+name for name in ['','app.js','worker.js','sw.js','styles.css','serif-vi.woff2','index.html','NOTICE.txt','manifest.webmanifest','icon.svg']}
         context.on('request',lambda req:unexpected.append('unexpected path or method') if req.url not in allowed or req.method!='GET' or req.post_data else None)
         context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin+'/') else route.abort())
         page=context.new_page()
@@ -33,6 +33,17 @@ with sync_playwright() as p:
         response=page.goto(origin)
         assert "script-src 'self'" in response.headers['content-security-policy']
         assert "form-action 'none'" in response.headers['content-security-policy']
+        def check_typography(theme):
+            heading=page.locator('#nguon h2')
+            assert heading.text_content()=='Nguồn & phương pháp'
+            assert heading.evaluate('''async el=>{
+                await document.fonts.ready;
+                return getComputedStyle(el).fontFamily.includes('Zivyra Serif') &&
+                  [...document.fonts].some(f=>f.family.includes('Zivyra Serif')&&f.status==='loaded') &&
+                  el.scrollWidth<=el.clientWidth;
+            }''')
+            heading.screenshot(path=str(qa/f'heading-{theme}-{width}.png'))
+        check_typography('light')
         def fill(day='17'):
             for key,val in {'day':day,'month':'2','year':'2007','clockHour':'12','clockMinute':'0'}.items():page.locator(f'[name={key}]').fill(val)
             page.select_option('[name=genderForChart]','male'); page.select_option('[name=utcOffsetMinutes]','420')
@@ -64,6 +75,8 @@ with sync_playwright() as p:
         assert page.evaluate("indexedDB.databases().then(d=>d.length===0)")
         page.locator('#mode').click()
         assert page.locator('html.dark').count()==1
+        check_typography('dark')
+        print(f'PASS {width}px Nguồn & phương pháp light and dark, bundled Vietnamese font')
         assert page.locator('#decades button').count()==12
         page.locator('#decades button').nth(1).click()
         assert page.locator('#age').input_value()=='15'
@@ -108,6 +121,19 @@ with sync_playwright() as p:
         assert 'Quan Phù ở Mão, Quan Phủ ở Mùi' in wealth.inner_text()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         wealth.screenshot(path=str(qa/f'wealth-{width}.png'))
+        cycle=page.locator('#thai-tue-comparison')
+        cycle.locator('summary').click()
+        assert '12/12 vị trí trùng' in cycle.inner_text() and 'Tử Phủ' in cycle.inner_text()
+        natal=cycle.locator('table').first
+        flow=cycle.locator('table').last
+        assert natal.locator('tr').count()==13 and flow.locator('tr').count()==4
+        assert natal.locator('tr').nth(5).locator('td').all_text_contents()==['Quan Phù','Mão · —','Mão · —']
+        assert flow.locator('tr').nth(1).locator('td').all_text_contents()==['Thái Tuế','Hợi','Tỵ']
+        original=natal.inner_text()
+        cycle.screenshot(path=str(qa/f'thai-tue-{width}.png'))
+        page.locator('#age').fill('20')
+        assert natal.inner_text()==original
+        assert flow.locator('tr').nth(1).locator('td').all_text_contents()==['Thái Tuế','Hợi','Ngọ']
         minors.screenshot(path=str(qa/f'minors-{width}.png'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#age').fill('121')
@@ -188,6 +214,15 @@ with sync_playwright() as p:
         assert page.locator('#matches details').count()==1
         assert 'Quan Phủ' in page.locator('#matches').inner_text()
         page.locator('#star-search').fill('')
+        page.select_option('#star-kind',label='Vòng Thái Tuế')
+        assert page.locator('#matches details').count()==12
+        page.locator('#star-search').fill('quan phu')
+        assert page.locator('#matches details').count()==1
+        assert 'Quan Phù · Vòng Thái Tuế · 5/12' in page.locator('#matches').inner_text()
+        page.locator('#star-search').fill('Tử Phủ')
+        page.locator('#matches summary').first.click()
+        assert 'Tử Phù' in page.locator('#matches').inner_text()
+        page.locator('#star-search').fill('')
         page.select_option('#star-kind',label='Xung chiếu')
         assert page.locator('#matches details').count()==7
         page.locator('#star-search').fill('tieu hao')
@@ -204,7 +239,7 @@ with sync_playwright() as p:
         page.get_by_text('Xóa bản 1',exact=True).click()
         page.get_by_text('Chưa có bản lưu.',exact=True).wait_for(timeout=5000)
         assert page.evaluate("""async()=>{const c=await caches.open((await caches.keys()).find(k=>k.startsWith('zivyra-shell-')));
-             return (await c.keys()).every(r=>!new URL(r.url).search)&&(await c.keys()).length===8}""")
+             return (await c.keys()).every(r=>!new URL(r.url).search)&&(await c.keys()).length===9}""")
         print(f'PASS {width}px offline service-worker reload, IndexedDB restore, offline chart and delete')
         page.get_by_role('button',name='Xóa kết quả').click()
         assert page.locator('#result').is_hidden()
@@ -283,6 +318,10 @@ with sync_playwright() as p:
         assert 'Đổi tháng an sao không làm thay đổi' in six.inner_text()
         wealth.locator('summary').click()
         assert 'Đổi tháng an sao không làm dịch chuyển 13' in wealth.inner_text()
+        if not cycle.evaluate('(el)=>el.open'):
+            cycle.locator('summary').click()
+        assert 'Chuyển tháng an sao giữ nguyên 12 vị trí' in cycle.inner_text()
+        print(f'PASS {width}px Thái Tuế natal, annual age change, spelling, offline search and leap month')
         assert 'lasotuvi là thuận, theo horoscope là thuận' in wealth.inner_text()
         print(f'PASS {width}px Lộc Tồn, Bác Sĩ, directions, missing grades, Quan Phù and Quan Phủ, offline oppositions')
         minors.screenshot(path=str(qa/f'minor-leap-{width}.png'))

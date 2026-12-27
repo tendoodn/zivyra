@@ -113,7 +113,7 @@ with sync_playwright() as p:
     print('PASS pending notice and version A held until both tabs close, A retired on activation')
     context.set_offline(True)
     three = open_build('B')
-    assert three.evaluate("async key=>(await (await caches.open(key)).keys()).length",prefix+'B') == 8
-    print('PASS offline launch of version B after update despite long HTTP max-age, 8 static entries')
+    assert three.evaluate("async key=>(await (await caches.open(key)).keys()).length",prefix+'B') == 9
+    print('PASS offline launch of version B after update despite long HTTP max-age, 9 static entries including the font')
     browser.close()
 server.shutdown()

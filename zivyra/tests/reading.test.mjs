@@ -112,8 +112,8 @@ test('every observed pair of majors has one prompt and glossary entry', () => {
   );
 });
 
-test('three trine rules use the actual frozen branches, never borrowed or opposing stars', () => {
-  const counts = [0, 0, 0];
+test('seven trine rules use the actual frozen branches, never borrowed or opposing stars', () => {
+  const counts = trines.map(() => 0);
   for (const {
     input: [year, month, day, h, g, leapPolicy],
     positions,
@@ -164,5 +164,5 @@ test('three trine rules use the actual frozen branches, never borrowed or opposi
       );
     }
   }
-  assert.deepEqual(counts, [84, 39, 45]);
+  assert.deepEqual(counts, [84, 39, 45, 84, 84, 84, 84]);
 });

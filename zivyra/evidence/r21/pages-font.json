@@ -1,0 +1,14 @@
+{
+  "subdomain": "zivyra.pages.dev",
+  "source": false,
+  "canonical": "f2084229-dd15-47bd-b6f3-8414212417d3",
+  "id": "f2084229-dd15-47bd-b6f3-8414212417d3",
+  "url": "https://f2084229.zivyra.pages.dev",
+  "aliases": null,
+  "stage": {
+    "name": "deploy",
+    "started_on": null,
+    "ended_on": "2026-12-27T15:28:19.443653Z",
+    "status": "success"
+  }
+}
