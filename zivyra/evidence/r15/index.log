@@ -1,0 +1,19 @@
+✔ release key is exact and hour is unpadded (6.832645ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (319.300906ms)
+SQLite forced interruption at 47, reused 40 verified 100 index bytes 65536
+✔ kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 100 without source (573.716107ms)
+✔ tampered frame, directory corruption and linked files fail closed (208.953979ms)
+✔ wrong digest cannot publish, uncommitted tail rolled back and changed prefix refused (886.96019ms)
+✔ first batch SIGKILL leaves a private stage with zero reusable rows (552.532587ms)
+SQLITE_FULL 13, byte limit 32768 progress 36 reused 30 recovered 100
+✔ SQLITE_FULL rolls back only the pending batch and recovers with a larger budget (349.451235ms)
+SIGKILL before switch COMMIT kept A, after kept B, interrupted rollback kept B
+✔ explicit version switch and rollback, with stale, partial and damaged candidates (1782.311039ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5080.689011

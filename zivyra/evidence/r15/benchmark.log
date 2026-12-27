@@ -1,0 +1,16 @@
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 2205.524535,
+  reopenMs: 1.8972630000002937,
+  readAndCheckMs: 1044.5357019999997,
+  peakKiB: 192836
+}
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 10235.583856,
+  reopenMs: 216.60352700000112,
+  readAndCheckMs: 3710.9015390000004,
+  peakKiB: 139092
+}

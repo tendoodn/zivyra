@@ -3,8 +3,8 @@ import { createHash } from 'node:crypto';
 import { createZstdDecompress, constants, zstdCompressSync, zstdDecompressSync } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
 import { createReadStream } from 'node:fs';
-import { open, lstat } from 'node:fs/promises';
-import { join } from 'node:path';
+import { open, lstat, statfs } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
 import { TAG, verifyAsset } from './catalog.mjs';
 
 const pad = (x) => String(x).padStart(2, '0');
@@ -152,6 +152,20 @@ function decode(stmt, key, size, sha) {
   if (bytes.length !== size || checksum(bytes) !== sha) throw Error('Frame integrity mismatch');
   return bytes;
 }
+// maxBytes applies to the SQLite file. Journals and other files still use disk.
+// Check the shared filesystem reserve separately before each batch commit.
+async function checkReserve(output, reserve) {
+  if (!reserve) return;
+  const disk = await statfs(dirname(output), { bigint: true });
+  if (disk.bavail * disk.bsize < BigInt(reserve)) throw Error('Disk reserve exceeded');
+}
+function limitPages(db, maxBytes) {
+  const size = db.prepare('PRAGMA page_size').get().page_size;
+  const pages = Math.floor(maxBytes / size);
+  if (pages < 1 || pages > 4294967294) throw Error('Invalid SQLite page budget');
+  const applied = db.prepare('PRAGMA max_page_count=' + pages).get().max_page_count;
+  if (applied !== pages) throw Error('Index exceeds page budget');
+}
 const manifest = (db) => db.prepare('SELECT spec, seal FROM manifest WHERE id=1').get();
 function directory(db, spec) {
   const hash = createHash('sha256').update(spec);
@@ -185,22 +199,29 @@ export async function openFrameIndex(output, options) {
   const spec = descriptor(options);
   const db = await connect(output, true);
   try {
+    if (!db.prepare("SELECT 1 FROM sqlite_schema WHERE name='manifest' AND type='table'").get())
+      throw Error('Incomplete index');
     const header = manifest(db);
     if (!header?.seal || header.spec !== spec) throw Error('Incomplete or mismatched index');
     const { entries, stats, seal } = directory(db, spec);
     if (header.seal !== seal) throw Error('Directory integrity mismatch');
     const frames = loadFrame(db);
+    const read = (key) => {
+      const entry = entries.get(key);
+      if (!entry) return null;
+      const bytes = decode(frames, key, entry.size, entry.sha);
+      const row = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+      if (row.k !== key) throw Error('Wrong record');
+      return row;
+    };
     return {
       stats,
       bytes: (await lstat(output)).size,
       close: async () => db.close(),
-      async read(key) {
-        const entry = entries.get(key);
-        if (!entry) return null;
-        const bytes = decode(frames, key, entry.size, entry.sha);
-        const row = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-        if (row.k !== key) throw Error('Wrong record');
-        return row;
+      read: async (key) => read(key),
+      verifyAll() {
+        for (const key of entries.keys()) read(key);
+        return entries.size;
       },
     };
   } catch (err) {
@@ -218,13 +239,17 @@ export async function frameIndex(
   shard,
   rawSize,
   expectedRows = 8640,
-  { policy = 'synthetic-v1', resume = false, batch = 32, onProgress } = {},
+  { policy = 'synthetic-v1', resume = false, batch = 32, onProgress, maxBytes, reserveBytes = 0 } = {},
 ) {
   const opts = { digest, shard, rawSize, expectedRows, policy };
   const spec = descriptor(opts);
   if (!Number.isInteger(batch) || batch < 1 || batch > 8640) throw Error('Invalid batch size');
   if (typeof resume !== 'boolean' || typeof output !== 'string' || !output || output === ':memory:')
     throw Error('Invalid index options');
+  if (maxBytes !== undefined && (!Number.isSafeInteger(maxBytes) || maxBytes < 4096))
+    throw Error('Invalid index size limit');
+  if (!Number.isSafeInteger(reserveBytes) || reserveBytes < 0) throw Error('Invalid disk reserve');
+  await checkReserve(output, reserveBytes);
   if (!resume) {
     const handle = await open(output, 'wx', 0o600);
     await handle.close();
@@ -232,10 +257,13 @@ export async function frameIndex(
   const db = await connect(output, false);
   let reused = 0;
   try {
+    if (maxBytes !== undefined) limitPages(db, maxBytes);
     if (!resume || !db.prepare('SELECT 1 FROM sqlite_schema LIMIT 1').get()) {
       db.exec(`CREATE TABLE manifest(id INTEGER PRIMARY KEY CHECK(id=1),spec TEXT NOT NULL,seal TEXT) STRICT;
     CREATE TABLE records(seq INTEGER PRIMARY KEY,k TEXT UNIQUE NOT NULL,size INTEGER NOT NULL,sha TEXT NOT NULL,frame BLOB NOT NULL) STRICT;`);
       db.prepare('INSERT INTO manifest VALUES(1,?,NULL)').run(spec);
+      // Even a crash during the first group leaves an identifiable, unreadable stage.
+      db.exec('COMMIT; BEGIN IMMEDIATE;');
     }
     const header = manifest(db);
     if (!header || header.spec !== spec || header.seal !== null)
@@ -275,6 +303,7 @@ export async function frameIndex(
         } else {
           insert.run(seq, key, line.length, sha, zstdCompressSync(line));
           if (keys.size % batch === 0 && keys.size < expectedRows) {
+            await checkReserve(output, reserveBytes);
             db.exec('COMMIT; BEGIN IMMEDIATE;');
             if (
               manifest(db).seal !== null ||
@@ -291,10 +320,69 @@ export async function frameIndex(
     if (stats.count !== expectedRows || stats.total !== rawSize) throw Error('Incomplete shard');
     // Publish the final batch and directory checksum only after scan verified SHA-256.
     const { seal } = directory(db, spec);
+    await checkReserve(output, reserveBytes);
     db.prepare('UPDATE manifest SET seal=? WHERE id=1').run(seal);
     db.exec('COMMIT;');
   } finally {
     db.close();
   }
   return { ...(await openFrameIndex(output, opts)), reused };
+}
+
+// Private QA directory. Never derive a path from an untrusted input key.
+// One registry per shard/policy. Only explicit, pinned versions can be opened.
+function version(root, options) {
+  const spec = descriptor(options);
+  const { shard, policy } = JSON.parse(spec);
+  return {
+    spec,
+    channel: join(root, 'channel-' + checksum(JSON.stringify([shard, policy])) + '.sqlite'),
+    file: join(root, 'frames-' + checksum(spec) + '.sqlite'),
+  };
+}
+export const framePath = (root, options) => version(root, options).file;
+const currentVersion = (db) => db.prepare('SELECT active,previous FROM versions WHERE id=1').get();
+export async function openActive(root, options) {
+  const { spec, channel, file } = version(root, options);
+  const db = await connect(channel, true);
+  try {
+    if (currentVersion(db)?.active !== spec) throw Error('Requested version is not active');
+    return await openFrameIndex(file, options);
+  } finally {
+    db.close();
+  }
+}
+
+// A single transaction records the active and previous versions. Callers must
+// name both the expected current version and the desired target, including for undo.
+export async function switchIndex(root, from, to, { rollback = false } = {}) {
+  const target = version(root, to);
+  const expected = from === null ? null : version(root, from);
+  if ((expected && expected.channel !== target.channel) || expected?.spec === target.spec)
+    throw Error('Incompatible index transition');
+  const candidate = await openFrameIndex(target.file, to);
+  try {
+    candidate.verifyAll();
+    try {
+      const handle = await open(target.channel, 'wx', 0o600);
+      await handle.close();
+    } catch (err) {
+      if (err.code !== 'EEXIST') throw err;
+    }
+    const db = await connect(target.channel, false);
+    try {
+      db.exec(
+        'CREATE TABLE IF NOT EXISTS versions(id INTEGER PRIMARY KEY CHECK(id=1),active TEXT NOT NULL,previous TEXT) STRICT;',
+      );
+      const state = currentVersion(db);
+      if (state?.active !== expected?.spec) throw Error('Stale index transition');
+      if (rollback && state?.previous !== target.spec) throw Error('Not the previous version');
+      db.prepare('INSERT OR REPLACE INTO versions VALUES(1,?,?)').run(target.spec, state?.active ?? null);
+      db.exec('COMMIT;');
+    } finally {
+      db.close();
+    }
+  } finally {
+    await candidate.close();
+  }
 }

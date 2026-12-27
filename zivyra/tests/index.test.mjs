@@ -7,9 +7,17 @@ import assert from 'node:assert/strict';
 import { mkdtemp, writeFile, rm, stat, symlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { zstdCompressSync } from 'node:zlib';
-import { frameIndex, openFrameIndex, scan, pointer } from '../src/offline-index.mjs';
+import {
+  frameIndex,
+  openFrameIndex,
+  scan,
+  pointer,
+  framePath,
+  openActive,
+  switchIndex,
+} from '../src/offline-index.mjs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 test('release key is exact and hour is unpadded', () => {
   const row = { k: '01-05-17', jz: 1, lm: 5, ld: 17 };
   assert.equal(pointer(row, 0, 'male'), '01-05-17-0-male');
@@ -86,8 +94,7 @@ async function synthetic(t) {
   return { path, output, rows, spec, args, build };
 }
 
-test('kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 100 without source', async (t) => {
-  const { path, output, rows, spec, args, build } = await synthetic(t);
+function killDuring(args, spec, at) {
   const module = new URL('../src/offline-index.mjs', import.meta.url).href;
   const child = spawnSync(
     process.execPath,
@@ -98,13 +105,17 @@ test('kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 
   import {frameIndex} from ${JSON.stringify(module)};
   await frameIndex(...${JSON.stringify(args)},{
     policy:'qa-ordinal-v1',batch:10,
-    onProgress(n){if(n===47)process.kill(process.pid,'SIGKILL')}
+    onProgress(n){if(n===${at})process.kill(process.pid,'SIGKILL')}
   });`,
     ],
     { timeout: 20000 },
   );
   assert.ifError(child.error);
   assert.equal(child.signal, 'SIGKILL', child.stderr.toString());
+}
+test('kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 100 without source', async (t) => {
+  const { path, output, rows, spec, args, build } = await synthetic(t);
+  killDuring(args, spec, 47);
   await assert.rejects(openFrameIndex(output, spec), /Incomplete/);
   await assert.rejects(build({ resume: true, policy: 'other' }), /mismatched/);
   const index = await build({ resume: true });
@@ -185,4 +196,149 @@ test('wrong digest cannot publish, uncommitted tail rolled back and changed pref
   await writeFile(path, zstdCompressSync(rows.map((row) => JSON.stringify(row)).join('\n') + '\n'));
   await assert.rejects(build({ resume: true }), /Resume source/);
   await assert.rejects(openFrameIndex(output, spec), /Incomplete/);
+});
+
+test('first batch SIGKILL leaves a private stage with zero reusable rows', async (t) => {
+  const { output, spec, args, build } = await synthetic(t);
+  killDuring(args, spec, 5);
+  await assert.rejects(openFrameIndex(output, spec), /Incomplete/);
+  await assert.rejects(build({ resume: true, policy: 'wrong' }), /mismatched/);
+  const idx = await build({ resume: true });
+  try {
+    assert.equal(idx.reused, 0);
+    assert.equal(idx.verifyAll(), 100);
+  } finally {
+    await idx.close();
+  }
+});
+
+test('SQLITE_FULL rolls back only the pending batch and recovers with a larger budget', async (t) => {
+  const { output, spec, rows, build } = await synthetic(t);
+  await assert.rejects(build({ reserveBytes: Number.MAX_SAFE_INTEGER }), /Disk reserve/);
+  await assert.rejects(stat(output), { code: 'ENOENT' });
+  for (const maxBytes of [0, -1, 4096.5, '20000']) await assert.rejects(build({ maxBytes }), /size limit/);
+  const limit = 32768;
+  let progress = 0;
+  await assert.rejects(
+    build({
+      maxBytes: limit,
+      onProgress: (n) => {
+        progress = n;
+      },
+    }),
+    (e) => e.errcode === 13,
+  );
+  assert.ok((await stat(output)).size <= limit);
+  await assert.rejects(openFrameIndex(output, spec), /Incomplete/);
+  await assert.rejects(build({ maxBytes: 4096, resume: true }), /page budget/);
+  const recovered = await build({ maxBytes: 1024 * 1024, resume: true });
+  try {
+    assert.equal(recovered.reused, Math.floor(progress / 10) * 10);
+    assert.ok(recovered.reused > 0);
+    for (const row of rows) assert.deepEqual(await recovered.read(row.k), row);
+    console.log(
+      'SQLITE_FULL 13, byte limit',
+      limit,
+      'progress',
+      progress,
+      'reused',
+      recovered.reused,
+      'recovered',
+      recovered.stats.count,
+    );
+  } finally {
+    await recovered.close();
+  }
+});
+
+test('explicit version switch and rollback, with stale, partial and damaged candidates', async (t) => {
+  const { path, rows, spec } = await synthetic(t);
+  const root = dirname(path);
+  async function stage(tag, stop = false) {
+    const raw = Buffer.from(rows.map((r) => JSON.stringify({ ...r, tag })).join('\n') + '\n');
+    const source = zstdCompressSync(raw);
+    const info = {
+      ...spec,
+      digest: 'sha256:' + createHash('sha256').update(source).digest('hex'),
+      rawSize: raw.length,
+    };
+    const file = framePath(root, info);
+    await writeFile(path, source);
+    const task = frameIndex(path, info.digest, file, info.shard, info.rawSize, info.expectedRows, {
+      policy: info.policy,
+      batch: 10,
+      onProgress(n) {
+        if (stop && n === 12) throw Error('Interrupted stage');
+      },
+    });
+    if (stop) await assert.rejects(task, /Interrupted/);
+    else await (await task).close();
+    return info;
+  }
+  async function check(info, tag) {
+    const reader = await openActive(root, info);
+    try {
+      const row = await reader.read(rows[0].k);
+      assert.equal(row.tag, tag);
+      assert.equal(await reader.read('01-01-21-0-female'), null);
+    } finally {
+      await reader.close();
+    }
+  }
+  // Stop a real SQLite writer on either side of the registry commit.
+  // Intercept only in the disposable process, without adding a runtime hook.
+  function interruptSwitch(from, to, after, rollback = false) {
+    const module = new URL('../src/offline-index.mjs', import.meta.url).href;
+    const script = `
+      import { DatabaseSync } from 'node:sqlite';
+      import { switchIndex } from ${JSON.stringify(module)};
+      const exec = DatabaseSync.prototype.exec;
+      DatabaseSync.prototype.exec = function (sql) {
+        if (sql !== 'COMMIT;') return exec.call(this, sql);
+        if (${after}) exec.call(this, sql);
+        process.kill(process.pid, 'SIGKILL');
+      };
+      await switchIndex(...${JSON.stringify([root, from, to, { rollback }])});
+    `;
+    const child = spawnSync(process.execPath, ['--input-type=module', '-e', script], { timeout: 15000 });
+    assert.ifError(child.error);
+    assert.equal(child.signal, 'SIGKILL', child.stderr.toString());
+  }
+  const a = await stage('A');
+  await switchIndex(root, null, a);
+  const pinned = await openActive(root, a);
+  try {
+    const b = await stage('B'),
+      failed = await stage('unfinished', true);
+    await assert.rejects(switchIndex(root, a, failed), /Incomplete/);
+    await assert.rejects(switchIndex(root, a, { ...b, policy: 'other' }), /Incompatible/);
+    await assert.rejects(switchIndex(root, null, b), /Stale/);
+    await check(a, 'A');
+    interruptSwitch(a, b, false);
+    await check(a, 'A');
+    interruptSwitch(a, b, true);
+    await check(b, 'B');
+    interruptSwitch(b, a, false, true);
+    await check(b, 'B');
+    console.log('SIGKILL before switch COMMIT kept A, after kept B, interrupted rollback kept B');
+    assert.equal((await pinned.read(rows[0].k)).tag, 'A');
+    await assert.rejects(openActive(root, a), /not active/);
+    await check(b, 'B');
+    const c = await stage('C');
+    await assert.rejects(switchIndex(root, b, c, { rollback: true }), /previous/);
+    const db = new DatabaseSync(framePath(root, c));
+    try {
+      db.exec("UPDATE records SET frame=X'00' WHERE seq=99");
+    } finally {
+      db.close();
+    }
+    await assert.rejects(switchIndex(root, b, c));
+    await check(b, 'B');
+    await switchIndex(root, b, a, { rollback: true });
+    await check(a, 'A');
+    await assert.rejects(openActive(root, b), /not active/);
+    await assert.rejects(switchIndex(root, b, a), /Stale/);
+  } finally {
+    await pinned.close();
+  }
 });

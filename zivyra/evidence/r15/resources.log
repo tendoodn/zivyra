@@ -1,0 +1,32 @@
++ df -B1 .
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 1207762944 6763372544  16% /
++ du -sb src web scripts tests dist node_modules infra/node_modules ../../scratch/meta
+67812	src
+52553	web
+43488	scripts
+121874	tests
+1002011	dist
+20872338	node_modules
+27382631	infra/node_modules
+12909020	../../scratch/meta
++ npm audit
+found 0 vulnerabilities
++ cd infra
++ npm test
+
+> test
+> node --test rls.test.mjs
+
+✔ Local PostgreSQL with simulated auth.uid, explicit grants, cross-account isolation and rollback (18280.878544ms)
+✔ adapter denies missing consent and only serializes theme (4.576728ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19003.938676
++ npm audit
+found 0 vulnerabilities
