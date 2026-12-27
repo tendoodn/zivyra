@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R16
+# ZIVYRA — Checkpoint R03–R17
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R16** [Tiến độ và tài nguyên](docs/R16-QA.md) · [Kiểm kê và so sánh](docs/R13-QA.md) · [Tra cứu tiếng Việt](docs/R14-QA.md) · [SQLite](docs/R15-QA.md) · [Prompt R17](SESSION-RECOVERY.md). Bốn mốc mới ở cuối tệp. Xem các bản diff trong gói bàn giao.
+**Mới nhất · R17** [Tình trạng dự án, bảng theo can và tài nguyên](docs/R17-QA.md) · [Ma trận CSV](evidence/r17/majors.csv) · [Prompt tiếp tục R18](SESSION-RECOVERY.md). Xem mốc cuối tệp và gói bàn giao.
 
 Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
 
@@ -386,3 +386,45 @@ Tệp thay đổi trong zivyra/
 ## Bàn giao tài liệu sau R16
 
 Mốc đầu phiên R12 là 6ea32cc3b8516d5302f3b7b171d7f2fd2255cd00, tree ebe5263dc3a5fcda8da4f374e38bd15fe4ab4b77. Commit con trực tiếp sau R16 cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md, docs/MASTER-PROMPT.md. Xem HANDOFF.md trong gói cho SHA cuối, trạng thái remote và liên kết diff. Đối chiếu Git bằng git log -2 --format='%H %T %P %s'.
+
+## R17 · 26 tệp
+
+PASS kỹ thuật 136/136 ứng dụng, 2/2 hạ tầng cục bộ, typecheck và 27 lệnh upstream gốc. So 212 mẫu trên 10 can, phân biệt độ sáng thiếu và nguồn khác nhau, kiểm 29 cặp đồng cung và ba nhóm tam hợp. SQLite thử hai tiến trình cùng chuyển, phục hồi khi bị ngắt và giữ phiên đọc cũ. Build 1.009.715 byte, 9/9 SHA lặp lại. Chromium 1440, 768, 360 px và PWA. Không có FAIL tồn đọng. WAIT thiết bị, kiểm thử chuyển A → B → A. HOLD 12 ca sinh khắc, thẩm định nghiệp vụ, cách cục, quyền dữ liệu, hạ tầng và release. Chưa deploy.
+
+- HEAD `521a6459bc16ebf60d8561725e6b192b9876cb1c`
+- Tree `c9939fac383bc6340f7c0c4d52c2f3760f5b444d`
+- Parent `b180a053fb9077ed1e32e741daa83b2b0fa5ac25`
+- [Test và build](evidence/r17/verification.log) · [Đối chiếu tại nhánh](evidence/r17/recheck.log) · [SHA](evidence/r17/dist.log) · [Báo cáo](docs/R17-QA.md) · R17.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R17-QA.md`
+- `evidence/r17/baseline.log`
+- `evidence/r17/dist.log`
+- `evidence/r17/inventory.log`
+- `evidence/r17/majors.csv`
+- `evidence/r17/pwa.log`
+- `evidence/r17/recheck.log`
+- `evidence/r17/references.log`
+- `evidence/r17/stress.log`
+- `evidence/r17/upstream.log`
+- `evidence/r17/verification.log`
+- `scripts/audit-majors.py`
+- `scripts/browser-qa.py`
+- `scripts/reference-majors.py`
+- `src/horoscope-reference.mjs`
+- `src/interpretation.mjs`
+- `src/knowledge.mjs`
+- `src/offline-index.mjs`
+- `src/vn-profile.mjs`
+- `tests/fixtures/majors.json`
+- `tests/index.test.mjs`
+- `tests/reading.test.mjs`
+- `tests/stems.test.mjs`
+- `tests/switch-worker.mjs`
+- `web/app.mjs`
+- `web/index.html`
+
+## Bàn giao tài liệu sau R17
+
+Mốc đầu phiên b180a053fb9077ed1e32e741daa83b2b0fa5ac25, tree 96a55a922763d6bccc6db4301eda62ff0e22fa3a. Commit con sau R17 chỉ cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md và docs/MASTER-PROMPT.md. SHA bàn giao và kiểm tra remote trong HANDOFF.md và git.log đi kèm. Xác minh từ Git bằng git log -2 --format='%H %T %P %s'.
