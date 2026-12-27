@@ -1,0 +1,34 @@
++ python -B scripts/reference-stems.py ../../scratch/vn ../../scratch/r09/littleduckcoding
++ cmp - tests/fixtures/stems.json
++ sha256sum tests/fixtures/stems.json
+40542b5eec32399e276f9c951d57e7eee651452d005dc325aa5474652c721d34  tests/fixtures/stems.json
++ node --test tests/stems.test.mjs
+MATRIX Giáp 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Ất 13 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",2,2,0,0,0],["next-month",3,3,1,0,0]]
+MATRIX Bính 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Đinh 21 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Mậu 9 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Kỷ 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Canh 8 [["origin-month",0,0,0,8,8],["prev-month",0,0,0,8,8],["split",2,2,1,8,8],["next-month",2,2,1,8,8]]
+MATRIX Tân 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",2,2,0,0,0],["next-month",2,2,0,0,0]]
+MATRIX Nhâm 8 [["origin-month",0,0,0,7,8],["prev-month",0,0,0,7,8],["split",1,1,1,7,8],["next-month",1,1,1,7,8]]
+MATRIX Quý 9 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+✔ Two Python references × four leap policies · Giáp (195.526459ms)
+✔ Two Python references × four leap policies · Ất (85.272933ms)
+✔ Two Python references × four leap policies · Bính (65.574193ms)
+✔ Two Python references × four leap policies · Đinh (65.823388ms)
+✔ Two Python references × four leap policies · Mậu (62.536539ms)
+✔ Two Python references × four leap policies · Kỷ (67.158439ms)
+✔ Two Python references × four leap policies · Canh (51.330287ms)
+✔ Two Python references × four leap policies · Tân (115.595716ms)
+✔ Two Python references × four leap policies · Nhâm (74.300899ms)
+✔ Two Python references × four leap policies · Quý (26.378964ms)
+✔ 100 original input vectors include 8 leap rows and all 10 stems (0.253249ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1253.025918

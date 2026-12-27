@@ -295,13 +295,57 @@ function showReference(age) {
     row('td', item.name, label(item.main, item.host), label(item.reference, item.otherHost));
     if (item.different) table.lastElementChild.className = 'different';
   }
-  const diff = rows.filter((x) => x.different).map((x) => x.name);
-  out.append(
+  const byRule = node('div', undefined, 'rule-notes');
+  const changed = rows.slice(4).filter((x) => x.schoolChanged);
+  const stem = STEM_VN[comparison.stem];
+  byRule.append(node('strong', 'Tứ hóa theo can ' + stem));
+  if (changed.length) {
+    for (const item of changed)
+      byRule.append(
+        node(
+          'p',
+          item.name +
+            ' trên tháng gốc · ' +
+            item.originHost +
+            ' (' +
+            BRANCH_VN[item.origin] +
+            ') ở bàn số, ' +
+            item.otherHost +
+            ' (' +
+            BRANCH_VN[item.reference] +
+            ') ở nguồn đối chiếu.',
+        ),
+      );
+  } else byRule.append(node('p', 'Cùng tháng gốc, hai nguồn trùng cả bốn sao mang hóa và vị trí.'));
+  if (current.normalized.lunar.leapMonth) {
+    const { lunar, effective } = current.normalized;
+    byRule.append(node('strong', 'Ảnh hưởng của tháng nhuận'));
+    const changedRows = rows.filter((x) => x.monthChanged);
+    byRule.append(
+      node(
+        'p',
+        comparison.shifted
+          ? 'Theo lasotuvi, đổi tháng ' +
+              lunar.month +
+              ' sang tháng ' +
+              effective.month +
+              ' làm thay đổi ' +
+              changedRows
+                .map((x) => x.name + ' (' + BRANCH_VN[x.origin] + ' → ' + BRANCH_VN[x.main] + ')')
+                .join(', ') +
+              '.'
+          : 'Bàn số giữ số tháng ' + lunar.month + '. Quy tắc nhuận không làm đổi tám vị trí bên dưới.',
+      ),
+    );
+  }
+  byRule.append(
     node(
       'p',
-      diff.length ? 'Khác vị trí hoặc sao mang hóa ở ' + diff.join(', ') + '.' : 'Tám mục trùng nhau.',
+      'Thai và Dưỡng có thứ tự khác nhau ở hai nguồn. Các dòng có tên in đậm cho biết kết quả khác nhau.',
+      'hint',
     ),
   );
+  out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
   const list = node('ul', undefined, 'stars');

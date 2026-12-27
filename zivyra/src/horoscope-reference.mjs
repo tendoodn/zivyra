@@ -1,6 +1,6 @@
 // Adapted from littleduckcoding/horoscope 16b2622 (Apache-2.0, docs/horoscope-Apache-2.0.txt).
 // Changed to JS with zero-based branches and explicit years. Comparison only.
-import { majorPositions } from './vn-profile.mjs';
+import { majorPositions, vietChart } from './vn-profile.mjs';
 import { names, grades } from './vn-tables.mjs';
 
 const wrap = (n) => ((n % 12) + 12) % 12;
@@ -127,33 +127,47 @@ export function flowStars(ref, year) {
   return annualIds.map((id, i) => ({ name: names[id], branch: wrap(branches[i]) }));
 }
 
-// A transformation may land in the same palace on a different host star.
+// A different month and a different transformation table can affect the same row.
+// Compare each separately, holding the other factor fixed.
+function project(palaces) {
+  const rows = ['isMenh', 'isThan'].map((flag) => ({
+    branch: palaces.find((p) => p[flag]).branch,
+    host: null,
+  }));
+  for (const id of [49, 50, 94, 93, 92, 95]) {
+    const matches = (s) => s.ref === id || s.marker === id;
+    const palace = palaces.find((p) => p.stars.some(matches));
+    rows.push({ branch: palace.branch, host: id < 92 ? null : names[palace.stars.find(matches).ref] });
+  }
+  return rows;
+}
 export function compareNatal(chart) {
-  const ref = referenceNatal(chart.normalized);
+  const n = chart.normalized;
+  const ref = referenceNatal(n);
   if (!ref) return null;
-  const rows = [];
-  const add = (name, main, reference, host = null, otherHost = null) => {
-    rows.push({
+  const shifted = n.effective.month !== n.lunar.month || n.effective.year !== n.lunar.year;
+  const main = project(chart.palaces);
+  const origin = shifted ? project(vietChart({ ...n, effective: n.lunar }).palaces) : main;
+  const labels = ['Mệnh', 'Thân', ...[49, 50, 94, 93, 92, 95].map((id) => names[id])];
+  const other = [ref.menh, ref.than, ref.thai, ref.duong, ...ref.hoa];
+  const stem = (ref.year - 4) % 10;
+  const rows = labels.map((name, i) => {
+    const { branch, host } = main[i];
+    const original = origin[i];
+    const reference = other[i],
+      otherHost = i < 4 ? null : names[changes[stem][i - 4]];
+    return {
       name,
-      main,
+      main: branch,
       reference,
       host,
       otherHost,
-      different: main !== reference || host !== otherHost,
-    });
-  };
-  const palaces = chart.palaces;
-  add('Mệnh', palaces.find((p) => p.isMenh).branch, ref.menh);
-  add('Thân', palaces.find((p) => p.isThan).branch, ref.than);
-  for (const [i, id] of [49, 50].entries()) {
-    const palace = palaces.find((p) => p.stars.some((s) => s.ref === id));
-    add(names[id], palace.branch, [ref.thai, ref.duong][i]);
-  }
-  const hosts = changes[(ref.year - 4) % 10];
-  for (const [i, id] of [94, 93, 92, 95].entries()) {
-    const palace = palaces.find((p) => p.stars.some((s) => s.marker === id));
-    const star = palace.stars.find((s) => s.marker === id);
-    add(names[id], palace.branch, ref.hoa[i], names[star.ref], names[hosts[i]]);
-  }
-  return { ref, rows };
+      origin: original.branch,
+      originHost: original.host,
+      different: branch !== reference || host !== otherHost,
+      monthChanged: branch !== original.branch || host !== original.host,
+      schoolChanged: original.branch !== reference || original.host !== otherHost,
+    };
+  });
+  return { ref, rows, stem, shifted };
 }

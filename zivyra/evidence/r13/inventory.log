@@ -1,0 +1,169 @@
++ git ls-tree -r -l HEAD -- .
+100644 blob d42b331d8331928b0b3894c46b2a23da798b9ee4      94	.gitignore
+100644 blob 826a5648d84aeaa39994c60f59239e74ec7a8f2b    1995	AGENTS.md
+100644 blob 91a4cebaa29cd67f3d3e700912c5c3a07c41a292   11709	CHECKPOINT.md
+100644 blob b5956c5b1ddc14eef87f733ba2721dded440ff8d    3567	README.md
+100644 blob 8329296dfd80b5e5541126b275c6d18a363f2d01    8214	SESSION-RECOVERY.md
+100644 blob b40dc5b0ccd45e4b748e8f881c4172a84cc1ed7d    3535	docs/MASTER-PROMPT.md
+100644 blob afe6a6d857339c93ac3ce80b20607fa140f49464    1275	docs/NEXT.md
+100644 blob d0cac423e320f6f66f0cb1d6264668679482b501     965	docs/R02-DECISIONS.md
+100644 blob 8940f80d9187c6560371670d024874110e1f7f60    3087	docs/R02-INTEGRATION.md
+100644 blob 458102859447f1dbe0384a31a02f0f4e034353a7    5277	docs/R02-QA.md
+100644 blob 423eb85677c43517366b65562d051066e4047be4    3370	docs/R03.md
+100644 blob e82c370cd72c825fa6e3d0d04a96fd77ab751ffe    3962	docs/R04.md
+100644 blob 008922cd7965aa90b01b302bc546224dacad2917    5878	docs/R08-QA.md
+100644 blob c9db56248f94ae4e0c425faf8579d88cd444e991    3112	docs/R09-QA.md
+100644 blob 6ec1903b88a867a0938207be554650c1ea0ed703    4902	docs/R10-QA.md
+100644 blob 5ad1b0dc8ae225e114a534f760398e0784bf70d7    3879	docs/R11-QA.md
+100644 blob d3b0c2ea5b993df789ba282bb510f53be97040ca    5319	docs/R12-QA.md
+100644 blob 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64   11357	docs/horoscope-Apache-2.0.txt
+100644 blob 0fef567623ffb2c5fa079bbb7a763a0e4976bb96    1066	docs/lasotuvi-MIT.txt
+100644 blob 0d68ef230bb003565a1ab0664ddad8788e05c518     350	evidence/r02-browser.log
+100644 blob 933776f96f71e92bb3828e16f22639634ffae6d6     485	evidence/r02-build-sha256.txt
+100644 blob bc94155e7b38e9a60ac05c6578d2d4a23177e3cd     299	evidence/r02-build.log
+100644 blob 325e790f2247dd2d959e3de1d6ea8ee3647310e8     372	evidence/r02-catalog.log
+100644 blob a8a6f7cd724350b344e46ba267d87b40159d4ff5     236	evidence/r02-determinism.log
+100644 blob 00cb6f7de33e11e99c43059a1d2c1f2555fbb347     573	evidence/r02-environment.txt
+100644 blob da614d6b73c22890f88432259110c06ea2024469     175	evidence/r02-install.log
+100644 blob 2029a5820e36ba651e4895563b3de5796596c3f5    3080	evidence/r02-unit.log
+100644 blob b8b49f7889f0e0091f9cc7efc14b8df2218fd661    9346	evidence/r09/baseline.log
+100644 blob d1fae88169369283b0fe69c7ff5e88fb837ef0f0     734	evidence/r09/dist.log
+100644 blob 48147e2568509d3d08a820adc5fd78519eb34ad1     557	evidence/r09/horoscope.log
+100644 blob a3427f1ca126af90e28fbac7774666bc63bab640     804	evidence/r09/index.log
+100644 blob 8c59a35f4481b9203fc748c7efa4bbc575192945    8378	evidence/r09/verification.log
+100644 blob 0175e452418611932f299d5af8b0dfd6c2e3fdcf     734	evidence/r10/dist.log
+100644 blob 08746f660bae347c700d5106cfe5a179202d2b50     359	evidence/r10/harness-initial.log
+100644 blob 937a0f5b0484326a857f92b1eeab58910dc41573    1815	evidence/r10/harness-second.log
+100644 blob 9c6ec9535859faa9ee745cdf6fa21e0b74fff819     969	evidence/r10/pwa.log
+100644 blob 648b017a779bf9ef3c6fb99a660e1f9322baade0    1626	evidence/r10/resources.log
+100644 blob 8449a53fa99bb74eaf4d063f363b57e85fab6cf7    9163	evidence/r10/upstream.log
+100644 blob 2982725597a6ffa827c12f1a37c189c4178b3212    8599	evidence/r10/verification.log
+100644 blob ddf780cce4c328f67c28a0efad9ce6395eed2da2   10358	evidence/r11/baseline.log
+100644 blob b497476709933bff7f6c26a20c09235f47a9334b    8389	evidence/r11/browser-initial.log
+100644 blob 21ddf0ed9a4f8dcb19fce75863905e72feca8e13     734	evidence/r11/dist.log
+100644 blob 8fe6440b5313853a2bf3332789ee41e6aeb6559c     315	evidence/r11/pwa.log
+100644 blob 016deec72d5550228dca9aa2aaf53558d0bb3a84    9583	evidence/r11/verification.log
+100644 blob 654d3d06745c8a2bdcd461638907c97c1de99851     799	evidence/r12/catalog.log
+100644 blob 21ddf0ed9a4f8dcb19fce75863905e72feca8e13     734	evidence/r12/dist.log
+100644 blob 92f11b8c9b5d5df36560f792704a675c67b3c7cd    2812	evidence/r12/fixtures.log
+100644 blob 8fe6440b5313853a2bf3332789ee41e6aeb6559c     315	evidence/r12/pwa.log
+100644 blob 74e8b205ada7603b711db3bdc8da1c19b11b64c0    1962	evidence/r12/resources.log
+100644 blob bf55b86d488899a67520a5e983cef1e567bbcb1d    9091	evidence/r12/upstream.log
+100644 blob a258ecc8d49e5c57f689956cc414fc4497a829ec   10154	evidence/r12/verification.log
+100644 blob 9b4a6d293bcea08447e5ecc55da80ab3a53ba6e7   20967	evidence/release-assets.json
+100644 blob cac86b203efac341e21d2a97c0469911b1b9151a    5312	evidence/session/baseline.log
+100644 blob 2ae686e34bad6b047cad0c5229254290e81f9a57      32	evidence/session/calendar.log
+100644 blob 24e466529d219b4ffbda11de4ae5f29247b7e939     634	evidence/session/r03-build.log
+100644 blob c68a597266c524b8c9b9e7478fae40c898455aa2    4583	evidence/session/r03-test.log
+100644 blob af078eedc47af37eb5725fd6b006c319529f5c0a     236	evidence/session/r03-tz.log
+100644 blob 452456bdc990cae8a568033931ee42bf03a87555     162	evidence/session/r04-bench.log
+100644 blob d2ccf74745da6191d3fd899b6525e0536731d546     634	evidence/session/r04-build.log
+100644 blob 1c27d37941c04f23d69e332fba5e9c3b09e0381b     798	evidence/session/r04-index.log
+100644 blob fda1cefc0041c3ed35e00a981c151f03de037416    4760	evidence/session/r04-test.log
+100644 blob 00f37d095d173339a12f6ca7e1b3956bd54138ec     634	evidence/session/r05-build.log
+100644 blob d6b4d6aa7ad64da8b2e9284df59ac70b7755f23c    4844	evidence/session/r05-test.log
+100644 blob e63c69d480a9959114feea16497da91f4566cbeb    1023	evidence/session/r06-browser.log
+100644 blob 9aef14cb6f663fff3a2ae77618b63d708507d56e     883	evidence/session/r06-build.log
+100644 blob c2b338a3d53365783f84fc8d35941d937418628b    2158	evidence/session/r06-harness-initial.log
+100644 blob 99d2bb1bf3de84de22d1fba03c7dd5730aa33001    4839	evidence/session/r06-test.log
+100644 blob 13d05c9e80c0f7a91841f5224a068c65fd861456     883	evidence/session/r07-build.log
+100644 blob 5e6e1d3385d8c32008a9fd1a3463a7c4351f8dab     364	evidence/session/r07-rls.log
+100644 blob 8fceee40037c762a908e21c8eecd03a60a4e0ee8    4841	evidence/session/r07-test.log
+100644 blob a884b70c6a5b3a4da4c67a6f742cf8e992fa21ed     521	evidence/session/r08-audit-before.log
+100644 blob 4ef1c8562fa25fc13d13d0d0a87d5a00738769a2    1391	evidence/session/r08-browser.log
+100644 blob 78d23fc49d8220ee922bf897c20882b3bbe5e5b4     883	evidence/session/r08-build.log
+100644 blob fbbc465f1262dace8aafae16b54d7c4a32013d07     201	evidence/session/r08-cross.log
+100644 blob ec5f7053d179fb06109de14f83f546637a181d7e     734	evidence/session/r08-digests.log
+100644 blob 969a1fdc0c2479f90dbfacdf8ce24a1425f47c11    1539	evidence/session/r08-extra.log
+100644 blob b34fea96f84ff23d0f10e683b00faf5117bc95aa     318	evidence/session/r08-pdf.log
+100644 blob e6ff64d942ffbcc94daf10edd2a3d4c335337537    5039	evidence/session/r08-test.log
+100644 blob 8d2052ff11e2083431d16622bfda9e6f88ad2446     789	evidence/session/r08-upgrade.log
+100644 blob e9586956c5f2e9bf0b112fa5c7e1b47588f6ceac    7858	evidence/session/r08-verification.log
+100644 blob 77f2c0ed9b5e72ae86148361b214536411690265    2786	evidence/session/timezone.log
+100644 blob c49fb67d5b4f075093d3ff9a66977551857c8870    8099	evidence/session/upstream-archive.log
+100644 blob c48664801150927ea6edd1d77a0d84d8a480ead1    8989	evidence/session/verified-upstream.log
+100644 blob 0945f3698b1324cefb2a187f3ced715a082f6123    1682	infra/README.md
+100644 blob a0ce0c078967cc725a95bee34170315b02bf01ca     509	infra/package-lock.json
+100644 blob 3ec6905546c2dd19e116a1042543921a75af323d     129	infra/package.json
+100644 blob 37c9a7a200c8379bee429166ede60d15dcbd1898     861	infra/preferences.draft.sql
+100644 blob 393bf8746b56bc0110871a175be7fdbebe3c8f01    1265	infra/preferences.mjs
+100644 blob cbebcc924a0e918d47c0d03ca68c4f19f0a79e1a    3801	infra/rls.test.mjs
+100644 blob 152206eb69dd29240b36b913859d2a07d5d70388   17616	package-lock.json
+100644 blob 79e98738603c776f5a889643e73375fb101c0173     594	package.json
+100644 blob ceac3fefe55ae372e84bbfc74fa7f796f1543a2c    3241	scripts/bench.mjs
+100644 blob 8f2455ac8a41824f1238288dba4727b953086887   13471	scripts/browser-qa.py
+100644 blob df4d491d59a5511a8dde571f6960170e69f30520    2416	scripts/build.mjs
+100644 blob 760ca3a049c6f3b778ba29c537b2cafa58d38874     758	scripts/check-calendar.mjs
+100644 blob 9078e61c9d3c81feea5b3995b0484f2e1da73a57    1499	scripts/compare-profiles.mjs
+100644 blob e72f286d3f123001061e0b5b399e75b7872c4e2c     499	scripts/determinism.mjs
+100644 blob de30e8cd6dd950b43f4b7c4a7c4de7699ac09a9b     610	scripts/local-qa.sh
+100644 blob f4d4af0c4bd26d783950367f3a94365f24c7bc18    5178	scripts/pwa-qa.py
+100644 blob 64d362c17d2d47aabca2aecd81ac9acf683e74f7     795	scripts/reference-digest.mjs
+100644 blob 84813b3e2ccfcdb23317b5c163f6113e99ed54fd    3075	scripts/reference-horoscope.py
+100644 blob ace4868e81aad207ff176ad52fc3a99b359e5c2a    2450	scripts/reference-vn.py
+100644 blob 762f3ea1cc4a956622479d4d058c45892098d82e    2337	scripts/release-qa.mjs
+100644 blob d5a1f26227fab5f9fec507e265b43960c20d1203     982	scripts/solar-qa.mjs
+100644 blob 2d3ef537a4a8a8cf81b7d8d856986cdc9dc4564c    2010	scripts/verify-dist.mjs
+100644 blob 10e1d1c117712f611f2a6437863bb6a56852abdb    2425	src/birth-contract.mjs
+100644 blob b7e0fcf76bdfe8d4fabcce1df5181dec66afa36b    4272	src/calendar-vn.mjs
+100644 blob 6afbaef8cef520c81213696744f3269a0b71f045    4194	src/catalog.mjs
+100644 blob 45b65561f79aa73de77da1a46ee5c9992049ca52     796	src/check-dataset.mjs
+100644 blob c705845de30a99d4d67774759b794e3f3c7ce086    7770	src/engine.mjs
+100644 blob d7a590ac686439d1149e90b4c2dc84016e01c9e3    5005	src/horoscope-reference.mjs
+100644 blob 26b3dd47972ef12b01780b75c9303877d53e949a    2111	src/interpretation.mjs
+100644 blob 6b7e936658fb01bae5522f053d93203e4a7d0cf6    3937	src/knowledge.mjs
+100644 blob 1ea14fd1836f03c563de8f811d1fb0fa83a4da09   10988	src/offline-index.mjs
+100644 blob a23ba269d90d1092da5c91b5e8601c2f72b5354b    1332	src/solar-clock.mjs
+100644 blob 147eb09de29e56137bb4c519251e367a1f201e82    6720	src/vn-profile.mjs
+100644 blob 635e8ecaae74d7cf7246b9f096432671728cba3f    2743	src/vn-tables.mjs
+100644 blob 74be694502933ae637be038f86ccfca7439cfe6c    1332	tests/birth.test.mjs
+100644 blob 0159a4baecd32f3f1a5868c77d273b2d95a36340    7993	tests/boundaries.test.mjs
+100644 blob de2daa383f0f196269ff118e6c3d9e6b56f9e83a    1601	tests/calendar.test.mjs
+100644 blob e93cf4b9f39d0f0aee24e438ce7200bd98df798c    2481	tests/catalog.test.mjs
+100644 blob df9573e16087df181e9e993b8a7011a07e95d078    2969	tests/engine.test.mjs
+100644 blob 2abbea2522bf41619bf9344a28fe9ac20cfcd4b6   39719	tests/fixtures/horoscope.json
+100644 blob bd2d0b38e749143dc22ee99fb04015d7f2a1c2e4    1048	tests/fixtures/published.mjs
+100644 blob e9cd1a40db7352e872e0176bad674b7fe1f60ac4   27010	tests/fixtures/vn.json
+100644 blob 9caf8a7364d557ea2153f65c7e3d15153c190603    5682	tests/horoscope.test.mjs
+100644 blob 487e2dfc9d531aa89fbf4665eeca6c1d9a293910    7123	tests/index.test.mjs
+100644 blob 7ced0115daa2a1d4e8df8b0552d41a16bb857b74    1210	tests/reading.test.mjs
+100644 blob 3ebb7d7f477d808b12630abe7c32662b4175d976    6129	tests/vn.test.mjs
+100644 blob 768ad01fa19bb703391db82f7e29765b577607b1     372	web/_headers
+100644 blob 3b72d5717ed6105acf5086cbd50ee998e0c14658   17532	web/app.mjs
+100644 blob e3cb1f76a1ab7e6155dc65e4b1aed3ad55d1b9a9    4133	web/export.mjs
+100644 blob 10b96db81de05cea9226658d2fa7171acdffb840     282	web/icon.svg
+100644 blob 4b6c4a32ccb697f9c0bc3f9c421ccd62ae05b477   11139	web/index.html
+100644 blob 1d4910969dc9d5b633cff732bc29ee2a6f7e7a97    1878	web/labels.mjs
+100644 blob 19e321e4e004d76213ee8c755789e20c547071a6     966	web/library.mjs
+100644 blob 042292ace59b550a5c4b8cfff7b93fd2a032a6e3     242	web/manifest.webmanifest
+100644 blob a339836e106deeb1b138f1db4335745b0423fd55   10456	web/styles.css
+100644 blob ee010339033cd68db7f593c59c783ec099ee43fb    1668	web/sw.js
+100644 blob f78dccf6912b9a1f098fa3e7addd560d0ae49f13     353	web/worker.mjs
++ git rev-parse '3135bfcc^{tree}'
+1266a6e5dde25c91c8c8165d699551d0740381bd
++ git -C .. rev-parse 048daec:lib/ziwei/algorithm.ts
+cb1665fc172cf7f6636c70d2fadb59aa50141bd9
++ sha256sum tests/fixtures/horoscope.json tests/fixtures/published.mjs tests/fixtures/vn.json evidence/release-assets.json
+2bf019f7529c23562f47e8f01b367b4b7fc7d90ba5645e663e6d3a0dc63d6dfb  tests/fixtures/horoscope.json
+d193250fc9dc2d0fcd8b48419134d702658d679a66aab1d1f6626c929ef42347  tests/fixtures/published.mjs
+8b62bd43ca568129ef17f9c8ebd0595bcb83cc614cd92f3400d36747ba448fa3  tests/fixtures/vn.json
+32ae9a68c8dfc8fad3d3d3bfeb6695b6b9cc5dcc4b05f2f9b461d6dfa7d785c0  evidence/release-assets.json
++ python -B scripts/reference-vn.py ../../scratch/vn
++ cmp - tests/fixtures/vn.json
++ python -B scripts/reference-horoscope.py ../../scratch/r09/littleduckcoding
++ cmp - tests/fixtures/horoscope.json
++ echo PASS
+PASS
++ node scripts/release-qa.mjs ../../scratch/meta
+{ count: 66, totalBytes: 38577854830, shards: 60 }
+MANIFEST.json sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd VERIFIED
+SHA256SUMS.txt sha256:31193611db0b86d70a5b0e94fbe6d13961d4f283ec0dcf2aa872775f9b9326f1 VERIFIED
+query-offline.mjs sha256:634e6a187fe0a67f1256bc47c8a39ab5d35039465fbcaf77bb3e17142a80488c VERIFIED
+Manifest 64 and SHA256SUMS 65 entries match catalog {
+  structureAndEngineText: 'CC BY 4.0',
+  tianjiQuotes: 'CC BY-NC-SA 4.0',
+  ziweiQuanshu: 'Public Domain',
+  geoNamesCoordinates: 'CC BY 4.0'
+}
+solar-to-universal-bc4713-ad2099.jsonl.zst sha256:518f7a660ee88772dabea29cc1bb358389f013b16352bd84acd8ea089c26e8a2 VERIFIED { count: 2488070, total: 201890940 } ms 27399.164393 peak KiB 203816
+README key confirmed, 10k exact index lookups ms 14.97628700000132
