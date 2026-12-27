@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R12
+# ZIVYRA — Checkpoint R03–R16
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R12** [Tiến độ và tài nguyên](docs/R12-QA.md) · [Giờ Tý và đối chiếu trường phái](docs/R11-QA.md) · [Prompt R13](SESSION-RECOVERY.md). Hai mốc mới ở cuối tệp. Từng bản diff kèm gói bàn giao.
+**Mới nhất · R16** [Tiến độ và tài nguyên](docs/R16-QA.md) · [Kiểm kê và so sánh](docs/R13-QA.md) · [Tra cứu tiếng Việt](docs/R14-QA.md) · [SQLite](docs/R15-QA.md) · [Prompt R17](SESSION-RECOVERY.md). Bốn mốc mới ở cuối tệp. Xem các bản diff trong gói bàn giao.
 
 Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
 
@@ -294,3 +294,95 @@ Tệp thay đổi trong zivyra/
 ## Bàn giao tài liệu sau R12
 
 Commit con trực tiếp cập nhật README.md, CHECKPOINT.md, SESSION-RECOVERY.md, docs/MASTER-PROMPT.md và docs/R04.md. Xem SHA cuối, tree, parent, log push, tệp thay đổi, patch rời và gộp trong HANDOFF.md kèm gói. Mốc đầu phiên là d432cc8897dae91093d712a7d4d2729e08c19c3e, tree bd18a7f3b94b9da778c58baaf51ed2e1e24ac868.
+
+## R13 · 12 tệp
+
+PASS 113/113. Kiểm kê 140 tệp, 100 mẫu × 4 chính sách. WAIT bổ sung ca nhuận của sáu can. Tiếp theo hoàn thiện từ điển. Hai build trùng 9/9 SHA, 985.779 byte. Chromium 1440, 768, 360 px. HOLD nghiệm thu chuyên gia, dữ liệu, hạ tầng và phát hành. Chưa deploy.
+
+- HEAD `ca9d786509000e9314aa6cc1f20be162054977b6`
+- Tree `f7db8e78ae4c874fc8ceed6f67f71beec74fcb97`
+- Parent `6ea32cc3b8516d5302f3b7b171d7f2fd2255cd00`
+- [Test và build](evidence/r13/verification.log) · [SHA build](evidence/r13/dist.log) · [QA và quyết định](docs/R13-QA.md) · R13.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R13-QA.md`
+- `evidence/r13/baseline.log`
+- `evidence/r13/dist.log`
+- `evidence/r13/inventory.log`
+- `evidence/r13/matrix.log`
+- `evidence/r13/verification.log`
+- `scripts/browser-qa.py`
+- `scripts/reference-stems.py`
+- `src/horoscope-reference.mjs`
+- `tests/fixtures/stems.json`
+- `tests/stems.test.mjs`
+- `web/app.mjs`
+
+## R14 · 11 tệp
+
+PASS 115/115. Tra cứu offline 109 mục, bảy cặp đồng cung. WAIT thẩm định lời gợi ý. Tiếp theo thử giới hạn dung lượng và rollback. Hai build trùng 9/9 SHA, 1.002.011 byte. Chromium 1440, 768, 360 px. HOLD nghiệm thu chuyên gia, dữ liệu, hạ tầng và phát hành. Chưa deploy.
+
+- HEAD `2e8b2aa59d7e035ef3b37ec86c9bb41741421c7a`
+- Tree `92e274d6f5a879798575afef1913b17d8c1663d2`
+- Parent `ca9d786509000e9314aa6cc1f20be162054977b6`
+- [Test và build](evidence/r14/verification.log) · [SHA build](evidence/r14/dist.log) · [QA và quyết định](docs/R14-QA.md) · R14.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R14-QA.md`
+- `evidence/r14/dist.log`
+- `evidence/r14/pwa.log`
+- `evidence/r14/verification.log`
+- `scripts/browser-qa.py`
+- `src/interpretation.mjs`
+- `src/knowledge.mjs`
+- `tests/reading.test.mjs`
+- `web/app.mjs`
+- `web/index.html`
+- `web/styles.css`
+
+## R15 · 9 tệp
+
+PASS 118/118 và 2/2 infra. SQLite phục hồi sau SIGKILL và SQLITE_FULL, chuyển phiên bản và rollback. WAIT thử cạnh tranh nhiều tiến trình. Tiếp theo mở rộng mẫu nhuận. Hai build trùng 9/9 SHA, 1.002.011 byte. Chromium 1440, 768, 360 px. HOLD nghiệm thu chuyên gia, dữ liệu, hạ tầng và phát hành. Chưa deploy.
+
+- HEAD `f0196a525d7e4f082c1eb1d1ecc6fccc6b0b85c6`
+- Tree `628d6bccc0057968a4f8110da68a1cce448c365d`
+- Parent `2e8b2aa59d7e035ef3b37ec86c9bb41741421c7a`
+- [Test và build](evidence/r15/verification.log) · [SHA build](evidence/r15/dist.log) · [QA và quyết định](docs/R15-QA.md) · R15.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R15-QA.md`
+- `evidence/r15/benchmark.log`
+- `evidence/r15/dist.log`
+- `evidence/r15/index.log`
+- `evidence/r15/pwa.log`
+- `evidence/r15/resources.log`
+- `evidence/r15/verification.log`
+- `src/offline-index.mjs`
+- `tests/index.test.mjs`
+
+## R16 · 8 tệp
+
+PASS 129/129, 27/27 lệnh upstream gốc và typecheck. 112 ca bổ sung đủ 10 can, 28 tháng nhuận. WAIT kiểm chứng nguồn và thiết bị thật. Tiếp theo R17. Hai build trùng 9/9 SHA, 1.002.011 byte. Bản dựng trùng R15 đã thử trình duyệt. HOLD nghiệm thu chuyên gia, dữ liệu, hạ tầng và phát hành. Chưa deploy.
+
+- HEAD `6e92ee9e4f3ef431f045212d4ea3e5a53f253cf5`
+- Tree `5b33336954976d7a6f57716aaa39c2d24e58264d`
+- Parent `f0196a525d7e4f082c1eb1d1ecc6fccc6b0b85c6`
+- [Test và build](evidence/r16/verification.log) · [SHA build](evidence/r16/dist.log) · [QA và quyết định](docs/R16-QA.md) · R16.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R16-QA.md`
+- `evidence/r16/dist.log`
+- `evidence/r16/references.log`
+- `evidence/r16/upstream.log`
+- `evidence/r16/verification.log`
+- `scripts/reference-stems.py`
+- `tests/fixtures/leaps.json`
+- `tests/stems.test.mjs`
+
+## Bàn giao tài liệu sau R16
+
+Mốc đầu phiên R12 là 6ea32cc3b8516d5302f3b7b171d7f2fd2255cd00, tree ebe5263dc3a5fcda8da4f374e38bd15fe4ab4b77. Commit con trực tiếp sau R16 cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md, docs/MASTER-PROMPT.md. Xem HANDOFF.md trong gói cho SHA cuối, trạng thái remote và liên kết diff. Đối chiếu Git bằng git log -2 --format='%H %T %P %s'.
