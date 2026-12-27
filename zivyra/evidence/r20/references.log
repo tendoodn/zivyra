@@ -1,0 +1,97 @@
++ vn=../../scratch/vn
++ hr=../../scratch/r09/littleduckcoding
++ python -B scripts/reference-vn.py ../../scratch/vn
++ cmp tests/fixtures/vn.json -
++ node scripts/check-calendar.mjs
++ python -B scripts/reference-vn.py ../../scratch/vn --calendar
+{ days: 27394, differences: 0 }
++ python -B scripts/reference-horoscope.py ../../scratch/r09/littleduckcoding
++ cmp tests/fixtures/horoscope.json -
++ for n in stems majors minors
++ python -B scripts/reference-stems.py ../../scratch/vn ../../scratch/r09/littleduckcoding
++ cmp tests/fixtures/stems.json -
++ for n in stems majors minors
++ cmp tests/fixtures/majors.json -
++ python -B scripts/reference-majors.py ../../scratch/vn ../../scratch/r09/littleduckcoding
++ for n in stems majors minors
++ python -B scripts/reference-minors.py ../../scratch/vn ../../scratch/r09/littleduckcoding
++ cmp tests/fixtures/minors.json -
++ python -B scripts/reference-minors.py ../../scratch/vn ../../scratch/r09/littleduckcoding --malefics
++ cmp tests/fixtures/malefics.json -
++ cmp tests/fixtures/leaps.json -
++ python -B scripts/reference-stems.py ../../scratch/vn ../../scratch/r09/littleduckcoding --leaps
++ python scripts/audit-minors.py
++ cmp evidence/r18/minors.csv -
++ cmp evidence/r19/malefics.csv -
++ python scripts/audit-malefics.py
+53 origin HHĐHHĐHHĐHHĐ
+53 reference HHĐHHĐHHĐHHĐ
+54 origin HHĐHHĐHHĐHHĐ
+54 reference HHĐHHĐHHĐHHĐ
+52 origin HĐ-HĐ-HĐ-HĐ-
+52 reference HĐ-HĐ-HĐ-HĐ-
+51 origin -ĐH-ĐH-ĐH-ĐH
+51 reference -ĐH-ĐH-ĐH-ĐH
+56 origin HHĐĐĐĐĐHHHHH
+56 reference HHĐĐĐĐĐHHHHH
+55 origin HHĐĐĐĐĐHHHHH
+55 reference HHĐĐĐĐĐHHHHH
++ node scripts/audit-held.mjs
++ cmp evidence/r19/held.log -
++ python -B scripts/audit-elements.py ../../scratch/vn ../../scratch/r09/littleduckcoding
+HOLD R17 row (zero-based) 21 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 53 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 90 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 99 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 140 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 141 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 142 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 143 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 152 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 153 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 154 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 155 Bản Mệnh sinh Cục / Mệnh khắc Cục
+natal class cases lasotuvi horoscope
+Kim Kim 8 equal equal
+Kim Mộc 6 controls controls
+Kim Thủy 15 generates generates
+Kim Hỏa 7 controlled-by controlled-by
+Kim Thổ 10 generated-by generated-by
+Mộc Kim 3 controlled-by controlled-by
+Mộc Mộc 4 equal equal
+Mộc Thủy 9 generated-by generated-by
+Mộc Hỏa 1 generates generates
+Mộc Thổ 3 controls controls
+Thủy Kim 8 generated-by generated-by
+Thủy Mộc 2 generates generates
+Thủy Thủy 4 equal equal
+Thủy Hỏa 12 generates controls
+Thủy Thổ 6 controlled-by controlled-by
+Hỏa Kim 11 controls controls
+Hỏa Mộc 12 generated-by generated-by
+Hỏa Thủy 7 controlled-by controlled-by
+Hỏa Hỏa 10 equal equal
+Hỏa Thổ 12 generates generates
+Thổ Kim 11 generates generates
+Thổ Mộc 12 controlled-by controlled-by
+Thổ Thủy 12 controls controls
+Thổ Hỏa 8 generated-by generated-by
+Thổ Thổ 19 equal equal
+sinhKhac non-reciprocal unordered pairs [('Thủy', 'Hỏa')]
+horoscope non-reciprocal unordered pairs []
+distinct pairs 25 cases 212 HOLD 12
++ node scripts/release-qa.mjs ../../scratch/meta
+{ count: 66, totalBytes: 38577854830, shards: 60 }
+MANIFEST.json sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd VERIFIED
+SHA256SUMS.txt sha256:31193611db0b86d70a5b0e94fbe6d13961d4f283ec0dcf2aa872775f9b9326f1 VERIFIED
+query-offline.mjs sha256:634e6a187fe0a67f1256bc47c8a39ab5d35039465fbcaf77bb3e17142a80488c VERIFIED
+Manifest 64 and SHA256SUMS 65 entries match catalog {
+  structureAndEngineText: 'CC BY 4.0',
+  tianjiQuotes: 'CC BY-NC-SA 4.0',
+  ziweiQuanshu: 'Public Domain',
+  geoNamesCoordinates: 'CC BY 4.0'
+}
+solar-to-universal-bc4713-ad2099.jsonl.zst sha256:518f7a660ee88772dabea29cc1bb358389f013b16352bd84acd8ea089c26e8a2 VERIFIED { count: 2488070, total: 201890940 } ms 36879.812464 peak KiB 202780
+README key confirmed, 10k exact index lookups ms 19.943587999994634
++ echo PASS
+PASS

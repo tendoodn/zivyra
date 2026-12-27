@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { createZstdDecompress, constants, zstdCompressSync, zstdDecompressSync } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
 import { createReadStream } from 'node:fs';
-import { open, lstat, statfs, mkdtemp, rename, rm } from 'node:fs/promises';
+import { open, lstat, statfs, mkdtemp, rename, rmdir, unlink, realpath, readdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { TAG, verifyAsset } from './catalog.mjs';
 
@@ -436,9 +436,41 @@ async function readChannel(channel, readOnly) {
   }
 }
 
+// A generation is local to its directory. Derive a stable scope without
+// changing R17/R19 files or leaking the path in a serialized pin.
+// This prevents accidental token reuse, not access to an untrusted directory.
+async function directoryScope(root) {
+  const info = await lstat(root, { bigint: true });
+  if (!info.isDirectory()) throw Error('Unsafe index directory');
+  return checksum(
+    JSON.stringify([await realpath(root), String(info.dev), String(info.ino), String(info.birthtimeNs)]),
+  );
+}
+const pin = (spec, generation, scope) => Object.freeze({ ...JSON.parse(spec), generation, scope });
+// Explicitly request discovery of the current generation in another directory.
+export const indexSource = (options) => Object.freeze(JSON.parse(descriptor(options)));
+async function present(path) {
+  try {
+    await lstat(path);
+    return true;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    return false;
+  }
+}
+// Only report the publication marker. openActive still validates the contents.
+export async function snapshotStatus(root, options) {
+  const { channel } = version(root, options);
+  // Read the pending marker first. If it disappears during inspection,
+  // conservatively treat that observation as unfinished.
+  if (await present(join(root, 'registry.pending'))) return 'pending';
+  return (await present(channel)) ? 'published' : 'absent';
+}
+
 export async function openActive(root, options) {
   const { spec, channel, file } = version(root, options);
-  const { generation } = options;
+  const { generation, scope } = options;
+  if (await present(join(root, 'registry.pending'))) throw Error('Incomplete snapshot');
   await checkJournal(channel);
   let state;
   try {
@@ -449,8 +481,17 @@ export async function openActive(root, options) {
     state = await readChannel(channel, false);
   }
   if (state?.active !== spec) throw Error('Requested version is not active');
-  if (generation !== undefined && generation !== state.generation) throw Error('Stale index reader');
-  return { ...(await openFrameIndex(file, JSON.parse(spec))), generation: state.generation };
+  const local = await directoryScope(root);
+  if (
+    (generation !== undefined || scope !== undefined) &&
+    (generation !== state.generation || scope !== local)
+  )
+    throw Error('Stale index reader');
+  return {
+    ...(await openFrameIndex(file, JSON.parse(spec))),
+    generation: state.generation,
+    version: pin(spec, state.generation, local),
+  };
 }
 
 // A single transaction records the active and previous versions. Callers must
@@ -461,13 +502,19 @@ export async function switchIndex(root, from, to, { rollback = false, reserveByt
   const expected = from === null ? null : version(root, from);
   // Snapshot before the first await, including the token used by retries.
   const generation = from === null ? null : from.generation;
+  const scope = from?.scope,
+    targetScope = to.scope;
   if (expected && (!Number.isSafeInteger(generation) || generation < 0))
     throw Error('Expected index generation required');
   if ((expected && expected.channel !== target.channel) || expected?.spec === target.spec)
     throw Error('Incompatible index transition');
+  const local = await directoryScope(root);
+  if ((expected && scope !== local) || (targetScope !== undefined && targetScope !== local))
+    throw Error('Stale index transition: wrong directory');
+  if (await present(join(root, 'registry.pending'))) throw Error('Incomplete snapshot');
   // Measure free space with all retained versions already on disk.
   await checkReserve(target.channel, reserveBytes);
-  const candidate = await openFrameIndex(target.file, to);
+  const candidate = await openFrameIndex(target.file, JSON.parse(target.spec));
   try {
     candidate.verifyAll();
     try {
@@ -499,7 +546,7 @@ export async function switchIndex(root, from, to, { rollback = false, reserveByt
       );
       await checkReserve(target.channel, reserveBytes);
       db.exec('COMMIT;');
-      return Object.freeze({ ...JSON.parse(target.spec), generation: next });
+      return pin(target.spec, next, local);
     } finally {
       db.close();
     }
@@ -511,22 +558,49 @@ export async function switchIndex(root, from, to, { rollback = false, reserveByt
 // Local QA snapshot. SQLite backs up the registry as one committed image.
 // Publish its name last, only after checking both immutable frame databases.
 // A recovered snapshot has its own directory and generation namespace.
-export async function snapshotIndex(root, options, { reserveBytes = 0, onPinned } = {}) {
+export async function snapshotIndex(
+  root,
+  options,
+  { reserveBytes = 0, maxBytes = Number.MAX_SAFE_INTEGER, onPinned, onProgress } = {},
+) {
   const { channel, spec } = version(root, options);
-  const generation = options.generation;
+  const { generation, scope } = options;
+  if (!Number.isSafeInteger(maxBytes) || maxBytes < 1) throw Error('Invalid snapshot byte budget');
+  if (onProgress !== undefined && typeof onProgress !== 'function') throw Error('Invalid progress callback');
   if (!Number.isSafeInteger(generation) || generation < 0) throw Error('Pinned generation required');
+  if (scope !== (await directoryScope(root))) throw Error('Stale snapshot request: wrong directory');
+  if (await present(join(root, 'registry.pending'))) throw Error('Incomplete snapshot');
   const { backup } = await import('node:sqlite');
   if (!backup) throw Error('SQLite backup requires Node 22.16+ or 24+');
   await checkReserve(channel, reserveBytes);
   const folder = await mkdtemp(join(root, 'snapshot-'));
   const staged = join(folder, 'registry.pending');
-  async function copy(source, target) {
+  const owner = await directoryScope(folder);
+  const created = new Map();
+  let used = 0;
+  async function copy(source, target, part) {
     const { size } = await lstat(source);
+    if (size > maxBytes - used) throw Error('Snapshot byte budget exceeded');
     await checkReserve(target, reserveBytes + size);
     const db = await connect(source, true);
     try {
-      await (await open(target, 'wx', 0o600)).close();
-      await backup(db, target);
+      const handle = await open(target, 'wx', 0o600);
+      try {
+        created.set(target, await handle.stat({ bigint: true }));
+      } finally {
+        await handle.close();
+      }
+      // A small page step exposes real in-flight copies to local fault tests.
+      if (onProgress)
+        await backup(db, target, {
+          rate: 1,
+          progress: ({ totalPages, remainingPages }) => {
+            onProgress({ part, totalPages, remainingPages });
+          },
+        });
+      else await backup(db, target);
+      used += (await lstat(target)).size;
+      if (used > maxBytes) throw Error('Snapshot byte budget exceeded');
       await checkReserve(target, reserveBytes);
     } finally {
       db.close();
@@ -534,17 +608,18 @@ export async function snapshotIndex(root, options, { reserveBytes = 0, onPinned 
   }
   try {
     await checkJournal(channel);
-    await copy(channel, staged);
+    await copy(channel, staged, 'registry');
     const state = await readChannel(staged, true);
     if (state?.active !== spec || state.generation !== generation) throw Error('Stale snapshot request');
     if (onPinned) await onPinned();
-    for (const raw of [state.active, state.previous]) {
+    for (const part of ['active', 'previous']) {
+      const raw = state[part];
       if (raw === null) continue;
       const info = JSON.parse(raw);
       const source = version(root, info);
       if (source.channel !== channel || source.spec !== raw) throw Error('Invalid snapshot descriptor');
       const file = framePath(folder, info);
-      await copy(source.file, file);
+      await copy(source.file, file, part);
       const index = await openFrameIndex(file, info);
       try {
         index.verifyAll();
@@ -552,10 +627,26 @@ export async function snapshotIndex(root, options, { reserveBytes = 0, onPinned 
         await index.close();
       }
     }
+    if ((await directoryScope(folder)) !== owner) throw Error('Snapshot directory changed');
+    await checkReserve(staged, reserveBytes);
     await rename(staged, version(folder, JSON.parse(spec)).channel);
     return folder;
   } catch (error) {
-    await rm(folder, { recursive: true, force: true });
+    // Never sweep sibling snapshots or remove unrelated files. Preserve the
+    // pending marker when extra files (including a hot journal) are present.
+    try {
+      if ((await directoryScope(folder)) === owner) {
+        for (const [path, before] of [...created].reverse()) {
+          const now = await lstat(path, { bigint: true });
+          if (now.ino !== before.ino || now.dev !== before.dev || now.nlink !== 1n) break;
+          if (path === staged && (await readdir(folder)).length !== 1) break;
+          await unlink(path);
+        }
+        if (!(await readdir(folder)).length) await rmdir(folder);
+      }
+    } catch (cleanup) {
+      throw new AggregateError([error, cleanup], 'Snapshot creation and cleanup failed');
+    }
     throw error;
   }
 }

@@ -1,0 +1,8 @@
++ python -B scripts/audit-elements.py ../../vn ../../r09/littleduckcoding
++ cmp ../expanded.log -
++ python scripts/audit-wealth.py --stars
++ cmp ../stars.csv -
++ python scripts/audit-wealth.py
++ cmp ../wealth.csv -
++ echo PASS
+PASS

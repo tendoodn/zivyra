@@ -1,0 +1,44 @@
+✔ local reading remains separate, source-labelled and profile-specific (563.432249ms)
+✔ offline glossary covers the 105 actual stars and four distinct markers (2.064703ms)
+✔ 32 same-palace prompts are conditional on both frozen Python positions (511.698258ms)
+✔ every observed pair of majors has one prompt and glossary entry (5.917996ms)
+✖ three trine rules use the actual frozen branches, never borrowed or opposing stars (34.677437ms)
+✔ Lộc Tồn anchor and twelve distinct members, Quan Phù control, same 213 dates as R19 (49.71926ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Dương nam (3480.789026ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Âm nam (2315.553716ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Dương nữ (2260.436667ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Âm nữ (1923.215791ms)
+✔ paired gender reversal leaves the anchor, Bác Sĩ and Phi Liêm fixed (163.438242ms)
+✔ opposing pairs require both natal branches and appear only at the two ends (759.921752ms)
+✔ offline cycle order and alternate spellings keep the two Quan stars distinct (41.845642ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13942.17244
+
+✖ failing tests:
+
+test at tests/reading.test.mjs:115:1
+✖ three trine rules use the actual frozen branches, never borrowed or opposing stars (34.677437ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok([(index + 1) % 12, (index + 11) % 12].includes(member.branch))
+
+      at TestContext.<anonymous> (file:///workspace/scratch/r20/check/tests/reading.test.mjs:148:23)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

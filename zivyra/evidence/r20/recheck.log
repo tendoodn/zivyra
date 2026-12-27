@@ -1,0 +1,17 @@
++ cmp tests/fixtures/wealth.json -
++ python -B scripts/reference-minors.py ../../vn ../../r09/littleduckcoding --wealth
++ python scripts/audit-wealth.py
++ cmp ../wealth.csv -
++ node scripts/audit-schools.mjs
++ cmp ../schools.log -
++ sha256sum tests/fixtures/horoscope.json tests/fixtures/leaps.json tests/fixtures/majors.json tests/fixtures/malefics.json tests/fixtures/minors.json tests/fixtures/stems.json tests/fixtures/vn.json tests/fixtures/wealth.json
+2bf019f7529c23562f47e8f01b367b4b7fc7d90ba5645e663e6d3a0dc63d6dfb  tests/fixtures/horoscope.json
+1b1d38369a6a82474b7ab64b8b33a2fca4d69fd9259a4697b7aa8741b3396ca5  tests/fixtures/leaps.json
+1b32ee43fd08ee8fa5ddbde8bfd1ea1c7a501368fa8251d7ef003714935c8a90  tests/fixtures/majors.json
+ef95293578110f82ebce53d1dc25f944dc9086954ee28cc1291971809970875a  tests/fixtures/malefics.json
+a3f370a613804439626866127547694185d47af40a9c101e7d45c4eb90f2972f  tests/fixtures/minors.json
+40542b5eec32399e276f9c951d57e7eee651452d005dc325aa5474652c721d34  tests/fixtures/stems.json
+8b62bd43ca568129ef17f9c8ebd0595bcb83cc614cd92f3400d36747ba448fa3  tests/fixtures/vn.json
+4ce608ff8239f815ccad914db314bd54e601de700091e11612b4dd96dd4ea99a  tests/fixtures/wealth.json
++ echo PASS
+PASS

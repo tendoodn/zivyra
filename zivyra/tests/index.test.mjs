@@ -18,6 +18,8 @@ import {
   openActive,
   switchIndex,
   snapshotIndex,
+  snapshotStatus,
+  indexSource,
 } from '../src/offline-index.mjs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -312,7 +314,7 @@ test('explicit version switch and rollback, with stale, partial and damaged cand
   const a = await switchIndex(root, null, await stage('A'));
   const pinned = await openActive(root, a);
   try {
-    const b = { ...(await stage('B')), generation: 2 },
+    const b = { ...(await stage('B')), generation: 2, scope: a.scope },
       failed = await stage('unfinished', true);
     await assert.rejects(switchIndex(root, a, failed), /Incomplete/);
     await assert.rejects(switchIndex(root, a, { ...b, policy: 'other' }), /Incompatible/);
@@ -397,7 +399,7 @@ for (const crash of [false, true])
       await assert.rejects(openActive(root, b), /not active/);
       // A reserved lock and an unsynced journal must not leak the writer's B.
       const copy = await snapshotIndex(root, a);
-      const snap = await openActive(copy, a);
+      const snap = await openActive(copy, indexSource(a));
       try {
         assert.equal(snap.verifyAll(), rows.length);
       } finally {
@@ -410,7 +412,7 @@ for (const crash of [false, true])
       await check(crash ? a : b, crash ? 'A' : 'B');
       await writeFile(join(root, 'contender'), 'retry');
       assert.deepEqual(await second.done, [crash ? 0 : 3, null]);
-      const winner = { ...(crash ? c : b), generation: 2 };
+      const winner = { ...(crash ? c : b), generation: 2, scope: a.scope };
       await check(winner, crash ? 'C' : 'B');
       await assert.rejects(openActive(root, crash ? b : c), /not active/);
       for (const r of rows) assert.deepEqual(await pinned.read(r.k), { ...r, tag: 'A' });
@@ -456,7 +458,7 @@ test('A → B → A never revives a stale activation, rollback or reader request
     const reader = await openActive(root, a);
     assert.equal(reader.generation, 3);
     await reader.close();
-    const c4 = await switchIndex(root, { ...a, generation: reader.generation }, c);
+    const c4 = await switchIndex(root, reader.version, c);
     assert.equal(c4.generation, 4);
     await check(c4, 'C');
     for (const row of rows) assert.deepEqual(await pinned.read(row.k), { ...row, tag: 'A' });
@@ -481,9 +483,9 @@ test('legacy R17 registry reads generation zero and upgrades only on commit', as
   const old = await openActive(root, a);
   assert.equal(old.generation, 0);
   await old.close();
-  await assert.rejects(switchIndex(root, { ...a, generation: 1 }, b), /Stale/);
-  await check({ ...a, generation: 0 }, 'A');
-  const now = await switchIndex(root, { ...a, generation: 0 }, b);
+  await assert.rejects(switchIndex(root, { ...old.version, generation: 1 }, b), /Stale/);
+  await check(old.version, 'A');
+  const now = await switchIndex(root, old.version, b);
   assert.equal(now.generation, 1);
   await check(now, 'B');
   const future = new DatabaseSync(path);
@@ -649,8 +651,12 @@ test('snapshot pins B2 and A while live channel advances to C3, isolated rollbac
       await reader.close();
     }
   }
-  await verify(b, 'B');
-  const restored = await switchIndex(folder, b, a, { rollback: true });
+  const copy = await openActive(folder, indexSource(b));
+  await copy.close();
+  assert.equal(copy.generation, b.generation);
+  assert.notEqual(copy.version.scope, b.scope);
+  await verify(copy.version, 'B');
+  const restored = await switchIndex(folder, copy.version, indexSource(a), { rollback: true });
   assert.equal(restored.generation, 3);
   await verify(restored, 'A');
   await check(live, 'C');
@@ -714,14 +720,156 @@ test('SIGKILL before snapshot publication leaves no discoverable active registry
   assert.equal(folders.length, 1);
   const partial = join(root, folders[0]);
   assert.deepEqual(await readdir(partial), ['registry.pending']);
-  await assert.rejects(openActive(partial, a), { code: 'ENOENT' });
+  await assert.rejects(openActive(partial, indexSource(a)), /Incomplete snapshot/);
   await check(a, 'A');
   const next = await snapshotIndex(root, a);
   assert.notEqual(partial, next);
-  const reader = await openActive(next, a);
+  const reader = await openActive(next, indexSource(a));
   try {
     assert.equal(reader.verifyAll(), 100);
   } finally {
     await reader.close();
   }
+});
+
+async function stagedPair(t) {
+  const state = await versions(t);
+  const a = await switchIndex(state.root, null, await state.stage('A'));
+  const b = await switchIndex(state.root, a, await state.stage('B'));
+  return { ...state, a, b };
+}
+
+test('SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows', async (t) => {
+  const { root, a, b, rows, check } = await stagedPair(t);
+  const url = new URL('../src/offline-index.mjs', import.meta.url).href;
+  const child = spawnSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '-e',
+      `
+ import {snapshotIndex} from '${url}';
+ import {writeSync} from 'node:fs';
+ await snapshotIndex(${JSON.stringify(root)},${JSON.stringify(b)},{
+ onProgress({part,totalPages,remainingPages}){
+ if(part==='previous' && remainingPages>0 && remainingPages<totalPages){
+ writeSync(1,JSON.stringify([totalPages,remainingPages]));
+ process.kill(process.pid,'SIGKILL');
+ }
+ }});
+ `,
+    ],
+    { timeout: 20000 },
+  );
+  assert.ifError(child.error);
+  assert.equal(child.signal, 'SIGKILL', child.stderr.toString());
+  const [total, left] = JSON.parse(child.stdout);
+  assert.ok(left > 0 && left < total);
+  const folders = (await readdir(root)).filter((n) => n.startsWith('snapshot-'));
+  assert.equal(folders.length, 1);
+  const partial = join(root, folders[0]);
+  assert.equal(await snapshotStatus(partial, b), 'pending');
+  assert.equal((await stat(framePath(partial, b))).size, (await stat(framePath(root, b))).size);
+  await stat(framePath(partial, a));
+  await assert.rejects(openActive(partial, indexSource(b)), /Incomplete snapshot/);
+  await assert.rejects(switchIndex(partial, null, indexSource(b)), /Incomplete snapshot/);
+  const fresh = await snapshotIndex(root, b);
+  assert.notEqual(fresh, partial);
+  assert.equal(await snapshotStatus(fresh, b), 'published');
+  async function readAll(info, tag) {
+    const reader = await openActive(fresh, info);
+    try {
+      for (const row of rows) assert.equal((await reader.read(row.k)).tag, tag);
+      return reader.version;
+    } finally {
+      await reader.close();
+    }
+  }
+  const b2 = await readAll(indexSource(b), 'B');
+  assert.equal(b2.generation, 2);
+  const a3 = await switchIndex(fresh, b2, indexSource(a), { rollback: true });
+  assert.equal(a3.generation, 3);
+  await readAll(a3, 'A');
+  await check(b, 'B');
+  assert.equal(await snapshotStatus(partial, b), 'pending');
+  console.log(
+    'Killed previous backup after pages',
+    total - left,
+    'of',
+    total,
+    'fresh B2 and rollback A3 rows each',
+    rows.length,
+  );
+});
+
+test('directory scope prevents replay across identical snapshot generations', async (t) => {
+  const { root, a, b, check } = await stagedPair(t);
+  const dirs = await Promise.all([snapshotIndex(root, b), snapshotIndex(root, b)]);
+  const pins = [];
+  for (const dir of dirs) {
+    const r = await openActive(dir, indexSource(b));
+    pins.push(r.version);
+    await r.close();
+    assert.equal(r.generation, b.generation);
+    await assert.rejects(openActive(dir, b), /Stale/);
+    await assert.rejects(snapshotIndex(dir, b), /Stale/);
+    await assert.rejects(switchIndex(dir, b, indexSource(a), { rollback: true }), /Stale/);
+    await assert.rejects(switchIndex(dir, r.version, a, { rollback: true }), /Stale/);
+  }
+  assert.equal(new Set([b.scope, ...pins.map((p) => p.scope)]).size, 3);
+  await assert.rejects(openActive(dirs[1], pins[0]), /Stale/);
+  await assert.rejects(switchIndex(dirs[0], pins[1], indexSource(a)), /Stale/);
+  await assert.rejects(switchIndex(root, { ...b, scope: undefined }, a), /Stale/);
+  await check(b, 'B');
+});
+
+test('snapshot byte budget covers registry and both versions down to the last byte', async (t) => {
+  const { root, a, b, check } = await stagedPair(t);
+  const files = [await registry(root), framePath(root, b), framePath(root, a)];
+  const sizes = await Promise.all(files.map(async (f) => (await stat(f)).size));
+  const limit = sizes.reduce((x, y) => x + y);
+  for (const maxBytes of [0, -1, NaN, 1.5, Infinity])
+    await assert.rejects(snapshotIndex(root, b, { maxBytes }), /Invalid snapshot byte budget/);
+  const parts = new Set();
+  await assert.rejects(
+    snapshotIndex(root, b, { maxBytes: limit - 1, onProgress: ({ part }) => parts.add(part) }),
+    /budget exceeded/,
+  );
+  assert.ok(parts.has('active') && !parts.has('previous'));
+  assert.equal((await readdir(root)).filter((n) => n.startsWith('snapshot-')).length, 0);
+  const dir = await snapshotIndex(root, b, { maxBytes: limit, reserveBytes: 1 });
+  assert.equal(await snapshotStatus(dir, b), 'published');
+  await check(b, 'B');
+  console.log('SQLite snapshot bytes registry, active, previous', sizes, 'limit', limit);
+});
+
+test('snapshot cleanup retains foreign files, pending marker and published siblings', async (t) => {
+  const { root, b, check } = await stagedPair(t);
+  const sibling = await snapshotIndex(root, b);
+  const before = new Set(await readdir(root));
+  let dir;
+  await assert.rejects(
+    snapshotIndex(root, b, {
+      onPinned: async () => {
+        dir = join(
+          root,
+          (await readdir(root)).find((n) => !before.has(n)),
+        );
+        await writeFile(join(dir, 'foreign'), 'keep');
+        throw Error('stop before frames');
+      },
+    }),
+    /stop before frames/,
+  );
+  assert.equal(await readFile(join(dir, 'foreign'), 'utf8'), 'keep');
+  assert.equal(await snapshotStatus(dir, b), 'pending');
+  assert.equal(await snapshotStatus(root, b), 'published');
+  assert.equal(await snapshotStatus(sibling, b), 'published');
+  const reader = await openActive(sibling, indexSource(b));
+  try {
+    assert.equal(reader.verifyAll(), 100);
+  } finally {
+    await reader.close();
+  }
+  await check(b, 'B');
 });

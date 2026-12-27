@@ -1,4 +1,4 @@
-import { topics, changes, meaning, source, pairs, trines, flanks } from './knowledge.mjs';
+import { topics, changes, meaning, source, pairs, trines, flanks, oppositions } from './knowledge.mjs';
 import { names } from './vn-tables.mjs';
 import { annual } from './vn-profile.mjs';
 
@@ -25,6 +25,8 @@ export function chapters(chart) {
     }
     for (const [a, b, text] of pairs) match('Đồng cung', [a, b], text, [p.branch]);
     for (const [refs, text] of trines) match('Tam hợp', refs, text, [p.branch, ...p.trine]);
+    for (const [a, b, text] of oppositions)
+      if (located.get(a) !== located.get(b)) match('Xung chiếu', [a, b], text, [p.branch, p.oppositeBranch]);
     const neighbors = [(p.branch + 11) % 12, (p.branch + 1) % 12];
     for (const [a, b, text] of flanks)
       if (located.get(a) !== located.get(b)) match('Giáp cung', [a, b], text, neighbors);

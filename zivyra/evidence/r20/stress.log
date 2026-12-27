@@ -1,0 +1,116 @@
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback|directory|second version' tests/index.test.mjs
+✔ tampered frame, directory corruption and linked files fail closed (450.699341ms)
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (2101.465844ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1438.322272ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (824.865821ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (628.029064ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (676.46997ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (1210.612122ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (1162.811902ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (620.240949ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (509.492248ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (993.229337ms)
+✔ directory scope prevents replay across identical snapshot generations (842.877767ms)
+SQLite snapshot bytes registry, active, previous [ 8192, 69632, 69632 ] limit 147456
+✔ snapshot byte budget covers registry and both versions down to the last byte (713.425933ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (718.590039ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13231.569771
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback|directory|second version' tests/index.test.mjs
+✔ tampered frame, directory corruption and linked files fail closed (361.891406ms)
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1617.792035ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1456.921121ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (798.853505ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (739.087249ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (519.662292ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (1094.09938ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (853.474761ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (644.313817ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (618.431757ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (836.528253ms)
+✔ directory scope prevents replay across identical snapshot generations (633.544953ms)
+SQLite snapshot bytes registry, active, previous [ 8192, 69632, 69632 ] limit 147456
+✔ snapshot byte budget covers registry and both versions down to the last byte (573.519706ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (577.3895ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11635.48532
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback|directory|second version' tests/index.test.mjs
+✔ tampered frame, directory corruption and linked files fail closed (221.119266ms)
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1877.404057ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (2105.082728ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (877.192788ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (489.88115ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (403.340836ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (1100.000409ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (835.832369ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (614.796152ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (494.806419ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (802.555045ms)
+✔ directory scope prevents replay across identical snapshot generations (382.623071ms)
+SQLite snapshot bytes registry, active, previous [ 8192, 69632, 69632 ] limit 147456
+✔ snapshot byte budget covers registry and both versions down to the last byte (508.128786ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (658.752561ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11615.702586
++ node scripts/bench.mjs
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 1926.583869,
+  reopenMs: 0.8060820000000604,
+  readAndCheckMs: 1121.2385679999998,
+  peakKiB: 184824
+}
++ node scripts/bench.mjs --grid
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 4708.758937,
+  reopenMs: 164.36359399999947,
+  readAndCheckMs: 2746.031409,
+  peakKiB: 140220
+}
++ echo PASS
+PASS

@@ -1,0 +1,84 @@
+HOLD R17 row (zero-based) 21 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 53 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 90 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 99 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 140 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 141 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 142 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 143 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 152 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 153 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 154 Bản Mệnh sinh Cục / Mệnh khắc Cục
+HOLD R17 row (zero-based) 155 Bản Mệnh sinh Cục / Mệnh khắc Cục
+natal class cases lasotuvi horoscope
+Kim Kim 8 equal equal
+Kim Mộc 6 controls controls
+Kim Thủy 15 generates generates
+Kim Hỏa 7 controlled-by controlled-by
+Kim Thổ 10 generated-by generated-by
+Mộc Kim 3 controlled-by controlled-by
+Mộc Mộc 4 equal equal
+Mộc Thủy 9 generated-by generated-by
+Mộc Hỏa 1 generates generates
+Mộc Thổ 3 controls controls
+Thủy Kim 8 generated-by generated-by
+Thủy Mộc 2 generates generates
+Thủy Thủy 4 equal equal
+Thủy Hỏa 12 generates controls
+Thủy Thổ 6 controlled-by controlled-by
+Hỏa Kim 11 controls controls
+Hỏa Mộc 12 generated-by generated-by
+Hỏa Thủy 7 controlled-by controlled-by
+Hỏa Hỏa 10 equal equal
+Hỏa Thổ 12 generates generates
+Thổ Kim 11 generates generates
+Thổ Mộc 12 controlled-by controlled-by
+Thổ Thủy 12 controls controls
+Thổ Hỏa 8 generated-by generated-by
+Thổ Thổ 19 equal equal
+sinhKhac non-reciprocal unordered pairs [('Thủy', 'Hỏa')]
+horoscope non-reciprocal unordered pairs []
+distinct pairs 25 cases 212 HOLD 12
+Expanded UTC+7 origin · two pinned Python sources
+R17_conflict 12
+R17_unique_inputs 212
+cases 5112
+element_conflict 164
+grade_diff_55 1020
+grade_diff_56 1020
+grade_diff_57 1704
+grade_diff_58 1704
+khoi_viet_other 480
+khoi_viet_swapped 1680
+next_month_diff_55 0
+next_month_diff_56 0
+next_month_diff_57 0
+next_month_diff_58 0
+next_month_diff_59 0
+next_month_diff_60 0
+next_month_diff_7 1222
+one_missing_55 0
+one_missing_56 0
+one_missing_57 0
+one_missing_58 0
+one_missing_59 0
+one_missing_60 0
+one_missing_7 5112
+pair_Thủy_Hỏa 164
+pos_diff_55 1224
+pos_diff_56 1224
+pos_diff_57 0
+pos_diff_58 0
+pos_diff_59 2160
+pos_diff_60 2160
+pos_diff_7 0
+Same lasotuvi input pair evaluated by both relation functions, no horoscope month override
+policy origin_conflict effective_conflict cases
+next False False 2682
+next False True 42
+next True False 42
+next True True 42
+split False False 1398
+split False True 22
+split True False 22
+split True True 22

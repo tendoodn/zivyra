@@ -1,0 +1,21 @@
+✔ local reading remains separate, source-labelled and profile-specific (306.256525ms)
+✔ offline glossary covers the 105 actual stars and four distinct markers (1.348611ms)
+✔ 32 same-palace prompts are conditional on both frozen Python positions (384.623387ms)
+✔ every observed pair of majors has one prompt and glossary entry (5.321049ms)
+✔ three trine rules use the actual frozen branches, never borrowed or opposing stars (34.836533ms)
+✔ Lộc Tồn anchor and twelve distinct members, Quan Phù control, same 213 dates as R19 (17.14704ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Dương nam (5294.927088ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Âm nam (3984.907445ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Dương nữ (3099.025894ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Âm nữ (3814.124795ms)
+✔ paired gender reversal leaves the anchor, Bác Sĩ and Phi Liêm fixed (77.096364ms)
+✔ opposing pairs require both natal branches and appear only at the two ends (1744.9633ms)
+✔ offline cycle order and alternate spellings keep the two Quan stars distinct (3.317273ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20394.830883

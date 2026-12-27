@@ -1,0 +1,42 @@
+✔ release key is exact and hour is unpadded (4.285642ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (219.218695ms)
+SQLite forced interruption at 47, reused 40 verified 100 index bytes 65536
+✔ kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 100 without source (316.873146ms)
+✔ tampered frame, directory corruption and linked files fail closed (153.957024ms)
+✔ wrong digest cannot publish, uncommitted tail rolled back and changed prefix refused (383.11984ms)
+✔ first batch SIGKILL leaves a private stage with zero reusable rows (296.219816ms)
+SQLITE_FULL 13, byte limit 32768 progress 36 reused 30 recovered 100
+✔ SQLITE_FULL rolls back only the pending batch and recovers with a larger budget (157.952282ms)
+SIGKILL before switch COMMIT kept A, after kept B, interrupted rollback kept B
+✔ explicit version switch and rollback, with stale, partial and damaged candidates (1139.210793ms)
+✔ free-space reserve covers retained versions, activation and rollback (332.725035ms)
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1123.897642ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (850.021463ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (481.087611ms)
+✔ legacy R17 registry reads generation zero and upgrades only on commit (329.385298ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (467.283718ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (314.207938ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (582.455964ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (628.78168ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (473.94733ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (721.306298ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (712.573732ms)
+✔ directory scope prevents replay across identical snapshot generations (428.108378ms)
+SQLite snapshot bytes registry, active, previous [ 8192, 69632, 69632 ] limit 147456
+✔ snapshot byte budget covers registry and both versions down to the last byte (404.846519ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (363.21925ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11200.814658

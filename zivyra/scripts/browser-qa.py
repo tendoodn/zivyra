@@ -99,6 +99,15 @@ with sync_playwright() as p:
         six.locator('summary').click()
         assert six.locator('tr').count()==7
         assert 'Cả 6 vị trí đều khớp.' in six.inner_text()
+        wealth=page.locator('#wealth-comparison')
+        wealth.locator('summary').click()
+        assert wealth.locator('tr').count()==14
+        assert 'lasotuvi là nghịch, theo horoscope là nghịch' in wealth.inner_text()
+        assert wealth.locator('tr').nth(1).locator('td').all_text_contents()==['Lộc Tồn','Ngọ · —','Ngọ · Miếu']
+        assert wealth.locator('tr').nth(2).locator('td').all_text_contents()==['Bác Sĩ','Ngọ · —','Ngọ · —']
+        assert 'Quan Phù ở Mão, Quan Phủ ở Mùi' in wealth.inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        wealth.screenshot(path=str(qa/f'wealth-{width}.png'))
         minors.screenshot(path=str(qa/f'minors-{width}.png'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#age').fill('121')
@@ -154,7 +163,7 @@ with sync_playwright() as p:
         page.locator('#matches summary').first.click()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.select_option('#star-kind',label='Đồng cung')
-        assert page.locator('#matches details').count()==31
+        assert page.locator('#matches details').count()==32
         page.locator('#star-search').fill('tu vi')
         assert page.locator('#matches details').count()==5
         page.select_option('#star-kind',label='Tam hợp')
@@ -170,6 +179,21 @@ with sync_playwright() as p:
         assert 'Văn Khúc' in page.locator('#matches').inner_text()
         page.locator('#star-search').fill('kinh duong')
         assert 'Đà La' in page.locator('#matches').inner_text()
+        page.select_option('#star-kind',label='Vòng Bác Sĩ')
+        page.locator('#star-search').fill('')
+        assert page.locator('#matches details').count()==13
+        page.locator('#star-search').fill('bac sy')
+        assert 'Bác Sĩ · Vòng Bác Sĩ' in page.locator('#matches').inner_text()
+        page.locator('#star-search').fill('quan phu')
+        assert page.locator('#matches details').count()==1
+        assert 'Quan Phủ' in page.locator('#matches').inner_text()
+        page.locator('#star-search').fill('')
+        page.select_option('#star-kind',label='Xung chiếu')
+        assert page.locator('#matches details').count()==7
+        page.locator('#star-search').fill('tieu hao')
+        page.locator('#matches summary').first.click()
+        assert 'Đại Hao' in page.locator('#matches').inner_text()
+        page.locator('#lexicon').screenshot(path=str(qa/f'opposition-{width}.png'))
         page.locator('#lexicon summary').first.click()
         print(f'PASS {width}px offline glossary without chart, accents, groups and markup')
         page.locator('#privacy summary').click()
@@ -257,6 +281,10 @@ with sync_playwright() as p:
         assert 'Mùi' in delta.inner_text() and 'Thân' in delta.inner_text()
         six.locator('summary').click()
         assert 'Đổi tháng an sao không làm thay đổi' in six.inner_text()
+        wealth.locator('summary').click()
+        assert 'Đổi tháng an sao không làm dịch chuyển 13' in wealth.inner_text()
+        assert 'lasotuvi là thuận, theo horoscope là thuận' in wealth.inner_text()
+        print(f'PASS {width}px Lộc Tồn, Bác Sĩ, directions, missing grades, Quan Phù and Quan Phủ, offline oppositions')
         minors.screenshot(path=str(qa/f'minor-leap-{width}.png'))
         print(f'PASS {width}px 14 minor stars, separate leap shifts, grade differences and flanking pairs')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

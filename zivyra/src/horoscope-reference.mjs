@@ -1,7 +1,7 @@
 // Adapted from littleduckcoding/horoscope 16b2622 (Apache-2.0, docs/horoscope-Apache-2.0.txt).
 // Changed to JS with zero-based branches and explicit years. Comparison only.
 import { gradeId, majorPositions, vietChart } from './vn-profile.mjs';
-import { names, grades } from './vn-tables.mjs';
+import { names, grades, bacSiCycle } from './vn-tables.mjs';
 
 const wrap = (n) => ((n % 12) + 12) % 12;
 const elements = ['Mộc', 'Hỏa', 'Thổ', 'Kim', 'Thủy'];
@@ -119,6 +119,8 @@ export function referenceNatal(n) {
   const major = majorPositions(day, num);
   const positions = {
     ...[null, ...major],
+    19: wrap(y + 4), // SaoQuanPhuf · Quan Phù belongs to Thái Tuế
+    27: locTon[s],
     51: wrap(locTon[s] - 1),
     52: wrap(locTon[s] + 1),
     53: wrap(11 - h),
@@ -137,6 +139,10 @@ export function referenceNatal(n) {
     84: wrap(6 + h),
     85: wrap(2 + h),
   };
+  // SaoBacSy co-locates with SaoLocTon. SaoQuanPhur (38) ends the cycle.
+  bacSiCycle.forEach((id, i) => {
+    positions[id] = wrap(locTon[s] + dir * i);
+  });
   positions[65] = wrap(positions[61] + day - 1);
   positions[66] = wrap(positions[62] - day + 1);
   positions[67] = wrap(positions[57] + day - 2);
@@ -201,10 +207,14 @@ function project(palaces) {
 }
 const minorIds = [61, 62, 57, 58, 59, 60, 63, 64, 65, 66, 67, 68, 84, 85];
 const maleficIds = [53, 54, 52, 51, 56, 55];
-const comparedIds = [...minorIds, ...maleficIds];
+const wealthIds = [27, ...bacSiCycle];
+const comparedIds = [...minorIds, ...maleficIds, ...wealthIds, 19];
 // horoscope sao.py uses 1-based enum TI = Tý, TY = Tỵ.
 // A missing grade stays null, including when both sources omit it.
 const referenceGrades = {
+  27: 'M-MM-ĐM-BB-Đ',
+  30: 'HHĐĐHHHHĐĐHH',
+  36: 'HHĐĐHHHHĐĐHH',
   51: 'HĐHHĐHHĐHHĐH',
   52: 'HĐHHĐHHĐHHĐH',
   53: 'HHĐHHĐHHĐHHĐ',
@@ -229,7 +239,8 @@ function compareMinors(chart, original, ref) {
     const main = current.get(id),
       origin = base.get(id);
     const branch = ref.positions[id];
-    const reference = { branch, grade: referenceGrades[id]?.[branch] ?? null };
+    const code = referenceGrades[id]?.[branch];
+    const reference = { branch, grade: code && code !== '-' ? code : null };
     return {
       id,
       name: names[id],
@@ -250,7 +261,18 @@ function compareMinors(chart, original, ref) {
       : khoi.origin.branch === viet.reference.branch && viet.origin.branch === khoi.reference.branch
         ? 'swapped'
         : 'different';
-  return { minors, malefics: maleficIds.map(compare), khoiViet };
+  const stars = wealthIds.map(compare);
+  function direction(side) {
+    const ring = stars.slice(1).map((star) => star[side].branch);
+    if (ring[0] !== stars[0][side].branch) return null;
+    return [1, -1].find((d) => ring.every((v, i) => v === wrap(ring[0] + d * i))) ?? null;
+  }
+  const wealth = {
+    stars,
+    control: compare(19),
+    directions: { main: direction('main'), origin: direction('origin'), reference: direction('reference') },
+  };
+  return { minors, malefics: maleficIds.map(compare), khoiViet, wealth };
 }
 export function compareNatal(chart) {
   const n = chart.normalized;

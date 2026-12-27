@@ -1,4 +1,4 @@
-"""Offline R18/R19 exporter. See docs/R19-QA.md for input and licenses."""
+"""Offline R18–R20 exporter. See docs/R20-QA.md for input and licenses."""
 import json
 from pathlib import Path
 import subprocess
@@ -8,7 +8,9 @@ import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument('vn', type=Path)
 parser.add_argument('other', type=Path)
-parser.add_argument('--malefics', action='store_true')
+profile = parser.add_mutually_exclusive_group()
+profile.add_argument('--malefics', action='store_true')
+profile.add_argument('--wealth', action='store_true')
 args = parser.parse_args()
 vn, other = args.vn.resolve(), args.other.resolve()
 for root, rev in [(vn, 'ace8379a3ea033674e8a9096f5b98a9e2041eace'),
@@ -35,14 +37,22 @@ if args.malefics:
     ids = [53, 54, 52, 51, 56, 55]
     names = 'DiaKhong DiaKiep KinhDuong DaLa HoaTinh LinhTinh'.split()
     graded = list(range(6))
+if args.wealth:
+    # First is the anchor. Then all 12 members in order. Last is the
+    # similarly named star in the Thái Tuế cycle, strictly a control.
+    ids = [27, 109, *range(28, 39), 19]
+    names = ('LocTon BacSy LucSi ThanhLong TieuHao TuongQuan TauThu PhiLiem '
+             'HiThan BenhPhu DaiHao PhucBinh QuanPhur QuanPhuf').split()
 classes = [getattr(sao, 'Sao'+name) for name in names]
 
 
 def encode(values):
-    # Each character is a zero-based branch in base 12, then two grades.
+    # Each character is a zero-based branch in base 12, followed by grades.
     pos, grades = zip(*values)
     if any(x not in range(12) for x in pos):
         raise ValueError('Invalid branch')
+    if args.wealth:
+        return ''.join('0123456789AB'[i] for i in pos) + ''.join(v or '-' for v in grades)
     if [i for i, grade in enumerate(grades) if grade] != graded:
         raise ValueError('Unexpected brightness coverage')
     return ''.join('0123456789AB'[i] for i in pos) + ''.join(grades[i] for i in graded)
@@ -79,6 +89,15 @@ def project(vector):
                   reference=[second((y, m, d), h, gender) for h in range(12)])
     if leap:
         result['next'] = [first(day, month % 12+1, year+int(month == 12), h, gender) for h in range(12)]
+    if args.wealth:
+        # Lossless only after checking each source across all 12 hours.
+        for key in ('origin', 'reference', 'next'):
+            if key not in result:
+                continue
+            series = result[key]
+            if len(series) != 12 or len(set(series)) != 1:
+                raise ValueError(f'{key}: retain hourly variation before exporting')
+            result[key] = series[0]
     return result
 
 
@@ -87,7 +106,7 @@ inputs = json.loads(Path('tests/fixtures/majors.json').read_text())
 vectors = dict.fromkeys((y, m, d, g) for y, m, d, _, g in (row['input'] for row in inputs))
 # Month 12 is absent from R17. Four solar anchors in published.mjs, with synthetic genders.
 vectors.update(dict.fromkeys([(2026, 1, 19, 1), (2026, 2, 2, -1), (2027, 1, 8, 1), (2027, 1, 22, -1)]))
-if args.malefics:
+if args.malefics or args.wealth:
     # Reuse civil dates only. Both genders for each distinct date.
     dates = dict.fromkeys(key[:3] for key in vectors)
     vectors = [(*date, g) for date in dates for g in (1, -1)]

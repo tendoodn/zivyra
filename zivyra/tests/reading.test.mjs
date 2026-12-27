@@ -64,7 +64,7 @@ test('offline glossary covers the 105 actual stars and four distinct markers', (
   );
   assert.deepEqual(lookup('<b>'), []);
 });
-test('31 same-palace prompts are conditional on both frozen Python positions', () => {
+test('32 same-palace prompts are conditional on both frozen Python positions', () => {
   const seen = new Set();
   for (const {
     input: [year, month, day, h, g, leapPolicy],
@@ -89,7 +89,7 @@ test('31 same-palace prompts are conditional on both frozen Python positions', (
       );
     }
   }
-  assert.equal(seen.size, 31);
+  assert.equal(seen.size, 32);
 });
 
 test('every observed pair of majors has one prompt and glossary entry', () => {
@@ -136,7 +136,7 @@ test('three trine rules use the actual frozen branches, never borrowed or opposi
         refs.every((id) => positions[id - 1] % 4 === index % 4),
       );
       assert.equal(
-        chapter.groups.filter((g) => g.kind !== 'Giáp cung').length,
+        chapter.groups.filter((g) => ['Đồng cung', 'Tam hợp'].includes(g.kind)).length,
         expectedPairs.length + expectedTrines.length,
       );
       for (const group of chapter.groups)
@@ -145,7 +145,12 @@ test('three trine rules use the actual frozen branches, never borrowed or opposi
           assert.equal(member.name, names[member.ref]);
           if (group.kind === 'Đồng cung') assert.equal(member.branch, index);
           else if (group.kind === 'Tam hợp') assert.equal(member.branch % 4, index % 4);
-          else assert.ok([(index + 1) % 12, (index + 11) % 12].includes(member.branch));
+          else if (group.kind === 'Xung chiếu') {
+            assert.deepEqual(new Set(group.members.map((m) => m.branch)), new Set([index, (index + 6) % 12]));
+          } else {
+            assert.equal(group.kind, 'Giáp cung');
+            assert.ok([(index + 1) % 12, (index + 11) % 12].includes(member.branch));
+          }
         }
     }
     for (const [j, [refs, text]] of trines.entries()) {

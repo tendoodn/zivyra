@@ -33,13 +33,17 @@ function searchStars() {
   const kind = $('star-kind').value;
   const rows = lookup($('star-search').value, kind);
   $('lexicon-rule').textContent =
-    kind === 'Giáp cung'
-      ? 'Hai sao nằm ở hai cung kề hai bên cung đang xét. Chỉ xét vị trí, chưa kết luận cách cục.'
-      : kind === 'Đồng cung'
-        ? 'Hai sao phải cùng ở một cung trên bàn số.'
-        : kind === 'Tam hợp'
-          ? 'Tìm đủ các sao trong một cung và hai cung tam hợp của nó. Chỉ xét vị trí, chưa kết luận cách cục.'
-          : '';
+    kind === 'Vòng Bác Sĩ'
+      ? 'Lộc Tồn định vị Bác Sĩ. Mười hai sao trong vòng được liệt kê theo thứ tự an. Quan Phủ ở cuối vòng, còn Quan Phù thuộc vòng Thái Tuế.'
+      : kind === 'Xung chiếu'
+        ? 'Hai sao ở hai cung đối diện, cách nhau sáu cung. Chỉ xét vị trí, chưa kết luận cách cục.'
+        : kind === 'Giáp cung'
+          ? 'Hai sao nằm ở hai cung kề hai bên cung đang xét. Chỉ xét vị trí, chưa kết luận cách cục.'
+          : kind === 'Đồng cung'
+            ? 'Hai sao phải cùng ở một cung trên bàn số.'
+            : kind === 'Tam hợp'
+              ? 'Tìm đủ các sao trong một cung và hai cung tam hợp của nó. Chỉ xét vị trí, chưa kết luận cách cục.'
+              : '';
   $('match-count').textContent = rows.length
     ? rows.length + ' mục · Chọn tên để đọc gợi ý.'
     : 'Không tìm thấy tên phù hợp.';
@@ -445,9 +449,77 @@ function showMinors({ minors: other, stem, shifted, malefics, ref, khoiViet }, s
   }
   return group;
 }
+function showWealth({ wealth: { stars, control, directions }, shifted, stem }) {
+  const group = node('details');
+  group.id = 'wealth-comparison';
+  const direction = (d) => (d === 1 ? 'thuận' : d === -1 ? 'nghịch' : 'chưa xác định');
+  const match = stars.filter((s) => !s.schoolMoved).length;
+  const comparable = stars.filter((s) => s.schoolGradeChanged !== null);
+  const absent = stars.filter((s) => Boolean(s.origin.grade) !== Boolean(s.reference.grade));
+  const position = ({ branch, grade }) => BRANCH_VN[branch] + ' · ' + (grade ? vn(gradeId[grade]) : '—');
+  group.append(
+    node('summary', 'Lộc Tồn và vòng Bác Sĩ'),
+    node(
+      'h4',
+      'Can ' +
+        STEM_VN[stem] +
+        ' · ' +
+        (stem % 2 ? 'Âm' : 'Dương') +
+        ' ' +
+        (current.normalized.genderForChart === 'male' ? 'nam' : 'nữ'),
+    ),
+    node('p', 'Lộc Tồn và Bác Sĩ cùng cung, mỗi sao giữ một dòng riêng. Đọc từ Bác Sĩ đến Quan Phủ.'),
+    node(
+      'p',
+      'Chiều an theo lasotuvi là ' +
+        direction(directions.origin) +
+        ', theo horoscope là ' +
+        direction(directions.reference) +
+        '.',
+    ),
+    node(
+      'p',
+      match + '/13 vị trí trùng ở tháng gốc. ' + comparable.length + ' sao có độ sáng ở cả hai nguồn.',
+    ),
+    node('p', 'Dấu — chỉ ô thiếu độ sáng. Giữ riêng dữ liệu của từng nguồn.', 'hint'),
+  );
+  const { table, row } = comparisonTable();
+  row('th', 'Sao', 'lasotuvi', 'horoscope');
+  for (const star of stars) {
+    row('td', star.name, position(star.origin), position(star.reference));
+    if (star.schoolMoved || star.schoolGradeChanged) table.lastElementChild.className = 'different';
+  }
+  group.append(table);
+  if (absent.length)
+    group.append(node('p', 'Chỉ một nguồn ghi độ sáng của ' + absent.map((s) => s.name).join(', ') + '.'));
+  group.append(
+    node(
+      'p',
+      'Quan Phù thuộc vòng Thái Tuế. Trên bàn số chính, Quan Phù ở ' +
+        BRANCH_VN[control.main.branch] +
+        ', Quan Phủ ở ' +
+        BRANCH_VN[stars.at(-1).main.branch] +
+        '.',
+      'hint',
+    ),
+  );
+  if (shifted) {
+    const moved = stars.filter((s) => s.monthMoved);
+    group.append(
+      node(
+        'p',
+        moved.length
+          ? 'Đổi tháng trong lasotuvi làm đổi cung của ' + moved.map((s) => s.name).join(', ') + '.'
+          : 'Đổi tháng an sao không làm dịch chuyển 13 vị trí trên.',
+      ),
+    );
+  }
+  return group;
+}
 function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
+  const wealthExpanded = $('wealth-comparison')?.open;
   const sixExpanded = $('malefic-comparison')?.open;
   const minorsExpanded = $('minor-comparison')?.open;
   out.replaceChildren();
@@ -461,6 +533,8 @@ function showReference(age) {
   minors.open = Boolean(minorsExpanded);
   const six = showMinors(comparison, true);
   six.open = Boolean(sixExpanded);
+  const wealth = showWealth(comparison);
+  wealth.open = Boolean(wealthExpanded);
   const { table, row } = comparisonTable();
   row('th', 'Vị trí', 'Bàn số', 'Đối chiếu');
   const label = (b, host) => [BRANCH_VN[b], host].filter(Boolean).join(' · ');
@@ -528,6 +602,7 @@ function showReference(age) {
     majors,
     minors,
     six,
+    wealth,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),
     ...(comparison.majors.origin.relation !== r.relation

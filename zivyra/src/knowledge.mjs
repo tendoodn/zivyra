@@ -1,5 +1,5 @@
 // Original Vietnamese editorial prompts, not excerpts or translations from Ouranic.
-import { names } from './vn-tables.mjs';
+import { names, bacSiCycle } from './vn-tables.mjs';
 export const source = 'ZIVYRA · Gợi ý tự biên soạn để chiêm nghiệm · chờ thẩm định';
 const meanings = {
   1: 'Tử Vi gợi vai trò điều phối. Khi cùng làm một việc, bạn thường nhận phần nào và trao quyền cho ai?',
@@ -154,12 +154,30 @@ const dictionary = names.slice(1).map((name, index) => {
     kind: ref <= 14 ? 'Chính tinh' : Object.hasOwn(markers, ref) ? 'Tứ hóa' : 'Phụ tinh',
   };
 });
+const alias = new Map([
+  ['bác sỹ', 'bác sĩ'],
+  ['bac sy', 'bac si'],
+  ['hỉ thần', 'hỷ thần'],
+  ['hi than', 'hy than'],
+]);
 export function lookup(query = '', kind = '') {
-  const typed = query.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ');
+  const normalized = query.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ');
+  const typed = alias.get(normalized) ?? normalized;
   const key = fold(typed);
   const matches = (entry) =>
     typed === key ? entry.key.includes(key) : entry.name.toLowerCase().includes(typed);
-  if (kind === 'Đồng cung' || kind === 'Tam hợp' || kind === 'Giáp cung')
+  if (kind === 'Vòng Bác Sĩ')
+    return [27, ...bacSiCycle]
+      .map((id) => dictionary[id - 1])
+      .filter(matches)
+      .map((entry) => ({
+        ref: entry.ref,
+        name: entry.name,
+        kind:
+          entry.ref === 27 ? 'Sao định vị' : 'Vòng Bác Sĩ · ' + (bacSiCycle.indexOf(entry.ref) + 1) + '/12',
+        text: meaning(entry.ref),
+      }));
+  if (kind === 'Xung chiếu' || kind === 'Đồng cung' || kind === 'Tam hợp' || kind === 'Giáp cung')
     return combinations.filter((entry) => entry.kind === kind && matches(entry));
   return dictionary
     .filter((entry) => (!kind || kind === entry.kind) && matches(entry))
@@ -170,6 +188,7 @@ export function lookup(query = '', kind = '') {
 // not predictions or assertions of a traditional named configuration.
 const same = (a, b, question) => [a, b, names[a] + ' và ' + names[b] + ' đồng cung. ' + question];
 export const pairs = [
+  same(27, 109, 'Có kỹ năng nào giúp bạn gìn giữ và sử dụng tốt hơn những gì mình đang có?'),
   same(1, 9, 'Khi dẫn dắt một nhóm, bạn dành chỗ cho ý tưởng mới bằng cách nào?'),
   same(1, 11, 'Bạn có thể mời ai cùng cân nhắc trước một quyết định ảnh hưởng đến cả nhóm?'),
   same(1, 13, 'Việc nào cần bạn quyết định ngay và việc nào nên hỏi thêm ý kiến?'),
@@ -256,11 +275,23 @@ export const flanks = [
   ],
   [67, 68, 'Ân Quang và Thiên Quý giáp cung. Bạn muốn đáp lại sự giúp đỡ đã nhận bằng việc cụ thể nào?'],
 ];
+// Opposing pairs use actual natal branches at both ends of the axis.
+const across = (a, b, question) => [a, b, names[a] + ' và ' + names[b] + ' ở hai cung đối nhau. ' + question];
+export const oppositions = [
+  across(27, 33, 'Khi hoàn cảnh thay đổi nhanh, bạn cần giữ lại nguồn lực nào?'),
+  across(109, 33, 'Bạn muốn kiểm chứng tin mới bằng kiến thức hay trải nghiệm nào?'),
+  across(28, 34, 'Điều gì giúp bạn giữ được niềm vui khi phải cố gắng lâu dài?'),
+  across(29, 35, 'Bạn có thể sắp xếp thời gian nghỉ thế nào khi bắt đầu việc mới?'),
+  across(30, 36, 'Khoản nhỏ nào lặp lại nhiều lần và khoản lớn nào cần được dự trù riêng?'),
+  across(31, 37, 'Trước khi phân công, bạn muốn làm rõ điều gì để mọi người hiểu nhau?'),
+  across(32, 38, 'Khi viết một cam kết, bạn sẽ kiểm lại trách nhiệm của mỗi bên ra sao?'),
+];
 function combination(ids, kind, text) {
   const name = ids.map((id) => names[id]).join(' · ');
   return { name, key: fold(name), kind, text };
 }
 const combinations = [
+  ...oppositions.map(([a, b, text]) => combination([a, b], 'Xung chiếu', text)),
   ...pairs.map(([a, b, text]) => combination([a, b], 'Đồng cung', text)),
   ...flanks.map(([a, b, text]) => combination([a, b], 'Giáp cung', text)),
   ...trines.map(([ids, text]) => combination(ids, 'Tam hợp', text)),
