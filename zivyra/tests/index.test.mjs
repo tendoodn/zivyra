@@ -17,6 +17,7 @@ import {
   framePath,
   openActive,
   switchIndex,
+  snapshotIndex,
 } from '../src/offline-index.mjs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -178,10 +179,7 @@ test('tampered frame, directory corruption and linked files fail closed', async 
 test('wrong digest cannot publish, uncommitted tail rolled back and changed prefix refused', async (t) => {
   const { path, output, spec, args, rows, build } = await synthetic(t);
   const digest = 'sha256:' + '0'.repeat(64);
-  await assert.rejects(
-    frameIndex(path, digest, output + '.bad', ...args.slice(3), { batch: 10 }),
-    /Digest/,
-  );
+  await assert.rejects(frameIndex(path, digest, output + '.bad', ...args.slice(3), { batch: 10 }), /Digest/);
   await assert.rejects(
     openFrameIndex(output + '.bad', { ...spec, digest, policy: 'synthetic-v1' }),
     /Incomplete/,
@@ -368,62 +366,68 @@ test('free-space reserve covers retained versions, activation and rollback', asy
 });
 
 for (const crash of [false, true])
-  test(
-    'two processes switch A concurrently, first writer ' + (crash ? 'killed' : 'committed'),
-    async (t) => {
-      const { root, stage, check, rows } = await versions(t);
-      const a = await switchIndex(root, null, await stage('A')),
-        b = await stage('B'),
-        c = await stage('C');
+  test('two processes switch A concurrently, first writer ' + (crash ? 'killed' : 'committed'), async (t) => {
+    const { root, stage, check, rows } = await versions(t);
+    const a = await switchIndex(root, null, await stage('A')),
+      b = await stage('B'),
+      c = await stage('C');
 
-      const pinned = await openActive(root, a);
-      const children = [];
-      async function start(role, target, status) {
-        const child = spawn(
-          process.execPath,
-          [
-            fileURLToPath(new URL('./switch-worker.mjs', import.meta.url)),
-            JSON.stringify([role, root, a, target]),
-          ],
-          { stdio: ['ignore', 'pipe', 'inherit'], timeout: 45000, killSignal: 'SIGKILL' },
-        );
-        const done = once(child, 'close');
-        children.push({ child, done });
-        const [result] = await Promise.race([once(child.stdout, 'data'), done]);
-        assert.equal(result?.toString(), status);
-        return { child, done };
-      }
+    const pinned = await openActive(root, a);
+    const children = [];
+    async function start(role, target, status) {
+      const child = spawn(
+        process.execPath,
+        [
+          fileURLToPath(new URL('./switch-worker.mjs', import.meta.url)),
+          JSON.stringify([role, root, a, target]),
+        ],
+        { stdio: ['ignore', 'pipe', 'inherit'], timeout: 45000, killSignal: 'SIGKILL' },
+      );
+      const done = once(child, 'close');
+      children.push({ child, done });
+      const [result] = await Promise.race([once(child.stdout, 'data'), done]);
+      assert.equal(result?.toString(), status);
+      return { child, done };
+    }
+    try {
+      const first = await start('holder', b, 'pending');
+      const second = await start('contender', c, 'busy');
+      assert.notEqual(first.child.pid, second.child.pid);
+      await check(a, 'A');
+      await assert.rejects(openActive(root, b), /not active/);
+      // A reserved lock and an unsynced journal must not leak the writer's B.
+      const copy = await snapshotIndex(root, a);
+      const snap = await openActive(copy, a);
       try {
-        const first = await start('holder', b, 'pending');
-        const second = await start('contender', c, 'busy');
-        assert.notEqual(first.child.pid, second.child.pid);
-        await check(a, 'A');
-        await assert.rejects(openActive(root, b), /not active/);
-        if (crash) first.child.kill('SIGKILL');
-        else await writeFile(join(root, 'holder'), 'commit');
-        assert.deepEqual(await first.done, crash ? [null, 'SIGKILL'] : [0, null]);
-        await check(crash ? a : b, crash ? 'A' : 'B');
-        await writeFile(join(root, 'contender'), 'retry');
-        assert.deepEqual(await second.done, [crash ? 0 : 3, null]);
-        const winner = { ...(crash ? c : b), generation: 2 };
-        await check(winner, crash ? 'C' : 'B');
-        await assert.rejects(openActive(root, crash ? b : c), /not active/);
-        for (const r of rows) assert.deepEqual(await pinned.read(r.k), { ...r, tag: 'A' });
-        const restored = await switchIndex(root, winner, a, { rollback: true });
-        await check(restored, 'A');
-        console.log(
-          'SQLITE_BUSY, pinned 100,',
-          crash ? 'SIGKILL then C' : 'B then stale C refused',
-          ', rollback A',
-        );
+        assert.equal(snap.verifyAll(), rows.length);
       } finally {
-        for (const { child } of children)
-          if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
-        await Promise.all(children.map((c) => c.done));
-        await pinned.close();
+        await snap.close();
       }
-    },
-  );
+      await assert.rejects(openActive(copy, b), /not active/);
+      if (crash) first.child.kill('SIGKILL');
+      else await writeFile(join(root, 'holder'), 'commit');
+      assert.deepEqual(await first.done, crash ? [null, 'SIGKILL'] : [0, null]);
+      await check(crash ? a : b, crash ? 'A' : 'B');
+      await writeFile(join(root, 'contender'), 'retry');
+      assert.deepEqual(await second.done, [crash ? 0 : 3, null]);
+      const winner = { ...(crash ? c : b), generation: 2 };
+      await check(winner, crash ? 'C' : 'B');
+      await assert.rejects(openActive(root, crash ? b : c), /not active/);
+      for (const r of rows) assert.deepEqual(await pinned.read(r.k), { ...r, tag: 'A' });
+      const restored = await switchIndex(root, winner, a, { rollback: true });
+      await check(restored, 'A');
+      console.log(
+        'SQLITE_BUSY, pinned 100,',
+        crash ? 'SIGKILL then C' : 'B then stale C refused',
+        ', rollback A',
+      );
+    } finally {
+      for (const { child } of children)
+        if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
+      await Promise.all(children.map((c) => c.done));
+      await pinned.close();
+    }
+  });
 
 async function registry(root) {
   const paths = (await readdir(root)).filter((s) => s.startsWith('channel-') && s.endsWith('.sqlite'));
@@ -525,13 +529,7 @@ test('hot rollback journal after spilled pages, truncated copy refused and intac
   const current = await switchIndex(root, a, b);
   assert.equal(current.generation, 2);
   await check(current, 'B');
-  console.log(
-    'Spill bytes',
-    dirty.length,
-    'journal bytes',
-    good.length,
-    'byte-exact recovery, B2 activated',
-  );
+  console.log('Spill bytes', dirty.length, 'journal bytes', good.length, 'byte-exact recovery, B2 activated');
 });
 
 test('registry refuses missing, zero or exhausted generation and snapshots read requests', async (t) => {
@@ -555,5 +553,175 @@ test('registry refuses missing, zero or exhausted generation and snapshots read 
     await assert.rejects(switchIndex(root, null, b), /Missing index generation/);
   } finally {
     db.close();
+  }
+});
+
+test('multi-segment rollback rejects damaged later segments and missing database pages before recovery', async (t) => {
+  const { root, stage, check } = await versions(t);
+  const a = await switchIndex(root, null, await stage('A'));
+  const b = await stage('B');
+  const path = await registry(root),
+    journal = path + '-journal';
+  const db = new DatabaseSync(path);
+  const size = db.prepare('PRAGMA page_size').get().page_size;
+  try {
+    db.exec(
+      'CREATE TABLE padding(x BLOB); BEGIN;' +
+        ('INSERT INTO padding VALUES(zeroblob(' + (size - 500) + '));').repeat(24) +
+        'COMMIT;',
+    );
+  } finally {
+    db.close();
+  }
+  const clean = await readFile(path);
+  const script = `
+    import {DatabaseSync} from 'node:sqlite';
+    const db=new DatabaseSync(${JSON.stringify(path)});
+    db.exec("PRAGMA synchronous=FULL; PRAGMA cache_size=3; BEGIN IMMEDIATE; UPDATE versions SET active='uncommitted',generation=80; UPDATE padding SET x=randomblob(length(x));");
+    process.kill(process.pid,'SIGKILL');
+  `;
+  const child = spawnSync(process.execPath, ['--input-type=module', '-e', script], { timeout: 20000 });
+  assert.ifError(child.error);
+  assert.equal(child.signal, 'SIGKILL', child.stderr.toString());
+  const dirty = await readFile(path),
+    good = await readFile(journal);
+  assert.ok(dirty.includes('uncommitted'));
+  const magic = Buffer.from('d9d505f920a163d7', 'hex');
+  const headers = [];
+  for (let i = good.indexOf(magic); i >= 0; i = good.indexOf(magic, i + 8)) headers.push(i);
+  assert.ok(headers.length > 2);
+  const second = headers[1],
+    page = second + good.readUInt32BE(second + 20);
+  const badChecksum = Buffer.from(good);
+  badChecksum[page + 4 + size] ^= 1;
+  const badMagic = Buffer.from(good);
+  badMagic.fill(0, second, second + 8);
+  const badNumber = Buffer.from(good);
+  badNumber.writeUInt32BE(0, page);
+  const missing = Buffer.concat([good.subarray(0, page), good.subarray(page + size + 8)]);
+  for (const corrupt of [good.subarray(0, page + size - 1), badChecksum, badNumber, missing, badMagic]) {
+    await writeFile(journal, corrupt);
+    await assert.rejects(openActive(root, a), /Damaged registry journal/);
+    await assert.rejects(switchIndex(root, a, b), /Damaged registry journal/);
+    await assert.rejects(snapshotIndex(root, a), /Damaged registry journal/);
+    assert.deepEqual(await readFile(path), dirty);
+    assert.deepEqual(await readFile(journal), corrupt);
+  }
+  await writeFile(journal, good);
+  await writeFile(path, dirty.subarray(0, -size));
+  await assert.rejects(openActive(root, a), /Damaged registry journal/);
+  assert.deepEqual(await readFile(journal), good);
+  // Only the exact pair from this interrupted transaction may be replayed.
+  await writeFile(path, dirty);
+  await check(a, 'A');
+  assert.deepEqual(await readFile(path), clean);
+  await assert.rejects(stat(journal), { code: 'ENOENT' });
+  await check(await switchIndex(root, a, b), 'B');
+  console.log(
+    'Segments',
+    headers.length,
+    'bytes',
+    good.length,
+    'five corrupt journals and short database refused, byte-exact recovery',
+  );
+});
+
+test('snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row', async (t) => {
+  const { root, stage, rows, check } = await versions(t);
+  const a = await switchIndex(root, null, await stage('A'));
+  const b = await switchIndex(root, a, await stage('B'));
+  const c = await stage('C');
+  let live;
+  const folder = await snapshotIndex(root, b, {
+    onPinned: async () => {
+      live = await switchIndex(root, b, c);
+    },
+  });
+  await check(live, 'C');
+  assert.equal(live.generation, 3);
+  await assert.rejects(openActive(folder, live), /not active/);
+  async function verify(info, tag) {
+    const reader = await openActive(folder, info);
+    try {
+      assert.equal(reader.generation, info.generation);
+      for (const row of rows) assert.equal((await reader.read(row.k)).tag, tag);
+    } finally {
+      await reader.close();
+    }
+  }
+  await verify(b, 'B');
+  const restored = await switchIndex(folder, b, a, { rollback: true });
+  assert.equal(restored.generation, 3);
+  await verify(restored, 'A');
+  await check(live, 'C');
+  await assert.rejects(snapshotIndex(root, b), /Stale/);
+  console.log('Verified snapshot B2 → A3 and live C3, rows per version', rows.length);
+});
+
+test('snapshot refuses stale, short, incomplete and over-budget copies without publication', async (t) => {
+  const { root, stage, check } = await versions(t);
+  const a = await switchIndex(root, null, await stage('A'));
+  const b = await switchIndex(root, a, await stage('B'));
+  const list = async () => (await readdir(root)).filter((f) => f.startsWith('snapshot-'));
+  await assert.rejects(snapshotIndex(root, { ...b, generation: undefined }), /Pinned/);
+  await assert.rejects(snapshotIndex(root, a), /Stale/);
+  await assert.rejects(snapshotIndex(root, b, { reserveBytes: 10 ** 14 }), /reserve/);
+  await assert.rejects(
+    snapshotIndex(root, b, {
+      onPinned() {
+        throw Error('interrupted');
+      },
+    }),
+    /interrupted/,
+  );
+  const previous = framePath(root, a);
+  const intact = await readFile(previous);
+  const db = new DatabaseSync(previous);
+  try {
+    db.exec("UPDATE records SET frame=X'00' WHERE seq=99");
+  } finally {
+    db.close();
+  }
+  await assert.rejects(snapshotIndex(root, b));
+  assert.deepEqual(await list(), []);
+  await writeFile(previous, intact.subarray(0, -4096));
+  await assert.rejects(snapshotIndex(root, b));
+  assert.deepEqual(await list(), []);
+  await check(b, 'B');
+  await writeFile(previous, intact);
+  await check(await switchIndex(root, b, a, { rollback: true }), 'A');
+});
+
+test('SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent', async (t) => {
+  const { root, stage, check } = await versions(t);
+  const a = await switchIndex(root, null, await stage('A'));
+  const url = new URL('../src/offline-index.mjs', import.meta.url).href;
+  const child = spawnSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '-e',
+      `
+    import {snapshotIndex} from '${url}';
+    await snapshotIndex(${JSON.stringify(root)},${JSON.stringify(a)},{onPinned(){process.kill(process.pid,'SIGKILL')}});
+  `,
+    ],
+    { timeout: 15000 },
+  );
+  assert.ifError(child.error);
+  assert.equal(child.signal, 'SIGKILL', child.stderr.toString());
+  const folders = (await readdir(root)).filter((n) => n.startsWith('snapshot-'));
+  assert.equal(folders.length, 1);
+  const partial = join(root, folders[0]);
+  assert.deepEqual(await readdir(partial), ['registry.pending']);
+  await assert.rejects(openActive(partial, a), { code: 'ENOENT' });
+  await check(a, 'A');
+  const next = await snapshotIndex(root, a);
+  assert.notEqual(partial, next);
+  const reader = await openActive(next, a);
+  try {
+    assert.equal(reader.verifyAll(), 100);
+  } finally {
+    await reader.close();
   }
 });

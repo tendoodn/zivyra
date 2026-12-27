@@ -194,6 +194,16 @@ export const pairs = [
   same(6, 12, 'Lời khuyên nào từng giúp bạn tìm ra một lối đi khác?'),
   [1, 7, 'Tử Phủ đồng cung gợi câu hỏi về cách vừa dẫn dắt vừa giữ gìn nguồn lực.'],
   [5, 8, 'Nhật Nguyệt đồng cung gợi sự cân bằng giữa hoạt động bên ngoài và khoảng riêng.'],
+  [
+    53,
+    54,
+    'Địa Không và Địa Kiếp đồng cung. Nếu kế hoạch đổi hướng, bạn muốn giữ lại điều gì và chuẩn bị phương án nào khác?',
+  ],
+  [
+    56,
+    55,
+    'Hỏa Tinh và Linh Tinh đồng cung. Khi cảm xúc dâng lên, bạn có thể tạm dừng bao lâu trước khi trả lời?',
+  ],
   [57, 58, 'Xương Khúc đồng cung gợi dịp kết hợp việc học với khả năng diễn đạt.'],
   [61, 62, 'Tả Phù và Hữu Bật đồng cung. Khi làm việc nhóm, bạn cần hỗ trợ gì và có thể giúp lại điều gì?'],
   [63, 64, 'Long Trì và Phượng Các đồng cung. Chi tiết nào giúp một buổi gặp vừa trang trọng vừa gần gũi?'],
@@ -238,6 +248,11 @@ export const flanks = [
     65,
     66,
     'Tam Thai và Bát Tọa giáp cung. Việc nào cần một nếp sinh hoạt đều đặn và một nơi làm việc phù hợp?',
+  ],
+  [
+    52,
+    51,
+    'Kình Dương và Đà La giáp cung. Điều gì cần quyết định sớm và điều gì cần thêm thời gian cân nhắc?',
   ],
   [67, 68, 'Ân Quang và Thiên Quý giáp cung. Bạn muốn đáp lại sự giúp đỡ đã nhận bằng việc cụ thể nào?'],
 ];

@@ -96,6 +96,7 @@ for (const [h, branch] of branches.entries())
         if (leapPolicy === 'origin-month' || (leapPolicy === 'next-month' && shifted)) {
           const reading = chapters(chart);
           for (const [a, b, text] of flanks) {
+            if (a === 52) continue; // Kình Đà covered by malefics.test.mjs
             const x = selected[ids.indexOf(a)].branch,
               y = selected[ids.indexOf(b)].branch;
             // Independent directed distance on the two frozen branches.
@@ -137,8 +138,8 @@ for (const [h, branch] of branches.entries())
     }
   });
 
-test('six flanking pairs in the glossary, never two stars on the same side', () => {
-  assert.equal(lookup('', 'Giáp cung').length, 6);
+test('seven flanking pairs in the glossary, never two stars on the same side', () => {
+  assert.equal(lookup('', 'Giáp cung').length, 7);
   assert.equal(lookup('ta phu', 'Giáp cung').length, 1);
   assert.equal(lookup('van khuc', 'Giáp cung').length, 1);
   assert.deepEqual(
@@ -149,7 +150,45 @@ test('six flanking pairs in the glossary, never two stars on the same side', () 
       [59, 60],
       [63, 64],
       [65, 66],
+      [52, 51],
       [67, 68],
     ],
   );
+});
+
+test('Canh has two distinct branch pairs, only Đinh Mậu Nhâm swap Khôi and Việt', () => {
+  const counts = { same: 0, swapped: 0, different: 0 };
+  for (const {
+    input: [year, month, day, g],
+    lunar: [ly],
+    origin,
+    reference,
+  } of rows) {
+    const pair = (code) => [59, 60].map((id) => code[ids.indexOf(id)]).join('');
+    const a = pair(origin[0]),
+      b = pair(reference[0]);
+    const expected = a === b ? 'same' : a === b[1] + b[0] ? 'swapped' : 'different';
+    if (expected === 'different') {
+      assert.equal((ly - 4) % 10, 6);
+      assert.deepEqual([a, b], ['71', '62']);
+    }
+    const chart = generateChart({
+      year,
+      month,
+      day,
+      clockHour: 0,
+      clockMinute: 0,
+      genderForChart: g === 1 ? 'male' : 'female',
+      calendar: 'solar',
+      profile: 'vn',
+      unknownTime: false,
+      trueSolar: false,
+      utcOffsetMinutes: 420,
+      lateZi: 'next-day',
+      leapPolicy: 'origin-month',
+    });
+    assert.equal(compareNatal(chart).khoiViet, expected);
+    counts[expected] += 12;
+  }
+  assert.deepEqual(counts, { same: 1500, swapped: 840, different: 240 });
 });

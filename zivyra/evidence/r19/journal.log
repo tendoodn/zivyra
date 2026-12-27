@@ -1,0 +1,77 @@
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (2676.990313ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (2106.206608ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (1570.268794ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (1142.503498ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (864.983081ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (1615.147512ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (1993.827987ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (1176.172541ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (1007.324323ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14619.929471
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (1756.32468ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (1029.158391ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (593.407303ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (370.569167ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (292.366126ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (607.578789ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (641.579421ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (1183.777229ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (1615.562487ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8753.644138
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (2631.591827ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (2613.876808ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (1489.112885ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (449.08711ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (395.554652ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (937.936287ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (915.816275ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (755.438364ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (731.925272ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11494.890862
++ echo PASS
+PASS

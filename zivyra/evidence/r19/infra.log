@@ -1,0 +1,22 @@
++ npm ci --ignore-scripts --no-fund --no-audit
+
+added 1 package in 5s
++ npm test
+
+> test
+> node --test rls.test.mjs
+
+✔ Local PostgreSQL with simulated auth.uid, explicit grants, cross-account isolation and rollback (16541.437088ms)
+✔ adapter denies missing consent and only serializes theme (2.005233ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17255.187475
++ npm audit
+found 0 vulnerabilities
++ echo PASS
+PASS

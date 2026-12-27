@@ -1,0 +1,22 @@
++ git remote -v
+origin	https://github.com/tendoodn/zivyra.git (fetch)
+origin	https://github.com/tendoodn/zivyra.git (push)
++ git status -sb
+## dev/zivyra-r01-foundation...origin/dev/zivyra-r01-foundation
++ git log -1 '--format=%H %T %P'
+2e7a6b5cedeedd4b6cbec2401dbf25fdb18b5e79 bc29c9a12a33c7df6f257c6d1f05b34fe433c5ba 8bb2a2a07aad79d7242a19a7550c0ad87fe0fc9c
++ git ls-remote origin refs/heads/main refs/heads/dev/zivyra-r01-foundation
+2e7a6b5cedeedd4b6cbec2401dbf25fdb18b5e79	refs/heads/dev/zivyra-r01-foundation
+048daec203f9073a12246fadf579318942d650bf	refs/heads/main
++ git -C ../../scratch/upstream-qa status -sb
+## HEAD (no branch)
++ git -C ../../scratch/upstream-qa rev-parse HEAD
+048daec203f9073a12246fadf579318942d650bf
++ git branch -a
++ head
+* dev/zivyra-r01-foundation
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/dev/zivyra-r01-foundation
+  remotes/origin/main
++ node -v
+v24.22.3

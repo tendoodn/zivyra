@@ -1,10 +1,16 @@
-"""Offline R18 reference exporter. See docs/R18-QA.md for input and licenses."""
+"""Offline R18/R19 exporter. See docs/R19-QA.md for input and licenses."""
 import json
 from pathlib import Path
 import subprocess
 import sys
 
-vn, other = (Path(arg).resolve() for arg in sys.argv[1:])
+import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument('vn', type=Path)
+parser.add_argument('other', type=Path)
+parser.add_argument('--malefics', action='store_true')
+args = parser.parse_args()
+vn, other = args.vn.resolve(), args.other.resolve()
 for root, rev in [(vn, 'ace8379a3ea033674e8a9096f5b98a9e2041eace'),
                   (other, '16b26221bd385c970f6dc17b55841da202c69216')]:
     def git(*args):
@@ -24,6 +30,11 @@ from core.tuvi.elements.trangthai import TrangThai
 ids = [61, 62, 57, 58, 59, 60, 63, 64, 65, 66, 67, 68, 84, 85]
 names = ('TaPhu HuuBat VanXuong VanKhuc ThienKhoi ThienViet LongTri PhuongCac '
          'TamThai BatToa AnQuang ThienQuy ThaiPhu PhongCao').split()
+graded = [2, 3]
+if args.malefics:
+    ids = [53, 54, 52, 51, 56, 55]
+    names = 'DiaKhong DiaKiep KinhDuong DaLa HoaTinh LinhTinh'.split()
+    graded = list(range(6))
 classes = [getattr(sao, 'Sao'+name) for name in names]
 
 
@@ -32,9 +43,9 @@ def encode(values):
     pos, grades = zip(*values)
     if any(x not in range(12) for x in pos):
         raise ValueError('Invalid branch')
-    if [i for i, grade in enumerate(grades) if grade] != [2, 3]:
+    if [i for i, grade in enumerate(grades) if grade] != graded:
         raise ValueError('Unexpected brightness coverage')
-    return ''.join('0123456789AB'[i] for i in pos) + grades[2] + grades[3]
+    return ''.join('0123456789AB'[i] for i in pos) + ''.join(grades[i] for i in graded)
 
 
 def first(day, month, year, h, gender):
@@ -76,6 +87,10 @@ inputs = json.loads(Path('tests/fixtures/majors.json').read_text())
 vectors = dict.fromkeys((y, m, d, g) for y, m, d, _, g in (row['input'] for row in inputs))
 # Month 12 is absent from R17. Four solar anchors in published.mjs, with synthetic genders.
 vectors.update(dict.fromkeys([(2026, 1, 19, 1), (2026, 2, 2, -1), (2027, 1, 8, 1), (2027, 1, 22, -1)]))
+if args.malefics:
+    # Reuse civil dates only. Both genders for each distinct date.
+    dates = dict.fromkeys(key[:3] for key in vectors)
+    vectors = [(*date, g) for date in dates for g in (1, -1)]
 print('{"ids":'+json.dumps(ids)+',"rows":[')
 print(',\n'.join(json.dumps(project(v), ensure_ascii=False, separators=(',', ':')) for v in vectors))
 print(']}')

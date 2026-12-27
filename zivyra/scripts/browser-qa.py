@@ -94,6 +94,11 @@ with sync_playwright() as p:
         assert 'Khác vị trí ở Thiên Khôi, Thiên Việt' in minors.inner_text()
         assert 'Khác độ sáng ở Văn Xương.' in minors.inner_text()
         assert 'Thìn · Hãm' in minors.inner_text() and 'Thìn · Đắc' in minors.inner_text()
+        assert 'Khôi và Việt đổi chỗ' in minors.inner_text()
+        six=page.locator('#malefic-comparison')
+        six.locator('summary').click()
+        assert six.locator('tr').count()==7
+        assert 'Cả 6 vị trí đều khớp.' in six.inner_text()
         minors.screenshot(path=str(qa/f'minors-{width}.png'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#age').fill('121')
@@ -149,7 +154,7 @@ with sync_playwright() as p:
         page.locator('#matches summary').first.click()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.select_option('#star-kind',label='Đồng cung')
-        assert page.locator('#matches details').count()==29
+        assert page.locator('#matches details').count()==31
         page.locator('#star-search').fill('tu vi')
         assert page.locator('#matches details').count()==5
         page.select_option('#star-kind',label='Tam hợp')
@@ -163,6 +168,8 @@ with sync_playwright() as p:
         page.locator('#star-search').fill('van xuong')
         assert page.locator('#matches details').count()==1
         assert 'Văn Khúc' in page.locator('#matches').inner_text()
+        page.locator('#star-search').fill('kinh duong')
+        assert 'Đà La' in page.locator('#matches').inner_text()
         page.locator('#lexicon summary').first.click()
         print(f'PASS {width}px offline glossary without chart, accents, groups and markup')
         page.locator('#privacy summary').click()
@@ -248,6 +255,8 @@ with sync_playwright() as p:
         assert 'Tả Phù' in delta.inner_text() and 'Bát Tọa' in delta.inner_text()
         assert 'Văn Xương' not in delta.inner_text()
         assert 'Mùi' in delta.inner_text() and 'Thân' in delta.inner_text()
+        six.locator('summary').click()
+        assert 'Đổi tháng an sao không làm thay đổi' in six.inner_text()
         minors.screenshot(path=str(qa/f'minor-leap-{width}.png'))
         print(f'PASS {width}px 14 minor stars, separate leap shifts, grade differences and flanking pairs')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -265,6 +274,21 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#clear').click()
         print(f'PASS {width}px major positions, missing grade, independent month effects and relation warning')
+        # Frozen 1985-02-08 at Tý, first disputed Hỏa/Linh starts.
+        fill('8')
+        page.locator('[name=year]').fill('1985')
+        page.locator('[name=clockHour]').fill('0')
+        page.locator('[type=submit]').click()
+        page.locator('#reference > summary').click()
+        six.locator('summary').click()
+        assert 'Ất Sửu · Âm nam · giờ Tý' in six.inner_text()
+        assert six.locator('tr.different').count()==2
+        assert six.locator('tr').nth(5).locator('td').all_text_contents()==['Hỏa Tinh','Tuất · Hãm','Mão · Đắc']
+        assert six.locator('tr').nth(6).locator('td').all_text_contents()==['Linh Tinh','Mão · Đắc','Tuất · Hãm']
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        six.screenshot(path=str(qa/f'malefics-{width}.png'))
+        page.locator('#clear').click()
+        print(f'PASS {width}px six stars, leap invariance and disputed starts')
         fill('29')
         page.locator('[name=month]').fill('1')
         page.locator('[name=year]').fill('2025')

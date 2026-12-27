@@ -1,0 +1,7 @@
++ python -B scripts/reference-minors.py ../../vn ../../r09/littleduckcoding --malefics
++ wc -c tests/fixtures/malefics.json
+260884 tests/fixtures/malefics.json
++ python -B scripts/reference-minors.py ../../vn ../../r09/littleduckcoding
++ cmp tests/fixtures/minors.json -
++ echo PASS
+PASS

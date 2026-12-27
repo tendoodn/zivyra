@@ -91,13 +91,13 @@ function compareMajors(current, original, ref) {
     monthMoved: origin.major[i] !== main.major[i],
     monthGradeChanged: origin.grades[i] !== main.grades[i],
     schoolMoved: origin.major[i] !== branch,
-    schoolGradeChanged:
-      origin.grades[i] === '-' || grades[i] === '-' ? null : origin.grades[i] !== grades[i],
+    schoolGradeChanged: origin.grades[i] === '-' || grades[i] === '-' ? null : origin.grades[i] !== grades[i],
   }));
   return { main, origin, reference, stars };
 }
 
-// horoscope uses these tables for both natal and annual Khôi / Việt.
+// Tables shared by natal and annual placements in horoscope.
+const locTon = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
 const khoi = [1, 0, 11, 11, 1, 0, 6, 6, 3, 3];
 const viet = [7, 8, 9, 9, 7, 8, 2, 2, 5, 5];
 export function referenceNatal(n) {
@@ -119,6 +119,13 @@ export function referenceNatal(n) {
   const major = majorPositions(day, num);
   const positions = {
     ...[null, ...major],
+    51: wrap(locTon[s] - 1),
+    52: wrap(locTon[s] + 1),
+    53: wrap(11 - h),
+    54: wrap(11 + h),
+    // sao.py starts Linh at Tuất and Hỏa at Mão for Sửu/Tỵ/Dậu.
+    55: wrap([10, 10, 3, 10][y % 4] - dir * h),
+    56: wrap([2, 3, 1, 9][y % 4] + dir * h),
     57: wrap(10 - h),
     58: wrap(4 + h),
     59: khoi[s],
@@ -158,7 +165,7 @@ export function flowStars(ref, year) {
     throw RangeError('Năm đối chiếu ngoài phạm vi tuổi mụ 1–120.');
   const y = wrap(year - 4),
     s = (year - 4) % 10;
-  const loc = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0][s];
+  const loc = locTon[s];
   const branches = [
     y,
     y + 2,
@@ -193,21 +200,32 @@ function project(palaces) {
   return rows;
 }
 const minorIds = [61, 62, 57, 58, 59, 60, 63, 64, 65, 66, 67, 68, 84, 85];
+const maleficIds = [53, 54, 52, 51, 56, 55];
+const comparedIds = [...minorIds, ...maleficIds];
 // horoscope sao.py uses 1-based enum TI = Tý, TY = Tỵ.
 // A missing grade stays null, including when both sources omit it.
-const referenceGrades = { 57: 'HĐHHĐĐHĐHĐĐH', 58: 'ĐĐHHĐHHĐHHĐĐ' };
+const referenceGrades = {
+  51: 'HĐHHĐHHĐHHĐH',
+  52: 'HĐHHĐHHĐHHĐH',
+  53: 'HHĐHHĐHHĐHHĐ',
+  54: 'HHĐHHĐHHĐHHĐ',
+  55: 'HHĐĐĐĐĐHHHHH',
+  56: 'HHĐĐĐĐĐHHHHH',
+  57: 'HĐHHĐĐHĐHĐĐH',
+  58: 'ĐĐHHĐHHĐHHĐĐ',
+};
 function compareMinors(chart, original, ref) {
   function selected(board) {
     const values = new Map();
     for (const { branch, stars } of board.palaces)
       for (const s of stars)
-        if (minorIds.includes(s.ref))
+        if (comparedIds.includes(s.ref))
           values.set(s.ref, { branch, grade: gradeCode.get(s.brightness) ?? null });
     return values;
   }
   const current = selected(chart);
   const base = chart === original ? current : selected(original);
-  return minorIds.map((id) => {
+  const compare = (id) => {
     const main = current.get(id),
       origin = base.get(id);
     const branch = ref.positions[id];
@@ -223,7 +241,16 @@ function compareMinors(chart, original, ref) {
       schoolGradeChanged:
         origin.grade === null || reference.grade === null ? null : origin.grade !== reference.grade,
     };
-  });
+  };
+  const minors = minorIds.map(compare);
+  const [khoi, viet] = [59, 60].map((id) => minors.find((s) => s.id === id));
+  const khoiViet =
+    !khoi.schoolMoved && !viet.schoolMoved
+      ? 'same'
+      : khoi.origin.branch === viet.reference.branch && viet.origin.branch === khoi.reference.branch
+        ? 'swapped'
+        : 'different';
+  return { minors, malefics: maleficIds.map(compare), khoiViet };
 }
 export function compareNatal(chart) {
   const n = chart.normalized;
@@ -260,6 +287,6 @@ export function compareNatal(chart) {
     stem,
     shifted,
     majors: compareMajors(chart, original, ref),
-    minors: compareMinors(chart, original, ref),
+    ...compareMinors(chart, original, ref),
   };
 }

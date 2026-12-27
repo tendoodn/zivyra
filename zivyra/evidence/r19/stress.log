@@ -1,0 +1,92 @@
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (3292.556955ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (2644.31299ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (537.041045ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (928.97496ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (575.636819ms)
+Segments 24 bytes 127496 four corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (1219.748883ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (930.01421ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (494.282912ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10919.42732
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (3804.37752ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (4299.060575ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (3029.833335ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (2609.41586ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (1468.743359ms)
+Segments 24 bytes 127496 four corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (2290.844972ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (2138.459987ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (2460.163386ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22641.460581
++ for i in 1 2 3
++ node --test '--test-name-pattern=two processes|A → B|snapshot|multi-segment|hot rollback' tests/index.test.mjs
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (4407.249249ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (5095.837447ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (5100.261825ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (2405.437536ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (1109.614118ms)
+Segments 24 bytes 127496 four corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (749.361616ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (920.447406ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (1412.894426ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22201.600778
++ node scripts/bench.mjs
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 4414.110176,
+  reopenMs: 36.4141469999995,
+  readAndCheckMs: 1366.2834070000008,
+  peakKiB: 186356
+}
++ node scripts/bench.mjs --grid
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 3907.325384,
+  reopenMs: 105.68688300000031,
+  readAndCheckMs: 2146.388089,
+  peakKiB: 134424
+}
++ echo PASS
+PASS

@@ -1,0 +1,349 @@
++ git log -1 '--format=%H %T %P'
+2e7a6b5cedeedd4b6cbec2401dbf25fdb18b5e79 bc29c9a12a33c7df6f257c6d1f05b34fe433c5ba 8bb2a2a07aad79d7242a19a7550c0ad87fe0fc9c
++ sha256sum -c evidence/r19/implementation.log
+scripts/audit-held.mjs: OK
+scripts/audit-malefics.py: OK
+scripts/browser-qa.py: OK
+scripts/reference-minors.py: OK
+src/horoscope-reference.mjs: OK
+src/knowledge.mjs: OK
+src/offline-index.mjs: OK
+tests/fixtures/malefics.json: OK
+tests/index.test.mjs: OK
+tests/malefics.test.mjs: OK
+tests/minors.test.mjs: OK
+tests/reading.test.mjs: OK
+web/app.mjs: OK
++ cmp evidence/r19/malefics.csv -
++ python scripts/audit-malefics.py
++ cmp /workspace/scratch/r19/last-grades.log evidence/r19/grades.log
++ node scripts/audit-held.mjs
++ cmp evidence/r19/held.log -
++ npm test
+
+> zivyra-foundation@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ valid calendar contract does not generate chart (1.64307ms)
+✔ invalid Gregorian date rejected (0.482139ms)
+✔ unknown hour rejected (0.430866ms)
+✔ timezone must be explicit (0.508079ms)
+✔ clock time does not accept 24 (0.452217ms)
+✔ true solar requires longitude (0.156309ms)
+✔ VN lunar remains gated (0.14536ms)
+✔ lunar day 31 rejected (0.4015ms)
+✔ mandatory leap policy (0.638068ms)
+Solar boundaries incl. both policies {
+  accepted: 14250,
+  held: 900,
+  back: 356,
+  forward: 490,
+  maxError: 39.983360072248615
+}
+✔ 24 month changes and leap 15/16: civil and lunar entry, 6 times, 2 Zi and 4 leap policies (149.228743ms)
+✔ late and early Zi reproduce frozen Python placements for the same target day (59.916589ms)
+✔ solar midnight and Zi at 25 boundaries against independent solar hour angle (357.349906ms)
+✔ solar HOLD at the edges and near midnight, 23h and 01h (2.573793ms)
+✔ Independent calendar {"year":1985,"month":1,"day":21} (53.901266ms)
+✔ Independent calendar {"year":1985,"month":3,"day":21} (0.227657ms)
+✔ Independent calendar {"year":2007,"month":2,"day":17} (14.656775ms)
+✔ Independent calendar {"year":2030,"month":2,"day":2} (13.415335ms)
+✔ Independent calendar {"year":2025,"month":1,"day":29} (10.851603ms)
+✔ Independent calendar {"year":2025,"month":2,"day":28} (0.134959ms)
+✔ Independent calendar {"year":2025,"month":3,"day":29} (0.165715ms)
+✔ Independent calendar {"year":2025,"month":7,"day":25} (0.129758ms)
+✔ Independent calendar {"year":2026,"month":2,"day":17} (5.512522ms)
+✔ Independent calendar {"year":2026,"month":3,"day":19} (0.267243ms)
+✔ Independent calendar {"year":2026,"month":4,"day":17} (1.633136ms)
+✔ VN/CN divergence: 1985 month, 2007 day, 2030 day (19.629128ms)
+✔ all civil days 1976–2050 round-trip internal consistency (343.861808ms)
+✔ invalid leap month and day 30 explicitly rejected (2.452854ms)
+✔ historical civil date and future unsupported range HOLD (0.344068ms)
+✔ pinned catalog exactly 66 assets, 60 shards, sum (5.507526ms)
+✔ wrong tag rejected (1.231412ms)
+✔ missing asset rejected (0.449286ms)
+✔ duplicate rejected (0.636833ms)
+✔ path traversal rejected (0.235247ms)
+✔ invalid digest rejected (0.463841ms)
+✔ missing asset (13.401383ms)
+✔ valid checksum (11.491966ms)
+✔ size mismatch (2.398131ms)
+✔ hash mismatch (6.355246ms)
+✔ symlink rejected (13.903139ms)
+✔ integrity cannot enable interpretation (8.279166ms)
+✔ VN lunar tuple used even on a VN/CN different day (150.100425ms)
+✔ clock boundary 22:59 (0.286036ms)
+✔ clock boundary 23:0 (0.537258ms)
+✔ clock boundary 23:59 (0.142705ms)
+✔ clock boundary 0:0 (0.121686ms)
+✔ clock boundary 0:59 (0.102622ms)
+✔ clock boundary 1:0 (1.326459ms)
+✔ current-day policy does not increment (0.226042ms)
+✔ leap split 15 (12.523411ms)
+✔ leap split 16 (0.424891ms)
+✔ leap prev-month 16 (0.16917ms)
+✔ leap next-month 1 (0.119896ms)
+✔ leap origin-month 16 (0.079044ms)
+✔ unsupported mappings, unknown time, offset, true solar fail closed (0.466443ms)
+✔ 24 chart invariant cases, deterministic A-B-A (1280.664798ms)
+✔ CN reference explicit and not mislabeled VN (38.592679ms)
+✔ VN day 30 absent from CN reference rejected, not clamped (14.819943ms)
+Differences across 100 inputs (sameBranch counts individual markers) { houses: 1, life: 100, major: 0, branch: 15, host: 16, sameBranch: 1 }
+✔ 100 independent Python charts including every major at every branch (373.98771ms)
+✔ 17 annual placements over 60 years for a fixed birth and a moving birth (13.124226ms)
+✔ no implicit target year or Chinese comparison (0.817ms)
+✔ two Python sources on 28 shared cases: preserve known differences (1.838501ms)
+✔ school comparison against frozen placements, including same-branch transformations (33.140242ms)
+✔ release key is exact and hour is unpadded (3.966505ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (100.632485ms)
+SQLite forced interruption at 47, reused 40 verified 100 index bytes 65536
+✔ kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 100 without source (243.972116ms)
+✔ tampered frame, directory corruption and linked files fail closed (183.461166ms)
+✔ wrong digest cannot publish, uncommitted tail rolled back and changed prefix refused (135.273061ms)
+✔ first batch SIGKILL leaves a private stage with zero reusable rows (208.405431ms)
+SQLITE_FULL 13, byte limit 32768 progress 36 reused 30 recovered 100
+✔ SQLITE_FULL rolls back only the pending batch and recovers with a larger budget (151.259641ms)
+SIGKILL before switch COMMIT kept A, after kept B, interrupted rollback kept B
+✔ explicit version switch and rollback, with stale, partial and damaged candidates (854.444153ms)
+✔ free-space reserve covers retained versions, activation and rollback (328.075697ms)
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (902.293031ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (773.425222ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (526.850375ms)
+✔ legacy R17 registry reads generation zero and upgrades only on commit (280.221172ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (367.183867ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (300.430927ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (481.39528ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (461.313788ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (337.955497ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (288.143109ms)
+✔ six stars cover every R18 date, both genders, 60 lunar years and 28 older frozen boards (51.02949ms)
+✔ six stars, 12 hours and four policies · male Dương (2015.829197ms)
+✔ six stars, 12 hours and four policies · male Âm (1128.154485ms)
+✔ six stars, 12 hours and four policies · female Dương (941.35532ms)
+✔ six stars, 12 hours and four policies · female Âm (1090.592292ms)
+✔ Vietnamese lookup distinguishes flanking and same-palace pairs (2.58394ms)
+✔ frozen Python vectors cover R17, published month 12, and all 12 hours (17.664137ms)
+✔ 14 minor stars from two Python programs · Tý (1055.721402ms)
+✔ 14 minor stars from two Python programs · Sửu (406.083348ms)
+✔ 14 minor stars from two Python programs · Dần (254.855234ms)
+✔ 14 minor stars from two Python programs · Mão (287.659966ms)
+✔ 14 minor stars from two Python programs · Thìn (171.220574ms)
+✔ 14 minor stars from two Python programs · Tỵ (169.985508ms)
+✔ 14 minor stars from two Python programs · Ngọ (172.140561ms)
+✔ 14 minor stars from two Python programs · Mùi (173.727818ms)
+✔ 14 minor stars from two Python programs · Thân (167.611579ms)
+✔ 14 minor stars from two Python programs · Dậu (167.505837ms)
+✔ 14 minor stars from two Python programs · Tuất (158.499252ms)
+✔ 14 minor stars from two Python programs · Hợi (206.976455ms)
+✔ seven flanking pairs in the glossary, never two stars on the same side (0.792495ms)
+✔ Canh has two distinct branch pairs, only Đinh Mậu Nhâm swap Khôi and Việt (23.72697ms)
+✔ local reading remains separate, source-labelled and profile-specific (212.425978ms)
+✔ offline glossary covers the 105 actual stars and four distinct markers (3.96846ms)
+✔ 31 same-palace prompts are conditional on both frozen Python positions (199.422759ms)
+✔ every observed pair of majors has one prompt and glossary entry (7.048406ms)
+✔ three trine rules use the actual frozen branches, never borrowed or opposing stars (22.837533ms)
+MATRIX Giáp 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Ất 13 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",2,2,0,0,0],["next-month",3,3,1,0,0]]
+MATRIX Bính 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Đinh 21 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Mậu 9 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Kỷ 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Canh 8 [["origin-month",0,0,0,8,8],["prev-month",0,0,0,8,8],["split",2,2,1,8,8],["next-month",2,2,1,8,8]]
+MATRIX Tân 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",2,2,0,0,0],["next-month",2,2,0,0,0]]
+MATRIX Nhâm 8 [["origin-month",0,0,0,7,8],["prev-month",0,0,0,7,8],["split",1,1,1,7,8],["next-month",1,1,1,7,8]]
+MATRIX Quý 9 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+LEAP Giáp 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,2,0,0],["next-month",12,12,4,0,0]]
+LEAP Ất 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,0,0,0],["next-month",12,12,0,0,0]]
+LEAP Bính 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,4,0,0],["next-month",12,12,8,0,0]]
+LEAP Đinh 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,3,0,0],["next-month",12,12,6,0,0]]
+LEAP Mậu 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",4,4,4,0,0],["next-month",8,8,8,0,0]]
+LEAP Kỷ 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,4,0,0],["next-month",12,12,8,0,0]]
+LEAP Canh 12 [["origin-month",0,0,0,10,12],["prev-month",0,0,0,10,12],["split",6,6,1,10,12],["next-month",12,12,3,10,12]]
+LEAP Tân 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",4,4,2,0,0],["next-month",8,8,4,0,0]]
+LEAP Nhâm 12 [["origin-month",0,0,0,11,12],["prev-month",0,0,0,11,12],["split",6,6,5,11,12],["next-month",12,12,10,11,12]]
+LEAP Quý 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,3,0,0],["next-month",12,12,7,0,0]]
+✔ MATRIX · Two Python references × four leap policies · Giáp (158.327477ms)
+✔ MATRIX · Two Python references × four leap policies · Ất (67.575453ms)
+✔ MATRIX · Two Python references × four leap policies · Bính (51.776276ms)
+✔ MATRIX · Two Python references × four leap policies · Đinh (79.972906ms)
+✔ MATRIX · Two Python references × four leap policies · Mậu (64.062781ms)
+✔ MATRIX · Two Python references × four leap policies · Kỷ (40.783862ms)
+✔ MATRIX · Two Python references × four leap policies · Canh (49.526902ms)
+✔ MATRIX · Two Python references × four leap policies · Tân (45.63462ms)
+✔ MATRIX · Two Python references × four leap policies · Nhâm (51.823321ms)
+✔ MATRIX · Two Python references × four leap policies · Quý (25.334142ms)
+✔ LEAP · Two Python references × four leap policies · Giáp (34.586133ms)
+✔ LEAP · Two Python references × four leap policies · Ất (32.087117ms)
+✔ LEAP · Two Python references × four leap policies · Bính (36.98529ms)
+✔ LEAP · Two Python references × four leap policies · Đinh (51.768048ms)
+✔ LEAP · Two Python references × four leap policies · Mậu (22.101705ms)
+✔ LEAP · Two Python references × four leap policies · Kỷ (32.478945ms)
+✔ LEAP · Two Python references × four leap policies · Canh (83.110423ms)
+✔ LEAP · Two Python references × four leap policies · Tân (44.578456ms)
+✔ LEAP · Two Python references × four leap policies · Nhâm (49.008427ms)
+✔ LEAP · Two Python references × four leap policies · Quý (32.818521ms)
+✔ 100 original input vectors include 8 leap rows and all 10 stems (0.241948ms)
+✔ all 28 leap months have both sides of the split and both ends (2.067658ms)
+✔ R17 fixtures reproduce previous Python boards including the explicit split (1.482962ms)
+✔ hold unresolved Water and Fire discrepancy across all 25 element pairs (3.143971ms)
+✔ VN reference Python #0 (82.966731ms)
+✔ VN reference Python #1 (27.833791ms)
+✔ VN reference Python #2 (8.987343ms)
+✔ VN reference Python #3 (6.39474ms)
+✔ VN reference Python #4 (6.718593ms)
+✔ VN reference Python #5 (6.491242ms)
+✔ VN reference Python #6 (10.19989ms)
+✔ VN reference Python #7 (4.4054ms)
+✔ VN reference Python #8 (3.359505ms)
+✔ VN reference Python #9 (6.859968ms)
+✔ VN reference Python #10 (6.459561ms)
+✔ VN reference Python #11 (3.583522ms)
+✔ VN reference Python #12 (4.777271ms)
+✔ VN reference Python #13 (5.730888ms)
+✔ VN reference Python #14 (5.768608ms)
+✔ VN reference Python #15 (6.569498ms)
+✔ VN reference Python #16 (7.575351ms)
+✔ VN reference Python #17 (10.932166ms)
+✔ VN reference Python #18 (5.021857ms)
+✔ VN reference Python #19 (4.658069ms)
+✔ VN reference Python #20 (5.071584ms)
+✔ VN reference Python #21 (3.985991ms)
+✔ VN reference Python #22 (10.066381ms)
+✔ VN reference Python #23 (7.234965ms)
+✔ VN reference Python #24 (11.89157ms)
+✔ VN reference Python #25 (0.281479ms)
+✔ VN reference Python #26 (16.102499ms)
+✔ VN reference Python #27 (0.349705ms)
+✔ VN year change, early, late Zi and leap policy (3.137828ms)
+✔ NOAA explicit longitude moves across midnight before Zi policy (0.677147ms)
+✔ Published Vietnamese month starts and fifteenths 2025 (6.250494ms)
+✔ Published Vietnamese month starts and fifteenths 2026 (13.321252ms)
+✔ all 60 year pairs, gender and hour directions, complete major and transformation invariants (599.835015ms)
+✔ solar correction and late Zi cannot escape the civil support window (8.237855ms)
+ℹ tests 165
+ℹ suites 0
+ℹ pass 165
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24404.376061
++ npm run dataset:check
+
+> zivyra-foundation@0.2.0 dataset:check
+> node src/check-dataset.mjs
+
+{
+  "count": 66,
+  "totalBytes": 38577854830,
+  "shards": 60,
+  "mode": "METADATA_ONLY",
+  "interpretationEnabled": false,
+  "licenseStatus": "HOLD"
+}
++ npm run build
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  883.1kb
+  .dist-staging/app.js      63.8kb
+
+⚡ Done in 557ms
++ sha256sum -c evidence/r19/dist.log
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
++ npm run build
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  883.1kb
+  .dist-staging/app.js      63.8kb
+
+⚡ Done in 420ms
++ sha256sum -c evidence/r19/dist.log
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
++ node scripts/verify-dist.mjs
+NOTICE.txt 20754 gzip 5060
+_headers 372 gzip 220
+app.js 65356 gzip 21641
+icon.svg 282 gzip 209
+index.html 12235 gzip 4027
+manifest.webmanifest 242 gzip 209
+styles.css 10719 gzip 2922
+sw.js 1677 gzip 823
+worker.js 904343 gzip 278707
+total bytes 1015980
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
++ npm audit
+found 0 vulnerabilities
++ cd infra
++ npm test
+
+> test
+> node --test rls.test.mjs
+
+✔ Local PostgreSQL with simulated auth.uid, explicit grants, cross-account isolation and rollback (11104.619709ms)
+✔ adapter denies missing consent and only serializes theme (4.361982ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11593.066946
++ npm audit
+found 0 vulnerabilities
++ df -B1 .
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 1315586048 6655549440  17% /
++ du -sb src web scripts tests dist node_modules infra/node_modules
+85360	src
+59540	web
+70307	scripts
+689449	tests
+1015980	dist
+20872338	node_modules
+27382631	infra/node_modules
++ for f in cpu.max memory.max memory.current
++ echo cpu.max
+cpu.max
++ cat /sys/fs/cgroup/cpu.max
+200000 100000
++ for f in cpu.max memory.max memory.current
++ echo memory.max
+memory.max
++ cat /sys/fs/cgroup/memory.max
+8589934592
++ for f in cpu.max memory.max memory.current
++ echo memory.current
+memory.current
++ cat /sys/fs/cgroup/memory.current
+376266752
++ echo PASS
+PASS

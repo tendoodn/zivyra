@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { createZstdDecompress, constants, zstdCompressSync, zstdDecompressSync } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
 import { createReadStream } from 'node:fs';
-import { open, lstat, statfs } from 'node:fs/promises';
+import { open, lstat, statfs, mkdtemp, rename, rm } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { TAG, verifyAsset } from './catalog.mjs';
 
@@ -86,8 +86,7 @@ export async function calendarIndex(root, asset) {
   if (stats.count !== 2488070 || entries.size !== 27394) throw Error('Incomplete calendar');
   return {
     stats,
-    lookup: (date, branch, gender) =>
-      entries.has(date) ? pointer(entries.get(date), branch, gender) : null,
+    lookup: (date, branch, gender) => (entries.has(date) ? pointer(entries.get(date), branch, gender) : null),
   };
 }
 
@@ -140,8 +139,7 @@ async function connect(output, readOnly) {
     throw err;
   }
 }
-const loadFrame = (db) =>
-  db.prepare('SELECT frame FROM records WHERE k=? AND length(frame) BETWEEN 1 AND ?');
+const loadFrame = (db) => db.prepare('SELECT frame FROM records WHERE k=? AND length(frame) BETWEEN 1 AND ?');
 function decode(stmt, key, size, sha) {
   const value = stmt.get(key, maxFrame);
   if (!value) throw Error('Missing or oversized frame');
@@ -361,9 +359,9 @@ function currentVersion(db) {
   return { state, legacy };
 }
 
-// Only SQLite can replay a hot journal. Refuse a visibly truncated first
-// segment before SQLite can discard it. This is not a full integrity check.
-// The registry uses the default rollback journal (DELETE), never WAL.
+// SQLite rollback mode DELETE, synchronous FULL, one registry database.
+// Check each synced segment before SQLite can consume a damaged hot journal.
+// SQLite's sparse checksum samples bytes, so this cannot detect all corruption.
 async function checkJournal(channel) {
   const path = channel + '-journal';
   let file;
@@ -372,26 +370,58 @@ async function checkJournal(channel) {
     if (!info.isFile() || info.nlink !== 1 || (info.mode & 0o077) !== 0)
       throw Error('Unsafe registry journal');
     file = await open(path, 'r');
-    const buf = Buffer.alloc(28);
-    const { bytesRead } = await file.read(buf, 0, 28, 0);
-    // SQLite also creates an empty or zeroed header while a transaction is pending.
-    if (buf.subarray(0, 8).every((v) => v === 0)) return;
-    const count = buf.readUInt32BE(8),
-      sector = buf.readUInt32BE(20),
-      size = buf.readUInt32BE(24);
-    if (
-      bytesRead !== 28 ||
-      buf.subarray(0, 8).toString('hex') !== 'd9d505f920a163d7' ||
-      sector < 512 ||
-      size < 512 ||
-      size > 65536 ||
-      (await file.stat()).size < sector + count * (size + 8)
-    )
-      throw Error('Damaged registry journal');
   } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
+    if (error.code === 'ENOENT') return;
+    throw error;
+  }
+  try {
+    const { size: length } = await file.stat();
+    const header = Buffer.alloc(28);
+    const valid = (condition) => {
+      if (!condition) throw Error('Damaged registry journal');
+    };
+    const power = (x) => x >= 512 && x <= 65536 && (x & (x - 1)) === 0;
+    let offset = 0,
+      record,
+      layout;
+    while (offset < length) {
+      header.fill(0);
+      const { bytesRead } = await file.read(header, 0, 28, offset);
+      // Unsynced tail. SQLite has not written these pages back yet.
+      if (header.subarray(0, 8).every((x) => x === 0)) {
+        // A pending header has no synced records. A lost magic prefix with
+        // nonzero count would otherwise make SQLite skip committed segments.
+        valid(header.readUInt32BE(8) === 0);
+        return;
+      }
+      valid(bytesRead === 28 && header.subarray(0, 8).toString('hex') === 'd9d505f920a163d7');
+      const count = header.readUInt32BE(8),
+        nonce = header.readUInt32BE(12),
+        pages = header.readUInt32BE(16),
+        sector = header.readUInt32BE(20),
+        size = header.readUInt32BE(24);
+      const shape = [pages, sector, size].join();
+      valid(power(sector) && power(size) && count <= pages && count > 0);
+      if (!offset) {
+        layout = shape;
+        record = Buffer.alloc(size + 8);
+        valid((await lstat(channel)).size >= pages * size);
+      }
+      valid(layout === shape && offset + sector + count * record.length <= length);
+      offset += sector;
+      for (let n = 0; n < count; n++) {
+        valid((await file.read(record, 0, record.length, offset)).bytesRead === record.length);
+        const page = record.readUInt32BE(0);
+        valid(page > 0 && page <= pages);
+        let sum = nonce;
+        for (let k = size - 200; k > 0; k -= 200) sum = (sum + record[k + 4]) >>> 0;
+        valid(sum === record.readUInt32BE(size + 4));
+        offset += record.length;
+      }
+      offset = Math.ceil(offset / sector) * sector;
+    }
   } finally {
-    await file?.close();
+    await file.close();
   }
 }
 
@@ -399,8 +429,7 @@ async function readChannel(channel, readOnly) {
   const db = await connect(channel, readOnly);
   try {
     if (readOnly) db.exec('BEGIN;');
-    else if (db.prepare('PRAGMA quick_check(1)').get().quick_check !== 'ok')
-      throw Error('Damaged registry');
+    else if (db.prepare('PRAGMA quick_check(1)').get().quick_check !== 'ok') throw Error('Damaged registry');
     return currentVersion(db).state;
   } finally {
     db.close();
@@ -476,5 +505,57 @@ export async function switchIndex(root, from, to, { rollback = false, reserveByt
     }
   } finally {
     await candidate.close();
+  }
+}
+
+// Local QA snapshot. SQLite backs up the registry as one committed image.
+// Publish its name last, only after checking both immutable frame databases.
+// A recovered snapshot has its own directory and generation namespace.
+export async function snapshotIndex(root, options, { reserveBytes = 0, onPinned } = {}) {
+  const { channel, spec } = version(root, options);
+  const generation = options.generation;
+  if (!Number.isSafeInteger(generation) || generation < 0) throw Error('Pinned generation required');
+  const { backup } = await import('node:sqlite');
+  if (!backup) throw Error('SQLite backup requires Node 22.16+ or 24+');
+  await checkReserve(channel, reserveBytes);
+  const folder = await mkdtemp(join(root, 'snapshot-'));
+  const staged = join(folder, 'registry.pending');
+  async function copy(source, target) {
+    const { size } = await lstat(source);
+    await checkReserve(target, reserveBytes + size);
+    const db = await connect(source, true);
+    try {
+      await (await open(target, 'wx', 0o600)).close();
+      await backup(db, target);
+      await checkReserve(target, reserveBytes);
+    } finally {
+      db.close();
+    }
+  }
+  try {
+    await checkJournal(channel);
+    await copy(channel, staged);
+    const state = await readChannel(staged, true);
+    if (state?.active !== spec || state.generation !== generation) throw Error('Stale snapshot request');
+    if (onPinned) await onPinned();
+    for (const raw of [state.active, state.previous]) {
+      if (raw === null) continue;
+      const info = JSON.parse(raw);
+      const source = version(root, info);
+      if (source.channel !== channel || source.spec !== raw) throw Error('Invalid snapshot descriptor');
+      const file = framePath(folder, info);
+      await copy(source.file, file);
+      const index = await openFrameIndex(file, info);
+      try {
+        index.verifyAll();
+      } finally {
+        await index.close();
+      }
+    }
+    await rename(staged, version(folder, JSON.parse(spec)).channel);
+    return folder;
+  } catch (error) {
+    await rm(folder, { recursive: true, force: true });
+    throw error;
   }
 }

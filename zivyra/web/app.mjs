@@ -141,9 +141,7 @@ function render(c, input) {
   sourceInput = input;
   reading = chapters(c);
   $('facts').textContent = c.canChi
-    ? ['Năm', 'Tháng', 'Ngày', 'Giờ']
-        .map((k, i) => k + ' ' + pillar(Object.values(c.canChi)[i]))
-        .join(' · ')
+    ? ['Năm', 'Tháng', 'Ngày', 'Giờ'].map((k, i) => k + ' ' + pillar(Object.values(c.canChi)[i])).join(' · ')
     : 'iztro · Chỉ tham chiếu, chưa có luận giải.';
   $('timeline').hidden = !reading;
   if (reading) {
@@ -372,38 +370,73 @@ function showMajors({ majors: { main, origin, reference, stars }, shifted }) {
   }
   return group;
 }
-function showMinors({ minors, stem, shifted }) {
+function showMinors({ minors: other, stem, shifted, malefics, ref, khoiViet }, six = false) {
+  const minors = six ? malefics : other;
   const group = node('details');
-  group.id = 'minor-comparison';
+  group.id = six ? 'malefic-comparison' : 'minor-comparison';
   const { table, row } = comparisonTable();
-  const position = ({ branch, grade }) =>
-    [BRANCH_VN[branch], vn(gradeId[grade])].filter(Boolean).join(' · ');
+  const position = ({ branch, grade }) => [BRANCH_VN[branch], vn(gradeId[grade])].filter(Boolean).join(' · ');
   const moved = minors.filter((s) => s.schoolMoved);
   const graded = minors.filter((s) => s.schoolGradeChanged);
   group.append(
-    node('summary', '14 phụ tinh theo giờ, tháng và năm'),
-    node('h4', 'Tháng gốc · Can ' + STEM_VN[stem]),
+    node('summary', six ? 'Sáu sát tinh theo năm và giờ' : '14 phụ tinh theo giờ, tháng và năm'),
+    node(
+      'h4',
+      six
+        ? [
+            STEM_VN[stem],
+            BRANCH_VN[(ref.year - 4) % 12],
+            '·',
+            stem % 2 ? 'Âm' : 'Dương',
+            current.normalized.genderForChart === 'male' ? 'nam' : 'nữ',
+            '· giờ',
+            BRANCH_VN[current.normalized.branch],
+          ].join(' ')
+        : 'Tháng gốc · Can ' + STEM_VN[stem],
+    ),
     node(
       'p',
       moved.length
         ? 'Khác vị trí ở ' + moved.map((s) => s.name).join(', ') + '.'
-        : 'Cả 14 vị trí đều khớp.',
+        : 'Cả ' + minors.length + ' vị trí đều khớp.',
     ),
     node(
       'p',
       graded.length
         ? 'Khác độ sáng ở ' + graded.map((s) => s.name).join(', ') + '.'
-        : 'Độ sáng Văn Xương và Văn Khúc khớp.',
+        : six
+          ? 'Độ sáng của sáu sao đều khớp.'
+          : 'Độ sáng Văn Xương và Văn Khúc khớp.',
     ),
-    node('p', 'Chỉ Xương và Khúc có độ sáng trong cả hai nguồn. Khác biệt chờ thẩm định.', 'hint'),
+    node(
+      'p',
+      six
+        ? moved.length
+          ? 'Năm Sửu, Tỵ, Dậu có cung khởi Hỏa và Linh khác nhau. Độ sáng được tính tại vị trí của từng nguồn. Chờ thẩm định.'
+          : 'Giữ tháng gốc khi đối chiếu. Vị trí và độ sáng chỉ dùng để tham khảo.'
+        : 'Chỉ Xương và Khúc có độ sáng trong cả hai nguồn. Khác biệt chờ thẩm định.',
+      'hint',
+    ),
   );
-  row('th', 'Phụ tinh', 'lasotuvi', 'horoscope');
+  if (!six && khoiViet !== 'same') {
+    group.append(
+      node(
+        'p',
+        khoiViet === 'swapped'
+          ? 'Khôi và Việt đổi chỗ cho nhau giữa hai nguồn.'
+          : 'Hai nguồn đặt Khôi và Việt ở hai cặp cung khác nhau.',
+      ),
+    );
+  }
+  row('th', six ? 'Sát tinh' : 'Phụ tinh', 'lasotuvi', 'horoscope');
   for (const s of minors) {
     row('td', s.name, position(s.origin), position(s.reference));
     if (s.schoolMoved || s.schoolGradeChanged) table.lastElementChild.className = 'different';
   }
   group.append(table);
-  if (shifted) {
+  if (shifted && !minors.some((s) => s.monthMoved)) {
+    group.append(node('p', 'Đổi tháng an sao không làm thay đổi vị trí các sao trong bảng này.'));
+  } else if (shifted) {
     const delta = comparisonTable();
     delta.row('th', 'Sao đổi cung', 'Tháng gốc', 'Bàn số');
     for (const s of minors.filter((s) => s.monthMoved))
@@ -415,6 +448,7 @@ function showMinors({ minors, stem, shifted }) {
 function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
+  const sixExpanded = $('malefic-comparison')?.open;
   const minorsExpanded = $('minor-comparison')?.open;
   out.replaceChildren();
   if (!$('reference').open || !reading) return;
@@ -425,6 +459,8 @@ function showReference(age) {
   majors.open = Boolean(expanded);
   const minors = showMinors(comparison);
   minors.open = Boolean(minorsExpanded);
+  const six = showMinors(comparison, true);
+  six.open = Boolean(sixExpanded);
   const { table, row } = comparisonTable();
   row('th', 'Vị trí', 'Bàn số', 'Đối chiếu');
   const label = (b, host) => [BRANCH_VN[b], host].filter(Boolean).join(' · ');
@@ -491,6 +527,7 @@ function showReference(age) {
     table,
     majors,
     minors,
+    six,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),
     ...(comparison.majors.origin.relation !== r.relation
@@ -536,9 +573,7 @@ function updatePeriod() {
 }
 $('age').addEventListener('input', updatePeriod);
 function describe(p) {
-  return [BRANCH_VN[p.branch], ...p.stars.filter((s) => s.type === 'major').map((s) => vn(s.id))].join(
-    ' · ',
-  );
+  return [BRANCH_VN[p.branch], ...p.stars.filter((s) => s.type === 'major').map((s) => vn(s.id))].join(' · ');
 }
 function compare() {
   const area = $('compare');

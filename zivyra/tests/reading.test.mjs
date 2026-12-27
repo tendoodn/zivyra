@@ -64,7 +64,7 @@ test('offline glossary covers the 105 actual stars and four distinct markers', (
   );
   assert.deepEqual(lookup('<b>'), []);
 });
-test('29 same-palace prompts are conditional on both frozen Python positions', () => {
+test('31 same-palace prompts are conditional on both frozen Python positions', () => {
   const seen = new Set();
   for (const {
     input: [year, month, day, h, g, leapPolicy],
@@ -89,7 +89,7 @@ test('29 same-palace prompts are conditional on both frozen Python positions', (
       );
     }
   }
-  assert.equal(seen.size, 29);
+  assert.equal(seen.size, 31);
 });
 
 test('every observed pair of majors has one prompt and glossary entry', () => {
