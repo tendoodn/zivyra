@@ -99,6 +99,27 @@ with sync_playwright() as p:
         context.set_offline(True)
         response=page.reload()
         assert response.from_service_worker
+        page.locator('#lexicon summary').first.click()
+        page.locator('#matches details').first.wait_for(timeout=5000)
+        assert page.locator('#matches details').count()==109
+        assert page.locator('#result').is_hidden()
+        page.locator('#star-search').fill('quan phu')
+        assert page.locator('#matches details').count()==2
+        page.locator('#star-search').fill('Quan Phủ')
+        assert page.locator('#matches details').count()==1
+        page.locator('#matches summary').first.click()
+        assert 'Bác Sĩ' in page.locator('#matches').inner_text()
+        page.locator('#star-search').fill('<b>test</b>')
+        assert page.locator('#matches details').count()==0
+        assert page.locator('#lexicon b').count()==0
+        page.locator('#star-search').fill('')
+        page.select_option('#star-kind',label='Tứ hóa')
+        assert page.locator('#matches details').count()==4
+        page.locator('#matches summary').first.click()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#lexicon').screenshot(path=str(qa/f'lexicon-{width}.png'))
+        page.locator('#lexicon summary').first.click()
+        print(f'PASS {width}px offline glossary without chart, accents, groups and markup')
         page.locator('#privacy summary').click()
         page.locator('#list').click()
         page.get_by_text('Mở bản 1',exact=True).click()

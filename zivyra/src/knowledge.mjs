@@ -1,5 +1,6 @@
 // Original Vietnamese editorial prompts, not excerpts or translations from Ouranic.
-export const source = 'ZIVYRA · Gợi ý chiêm nghiệm R05 · bản biên soạn thử nghiệm';
+import { names } from './vn-tables.mjs';
+export const source = 'ZIVYRA · Gợi ý tự biên soạn để chiêm nghiệm · chờ thẩm định';
 const meanings = {
   1: 'Tử Vi gợi vai trò điều phối. Khi cùng làm một việc, bạn thường nhận phần nào và trao quyền cho ai?',
   2: 'Liêm Trinh gợi ý thức về nguyên tắc. Có giới hạn nào bạn cần nói rõ hơn?',
@@ -15,7 +16,42 @@ const meanings = {
   12: 'Thiên Lương gợi sự dìu dắt. Bạn từng nhận được lời chỉ dẫn nào còn hữu ích đến hôm nay?',
   13: 'Thất Sát gợi tính quyết đoán. Trước một lựa chọn khó, bạn cần thêm thông tin gì?',
   14: 'Phá Quân gợi việc đổi mới. Thói quen nào bạn muốn thử thay đổi từng bước?',
+  15: 'Thái Tuế gợi việc lên tiếng. Trong một cuộc họp, vấn đề nào bạn muốn được bàn cho rõ?',
+  16: 'Thiếu Dương gợi một ý tưởng vừa lóe lên. Bạn có thể thử nó ở quy mô nào?',
+  17: 'Tang Môn gợi khoảng lặng khi phải chia xa. Bạn muốn giữ lại kỷ niệm nào?',
+  18: 'Thiếu Âm gợi sự quan tâm kín đáo. Ai đã âm thầm giúp bạn gần đây?',
+  19: 'Quan Phù gợi chuyện phân xử. Bạn đã nghe đủ lời giải thích của các bên chưa?',
+  20: 'Tử Phù gợi một việc còn vướng. Có lời hứa nhỏ nào bạn cần thu xếp cho trọn?',
+  21: 'Tuế Phá gợi tiếng nói phản biện. Ý kiến trái chiều nào khiến bạn cân nhắc lại?',
+  22: 'Long Đức gợi lòng rộng lượng. Khi nào bạn muốn dành cho ai đó thêm một cơ hội?',
+  23: 'Bạch Hổ gợi sự cứng cỏi. Điều gì giúp bạn giữ bình tĩnh khi gặp sức ép?',
+  24: 'Phúc Đức gợi việc tốt được tiếp nối. Bạn muốn duy trì nếp nào của gia đình?',
+  25: 'Điếu Khách gợi cách dùng lời khi thăm hỏi. Người đối diện đang cần được nghe hay được lắng nghe?',
+  26: 'Trực Phù gợi sự ngay thẳng. Bạn muốn nói điều khó nói nào một cách tôn trọng?',
   27: 'Lộc Tồn gợi cách giữ gìn những gì đang có.',
+  28: 'Lực Sĩ gợi sức bền. Phần việc nào bạn có thể san sẻ để đi được đường dài?',
+  29: 'Thanh Long gợi niềm vui khi việc tiến triển. Dấu hiệu nhỏ nào cho thấy bạn đã tiến bộ?',
+  30: 'Tiểu Hao gợi những hao hụt lặt vặt. Mỗi ngày, việc nhỏ nào lấy nhiều thời gian nhất?',
+  31: 'Tướng Quân gợi vai trò dẫn dắt. Khi nhận trách nhiệm, bạn cần làm rõ quyền hạn nào?',
+  32: 'Tấu Thư gợi cách trình bày. Điều gì đáng viết xuống để người khác dễ theo dõi?',
+  33: 'Phi Liêm gợi nhịp chuyển nhanh. Trước khi phản hồi một tin mới, bạn muốn kiểm tra điều gì?',
+  34: 'Hỷ Thần gợi niềm vui chung. Bạn muốn chia sẻ một tin vui với ai đầu tiên?',
+  35: 'Bệnh Phù gợi việc để ý nhịp sinh hoạt. Bạn muốn dành thêm thời gian nghỉ vào lúc nào?',
+  36: 'Đại Hao gợi một khoản bỏ ra lớn. Bạn đã tính cả công sức và thời gian cần dành cho việc này chưa?',
+  37: 'Phục Binh gợi điều chưa được nói ra. Bạn muốn hỏi lại giả định nào khi cùng làm việc?',
+  38: 'Quan Phủ thuộc vòng Bác Sĩ, gợi thủ tục và trách nhiệm. Giấy tờ nào cần xem kỹ trước khi ký?',
+  39: 'Tràng Sinh gợi một khởi đầu. Bạn sẽ làm gì để nuôi dưỡng thói quen mới trong tuần đầu?',
+  40: 'Mộc Dục gợi việc làm mới mình. Bạn muốn thử thay đổi điều gì trong cách thể hiện bản thân?',
+  41: 'Quan Đới gợi bước vào vai trò mới. Bạn cần chuẩn bị gì cho lần đầu đảm nhận công việc ấy?',
+  42: 'Lâm Quan gợi lúc đem năng lực ra dùng. Bạn có thể thực hành kỹ năng vừa học ở đâu?',
+  43: 'Đế Vượng gợi thời điểm sung sức. Bạn muốn dành phần năng lượng tốt nhất cho việc gì?',
+  44: 'Suy gợi lúc cần giảm nhịp. Việc nào có thể giản lược mà vẫn giữ điều cốt yếu?',
+  45: 'Bệnh trong vòng Tràng Sinh gợi khoảng nghỉ. Điều gì giúp bạn hồi sức sau một giai đoạn bận rộn?',
+  46: 'Tử trong vòng Tràng Sinh gợi sự khép lại một giai đoạn. Bạn muốn hoàn tất việc gì để bước tiếp?',
+  47: 'Mộ gợi sự cất giữ. Kinh nghiệm nào bạn muốn ghi lại cho lần sau?',
+  48: 'Tuyệt gợi lúc dừng một lối cũ. Khi nào bạn biết mình cần thử cách khác?',
+  49: 'Thai gợi một dự định đang hình thành. Phần nào còn cần thời gian trước khi chia sẻ?',
+  50: 'Dưỡng gợi sự chăm chút đều đặn. Bạn có thể dành bao nhiêu thời gian mỗi tuần cho điều đang vun đắp?',
   51: 'Đà La gợi những trở ngại cần kiên nhẫn tháo gỡ.',
   52: 'Kình Dương gợi sự thẳng thắn và giới hạn khi tranh luận.',
   53: 'Địa Không gợi việc nhìn lại những kỳ vọng.',
@@ -28,9 +64,51 @@ const meanings = {
   60: 'Thiên Việt gợi cơ hội nhận lời chỉ dẫn.',
   61: 'Tả Phù gợi sự hỗ trợ trong công việc chung.',
   62: 'Hữu Bật gợi sự tương trợ giữa những người đồng hành.',
+  63: 'Long Trì gợi sự trang trọng. Bạn chăm chút điều gì khi đón một vị khách quý?',
+  64: 'Phượng Các gợi óc thẩm mỹ. Chi tiết nào khiến một nơi quen thuộc trở nên dễ chịu hơn?',
+  65: 'Tam Thai gợi những bước tiến có thứ tự. Việc trước mắt cần hoàn thành ở mức nào?',
+  66: 'Bát Tọa gợi chỗ đứng vững vàng. Bạn đang dựa vào thói quen hay mối quan hệ nào?',
+  67: 'Ân Quang gợi lòng biết ơn. Có lời cảm ơn nào bạn vẫn muốn gửi?',
+  68: 'Thiên Quý gợi sự trân trọng người nâng đỡ mình. Bạn muốn tiếp nối sự giúp đỡ ấy ra sao?',
+  69: 'Thiên Khốc gợi nhu cầu bộc lộ nỗi buồn. Với ai bạn có thể trò chuyện thật lòng?',
+  70: 'Thiên Hư gợi cảm giác hụt hẫng. Điều gì trong kỳ vọng ban đầu cần được nhìn lại?',
+  71: 'Thiên Đức gợi lòng nhân hậu. Một cử chỉ tử tế có thể làm dịu tình huống nào?',
+  72: 'Nguyệt Đức gợi sự bao dung trong đời thường. Bạn có thể nhường nhau điều gì?',
+  73: 'Thiên Hình gợi kỷ luật và ranh giới. Quy tắc nào giúp bạn làm việc cẩn trọng hơn?',
+  74: 'Thiên Riêu gợi sức cuốn hút của cảm xúc. Bạn muốn dành bao lâu để hiểu rõ cảm giác ấy?',
+  75: 'Thiên Y gợi việc chăm nom. Ai có thể hỗ trợ bạn duy trì nếp sinh hoạt phù hợp?',
+  76: 'Quốc Ấn gợi sự ủy thác. Người giao việc kỳ vọng điều gì ở bạn?',
+  77: 'Đường Phù gợi các bước chính thức. Bạn cần hoàn thành thủ tục nào để công việc tiến thêm?',
+  78: 'Đào Hoa gợi nét duyên trong giao tiếp. Khi nào bạn thấy tự nhiên nhất giữa mọi người?',
+  79: 'Hồng Loan gợi tình cảm và sự gắn kết. Bạn thường bày tỏ sự quý mến bằng cách nào?',
+  80: 'Thiên Hỷ gợi niềm vui sum họp. Có dịp nào bạn muốn cùng người thân kỷ niệm?',
+  81: 'Thiên Giải gợi cách tháo gỡ. Nếu tách vấn đề thành từng phần, bạn sẽ bắt đầu từ đâu?',
+  82: 'Địa Giải gợi một thay đổi thiết thực. Sắp xếp lại điều gì quanh mình sẽ bớt bất tiện?',
+  83: 'Giải Thần gợi việc hòa giải. Câu hỏi nào có thể mở lại một cuộc đối thoại?',
+  84: 'Thai Phụ gợi người đứng sau hỗ trợ. Bạn muốn nhờ ai xem thử bản nháp đầu tiên?',
+  85: 'Phong Cáo gợi sự ghi nhận công khai. Bạn muốn nhắc đến đóng góp của ai?',
+  86: 'Thiên Tài gợi năng khiếu. Bạn học việc gì khá nhanh và muốn rèn thêm ra sao?',
+  87: 'Thiên Thọ gợi sự bền lâu. Nếp sống nào bạn muốn giữ nhiều năm nữa?',
+  88: 'Thiên Thương gợi sự nhạy cảm trước tổn thương. Bạn có thể hỏi thăm người khác thế nào cho tế nhị?',
+  89: 'Thiên Sứ gợi bổn phận chăm sóc. Khi nhận việc giúp người khác, bạn muốn giữ giới hạn nào?',
+  90: 'Thiên La gợi những mối ràng buộc. Cam kết nào cần được bàn lại?',
+  91: 'Địa Võng gợi tình huống nhiều vướng mắc. Việc nào nằm trong tầm giải quyết của bạn hôm nay?',
+  96: 'Cô Thần gợi khoảng riêng để tự quyết. Bạn cần suy nghĩ một mình về điều gì?',
+  97: 'Quả Tú gợi cảm giác cách biệt. Bạn muốn nối lại liên lạc với ai?',
   98: 'Thiên Mã gợi sự dịch chuyển và thích ứng.',
+  99: 'Phá Toái gợi những gián đoạn nhỏ. Bạn có thể sắp xếp một khoảng làm việc liền mạch ở đâu?',
+  100: 'Thiên Quan gợi sự chỉ dẫn. Bạn muốn hỏi người có kinh nghiệm điều gì cụ thể?',
+  101: 'Thiên Phúc gợi việc đón nhận lòng tốt. Lần gần nhất bạn được giúp đỡ là khi nào?',
+  102: 'Lưu Hà gợi dòng cảm xúc và lời nói. Bạn cần dừng lại ở đâu để người kia có dịp trả lời?',
+  103: 'Thiên Trù gợi sự chăm sóc qua bữa ăn. Bạn muốn ngồi ăn cùng ai khi có thời gian?',
+  104: 'Kiếp Sát gợi sự thận trọng trước thay đổi bất ngờ. Bạn có phương án dự phòng nào?',
+  105: 'Hoa Cái gợi sở thích nghệ thuật và suy tư. Bạn thường tìm cảm hứng ở đâu?',
+  106: 'Văn Tinh gợi việc trau dồi chữ nghĩa. Ý nào bạn muốn diễn đạt rõ hơn?',
+  107: 'Đẩu Quân gợi việc nhìn lại nhịp tháng. Bạn muốn dành thời điểm nào để rà soát kế hoạch?',
+  108: 'Thiên Không gợi việc buông một hình dung cũ. Điều gì bạn sẵn lòng xem xét lại?',
+  109: 'Bác Sĩ gợi tinh thần học hỏi. Bạn muốn tìm hiểu kỹ hơn điều gì trước khi hướng dẫn người khác?',
 };
-export const meaning = (ref) => (Object.hasOwn(meanings, ref) ? meanings[ref] : null);
+
 export const topics = {
   命宫: 'Cách bạn nhìn mình và chọn điều ưu tiên',
   父母: 'Những điều học từ cha mẹ hoặc người nuôi dưỡng',
@@ -51,3 +129,51 @@ export const changes = {
   科: 'việc học và sự ghi nhận',
   忌: 'điều còn vướng mắc',
 };
+
+const markers = { 92: '科', 93: '权', 94: '禄', 95: '忌' };
+export function meaning(ref) {
+  if (Object.hasOwn(markers, ref))
+    return names[ref] + ' gợi ' + changes[markers[ref]] + '. Đây là dấu hóa đi cùng sao trên bàn số.';
+  return Object.hasOwn(meanings, ref) ? meanings[ref] : null;
+}
+function fold(text) {
+  return text
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replaceAll('đ', 'd')
+    .replace(/\s+/g, ' ');
+}
+const dictionary = names.slice(1).map((name, index) => {
+  const ref = index + 1;
+  return {
+    ref,
+    name,
+    key: fold(name),
+    kind: ref <= 14 ? 'Chính tinh' : Object.hasOwn(markers, ref) ? 'Tứ hóa' : 'Phụ tinh',
+  };
+});
+export function lookup(query = '', kind = '') {
+  const typed = query.normalize('NFC').toLowerCase().trim().replace(/\s+/g, ' ');
+  const key = fold(typed);
+  const matches = (entry) =>
+    typed === key ? entry.key.includes(key) : entry.name.toLowerCase().includes(typed);
+  return dictionary
+    .filter((entry) => (!kind || kind === entry.kind) && matches(entry))
+    .map(({ ref, name, kind }) => ({ ref, name, kind, text: meaning(ref) }));
+}
+
+export const pairs = [
+  [1, 7, 'Tử Phủ đồng cung gợi câu hỏi về cách vừa dẫn dắt vừa giữ gìn nguồn lực.'],
+  [5, 8, 'Nhật Nguyệt đồng cung gợi sự cân bằng giữa hoạt động bên ngoài và khoảng riêng.'],
+  [57, 58, 'Xương Khúc đồng cung gợi dịp kết hợp việc học với khả năng diễn đạt.'],
+  [61, 62, 'Tả Phù và Hữu Bật đồng cung. Khi làm việc nhóm, bạn cần hỗ trợ gì và có thể giúp lại điều gì?'],
+  [63, 64, 'Long Trì và Phượng Các đồng cung. Chi tiết nào giúp một buổi gặp vừa trang trọng vừa gần gũi?'],
+  [
+    67,
+    68,
+    'Ân Quang và Thiên Quý đồng cung. Bài học nào từ người từng giúp bạn có thể chia sẻ với người khác?',
+  ],
+  [65, 66, 'Tam Thai và Bát Tọa đồng cung. Nền tảng nào bạn cần củng cố trước khi tiến thêm một bước?'],
+];

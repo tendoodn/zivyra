@@ -1,4 +1,4 @@
-import { topics, changes, meaning, source } from './knowledge.mjs';
+import { topics, changes, meaning, source, pairs } from './knowledge.mjs';
 import { names } from './vn-tables.mjs';
 import { annual } from './vn-profile.mjs';
 
@@ -14,12 +14,7 @@ export function chapters(chart) {
         'Cung vô chính diệu. Có thể đọc thêm đối cung để tham khảo, các sao ở đó vẫn thuộc cung gốc.',
       );
     const ids = p.stars.map((s) => s.ref);
-    if (ids.includes(1) && ids.includes(7))
-      lines.push('Tử Phủ đồng cung gợi câu hỏi về cách vừa dẫn dắt vừa giữ gìn nguồn lực.');
-    if (ids.includes(5) && ids.includes(8))
-      lines.push('Nhật Nguyệt đồng cung gợi sự cân bằng giữa hoạt động bên ngoài và khoảng riêng.');
-    if (ids.includes(57) && ids.includes(58))
-      lines.push('Xương Khúc đồng cung gợi dịp kết hợp việc học với khả năng diễn đạt.');
+    for (const [a, b, text] of pairs) if (ids.includes(a) && ids.includes(b)) lines.push(text);
     const triad = [p, ...trine].flatMap((x) => x.stars.map((s) => s.ref));
     if ([13, 14, 9].every((id) => triad.includes(id)))
       lines.push('Bộ Sát Phá Tham hội tam hợp. Khi muốn đổi mới, bạn cần chuẩn bị gì trước khi hành động?');

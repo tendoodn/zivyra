@@ -508,6 +508,20 @@ summary {
 .detail p {
   margin: 4px 0;
 }
+#lexicon {
+  margin-top: 24px;
+}
+#lexicon > summary {
+  font: 600 21px/1.5 Georgia, serif;
+}
+#matches {
+  max-height: 24rem;
+  overflow: auto;
+  align-items: start;
+}
+#matches summary {
+  min-height: 44px;
+}
 .source {
   margin: 56px 0 32px;
   max-width: 800px;
@@ -525,6 +539,9 @@ footer {
   font-size: 13px;
 }
 @media (max-width: 850px) {
+  #lexicon .pair {
+    grid-template-columns: 1fr;
+  }
   .workspace {
     grid-template-columns: 1fr;
   }

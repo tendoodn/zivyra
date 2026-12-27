@@ -1,6 +1,6 @@
 import { compareNatal, flowStars } from '../src/horoscope-reference.mjs';
 import { chapters, period } from '../src/interpretation.mjs';
-import { meaning } from '../src/knowledge.mjs';
+import { meaning, lookup, source } from '../src/knowledge.mjs';
 import { library } from './library.mjs';
 import { download } from './export.mjs';
 let current = null,
@@ -22,6 +22,26 @@ const node = (tag, txt, cls) => {
 };
 const fmt = (d) => [d.day, d.month, d.year].join('/');
 
+function definition(title, text) {
+  const item = node('details');
+  item.append(node('summary', title), node('p', text, 'hint'));
+  return item;
+}
+function searchStars() {
+  if (!$('lexicon').open) return;
+  const rows = lookup($('star-search').value, $('star-kind').value);
+  $('match-count').textContent = rows.length
+    ? rows.length + ' mục · Chọn tên để đọc gợi ý.'
+    : 'Không tìm thấy tên phù hợp.';
+  const matches = $('matches');
+  matches.replaceChildren(...rows.map((row) => definition(row.name + ' · ' + row.kind, row.text)));
+  matches.scrollTop = 0;
+}
+$('lexicon-source').textContent =
+  source + '. Tên theo hồ sơ Việt lasotuvi. Có thể tìm không dấu, không cần nhập ngày sinh.';
+$('lexicon').addEventListener('toggle', searchStars);
+$('star-search').addEventListener('input', searchStars);
+$('star-kind').addEventListener('change', searchStars);
 function showDetail(p) {
   const detail = $('detail');
   detail.replaceChildren(node('h3', vn(p.id) + ' · ' + STEM_VN[p.stem] + ' ' + BRANCH_VN[p.branch]));
@@ -53,12 +73,7 @@ function showDetail(p) {
     ]
       .filter(Boolean)
       .join(' · ');
-    const item = node('details');
-    item.append(
-      node('summary', text),
-      node('p', meaning(s.ref) ?? 'Chưa có diễn giải đã duyệt cho sao này.', 'hint'),
-    );
-    list.append(item);
+    list.append(definition(text, meaning(s.ref) ?? 'Chưa có diễn giải đã duyệt cho sao này.'));
   }
   detail.append(list);
   if (p.borrowedStars.length)

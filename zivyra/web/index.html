@@ -205,11 +205,30 @@
           </div>
         </section>
       </div>
+      <details class="paper" id="lexicon">
+        <summary>Tra cứu sao và tứ hóa</summary>
+        <p class="hint" id="lexicon-source"></p>
+        <div class="pair">
+          <label>Tên sao hoặc dấu hóa
+            <input type="search" id="star-search" autocomplete="off" maxlength="64" placeholder="Ví dụ · Thái Âm hoặc thai am" />
+          </label>
+          <label>Nhóm
+            <select id="star-kind">
+              <option value="">Tất cả</option>
+              <option>Chính tinh</option>
+              <option>Phụ tinh</option>
+              <option>Tứ hóa</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint" id="match-count" role="status"></p>
+        <div class="stars" id="matches"></div>
+      </details>
       <section id="nguon" class="source">
         <h2>Nguồn & phương pháp</h2>
         <p>
           Hồ sơ Việt chuyển thể từ doanguyen/lasotuvi (ace8379, MIT). Phần chiêm nghiệm do ZIVYRA biên soạn
-          thử nghiệm. Chưa duyệt thứ tự Thai và Dưỡng. Hồ sơ tham chiếu iztro 2.6.1; phép tính sóc và trung
+          thử nghiệm. Bảng đối chiếu dùng thêm littleduckcoding/horoscope (16b2622, Apache-2.0). Thứ tự Thai và Dưỡng còn chờ duyệt. Hồ sơ tham chiếu iztro 2.6.1; phép tính sóc và trung
           khí bằng Astronomy Engine 2.1.19; lịch Trung Quốc tham chiếu lunar-javascript 1.7.7. Dữ liệu từ
           fork chưa nhập vào ứng dụng. Lá số chỉ phục vụ tìm hiểu truyền thống, không phải dự báo được kiểm
           chứng khoa học.
@@ -218,7 +237,7 @@
       </section>
     </main>
     <footer>
-      ZIVYRA · Thiên Thư — Thấu hiểu bản mệnh – Khai mở tương lai. <span>R08 · Bản phát triển nội bộ</span>
+      ZIVYRA · Thiên Thư — Thấu hiểu bản mệnh – Khai mở tương lai. <span>Bản phát triển nội bộ</span>
     </footer>
     <script type="module" src="./app.js"></script>
   </body>
