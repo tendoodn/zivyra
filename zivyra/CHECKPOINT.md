@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R19
+# ZIVYRA — Checkpoint R03–R20
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R19** [Báo cáo QA, tiến độ và tài nguyên](docs/R19-QA.md) · [Sáu sát tinh](evidence/r19/malefics.csv) · [Đính chính Khôi Việt](evidence/r19/held.log) · [Prompt tiếp tục R20](SESSION-RECOVERY.md). Xem mốc cuối tệp và gói bàn giao.
+**Mới nhất · R20** [QA và tài nguyên](docs/R20-QA.md) · [Lộc Tồn và Bác Sĩ](evidence/r20/wealth.csv) · [Mức sáng](evidence/r20/stars.csv) · [Prompt R21](SESSION-RECOVERY.md). Xem hai mốc cuối tệp.
 
 Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
 
@@ -519,3 +519,58 @@ Tệp thay đổi trong zivyra/
 ## Bàn giao tài liệu sau R19
 
 Mốc đầu phiên 2e7a6b5cedeedd4b6cbec2401dbf25fdb18b5e79, tree bc29c9a12a33c7df6f257c6d1f05b34fe433c5ba. Commit con sau R19 chỉ cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md và docs/MASTER-PROMPT.md. SHA bàn giao, xác minh remote, danh sách tệp và diff của từng mốc trong HANDOFF.md, git.log và patches/ đi kèm. Xác minh từ Git bằng git log -2 --format='%H %T %P %s'.
+
+## R20 · 39 tệp
+
+PASS 177/177 ứng dụng, 2/2 hạ tầng cục bộ, typecheck và 27/27 lệnh upstream. 5.112 đầu vào, 20.448 lượt với bốn chính sách, 66.456 vị trí Lộc Tồn và Bác Sĩ trùng giữa hai nguồn Python, 6.384 mức sáng chung. 109 mục, 32 đồng cung, 7 xung chiếu, 7 giáp, 3 tam hợp. 23/23 kiểm thử chỉ mục gồm ngắt bản sao thứ hai, giới hạn 147.456 byte, tách thế hệ theo thư mục và rollback. Build 1.020.899 byte, 9/9 SHA lặp lại, Chromium 1440, 768, 360 px và PWA. Không còn FAIL kiểm thử. WAIT vòng Thái Tuế và dữ liệu hỏng sau công bố bản sao. HOLD bất đồng trường phái, thẩm định chuyên môn, quyền dữ liệu, hạ tầng thật và phát hành. 4/66 tài sản, 0/60 shard. 2 CPU, RAM 8 GiB, ổ còn khoảng 6,6 GB. Chi phí 0. Chưa RC, chưa deploy.
+
+- HEAD `6f207c72647379480a9fcc57a82d9ab3537f3bbf`
+- Tree `412c61431e479ccd19d3d667fe17c65112a143cf`
+- Parent `cce039f9de9016d144e31bcab593f58ae05e8c26`
+- [QA](evidence/r20/verification.log) · [Test và build tại nhánh](evidence/r20/final.log) · [SHA](evidence/r20/dist.log) · [Báo cáo](docs/R20-QA.md) · [Diff](https://github.com/tendoodn/zivyra/commit/6f207c72647379480a9fcc57a82d9ab3537f3bbf.patch)
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R20-QA.md`
+- `evidence/r20/audit-repeat.log`
+- `evidence/r20/baseline.log`
+- `evidence/r20/browser.log`
+- `evidence/r20/dist.log`
+- `evidence/r20/expanded.log`
+- `evidence/r20/export.log`
+- `evidence/r20/final.log`
+- `evidence/r20/git-base.log`
+- `evidence/r20/implementation.log`
+- `evidence/r20/index.log`
+- `evidence/r20/infra.log`
+- `evidence/r20/initial.log`
+- `evidence/r20/inventory.log`
+- `evidence/r20/recheck.log`
+- `evidence/r20/references.log`
+- `evidence/r20/schools.log`
+- `evidence/r20/stars.csv`
+- `evidence/r20/stress.log`
+- `evidence/r20/upstream.log`
+- `evidence/r20/verification.log`
+- `evidence/r20/wealth-pass.log`
+- `evidence/r20/wealth.csv`
+- `scripts/audit-elements.py`
+- `scripts/audit-schools.mjs`
+- `scripts/audit-wealth.py`
+- `scripts/browser-qa.py`
+- `scripts/reference-minors.py`
+- `src/horoscope-reference.mjs`
+- `src/interpretation.mjs`
+- `src/knowledge.mjs`
+- `src/offline-index.mjs`
+- `src/vn-tables.mjs`
+- `tests/fixtures/wealth.json`
+- `tests/index.test.mjs`
+- `tests/reading.test.mjs`
+- `tests/wealth.test.mjs`
+- `web/app.mjs`
+- `web/index.html`
+
+## Bàn giao tài liệu sau R20
+
+Mốc đầu phiên cce039f9de9016d144e31bcab593f58ae05e8c26, tree e44e621a9b4c729af0ab8f00dc10dbad09881846. Commit con chỉ cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md và docs/MASTER-PROMPT.md. SHA, tree, parent, xác minh remote, danh sách tệp và diff từng mốc nằm trong HANDOFF.md, git.log và patches/ đi kèm. Xác minh từ Git bằng git log -2 --format='%H %T %P %s'.
