@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R18
+# ZIVYRA — Checkpoint R03–R19
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R18** [Báo cáo QA, tiến độ và tài nguyên](docs/R18-QA.md) · [Đối chiếu theo can và chi giờ](evidence/r18/minors.csv) · [Prompt tiếp tục R19](SESSION-RECOVERY.md). Xem mốc cuối tệp và gói bàn giao.
+**Mới nhất · R19** [Báo cáo QA, tiến độ và tài nguyên](docs/R19-QA.md) · [Sáu sát tinh](evidence/r19/malefics.csv) · [Đính chính Khôi Việt](evidence/r19/held.log) · [Prompt tiếp tục R20](SESSION-RECOVERY.md). Xem mốc cuối tệp và gói bàn giao.
 
 Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
 
@@ -471,3 +471,51 @@ Tệp thay đổi trong zivyra/
 ## Bàn giao tài liệu sau R18
 
 Mốc đầu phiên 1dd27d97772912648cd44eac0f50bf84df259683, tree bfefd630cbc1735d05cc78ea233bfe92bf3660b3. Commit con sau R18 chỉ cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md và docs/MASTER-PROMPT.md. Xem SHA bàn giao, kiểm tra remote, danh sách tệp và diff của từng mốc trong HANDOFF.md, git.log và patches/ đi kèm. Xác minh từ Git bằng git log -2 --format='%H %T %P %s'.
+
+## R19 · 32 tệp
+
+PASS kỹ thuật 165/165 ứng dụng, 2/2 hạ tầng cục bộ, typecheck và 27 lệnh upstream gốc. 5.112 lượt sáu sát tinh, 20.448 lượt JS đủ bốn chính sách. 28.224/30.672 vị trí trùng. Khác ở Hỏa Linh năm Sửu, Tỵ, Dậu. Đính chính R18, riêng Canh là hai cặp cung khác nhau. 31 cặp đồng cung, bảy cặp giáp cung. SQLite journal 24 đoạn và snapshot nhất quán, chặn năm kiểu hỏng journal và thiếu trang. Build 1.015.980 byte, 9/9 SHA lặp lại. Chromium 1440, 768, 360 px và PWA. Không còn FAIL kiểm thử. WAIT vòng Lộc Tồn, Bác Sĩ và phục hồi bản sao gián đoạn. HOLD trường phái, thẩm định chuyên môn, quyền dữ liệu, hạ tầng và phát hành. Chưa deploy.
+
+- HEAD `e8d29cccb840c0012d7a8929f333b6ad55477e75`
+- Tree `99c095a3421fa8e4ab713841673b80c4a066f283`
+- Parent `2e7a6b5cedeedd4b6cbec2401dbf25fdb18b5e79`
+- [QA](evidence/r19/verification.log) · [Test và build tại nhánh](evidence/r19/final.log) · [SHA](evidence/r19/dist.log) · [Báo cáo](docs/R19-QA.md) · R19.patch
+
+Tệp thay đổi trong zivyra/
+
+- `docs/R19-QA.md`
+- `evidence/r19/baseline.log`
+- `evidence/r19/browser.log`
+- `evidence/r19/dist.log`
+- `evidence/r19/export.log`
+- `evidence/r19/final.log`
+- `evidence/r19/git-base.log`
+- `evidence/r19/grades.log`
+- `evidence/r19/held.log`
+- `evidence/r19/implementation.log`
+- `evidence/r19/infra.log`
+- `evidence/r19/inventory.log`
+- `evidence/r19/journal.log`
+- `evidence/r19/malefics.csv`
+- `evidence/r19/recheck.log`
+- `evidence/r19/references.log`
+- `evidence/r19/stress.log`
+- `evidence/r19/upstream.log`
+- `evidence/r19/verification.log`
+- `scripts/audit-held.mjs`
+- `scripts/audit-malefics.py`
+- `scripts/browser-qa.py`
+- `scripts/reference-minors.py`
+- `src/horoscope-reference.mjs`
+- `src/knowledge.mjs`
+- `src/offline-index.mjs`
+- `tests/fixtures/malefics.json`
+- `tests/index.test.mjs`
+- `tests/malefics.test.mjs`
+- `tests/minors.test.mjs`
+- `tests/reading.test.mjs`
+- `web/app.mjs`
+
+## Bàn giao tài liệu sau R19
+
+Mốc đầu phiên 2e7a6b5cedeedd4b6cbec2401dbf25fdb18b5e79, tree bc29c9a12a33c7df6f257c6d1f05b34fe433c5ba. Commit con sau R19 chỉ cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md và docs/MASTER-PROMPT.md. SHA bàn giao, xác minh remote, danh sách tệp và diff của từng mốc trong HANDOFF.md, git.log và patches/ đi kèm. Xác minh từ Git bằng git log -2 --format='%H %T %P %s'.

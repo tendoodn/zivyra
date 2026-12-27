@@ -2,11 +2,11 @@
 
 Thấu hiểu bản mệnh – Khai mở tương lai.
 
-Bản phát triển để thử nghiệm văn hóa. Độc lập AutoTax. FREE ONLY, automation OFF. Chưa nghiệm thu nghiệp vụ, chưa có release candidate hoặc triển khai. Xem [checkpoint](CHECKPOINT.md), [khôi phục](SESSION-RECOVERY.md), [QA R03–R08](docs/R08-QA.md), [đối chiếu R09](docs/R09-QA.md), [R10](docs/R10-QA.md), [giờ Tý R11](docs/R11-QA.md), [R12](docs/R12-QA.md), [R13](docs/R13-QA.md), [tra cứu R14](docs/R14-QA.md), [SQLite R15](docs/R15-QA.md), [R16](docs/R16-QA.md), [R17](docs/R17-QA.md), [tiến độ và tài nguyên R18](docs/R18-QA.md) và [quyền dữ liệu](docs/R04.md).
+Bản phát triển để thử nghiệm văn hóa. Độc lập AutoTax. FREE ONLY, automation OFF. Chưa nghiệm thu nghiệp vụ, chưa có release candidate hoặc triển khai. Xem [checkpoint](CHECKPOINT.md), [khôi phục](SESSION-RECOVERY.md), [QA R03–R08](docs/R08-QA.md), [đối chiếu R09](docs/R09-QA.md), [R10](docs/R10-QA.md), [giờ Tý R11](docs/R11-QA.md), [R12](docs/R12-QA.md), [R13](docs/R13-QA.md), [tra cứu R14](docs/R14-QA.md), [SQLite R15](docs/R15-QA.md), [R16](docs/R16-QA.md), [R17](docs/R17-QA.md), [R18](docs/R18-QA.md), [tiến độ và tài nguyên R19](docs/R19-QA.md) và [quyền dữ liệu](docs/R04.md).
 
 ## Chạy tại máy
 
-Node 22.15+ có Zstd, đã thử trên Node 24.22.3. Từ thư mục zivyra trong repository, dùng lock riêng.
+Dùng Node 24.22.3 như môi trường QA. Lõi dùng Node 22.15+ có Zstd, tính năng sao lưu SQLite cần sqlite.backup có từ Node 22.16 trong nhánh 22. Từ thư mục zivyra trong repository, dùng lock riêng.
 ```sh
 npm ci --ignore-scripts --no-fund --no-audit
 npm test
@@ -15,7 +15,7 @@ npm run build
 python -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
 
-Mở http://127.0.0.1:3000/ trên cùng máy. Server Python cơ bản không áp dụng _headers. Chạy bash scripts/local-qa.sh với Python Playwright và Chromium để thử CSP, build lặp lại, offline và tải tệp. Sau khi build, chạy thêm `timeout 115 python -u scripts/pwa-qa.py` để thử nâng phiên bản với hai thẻ. Có thể đặt CHROMIUM_PATH và QA_DIR. Kết quả ảnh QA mặc định trong evidence/browser-local bị loại khỏi Git. Chạy npm audit riêng nếu có mạng. Bộ kiểm thử SQL có lock riêng dưới [infra](infra/README.md). Không áp dụng SQL cho dự án thật.
+Mở http://127.0.0.1:3000/ trên cùng máy. Server Python cơ bản không áp dụng _headers. Chạy bash scripts/local-qa.sh với Python Playwright và Chromium để thử CSP, build lặp lại, offline và tải tệp. Sau khi build, chạy thêm `timeout 150 python -u scripts/pwa-qa.py` để thử nâng phiên bản với hai thẻ. Có thể đặt CHROMIUM_PATH và QA_DIR. Kết quả ảnh QA mặc định trong evidence/browser-local bị loại khỏi Git. Chạy npm audit riêng nếu có mạng. Bộ kiểm thử SQL có lock riêng dưới [infra](infra/README.md). Không áp dụng SQL cho dự án thật.
 
 ## Phạm vi
 
@@ -23,13 +23,13 @@ Mở http://127.0.0.1:3000/ trên cùng máy. Server Python cơ bản không áp
 - Mặc định web chọn Việt. API generateChart vẫn dùng iztro khi thiếu profile. Không dùng đầu ra hai hồ sơ để tra trực tiếp khóa Ouranic. Không sử dụng AI. Tách dữ kiện an sao và phần gợi ý chiêm nghiệm.
 - Mở mục đối chiếu bên dưới tuổi mụ để xem các khác biệt với littleduckcoding/horoscope và 17 lưu tinh. Nguồn thứ hai giữ tháng nhuận gốc. Phần đối chiếu không tham gia lời luận. Khi sửa dữ liệu, cần an sao lại. Cập nhật ngoại tuyến có hiệu lực sau khi đóng toàn bộ thẻ.
 - Không gửi thông tin sinh qua mạng. Cache chỉ chứa shell tĩnh. Ghim giữ ở RAM. Chỉ lưu IndexedDB khi có thao tác lưu, không mã hóa riêng. Xóa bản lưu riêng với xóa màn hình. Tệp xuất có thể chứa thông tin nhạy cảm.
-- Lịch sử R01–R02 trong docs/NEXT.md, docs/R02-*.md và evidence/r02-*. Log các mốc tiếp theo ở evidence/session, evidence/r09, evidence/r10, evidence/r11 đến evidence/r18. Không thay đổi mã upstream, CI, main, dịch vụ, thanh toán hoặc cấu hình tài khoản.
+- Lịch sử R01–R02 trong docs/NEXT.md, docs/R02-*.md và evidence/r02-*. Log các mốc tiếp theo ở evidence/session, evidence/r09, evidence/r10, evidence/r11 đến evidence/r19. Không thay đổi mã upstream, CI, main, dịch vụ, thanh toán hoặc cấu hình tài khoản.
 
 ## Dữ liệu có sẵn trong repo
 
 Dùng Node 24 như môi trường QA. Các mẫu tổng hợp đã đóng băng trong tests/fixtures. Bộ thử giờ mặt trời dùng astronomy-engine đã khóa phiên bản. Chạy `node --test tests/boundaries.test.mjs tests/horoscope.test.mjs tests/index.test.mjs` để kiểm nhanh. Chạy `node scripts/bench.mjs --grid` cho 8.640 khóa giả lập và `node scripts/bench.mjs` cho 24 dòng lớn. Cả hai dùng tệp tạm, không cần tải dữ liệu. Không dùng kết quả này làm căn cứ cấp phép hoặc suy ra tương thích kho upstream.
 
-Mở “Tra cứu sao, tứ hóa và tổ hợp” khi chưa nhập thông tin sinh. Gõ tên có dấu hoặc không dấu, lọc chính tinh, phụ tinh hoặc tứ hóa. 109 mục, 29 cặp đồng cung, ba nhóm tam hợp và sáu cặp giáp cung là gợi ý tự biên soạn, chờ thẩm định. Trong đối chiếu, thay đổi vị trí vì chọn tháng nhuận và khác biệt sao mang hóa theo nguồn được trình bày riêng.
+Mở “Tra cứu sao, tứ hóa và tổ hợp” khi chưa nhập thông tin sinh. Gõ tên có dấu hoặc không dấu, lọc chính tinh, phụ tinh hoặc tứ hóa. 109 mục, 31 cặp đồng cung, ba nhóm tam hợp và bảy cặp giáp cung là gợi ý tự biên soạn, chờ thẩm định. Trong đối chiếu, thay đổi vị trí vì chọn tháng nhuận và khác biệt sao mang hóa theo nguồn được trình bày riêng.
 
 Chạy `node --test tests/stems.test.mjs tests/reading.test.mjs tests/index.test.mjs` để kiểm phần mới. Xem [R16](docs/R16-QA.md) để tái tạo các mẫu ngày nhuận, [R15](docs/R15-QA.md) để dùng hạn mức, chuyển phiên bản và quay lui SQLite trong thư mục thử riêng. Không nối chỉ mục mẫu vào web.
 
@@ -40,3 +40,11 @@ Chạy `python scripts/audit-majors.py` để đọc ma trận theo can mà khô
 Mở “14 phụ tinh theo giờ, tháng và năm” bên dưới đối chiếu chính tinh. Bảng đầu giữ tháng gốc để xem vị trí Khôi Việt và độ sáng Xương Khúc theo từng nguồn. Khi chuyển tháng, bảng tiếp theo cho biết sao nào đổi cung. Chọn “Giáp cung” trong tra cứu để đọc gợi ý về các cặp sao ở hai cung kề hai phía.
 
 Chạy `python scripts/audit-minors.py` từ dữ liệu đã có và `node --test tests/minors.test.mjs tests/index.test.mjs` để kiểm nhanh R18. Khi dùng SQLite cục bộ, truyền chính kết quả của `switchIndex` làm đối số nguồn cho lần chuyển tiếp theo. Sau khi mở lại, lấy `generation` từ `openActive` và ghép với mô tả nguồn vừa mở. Không dùng lại yêu cầu cũ sau khi chuyển bản hoặc rollback. Xem [giới hạn phục hồi journal và thay đổi API](docs/R18-QA.md).
+
+## Sáu sát tinh và sao lưu chỉ mục R19
+
+Trong phần đối chiếu, mở “Sáu sát tinh theo năm và giờ”. Xem riêng tháng gốc, độ sáng và khác biệt Hỏa Linh theo năm. Thử ngày 08/02/1985, nam, 00 giờ tại UTC+7. Khôi Việt ở can Canh được phân biệt với ba can đảo vị trí. Các khác biệt vẫn chờ thẩm định.
+
+Chạy `python scripts/audit-malefics.py` để xuất thống kê theo nhóm và `node scripts/audit-held.mjs` để kiểm thêm các quy ước đã lưu trong phụ thuộc. Xem [QA R19](docs/R19-QA.md) để tái tạo mẫu. Dùng `node --test tests/malefics.test.mjs tests/index.test.mjs` để kiểm sáu sao và phục hồi SQLite.
+
+Chỉ trong thư mục QA riêng, `await snapshotIndex(root, active, { reserveBytes })` trả về thư mục mới chứa bản đang dùng và bản quay lui nếu có. Truyền kết quả của switchIndex vào active. Dùng openActive trong thư mục mới để đọc. Không hoán đổi registry giữa hai thư mục. Sau khi tiến trình bị ngắt, thư mục còn registry.pending chưa hoàn tất.
