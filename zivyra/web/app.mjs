@@ -1,3 +1,4 @@
+import { gradeId } from '../src/vn-profile.mjs';
 import { compareNatal, flowStars } from '../src/horoscope-reference.mjs';
 import { chapters, period } from '../src/interpretation.mjs';
 import { meaning, lookup, source } from '../src/knowledge.mjs';
@@ -29,7 +30,14 @@ function definition(title, text) {
 }
 function searchStars() {
   if (!$('lexicon').open) return;
-  const rows = lookup($('star-search').value, $('star-kind').value);
+  const kind = $('star-kind').value;
+  const rows = lookup($('star-search').value, kind);
+  $('lexicon-rule').textContent =
+    kind === 'Đồng cung'
+      ? 'Hai sao phải cùng ở một cung trên bàn số.'
+      : kind === 'Tam hợp'
+        ? 'Tìm đủ các sao trong một cung và hai cung tam hợp của nó. Chỉ xét vị trí, chưa kết luận cách cục.'
+        : '';
   $('match-count').textContent = rows.length
     ? rows.length + ' mục · Chọn tên để đọc gợi ý.'
     : 'Không tìm thấy tên phù hợp.';
@@ -60,6 +68,24 @@ function showDetail(p) {
       ),
       node('p', chapter.source, 'hint'),
     );
+    if (chapter.groups.length) {
+      const proof = node('details', undefined, 'group-proof');
+      proof.append(node('summary', 'Vị trí các sao trong tổ hợp'));
+      for (const { kind, members } of chapter.groups) {
+        proof.append(
+          node('strong', kind),
+          node('p', members.map((s) => s.name + ' (' + BRANCH_VN[s.branch] + ')').join(' · ')),
+        );
+      }
+      proof.append(
+        node(
+          'p',
+          'Chỉ ghi nhận vị trí trên bàn số lasotuvi. Việc xác định cách cục còn chờ thẩm định.',
+          'hint',
+        ),
+      );
+      detail.append(proof);
+    }
     if (p.tuan || p.triet)
       detail.append(node('p', [p.tuan ? 'Tuần' : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' · ')));
   }
@@ -296,13 +322,64 @@ function comparisonTable() {
   };
   return { table, row };
 }
+function majorTable(a, b, left, right, stars) {
+  const { table, row } = comparisonTable();
+  row('th', 'Hạng mục', left, right);
+  function compare(label, x, y, comparable = true) {
+    row('td', label, x, y);
+    if (comparable && x !== y) table.lastElementChild.className = 'different';
+  }
+  compare('Hành Mệnh', a.element, b.element);
+  compare('Cục', a.cuc, b.cuc);
+  compare('Sinh khắc', a.relation, b.relation);
+  const position = (board, i) =>
+    BRANCH_VN[board.major[i]] + ' · ' + (vn(gradeId[board.grades[i]]) || 'Chưa có');
+  for (const [i, star] of stars.entries())
+    compare(
+      star.name,
+      position(a, i),
+      position(b, i),
+      a.major[i] !== b.major[i] || (a.grades[i] !== '-' && b.grades[i] !== '-'),
+    );
+  return table;
+}
+function showMajors({ majors: { main, origin, reference, stars }, shifted }) {
+  const group = node('details');
+  group.id = 'major-comparison';
+  group.append(
+    node('summary', '14 chính tinh và Mệnh – Cục'),
+    node('h4', 'Hai nguồn cùng dùng tháng gốc'),
+    node('p', 'Mỗi dòng sao ghi địa chi và độ sáng. lasotuvi chưa ghi độ sáng Thiên Phủ.', 'hint'),
+  );
+  if (origin.relation !== reference.relation)
+    group.append(
+      node(
+        'strong',
+        'Hai nguồn khác nhau về sinh khắc. Kết quả này chờ thẩm định và không dùng để luận giải.',
+      ),
+    );
+  group.append(majorTable(origin, reference, 'lasotuvi', 'horoscope', stars));
+  if (shifted) {
+    const moved = stars.filter((s) => s.monthMoved).length;
+    const grades = stars.filter((s) => s.monthGradeChanged).length;
+    group.append(
+      node('h4', 'Ảnh hưởng của tháng an sao trong lasotuvi'),
+      node('p', moved + ' sao đổi cung và ' + grades + ' sao đổi độ sáng khi chuyển tháng.'),
+      majorTable(origin, main, 'Tháng gốc', 'Bàn số', stars),
+    );
+  }
+  return group;
+}
 function showReference(age) {
   const out = $('reference-body');
+  const expanded = $('major-comparison')?.open;
   out.replaceChildren();
   if (!$('reference').open || !reading) return;
   const comparison = compareNatal(current);
   if (!comparison) return;
   const { ref: r, rows } = comparison;
+  const majors = showMajors(comparison);
+  majors.open = Boolean(expanded);
   const { table, row } = comparisonTable();
   row('th', 'Vị trí', 'Bàn số', 'Đối chiếu');
   const label = (b, host) => [BRANCH_VN[b], host].filter(Boolean).join(' · ');
@@ -367,8 +444,12 @@ function showReference(age) {
   for (const star of stars) list.append(node('li', star.name + ' · ' + BRANCH_VN[star.branch]));
   out.append(
     table,
+    majors,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),
+    ...(comparison.majors.origin.relation !== r.relation
+      ? [node('p', 'Sinh khắc khác với lasotuvi ở tháng gốc. Xem bảng Mệnh – Cục để đối chiếu.', 'hint')]
+      : []),
     node('p', 'Mệnh chủ ' + r.soul + ' · Thân chủ ' + r.body),
     node('h4', 'Lưu tinh năm ' + year + ' · ' + age + ' tuổi mụ'),
     list,
@@ -376,11 +457,11 @@ function showReference(age) {
 }
 $('reference').addEventListener('toggle', updatePeriod);
 function updatePeriod() {
-  $('reference-body').replaceChildren();
   if (!reading) return;
   const age = $('age').valueAsNumber,
     panel = $('period');
   if (!current || !Number.isInteger(age) || age < 1 || age > 120) {
+    $('reference-body').replaceChildren();
     for (const b of $('decades').children) b.setAttribute('aria-pressed', 'false');
     panel.textContent = 'Chọn tuổi nguyên từ 1 đến 120.';
     return;

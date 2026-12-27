@@ -7,7 +7,7 @@ const elements = { K: 'Kim', T: 'Thủy', H: 'Hỏa', O: 'Thổ', M: 'Mộc' };
 const napAm = (stem, branch) => 'KTHOM'[(Math.floor(stem / 2) + Math.floor((branch % 6) / 2)) % 5];
 const classes = { K: '金四局', T: '水二局', H: '火六局', O: '土五局', M: '木三局' };
 const number = { K: 4, T: 2, H: 6, O: 5, M: 3 };
-const gradeId = { M: '庙', V: '旺', B: '平', H: '陷', Đ: '得' };
+export const gradeId = Object.freeze({ M: '庙', V: '旺', B: '平', H: '陷', Đ: '得' });
 // Lộc, Quyền, Khoa, Kỵ. Canh and Nhâm differ across schools.
 const transformations = [
   [2, 14, 4, 5],

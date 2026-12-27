@@ -1,5 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
-import { spawnSync } from 'node:child_process';
+import { once } from 'node:events';
+import { fileURLToPath } from 'node:url';
+import { spawn, spawnSync } from 'node:child_process';
 import charts from './fixtures/horoscope.json' with { type: 'json' };
 
 import test from 'node:test';
@@ -251,7 +253,7 @@ test('SQLITE_FULL rolls back only the pending batch and recovers with a larger b
   }
 });
 
-test('explicit version switch and rollback, with stale, partial and damaged candidates', async (t) => {
+async function versions(t) {
   const { path, rows, spec } = await synthetic(t);
   const root = dirname(path);
   async function stage(tag, stop = false) {
@@ -285,6 +287,11 @@ test('explicit version switch and rollback, with stale, partial and damaged cand
       await reader.close();
     }
   }
+  return { root, stage, check, rows };
+}
+
+test('explicit version switch and rollback, with stale, partial and damaged candidates', async (t) => {
+  const { root, stage, check, rows } = await versions(t);
   // Stop a real SQLite writer on either side of the registry commit.
   // Intercept only in the disposable process, without adding a runtime hook.
   function interruptSwitch(from, to, after, rollback = false) {
@@ -342,3 +349,79 @@ test('explicit version switch and rollback, with stale, partial and damaged cand
     await pinned.close();
   }
 });
+
+test('free-space reserve covers retained versions, activation and rollback', async (t) => {
+  const { root, stage, check } = await versions(t);
+  const a = await stage('A'),
+    b = await stage('B');
+  const blocked = { reserveBytes: Number.MAX_SAFE_INTEGER };
+  await assert.rejects(switchIndex(root, null, a, blocked), /Disk reserve/);
+  await switchIndex(root, null, a, { reserveBytes: 1 });
+  await assert.rejects(switchIndex(root, a, b, { reserveBytes: -1 }), /Invalid disk reserve/);
+  await assert.rejects(switchIndex(root, a, b, blocked), /Disk reserve/);
+  await check(a, 'A');
+  await switchIndex(root, a, b);
+  await assert.rejects(switchIndex(root, b, a, { ...blocked, rollback: true }), /Disk reserve/);
+  await assert.rejects(switchIndex(root, b, a, { rollback: 'false' }), /Invalid rollback/);
+  await check(b, 'B');
+  await switchIndex(root, b, a, { rollback: true, reserveBytes: 1 });
+  await check(a, 'A');
+});
+
+for (const crash of [false, true])
+  test(
+    'two processes switch A concurrently, first writer ' + (crash ? 'killed' : 'committed'),
+    async (t) => {
+      const { root, stage, check, rows } = await versions(t);
+      const a = await stage('A'),
+        b = await stage('B'),
+        c = await stage('C');
+      await switchIndex(root, null, a);
+      const pinned = await openActive(root, a);
+      const children = [];
+      async function start(role, target, status) {
+        const child = spawn(
+          process.execPath,
+          [
+            fileURLToPath(new URL('./switch-worker.mjs', import.meta.url)),
+            JSON.stringify([role, root, a, target]),
+          ],
+          { stdio: ['ignore', 'pipe', 'inherit'], timeout: 45000, killSignal: 'SIGKILL' },
+        );
+        const done = once(child, 'close');
+        children.push({ child, done });
+        const [result] = await Promise.race([once(child.stdout, 'data'), done]);
+        assert.equal(result?.toString(), status);
+        return { child, done };
+      }
+      try {
+        const first = await start('holder', b, 'pending');
+        const second = await start('contender', c, 'busy');
+        assert.notEqual(first.child.pid, second.child.pid);
+        await check(a, 'A');
+        await assert.rejects(openActive(root, b), /not active/);
+        if (crash) first.child.kill('SIGKILL');
+        else await writeFile(join(root, 'holder'), 'commit');
+        assert.deepEqual(await first.done, crash ? [null, 'SIGKILL'] : [0, null]);
+        await check(crash ? a : b, crash ? 'A' : 'B');
+        await writeFile(join(root, 'contender'), 'retry');
+        assert.deepEqual(await second.done, [crash ? 0 : 3, null]);
+        const winner = crash ? c : b;
+        await check(winner, crash ? 'C' : 'B');
+        await assert.rejects(openActive(root, crash ? b : c), /not active/);
+        for (const r of rows) assert.deepEqual(await pinned.read(r.k), { ...r, tag: 'A' });
+        await switchIndex(root, winner, a, { rollback: true });
+        await check(a, 'A');
+        console.log(
+          'SQLITE_BUSY, pinned 100,',
+          crash ? 'SIGKILL then C' : 'B then stale C refused',
+          ', rollback A',
+        );
+      } finally {
+        for (const { child } of children)
+          if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
+        await Promise.all(children.map((c) => c.done));
+        await pinned.close();
+      }
+    },
+  );

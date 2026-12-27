@@ -206,21 +206,24 @@
         </section>
       </div>
       <details class="paper" id="lexicon">
-        <summary>Tra cứu sao và tứ hóa</summary>
+        <summary>Tra cứu sao, tứ hóa và tổ hợp</summary>
         <p class="hint" id="lexicon-source"></p>
         <div class="pair">
-          <label>Tên sao hoặc dấu hóa
+          <label>Tên sao trong nhóm hoặc dấu hóa
             <input type="search" id="star-search" autocomplete="off" maxlength="64" placeholder="Ví dụ · Thái Âm hoặc thai am" />
           </label>
           <label>Nhóm
             <select id="star-kind">
-              <option value="">Tất cả</option>
+              <option value="">Tất cả sao và dấu hóa</option>
               <option>Chính tinh</option>
               <option>Phụ tinh</option>
               <option>Tứ hóa</option>
+              <option>Đồng cung</option>
+              <option>Tam hợp</option>
             </select>
           </label>
         </div>
+        <span class="hint" id="lexicon-rule"></span>
         <p class="hint" id="match-count" role="status"></p>
         <div class="stars" id="matches"></div>
       </details>

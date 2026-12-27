@@ -159,12 +159,39 @@ export function lookup(query = '', kind = '') {
   const key = fold(typed);
   const matches = (entry) =>
     typed === key ? entry.key.includes(key) : entry.name.toLowerCase().includes(typed);
+  if (kind === 'Đồng cung' || kind === 'Tam hợp')
+    return combinations.filter((entry) => entry.kind === kind && matches(entry));
   return dictionary
     .filter((entry) => (!kind || kind === entry.kind) && matches(entry))
     .map(({ ref, name, kind }) => ({ ref, name, kind, text: meaning(ref) }));
 }
 
+// Structural matches in the pinned Python boards. Prompts are ZIVYRA's own,
+// not predictions or assertions of a traditional named configuration.
+const same = (a, b, question) => [a, b, names[a] + ' và ' + names[b] + ' đồng cung. ' + question];
 export const pairs = [
+  same(1, 9, 'Khi dẫn dắt một nhóm, bạn dành chỗ cho ý tưởng mới bằng cách nào?'),
+  same(1, 11, 'Bạn có thể mời ai cùng cân nhắc trước một quyết định ảnh hưởng đến cả nhóm?'),
+  same(1, 13, 'Việc nào cần bạn quyết định ngay và việc nào nên hỏi thêm ý kiến?'),
+  same(1, 14, 'Nếu đổi cách làm, bạn sẽ giải thích mục đích cho những người cùng làm ra sao?'),
+  same(2, 7, 'Quy tắc nào giúp bạn giữ gìn những gì đã tích lũy?'),
+  same(2, 9, 'Khi thử điều mới, bạn muốn đặt giới hạn nào từ đầu?'),
+  same(2, 11, 'Bạn sẽ vận dụng một nguyên tắc chung thế nào khi hoàn cảnh mỗi người khác nhau?'),
+  same(2, 13, 'Trước khi từ chối một đề nghị, bạn muốn làm rõ điều gì?'),
+  same(2, 14, 'Quy ước cũ nào còn hữu ích và quy ước nào cần bàn lại?'),
+  same(3, 8, 'Khoảng riêng nào giúp bạn làm quen với một thay đổi gần đây?'),
+  same(3, 10, 'Một câu hỏi nhẹ nhàng nào có thể giúp hai bên hiểu nhau hơn?'),
+  same(3, 12, 'Khi bước vào môi trường lạ, bạn thường tìm lời chỉ dẫn từ ai?'),
+  same(4, 7, 'Bạn muốn dành riêng nguồn lực nào cho một mục tiêu dài hạn?'),
+  same(4, 9, 'Bạn có thể dành bao nhiêu thời gian để thử một sở thích mới?'),
+  same(4, 11, 'Bạn dựa vào tiêu chí nào để chia việc và chi phí chung?'),
+  same(4, 13, 'Đâu là dữ kiện tối thiểu bạn cần trước khi chốt một khoản chi?'),
+  same(4, 14, 'Bạn có thể thử một cách làm khác ở quy mô nhỏ đến đâu?'),
+  same(5, 10, 'Khi phát biểu trước mọi người, bạn muốn người nghe nhớ điều gì?'),
+  same(5, 12, 'Bạn có thể chia sẻ kinh nghiệm nào với người mới bắt đầu?'),
+  same(6, 8, 'Kế hoạch nào sẽ rõ ràng hơn nếu bạn dành một buổi yên tĩnh để xem lại?'),
+  same(6, 10, 'Giả định nào trong kế hoạch của bạn cần được hỏi lại?'),
+  same(6, 12, 'Lời khuyên nào từng giúp bạn tìm ra một lối đi khác?'),
   [1, 7, 'Tử Phủ đồng cung gợi câu hỏi về cách vừa dẫn dắt vừa giữ gìn nguồn lực.'],
   [5, 8, 'Nhật Nguyệt đồng cung gợi sự cân bằng giữa hoạt động bên ngoài và khoảng riêng.'],
   [57, 58, 'Xương Khúc đồng cung gợi dịp kết hợp việc học với khả năng diễn đạt.'],
@@ -176,4 +203,24 @@ export const pairs = [
     'Ân Quang và Thiên Quý đồng cung. Bài học nào từ người từng giúp bạn có thể chia sẻ với người khác?',
   ],
   [65, 66, 'Tam Thai và Bát Tọa đồng cung. Nền tảng nào bạn cần củng cố trước khi tiến thêm một bước?'],
+];
+
+export const trines = [
+  [[13, 14, 9], 'Bộ Sát Phá Tham hội tam hợp. Khi muốn đổi mới, bạn cần chuẩn bị gì trước khi hành động?'],
+  [
+    [6, 8, 3, 12],
+    'Thiên Cơ, Thái Âm, Thiên Đồng và Thiên Lương trong nhóm tam hợp. Khi đổi kế hoạch, bạn cần thời gian suy nghĩ riêng hay một cuộc trò chuyện với người có kinh nghiệm?',
+  ],
+  [
+    [1, 7, 4, 11],
+    'Tử Vi, Thiên Phủ, Vũ Khúc và Thiên Tướng trong nhóm tam hợp. Khi phụ trách việc chung, bạn sẽ chia trách nhiệm và nguồn lực sao cho mọi người cùng hiểu?',
+  ],
+];
+function combination(ids, kind, text) {
+  const name = ids.map((id) => names[id]).join(' · ');
+  return { name, key: fold(name), kind, text };
+}
+const combinations = [
+  ...pairs.map(([a, b, text]) => combination([a, b], 'Đồng cung', text)),
+  ...trines.map(([ids, text]) => combination(ids, 'Tam hợp', text)),
 ];

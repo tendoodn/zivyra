@@ -1,6 +1,6 @@
 // Adapted from littleduckcoding/horoscope 16b2622 (Apache-2.0, docs/horoscope-Apache-2.0.txt).
 // Changed to JS with zero-based branches and explicit years. Comparison only.
-import { majorPositions, vietChart } from './vn-profile.mjs';
+import { gradeId, majorPositions, vietChart } from './vn-profile.mjs';
 import { names, grades } from './vn-tables.mjs';
 
 const wrap = (n) => ((n % 12) + 12) % 12;
@@ -52,6 +52,51 @@ const changes = [
 ];
 const transformed = (positions, stem) => changes[stem].map((id) => positions[id]);
 
+const classNames = [null, null, 'Thủy nhị cục', 'Mộc tam cục', 'Kim tứ cục', 'Thổ ngũ cục', 'Hỏa lục cục'];
+const gradeCode = new Map(Object.entries(gradeId).map(([code, id]) => [id, code]));
+function elementRelation(natal, group) {
+  const delta = elements.indexOf(group) - elements.indexOf(natal);
+  return ['Mệnh Cục bình hòa', 'Mệnh sinh Cục', 'Mệnh khắc Cục', 'Cục khắc Mệnh', 'Cục sinh Mệnh'][
+    (delta + 5) % 5
+  ];
+}
+
+// Comparison only. lasotuvi ace8379 AmDuong.sinhKhac[3][4] returns +1.
+// Preserve that asymmetric entry and flag disagreement. Never feed it to chapters.
+function boardSummary(chart) {
+  const { natalElement: element, classElement: group, palaces } = chart;
+  const major = Array(14);
+  const codes = Array(14);
+  for (const p of palaces)
+    for (const star of p.stars) {
+      if (star.type !== 'major') continue;
+      major[star.ref - 1] = p.branch;
+      codes[star.ref - 1] = gradeCode.get(star.brightness) ?? '-';
+    }
+  return {
+    element,
+    cuc: classNames.find((name) => name?.startsWith(group)),
+    relation: element === 'Thủy' && group === 'Hỏa' ? 'Mệnh sinh Cục' : elementRelation(element, group),
+    major,
+    grades: codes.join(''),
+  };
+}
+function compareMajors(current, original, ref) {
+  const main = boardSummary(current);
+  const origin = current === original ? main : boardSummary(original);
+  const { major, grades, cuc, relation } = ref;
+  const reference = { major, grades, cuc, relation, element: ref.napAm.split(' ').at(-1) };
+  const stars = major.map((branch, i) => ({
+    name: names[i + 1],
+    monthMoved: origin.major[i] !== main.major[i],
+    monthGradeChanged: origin.grades[i] !== main.grades[i],
+    schoolMoved: origin.major[i] !== branch,
+    schoolGradeChanged:
+      origin.grades[i] === '-' || grades[i] === '-' ? null : origin.grades[i] !== grades[i],
+  }));
+  return { main, origin, reference, stars };
+}
+
 export function referenceNatal(n) {
   if (n.profile !== 'vn') return null;
   // Reuse UTC+7 and birth-time normalization, retain the original leap month.
@@ -63,16 +108,9 @@ export function referenceNatal(n) {
     than = wrap(m + 1 + h);
   const group = [1, 1, 2, 2, 4, 4, 3, 3, 5, 5, 2, 2][menh];
   const num = [4, 2, 6, 5, 3][(s + group) % 5];
-  const cuc = [null, null, 'Thủy nhị cục', 'Mộc tam cục', 'Kim tứ cục', 'Thổ ngũ cục', 'Hỏa lục cục'][num];
+  const cuc = classNames[num];
   const napAm = sounds[Math.floor(((((year - 1984) % 60) + 60) % 60) / 2)];
-  const delta = elements.indexOf(cuc.split(' ')[0]) - elements.indexOf(napAm.split(' ').at(-1));
-  const relation = [
-    'Mệnh Cục bình hòa',
-    'Mệnh sinh Cục',
-    'Mệnh khắc Cục',
-    'Cục khắc Mệnh',
-    'Cục sinh Mệnh',
-  ][(delta + 5) % 5];
+  const relation = elementRelation(napAm.split(' ').at(-1), cuc.split(' ')[0]);
   const dir = (n.genderForChart === 'male' ? 1 : -1) * (s % 2 ? -1 : 1);
   const start = [8, 11, 5, 8, 2][num - 2];
   const major = majorPositions(day, num);
@@ -147,7 +185,8 @@ export function compareNatal(chart) {
   if (!ref) return null;
   const shifted = n.effective.month !== n.lunar.month || n.effective.year !== n.lunar.year;
   const main = project(chart.palaces);
-  const origin = shifted ? project(vietChart({ ...n, effective: n.lunar }).palaces) : main;
+  const original = shifted ? vietChart({ ...n, effective: n.lunar }) : chart;
+  const origin = shifted ? project(original.palaces) : main;
   const labels = ['Mệnh', 'Thân', ...[49, 50, 94, 93, 92, 95].map((id) => names[id])];
   const other = [ref.menh, ref.than, ref.thai, ref.duong, ...ref.hoa];
   const stem = (ref.year - 4) % 10;
@@ -169,5 +208,5 @@ export function compareNatal(chart) {
       schoolChanged: original.branch !== reference || original.host !== otherHost,
     };
   });
-  return { ref, rows, stem, shifted };
+  return { ref, rows, stem, shifted, majors: compareMajors(chart, original, ref) };
 }

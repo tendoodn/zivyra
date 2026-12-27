@@ -6,6 +6,27 @@ import charts from './fixtures/horoscope.json' with { type: 'json' };
 import expected from './fixtures/stems.json' with { type: 'json' };
 import leapRows from './fixtures/leaps.json' with { type: 'json' };
 
+import { vn as labelVN } from '../web/labels.mjs';
+import boards from './fixtures/majors.json' with { type: 'json' };
+import original from './fixtures/vn.json' with { type: 'json' };
+
+const normalize = (v) => v.replaceAll('Hoả', 'Hỏa').replaceAll('Thuỷ', 'Thủy').replaceAll('hoà', 'hòa');
+const relations = {
+  'Bản Mệnh sinh Cục': 'Mệnh sinh Cục',
+  'Bản Mệnh khắc Cục': 'Mệnh khắc Cục',
+  'Cục sinh Bản mệnh': 'Cục sinh Mệnh',
+  'Cục khắc Bản Mệnh': 'Cục khắc Mệnh',
+  'Cục hòa Bản Mệnh': 'Mệnh Cục bình hòa',
+};
+function canonical(board) {
+  return {
+    ...board,
+    element: normalize(board.element),
+    cuc: normalize(board.cuc).replace('Cục', 'cục'),
+    relation: relations[board.relation] ?? normalize(board.relation),
+  };
+}
+const byInput = new Map(boards.map((b) => [b.input.join(), b]));
 const stems = 'Giáp Ất Bính Đinh Mậu Kỷ Canh Tân Nhâm Quý'.split(' ');
 const policies = ['origin-month', 'prev-month', 'split', 'next-month'];
 const host = (name) =>
@@ -29,6 +50,7 @@ const vector = ({ input: [year, month, day, h, g], ...chart }, vn) => ({
     lateZi: 'next-day',
     trueSolar: false,
   },
+  board: byInput.get([year, month, day, h, g].join()),
   other: chart,
   vn,
 });
@@ -50,7 +72,7 @@ for (const [suite, samples] of [
           changedHoa = 0,
           schoolHoa = 0,
           hostDiff = 0;
-        for (const { input, other, vn } of group) {
+        for (const { input, other, vn, board } of group) {
           const [year, month, day, leap] = vn.lunar;
           const shift = Boolean(
             leap && (leapPolicy === 'next-month' || (leapPolicy === 'split' && day > 15)),
@@ -58,7 +80,25 @@ for (const [suite, samples] of [
           const selected = shift ? vn.next : vn.origin;
           const c = generateChart({ ...input, leapPolicy }),
             before = structuredClone(c);
-          const { rows } = compareNatal(c);
+          const { rows, majors } = compareNatal(c);
+          assert.deepEqual(board.lunar, vn.lunar);
+          const main = shift ? board.next : board.origin;
+          assert.deepEqual(majors.origin, canonical(board.origin));
+          assert.deepEqual(majors.main, canonical(main));
+          assert.equal(labelVN(c.fiveElementsClass), majors.main.cuc);
+          assert.deepEqual(majors.reference, canonical(board.reference));
+          assert.equal(majors.stars.length, 14);
+          for (const [i, item] of majors.stars.entries()) {
+            const a = board.origin,
+              b = board.reference;
+            assert.equal(item.schoolMoved, a.major[i] !== b.major[i]);
+            assert.equal(item.monthMoved, a.major[i] !== main.major[i]);
+            assert.equal(item.monthGradeChanged, a.grades[i] !== main.grades[i]);
+            assert.equal(
+              item.schoolGradeChanged,
+              [a.grades[i], b.grades[i]].includes('-') ? null : a.grades[i] !== b.grades[i],
+            );
+          }
           assert.deepEqual(c, before);
           assert.deepEqual(other.lunar, [year, month, day]);
           assert.deepEqual(c.normalized.lunar, { year, month, day, leapMonth: Boolean(leap) });
@@ -117,4 +157,49 @@ test('all 28 leap months have both sides of the split and both ends', () => {
     assert.ok(days[3] === 29 || days[3] === 30);
     for (const { vn } of group) assert.equal(vn.lunar[3], 1);
   }
+});
+
+test('R17 fixtures reproduce previous Python boards including the explicit split', () => {
+  assert.equal(boards.length, 212);
+  assert.equal(byInput.size, boards.length);
+  for (const { input, positions, brightness, decades, menh } of original) {
+    const board = byInput.get(input.slice(0, 5).join());
+    const selected = input[5] === 'split' ? board.next : board.origin;
+    assert.deepEqual(selected.major, positions.slice(0, 14));
+    assert.equal(selected.grades, brightness.slice(0, 14));
+    assert.equal(
+      decades[menh],
+      ['', '', 'Thủy', 'Mộc', 'Kim', 'Thổ', 'Hỏa'].indexOf(selected.cuc.split(' ')[0]),
+    );
+  }
+  for (const { input, major, grades, cuc, napAm, relation } of charts.charts)
+    assert.deepEqual(byInput.get(input.slice(0, 5).join()).reference, {
+      major,
+      grades,
+      cuc,
+      element: napAm.split(' ').at(-1),
+      relation,
+    });
+});
+test('hold unresolved Water and Fire discrepancy across all 25 element pairs', () => {
+  const pairs = new Set();
+  let disputes = 0;
+  for (const board of boards) {
+    const a = canonical(board.origin),
+      b = canonical(board.reference);
+    assert.equal(a.cuc, b.cuc);
+    assert.equal(a.element, b.element);
+    pairs.add(a.element + a.cuc);
+    assert.deepEqual(a.major, b.major);
+    assert.equal(a.grades[6], '-');
+    assert.ok(!b.grades.includes('-'));
+    assert.equal(a.grades.replace('-', b.grades[6]), b.grades);
+    if (a.element === 'Thủy' && a.cuc === 'Hỏa lục cục') {
+      disputes++;
+      assert.equal(a.relation, 'Mệnh sinh Cục');
+      assert.equal(b.relation, 'Mệnh khắc Cục');
+    } else assert.equal(a.relation, b.relation);
+  }
+  assert.equal(pairs.size, 25);
+  assert.equal(disputes, 12);
 });

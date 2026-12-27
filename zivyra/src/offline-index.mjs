@@ -155,6 +155,7 @@ function decode(stmt, key, size, sha) {
 // maxBytes applies to the SQLite file. Journals and other files still use disk.
 // Check the shared filesystem reserve separately before each batch commit.
 async function checkReserve(output, reserve) {
+  if (!Number.isSafeInteger(reserve) || reserve < 0) throw Error('Invalid disk reserve');
   if (!reserve) return;
   const disk = await statfs(dirname(output), { bigint: true });
   if (disk.bavail * disk.bsize < BigInt(reserve)) throw Error('Disk reserve exceeded');
@@ -248,7 +249,6 @@ export async function frameIndex(
     throw Error('Invalid index options');
   if (maxBytes !== undefined && (!Number.isSafeInteger(maxBytes) || maxBytes < 4096))
     throw Error('Invalid index size limit');
-  if (!Number.isSafeInteger(reserveBytes) || reserveBytes < 0) throw Error('Invalid disk reserve');
   await checkReserve(output, reserveBytes);
   if (!resume) {
     const handle = await open(output, 'wx', 0o600);
@@ -355,11 +355,14 @@ export async function openActive(root, options) {
 
 // A single transaction records the active and previous versions. Callers must
 // name both the expected current version and the desired target, including for undo.
-export async function switchIndex(root, from, to, { rollback = false } = {}) {
+export async function switchIndex(root, from, to, { rollback = false, reserveBytes = 0 } = {}) {
+  if (typeof rollback !== 'boolean') throw Error('Invalid rollback option');
   const target = version(root, to);
   const expected = from === null ? null : version(root, from);
   if ((expected && expected.channel !== target.channel) || expected?.spec === target.spec)
     throw Error('Incompatible index transition');
+  // Measure free space with all retained versions already on disk.
+  await checkReserve(target.channel, reserveBytes);
   const candidate = await openFrameIndex(target.file, to);
   try {
     candidate.verifyAll();
@@ -378,6 +381,7 @@ export async function switchIndex(root, from, to, { rollback = false } = {}) {
       if (state?.active !== expected?.spec) throw Error('Stale index transition');
       if (rollback && state?.previous !== target.spec) throw Error('Not the previous version');
       db.prepare('INSERT OR REPLACE INTO versions VALUES(1,?,?)').run(target.spec, state?.active ?? null);
+      await checkReserve(target.channel, reserveBytes);
       db.exec('COMMIT;');
     } finally {
       db.close();

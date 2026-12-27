@@ -41,6 +41,12 @@ with sync_playwright() as p:
         assert page.locator('.palace').count()==12
         assert page.locator('#normalized').inner_text().find('1/1/2007')>=0
         assert page.locator('.palace[aria-pressed=true]').count()==1
+        page.locator('.palace[data-branch="6"]').click()
+        proof=page.locator('#detail .group-proof')
+        proof.locator('summary').click()
+        assert 'Tử Vi (Ngọ)' in proof.inner_text() and 'Thiên Phủ (Tuất)' in proof.inner_text()
+        assert 'Vũ Khúc (Dần)' in proof.inner_text() and 'Thiên Tướng (Dần)' in proof.inner_text()
+        proof.screenshot(path=str(qa/f'group-{width}.png'))
         page.locator('.palace').nth(2).click()
         assert page.locator('#detail h3').count()==1
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -58,20 +64,32 @@ with sync_playwright() as p:
         assert page.locator('#age').input_value()=='15'
         page.locator('#age').fill('19')
         assert '2025' in page.locator('#period').inner_text()
-        page.locator('#reference summary').click()
+        page.locator('#reference > summary').click()
         page.locator('#reference li').first.wait_for(timeout=5000)
         assert page.locator('#reference li').count()==17
         assert 'Thái Tuế · Tỵ' in page.locator('#reference-body').inner_text()
-        assert page.locator('#reference tr').count()==9
+        assert page.locator('#reference-body > table tr').count()==9
+        majors=page.locator('#major-comparison')
+        majors.locator('summary').click()
+        assert majors.locator('tr').count()==18
+        assert 'Thổ ngũ cục' in majors.inner_text()
+        missing=majors.locator('tr').filter(has_text='Thiên Phủ').inner_text()
+        assert 'Tuất · Chưa có' in missing and 'Tuất · Vượng' in missing
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        majors.screenshot(path=str(qa/f'majors-{width}.png'))
+        page.locator('#age').fill('18')
+        assert majors.locator('table').is_visible()
+        page.locator('#age').fill('19')
+        majors.locator('summary').click()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#reference').screenshot(path=str(qa/f'reference-{width}.png'))
         page.locator('#age').fill('121')
         assert page.locator('#reference-body').inner_text()==''
         page.locator('#age').fill('20')
         assert 'Thái Tuế · Ngọ' in page.locator('#reference-body').inner_text()
-        page.locator('#reference summary').click()
+        page.locator('#reference > summary').click()
         print(f'PASS {width}px separate reference, age bounds and 17 annual stars')
-        page.locator('#detail summary').first.click()
+        page.locator('#detail .stars summary').first.click()
         assert page.locator('#detail details[open]').count()==1
         for ext in ['png','pdf']:
             with page.expect_download() as event:
@@ -116,6 +134,16 @@ with sync_playwright() as p:
         page.select_option('#star-kind',label='Tứ hóa')
         assert page.locator('#matches details').count()==4
         page.locator('#matches summary').first.click()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.select_option('#star-kind',label='Đồng cung')
+        assert page.locator('#matches details').count()==29
+        page.locator('#star-search').fill('tu vi')
+        assert page.locator('#matches details').count()==5
+        page.select_option('#star-kind',label='Tam hợp')
+        assert page.locator('#matches details').count()==1
+        page.locator('#matches summary').first.click()
+        assert 'Thiên Tướng' in page.locator('#matches').inner_text()
+        assert 'chưa kết luận cách cục' in page.locator('#lexicon-rule').inner_text()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#lexicon').screenshot(path=str(qa/f'lexicon-{width}.png'))
         page.locator('#lexicon summary').first.click()
@@ -174,7 +202,7 @@ with sync_playwright() as p:
         page.locator('#birth summary').click()
         page.select_option('[name=leapPolicy]','origin-month')
         page.locator('[type=submit]').click()
-        page.locator('#reference summary').click()
+        page.locator('#reference > summary').click()
         khoa=page.locator('#reference tr.different').filter(has_text='Hóa Khoa')
         notes=page.locator('#reference .rule-notes')
         assert 'Tứ hóa theo can Nhâm' in notes.inner_text()
@@ -185,14 +213,32 @@ with sync_playwright() as p:
         assert 'Âm 26/4/2012 (nhuận)' in page.locator('#normalized').inner_text()
         page.select_option('[name=leapPolicy]','split')
         page.locator('[type=submit]').click()
-        page.locator('#reference summary').click()
+        page.locator('#reference > summary').click()
         assert 'Tháng an sao 5' in page.locator('#normalized').inner_text()
         assert 'Hóa Khoa (Mùi → Ngọ)' in notes.inner_text()
         assert 'Thiên Phủ (Mùi)' in notes.inner_text()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('#reference').screenshot(path=str(qa/f'leap-{width}.png'))
+        majors.locator('summary').click()
+        assert majors.locator('table').count()==2
+        second=majors.locator('table').last
+        assert 'Mộc tam cục' in second.inner_text() and 'Kim tứ cục' in second.inner_text()
+        assert '14 sao đổi cung' in majors.inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert 'Ngọ · Thiên Phủ' in khoa.inner_text() and 'Mùi · Tả Phù' in khoa.inner_text()
         page.locator('#clear').click()
+        fill('21')
+        for k,v in [('month','5'),('year','2012'),('clockHour','0')]:
+            page.locator('[name='+k+']').fill(v)
+        page.locator('[type=submit]').click()
+        page.locator('#reference > summary').click()
+        majors.locator('summary').click()
+        assert 'Hai nguồn khác nhau về sinh khắc' in majors.inner_text()
+        majors.screenshot(path=str(qa/f'dispute-{width}.png'))
+        assert 'Mệnh sinh Cục' in majors.inner_text() and 'Mệnh khắc Cục' in majors.inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#clear').click()
+        print(f'PASS {width}px major positions, missing grade, independent month effects and relation warning')
         fill('29')
         page.locator('[name=month]').fill('1')
         page.locator('[name=year]').fill('2025')
