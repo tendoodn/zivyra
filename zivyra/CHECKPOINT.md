@@ -1,8 +1,10 @@
-# ZIVYRA — Checkpoint R03–R22
+# ZIVYRA — Checkpoint R03–R23
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R21** [Trang thử nghiệm công khai](https://zivyra.pages.dev/) · [QA, tiến độ và tài nguyên](docs/R21-QA.md) · [Vòng Thái Tuế](evidence/r21/cycle.csv) · [Prompt R22](SESSION-RECOVERY.md). Xem hai mốc cuối tệp.
+**Mới nhất · R23** [Lá số Việt](https://zivyra.pages.dev/#lap-la-so) · [Kiểm thử và tiến độ](docs/R23-QA.md) · [Prompt R24](SESSION-RECOVERY.md)
+
+**R21** [Trang thử nghiệm công khai](https://zivyra.pages.dev/) · [QA, tiến độ và tài nguyên](docs/R21-QA.md) · [Vòng Thái Tuế](evidence/r21/cycle.csv) · [Prompt R22](SESSION-RECOVERY.md). Xem hai mốc cuối tệp.
 
 Mốc đầu R02 dff6576999e203e54c657591ef11b6bcbe3f5565, tree e5f6e083ff5d963268d85dbbda69c85e6dc40a5b. Đã commit cục bộ các mốc bên dưới. Đối chiếu trạng thái push trong HANDOFF.md ngoài Git hoặc git ls-remote. Chưa deploy, chưa có RC. [QA, quyết định và hạng mục còn lại](docs/R08-QA.md) · [Khôi phục](SESSION-RECOVERY.md). Các patch kèm gói bàn giao theo tên RNN.patch. Lấy lại diff ở gốc Git bằng git diff --binary PARENT HEAD -- zivyra/. Mỗi mốc test/build PASS ở phạm vi nêu, nghiệm thu tổng thể HOLD.
 
@@ -677,3 +679,55 @@ zivyra/web/styles.css
 zivyra/web/tools.mjs
 zivyra/web/worker.mjs
 ```
+
+## R23 · Lá số Việt, ý tên, bảy bước và Tứ Trụ
+
+R23 · HEAD 725d2bcfd62f8d23741b0b5ba76e44b14b9bef22 · Tree 927ed4e546955272241eba0efec679d54cb369e8 · Parent 2bcf7704425bd58825fd028da9c50de11654e918
+
+[QA, tài nguyên và giới hạn](docs/R23-QA.md) · [Khôi phục](SESSION-RECOVERY.md) · [Diff GitHub](https://github.com/tendoodn/zivyra/compare/2bcf7704425bd58825fd028da9c50de11654e918...725d2bcfd62f8d23741b0b5ba76e44b14b9bef22)
+
+Nhánh dev/zivyra-r01-foundation của tendoodn/zivyra. Pages Free e488f776-ee13-454a-ba20-d6b1751190a5. Giữ riêng dấu hóa gốc, đại hạn và năm xem. Phần trăm Bát Tự theo trọng số thử nghiệm. Chưa nghiệm thu trường phái, giấy phép hay RC.
+
+Tệp thay đổi của commit R23 bên dưới. Commit Handoff chỉ cập nhật CHECKPOINT.md, SESSION-RECOVERY.md, README.md và docs/MASTER-PROMPT.md. Gói bàn giao chứa HEAD, tree và parent của cả hai mốc, log đẩy Git, patches/R23.patch, Handoff.patch, complete.patch, danh sách .files, nguồn, build, ảnh kiểm thử và sách A5 với dữ liệu mẫu.
+
+~~~text
+zivyra/docs/R23-QA.md
+zivyra/evidence/r23/base.log
+zivyra/evidence/r23/baseline.log
+zivyra/evidence/r23/books.log
+zivyra/evidence/r23/dist.log
+zivyra/evidence/r23/examples.log
+zivyra/evidence/r23/from-index.log
+zivyra/evidence/r23/inventory.log
+zivyra/evidence/r23/live-books.log
+zivyra/evidence/r23/live.log
+zivyra/evidence/r23/offline.log
+zivyra/evidence/r23/pages.json
+zivyra/evidence/r23/pdf.log
+zivyra/evidence/r23/propagation.log
+zivyra/evidence/r23/public.log
+zivyra/evidence/r23/reading.log
+zivyra/evidence/r23/source-inputs.json
+zivyra/evidence/r23/sources.log
+zivyra/evidence/r23/upstream.log
+zivyra/evidence/r23/verification.log
+zivyra/scripts/browser-qa.py
+zivyra/scripts/reading-examples.py
+zivyra/scripts/reading-qa.py
+zivyra/scripts/reading-sources.mjs
+zivyra/src/changes.mjs
+zivyra/src/editorial.mjs
+zivyra/src/four-pillars.mjs
+zivyra/src/vn-profile.mjs
+zivyra/tests/r23.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/export.mjs
+zivyra/web/index.html
+zivyra/web/method.mjs
+zivyra/web/names.mjs
+zivyra/web/oracle.mjs
+zivyra/web/reading.mjs
+zivyra/web/styles.css
+zivyra/web/tools.mjs
+~~~

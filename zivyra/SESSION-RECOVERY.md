@@ -1,12 +1,14 @@
 # Khôi phục ZIVYRA — Thiên Thư trên Codex Web
 
-Bạn là Lead Developer & Architect cho Louis. Slogan “Thấu hiểu bản mệnh – Khai mở tương lai”. Dự án độc lập AutoTax. Tiếp tục từ bản phát triển R22, bắt đầu R23, chưa có release candidate. Không cần lịch sử hội thoại.
+Bạn là Lead Developer & Architect cho Louis. Slogan “Thấu hiểu bản mệnh – Khai mở tương lai”. Dự án độc lập AutoTax. Tiếp tục từ bản phát triển R23, bắt đầu R24, chưa có release candidate. Không cần lịch sử hội thoại.
 
 ## Mốc hiện hành
 
-R22 · HEAD 20b85a5c9b403d6c1afddff83ca3b6d5b5cd94d2 · Tree d468a20ea8d135ea07588ea3ad0a640071062597 · Parent 21ba3b43dad16be40be3c793adb90d015982f0c4
+R23 · HEAD 725d2bcfd62f8d23741b0b5ba76e44b14b9bef22 · Tree 927ed4e546955272241eba0efec679d54cb369e8 · Parent 2bcf7704425bd58825fd028da9c50de11654e918
 
-Commit bàn giao kế tiếp mang tên Handoff: record R22 and resume R23. Xác minh bằng git log -2 --format='%H %T %P %s' và HANDOFF.md đính kèm. Xem docs/R22-QA.md, evidence/r22 và các tệp mới trước khi sửa. Mốc giao diện R22 thay thế trang R21. Giữ chế độ tối, nhấp nháy nhẹ có giảm chuyển động, ba sách, bàn số, công cụ, phiếu xăm PDF. Louis duyệt cập nhật Pages riêng cho R22. Các lần sau cần phê duyệt mới. Lấy năm âm UTC+7 tại lúc lập theo yêu cầu Louis, không đưa đồng hồ vào lõi an sao. Chạy thêm QA_DIR=/tmp/zivyra-qa QA_URL=http://127.0.0.1:3000/ python scripts/books-qa.py khi đã phục vụ dist và tạo thư mục QA. Kiểm tra biên tiết khí và quy tắc lịch riêng, bảo toàn HOLD.
+Commit tài liệu ngay sau R23 có tiêu đề “Handoff: record R23 and resume R24”. Dùng git log -2 --format='%H %T %P %s', git diff --name-only HEAD^ HEAD và SHA đầu PROMPT-R24.md trong gói bàn giao để kiểm. Xem docs/R23-QA.md, evidence/r23 và diff trước khi sửa. Bản R22 trước đó có HEAD 2bcf7704425bd58825fd028da9c50de11654e918, tree 94c0282e75a31142a695ebd92aa51a4aa28b2ace, parent 20b85a5c9b403d6c1afddff83ca3b6d5b5cd94d2.
+
+Giữ trang sao tối, chế độ sáng, ba sách, PDF, mục nhập tên tự nguyện, chi giờ tách Tý sớm và muộn. Giữ tên, lời nhà và địa danh ngoài lưu trữ và an sao. Công cụ ngày dùng lịch chung. Năm xem lấy năm âm UTC+7 tại lúc lập, không đưa đồng hồ vào an sao. Louis đưa 5 bài Tử Vi, Bát Tự và hai đầu sách tham khảo. Dùng dữ kiện đã ghi trong tests/r23.test.mjs và scripts/reading-sources.mjs, không thu thập website hoặc chép lại văn bản. Giữ HOLD Canh khác Khoa và Kỵ, Thiên Phủ thiếu độ sáng. Chưa kiểm ấn bản sách. Tránh suy ra dự báo chắc chắn từ các chương chiêm nghiệm.
 
 ## Nhận diện đúng mã
 
@@ -28,7 +30,7 @@ Repository https://github.com/tendoodn/zivyra, nhánh dev/zivyra-r01-foundation,
 
 ## Trạng thái tên miền và giao diện
 
-Louis đã yêu cầu riêng bản thử nghiệm công khai https://zivyra.pages.dev/ và báo chữ Nguồn bị tách dấu. Đã triển khai Pages Free bằng Direct Upload, không nối Git. Bản sửa phông f2084229-dd15-47bd-b6f3-8414212417d3 đã kiểm thực tế. Xem evidence/r21/pages-font.json, public-font.log, web-live.log và live-type.log. Giữ WOFF2 nội bộ, SIL OFL, CSP, noindex, shell chín mục. Không có thông tin cá nhân thật trong bài thử. Giữ main và trang hiện hành. Không triển khai thêm, đổi Cloudflare hoặc bật tự động hóa nếu chưa được Louis yêu cầu.
+https://zivyra.pages.dev/ đang là bản thử Pages Free R23 · e488f776-ee13-454a-ba20-d6b1751190a5. Direct Upload, không nối Git. Giữ WOFF2 cục bộ SIL OFL, CSP, noindex, PWA chín mục. Bản R22 trước đó 087edc07-ce34-4c17-82c2-8cd88061706c. Louis đã duyệt riêng R23 sau QA. Không triển khai thêm hay thay đổi Cloudflare nếu chưa được yêu cầu.
 
 ## Ràng buộc
 
@@ -36,13 +38,17 @@ FREE ONLY. AUTOMATION OFF. Không tạo PR, merge main, force push, GitHub Actio
 
 ## Đọc và chạy lại
 
-Đọc AGENTS.md, README.md, CHECKPOINT.md, docs/MASTER-PROMPT.md, NEXT.md và R02-*.md trong docs, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, evidence, toàn bộ src, web, tests, scripts, infra, package.json và lock của từng thư mục. Xem hồ sơ R00 nếu có, R01 bằng git show, upstream lib/ziwei, giấy phép và tài liệu release. R00 không có trong clone trước. Không sửa upstream. QA upstream chạy trong clone riêng checkout SHA gốc, npm ci --ignore-scripts --no-fund --no-audit, npm run typecheck, npm test. Cần thư mục .git cho neutral-naming.
+Đọc AGENTS.md, README.md, CHECKPOINT.md, docs/MASTER-PROMPT.md, NEXT.md và R02-*.md trong docs, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, evidence, toàn bộ src, web, tests, scripts, infra, package.json và lock của từng thư mục. Xem hồ sơ R00 nếu có, R01 bằng git show, upstream lib/ziwei, giấy phép và tài liệu release. R00 không có trong clone trước. Không sửa upstream. QA upstream chạy trong clone riêng checkout SHA gốc, npm ci --ignore-scripts --no-fund --no-audit, npm run typecheck, npm test. Cần thư mục .git cho neutral-naming.
 
-Trong zivyra/ dùng Node 24.22.3 hoặc tương thích, Playwright Python và Chromium. Chạy npm ci --ignore-scripts --no-fund --no-audit, npm audit, bash scripts/local-qa.sh rồi timeout 180 python -u scripts/pwa-qa.py. Trong infra/ chạy npm ci với cùng cờ, npm test và npm audit. Chỉ chạy thủ công cục bộ. So SHA dist với evidence/r21/dist.log trong cùng môi trường. Đối chiếu số liệu trước là 189/189, 2/2 SQL và adapter, 27/27 lệnh upstream, 3 viewport Chromium thật ở chế độ headless. Không coi số liệu cũ là lần chạy mới.
+Trong zivyra/ dùng Node 24.22.3 hoặc tương thích, Playwright Python và Chromium. Chạy npm ci --ignore-scripts --no-fund --no-audit, npm audit, bash scripts/local-qa.sh rồi timeout 180 python -u scripts/pwa-qa.py. Trong infra/ chạy npm ci với cùng cờ, npm test và npm audit. Chỉ chạy thủ công cục bộ. So SHA dist với evidence/r23/dist.log trong cùng môi trường. Đối chiếu số liệu trước là 206/206, 2/2 SQL và adapter, 27/27 lệnh upstream, 3 viewport Chromium thật ở chế độ headless. Không coi số liệu cũ là lần chạy mới.
+
+Sau khi build, chạy node scripts/reading-sources.mjs. Phục vụ riêng dist tại http://127.0.0.1:3000/ bằng máy chủ tĩnh cục bộ, chạy trong zivyra/ với QA_DIR trỏ thư mục tạm mới và QA_URL trỏ localhost. Chạy python -u scripts/books-qa.py, python -u scripts/reading-qa.py, python -u scripts/reading-examples.py và python -u scripts/year-offline-qa.py. Cần Chromium, Playwright Python và pdftotext. Kiểm thêm hình PDF A5 và phiếu xăm bằng pdftoppm. Không ghi ngày sinh thật.
 
 ## Công việc ưu tiên tiếp theo
 
-1. Bắt đầu R23 ngay sau xác minh và chạy lại QA. Giữ R00–R22, ưu tiên nguồn trong repo. R17 so 14 chính tinh, R18 so 14 phụ tinh, R19 so sáu sát tinh, R20 so Lộc Tồn và Bác Sĩ. R21 so vòng Thái Tuế, tách sao gốc và lưu tinh. Đọc docs/R21-QA.md, tests/fixtures/thai-tue.json và tests/thai-tue.test.mjs. Chạy python scripts/audit-thai-tue.py và python scripts/audit-context.py rồi so evidence/r21. Tái tạo bằng scripts/reference-minors.py với hai checkout sạch và --thai-tue.
+R24 ưu tiên kiểm các quy ước với nguồn độc lập Louis cung cấp thêm. Bổ sung ví dụ Canh, Nhâm, Tuần Triệt và lưu niên đại hạn. Tách rõ việc so bảng với thẩm định học phái. Không đổi dữ kiện để khớp giao diện. Kiểm chuyển tiết đúng phút và cận biên Tý. Xử lý tiếp Tràng Sinh và SQLite nếu chưa đủ nguồn. Giữ chi tiết tên, sách, bản in A5, kiểm máy thật khi có.
+
+1. Bắt đầu R24 ngay sau xác minh và chạy lại QA. Giữ R00–R23, ưu tiên nguồn trong repo. R17 so 14 chính tinh, R18 so 14 phụ tinh, R19 so sáu sát tinh, R20 so Lộc Tồn và Bác Sĩ. R21 so vòng Thái Tuế, tách sao gốc và lưu tinh. Đọc docs/R21-QA.md, tests/fixtures/thai-tue.json và tests/thai-tue.test.mjs. Chạy python scripts/audit-thai-tue.py và python scripts/audit-context.py rồi so evidence/r21. Tái tạo bằng scripts/reference-minors.py với hai checkout sạch và --thai-tue.
    Tiếp tục vòng Tràng Sinh giữa hai nguồn Python. Xác minh Tràng Sinh và Trường Sinh, Thai và Dưỡng, định danh 39–50, cách khởi theo năm cục và chiều an theo giới tính và âm dương năm. Tách thay đổi Mệnh và Cục vì tháng hiệu dụng khỏi khác biệt trường phái. Giữ 213 ngày, cả hai giới, 60 can chi năm, 12 chi giờ, bốn chính sách, tháng thường và nhuận. Không lấy expected từ engine đang thử. Giữ đủ mẫu cũ.
    HOLD Hỏa Linh năm Sửu, Tỵ, Dậu, Khôi Việt can Canh khác cặp cung, Đinh Mậu Nhâm đảo chỗ. Xương Khúc khác độ sáng, Thiên Phủ thiếu một nguồn, Mệnh Thủy và Hỏa lục cục khác 12/212 mẫu R17 nằm trong 164/5.112 lượt R20. Đọc evidence/r21/expanded.log, context.log và evidence/r20/schools.log. Chờ nguồn chuyên môn độc lập. Bảo toàn UTC+7 Việt 1976–2050, HOLD lịch sử vùng, Tý và giờ thật sát ranh.
 2. R09 đã so 28 ca Python doanguyen/lasotuvi ace8379a3ea033674e8a9096f5b98a9e2041eace với littleduckcoding/horoscope 16b26221bd385c970f6dc17b55841da202c69216. Xem docs/R09-QA.md, kiểm 100 ca và 2.040 vị trí lưu tinh bằng fixtures, tái tạo bằng scripts/reference-horoscope.py với clone sạch. Hai nguồn đảo Thai và Dưỡng ở 28 ca, khác tứ hóa 4 ca và Mệnh, Thân 1 ca nhuận. Tách bảng so sánh khỏi hồ sơ chính, giữ MIT và Apache-2.0. Không chốt trường phái thay chuyên gia.
@@ -54,4 +60,4 @@ Trong zivyra/ dùng Node 24.22.3 hoặc tương thích, Playwright Python và Ch
 
 Gửi một prompt độc lập để phiên mới tiếp tục, báo cáo tiến độ và tài nguyên bằng tiếng Việt với phần đã làm, PASS, FAIL nếu có, WAIT và nguyên nhân HOLD. Cập nhật CHECKPOINT.md, SESSION-RECOVERY.md, docs/MASTER-PROMPT.md, evidence, báo cáo QA. Ghi rõ từng mốc Git và log, build, push, deploy, nghiệm thu, việc chưa làm và bước kế tiếp. Không bật tự động hóa.
 
-Số liệu R21 cần kiểm lại gồm 5.112 lượt đối chiếu Thái Tuế, 20.448 lượt JS, 61.344 vị trí gốc trùng, 30.672 vị trí lưu tinh, không có độ sáng chung. Build 1.065.808 byte, audit 0 ở hai lockfile. 27.394 ngày lịch, 4/66 tài sản đã kiểm từ bản lưu, 0/60 shard. Kho nén 38.577.854.830 byte vượt ổ trống khoảng 6,5 GB khi đo. Chi phí phát sinh 0. Đã có bản thử Pages, chưa đủ điều kiện RC. Giữ mọi HOLD.
+Số liệu lịch sử R21 cần kiểm lại gồm 5.112 lượt đối chiếu Thái Tuế, 20.448 lượt JS, 61.344 vị trí gốc trùng, 30.672 vị trí lưu tinh, không có độ sáng chung. Build R23 1.232.413 byte, audit 0 ở hai lockfile. 27.394 ngày lịch, 4/66 tài sản đã kiểm từ bản lưu, 0/60 shard. Kho nén 38.577.854.830 byte vượt ổ trống khoảng 6,5 GB khi đo. Chi phí phát sinh 0. Đã có bản thử Pages, chưa đủ điều kiện RC. Giữ mọi HOLD.

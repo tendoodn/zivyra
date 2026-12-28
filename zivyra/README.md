@@ -1,4 +1,6 @@
-**R22** · [Xem bản thử](https://zivyra.pages.dev/) · [Lá số mẫu](https://zivyra.pages.dev/#mau) · [Ba sách, công cụ và QA](docs/R22-QA.md) · [Tiếp tục R23](SESSION-RECOVERY.md)
+**R23** · [Lập lá số](https://zivyra.pages.dev/#lap-la-so) · [Bát Tự](https://zivyra.pages.dev/#bat-tu) · [Luận tên, sách A5 và QA](docs/R23-QA.md) · [Tiếp tục R24](SESSION-RECOVERY.md)
+
+**R22** · [Xem bản thử](https://zivyra.pages.dev/) · [Lá số mẫu](https://zivyra.pages.dev/#mau) · [Ba sách, công cụ và QA](docs/R22-QA.md) · [Lịch sử](CHECKPOINT.md)
 
 # ZIVYRA — Thiên Thư
 
