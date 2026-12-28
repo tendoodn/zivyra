@@ -1,2 +1,17 @@
-import {generateChart} from '../src/engine.mjs';
-self.onmessage=({data})=>{try{self.postMessage({ok:true,chart:generateChart(data)});}catch(e){self.postMessage({ok:false,message:typeof e?.message==='string'&&e.message.startsWith('HOLD:')?e.message:'Không thể lập lá số với thông tin đã nhập. Kiểm tra ngày và quy tắc lịch.'});}};
+import { generateChart } from '../src/engine.mjs';
+import { calendarDay, monthDays, viewYear } from '../src/almanac.mjs';
+self.onmessage = ({ data }) => {
+  try {
+    if (data.date) self.postMessage({ ok: true, date: calendarDay(data.date), days: monthDays(data.date) });
+    else if (data.people) self.postMessage({ ok: true, charts: data.people.map(generateChart) });
+    else self.postMessage({ ok: true, chart: generateChart(data.birth), year: viewYear(data.at) });
+  } catch (e) {
+    self.postMessage({
+      ok: false,
+      message:
+        typeof e?.message === 'string' && e.message.startsWith('HOLD:')
+          ? e.message
+          : 'Không thể lập lá số với thông tin đã nhập. Kiểm tra ngày và quy tắc lịch.',
+    });
+  }
+};

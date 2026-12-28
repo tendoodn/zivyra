@@ -1,0 +1,76 @@
+import { solarToVn } from './calendar-vn.mjs';
+import { SunPosition } from 'astronomy-engine';
+export function vietnamTime(ms) {
+  const d = new Date(ms + 7 * 3600000);
+  return {
+    year: d.getUTCFullYear(),
+    month: d.getUTCMonth() + 1,
+    day: d.getUTCDate(),
+    hour: d.getUTCHours(),
+    minute: d.getUTCMinutes(),
+  };
+}
+export function viewYear(ms) {
+  const d = vietnamTime(ms);
+  if (!Number.isFinite(ms) || d.year < 1976 || d.year > 2050) return null;
+  return solarToVn(d).year;
+}
+// Day and hour indices per lunar-javascript 1.7.7 TianShen offset/type.
+// The solar-term month is evaluated in Vietnam, independently of the lunar month.
+const spirits = [
+  'Thanh Long',
+  'Minh Đường',
+  'Thiên Hình',
+  'Chu Tước',
+  'Kim Quỹ',
+  'Thiên Đức',
+  'Bạch Hổ',
+  'Ngọc Đường',
+  'Thiên Lao',
+  'Huyền Vũ',
+  'Tư Mệnh',
+  'Câu Trần',
+];
+function slot(parent, branch) {
+  const id = (branch + 28 - 2 * parent) % 12;
+  return { name: spirits[id], bright: [0, 1, 4, 5, 7, 10].includes(id) };
+}
+export function calendarDay(d) {
+  const lunar = solarToVn(d);
+  const { year, month, day, hour = 12, minute = 0 } = d;
+  if (
+    !Number.isInteger(hour) ||
+    hour < 0 ||
+    hour > 23 ||
+    !Number.isInteger(minute) ||
+    minute < 0 ||
+    minute > 59
+  )
+    throw Error('Giờ không hợp lệ');
+  const utc = Date.UTC(year, month - 1, day);
+  const jd = utc / 86400000 + 2440588;
+  const sector = Math.floor(
+    ((SunPosition(new Date(utc + ((hour - 7) * 60 + minute) * 60000)).elon + 45) % 360) / 30,
+  );
+  const y = year - (month <= 2 && sector >= 10 ? 1 : 0);
+  const pair = (s, b) => ({ stem: s % 10, branch: b % 12 });
+  const yr = pair(y - 4, y - 4),
+    mo = pair(yr.stem * 2 + 2 + sector, sector + 2),
+    dy = pair(jd + 9, jd + 1);
+  const hours = Array.from({ length: 12 }, (_, b) => ({
+    ...pair(dy.stem * 2 + b, b),
+    ...slot(dy.branch, b),
+  }));
+  return {
+    day,
+    lunar,
+    pillars: [yr, mo, dy, hours[Math.floor((hour + 1) / 2) % 12]],
+    hours,
+    ...slot(mo.branch, dy.branch),
+  };
+}
+export function monthDays(d) {
+  return Array.from({ length: new Date(Date.UTC(d.year, d.month, 0)).getUTCDate() }, (_, i) =>
+    calendarDay({ year: d.year, month: d.month, day: i + 1 }),
+  );
+}

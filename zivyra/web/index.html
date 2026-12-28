@@ -1,71 +1,106 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" />
     <title>ZIVYRA — Thiên Thư</title>
     <link rel="preload" href="./serif-vi.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
+  <body id="top">
+    <svg class="sky" id="sky" width="100%" height="100%" aria-hidden="true"></svg>
     <header>
-      <a class="brand" href="./"
-        ><span class="seal" aria-hidden="true">Z</span><span>ZIVYRA<small>THIÊN THƯ</small></span></a
+      <a class="brand" href="#top"
+        ><img width="43" height="43" alt="" src="./icon.svg" /><span>ZIVYRA<small>THIÊN THƯ</small></span></a
       >
-      <nav>
-        <a href="#lap-la-so">Lập lá số</a><a href="#nguon">Nguồn & phương pháp</a
-        ><button type="button" id="mode" aria-pressed="false">Mực tối</button>
+      <nav id="nav" aria-label="Chuyên mục">
+        <a href="#lap-la-so">Tử Vi</a><a href="#tron-doi" id="life-link">Sách Trọn Đời</a>
+        <a href="#duyen-phan">Duyên Phận</a><a href="#gia-dinh">Gia Đình</a> <a href="#kinh-dich">Kinh Dịch</a
+        ><a href="#bat-tu">Bát Tự</a>
+        <div class="drop">
+          <button id="tools" aria-expanded="false" aria-controls="choices">Công cụ ⌄</button>
+          <div id="choices" hidden>
+            <div>
+              <p class="rubric">Luận giải</p>
+              <a href="#lap-la-so">Tử Vi năm nay<small>Tuổi mụ và lưu niên theo lịch Việt</small></a>
+              <a href="#duyen-phan">Xem tình duyên<small>Đặt hai lá số cạnh nhau</small></a>
+              <a href="#gia-dinh">Sách Gia Đình<small>Từ hai đến năm người</small></a>
+              <a href="#kinh-dich">Gieo quẻ Kinh Dịch<small>Nhận phiếu xăm PDF</small></a>
+              <a href="#lexicon">Tra cứu sao<small>Ý nghĩa, tứ hóa và tổ hợp</small></a>
+            </div>
+            <div>
+              <p class="rubric">Ngày, giờ &amp; con số</p>
+              <a href="#lich-am">Lịch âm Việt Nam<small>Đổi ngày dương sang âm lịch</small></a>
+              <a href="#ngay-tot">Xem ngày tốt<small>Ngày hoàng đạo trong tháng</small></a>
+              <a href="#gio-dep">Xem giờ đẹp<small>Mười hai giờ theo địa chi</small></a>
+              <a href="#bat-tu">Bát Tự<small>Bốn trụ theo tiết khí</small></a>
+              <a href="#sim">Xem sim số đẹp<small>Số lặp, số tiến và đối xứng</small></a>
+              <a href="#nguon">Nguồn &amp; phương pháp</a>
+            </div>
+          </div>
+        </div>
       </nav>
+      <div class="actions">
+        <button id="find" aria-label="Tra cứu sao" title="Tra cứu sao">
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+        </button>
+        <button id="mode" aria-label="Chế độ tối" aria-pressed="true" title="Giấy sáng">☼</button>
+        <a class="primary" href="#lap-la-so">Lập lá số</a>
+        <button id="menu" aria-label="Chuyên mục" aria-expanded="false" aria-controls="nav">☰</button>
+      </div>
     </header>
     <main>
       <section class="intro">
         <div>
-          <p class="eyebrow">Tử vi đẩu số · Thiên Thư</p>
-          <h1>Thấu hiểu bản mệnh<br />Khai mở tương lai.</h1>
+          <p class="eyebrow">Tử Vi Đẩu Số · Thiên Thư</p>
+          <h1>Thấu hiểu bản mệnh<br /><em>Khai mở tương lai</em></h1>
           <p>
-            Khám phá cấu trúc lá số theo lịch âm Việt Nam. Một không gian tĩnh lặng để tìm hiểu văn hóa và
-            chiêm nghiệm.
+            Từ ngày giờ sinh, mở bản đồ mười hai cung và đọc câu chuyện của riêng bạn, của hai người hay của
+            cả gia đình.
           </p>
-          <a class="primary" href="#lap-la-so">Lập lá số của bạn <span aria-hidden="true">→</span></a>
+          <div class="tools">
+            <a class="primary" href="#lap-la-so">Lập lá số <span aria-hidden="true">→</span></a>
+            <button id="demo" class="secondary">Xem lá số mẫu</button>
+          </div>
+          <small>Miễn phí · Không cần tài khoản · Dữ liệu ở trên máy bạn</small>
         </div>
-        <div class="ornament" aria-hidden="true">
-          <svg class="hills" viewBox="0 0 560 230" preserveAspectRatio="none">
-            <path
-              fill="currentColor"
-              opacity=".14"
-              d="M0 170 40 145 75 156 145 86 200 122 244 115 308 150 359 114 400 125 477 56 515 98 560 108V230H0Z"
-            />
-            <path
-              fill="currentColor"
-              opacity=".26"
-              d="M0 129 48 105 82 139 105 135 175 178 281 205 359 168 412 176 501 131 560 112V230H0Z"
-            />
-            <path
-              fill="currentColor"
-              opacity=".5"
-              d="M0 180 71 163 132 181 222 207 310 229 395 193 450 190 533 148 560 141V230H0Z"
-            />
-            <path
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              d="M65 55q13 1 18 9 4-10 16-13m6 24q8 0 12 6 4-7 11-8m270-28q9-1 13 7 3-8 12-9"
-            />
-          </svg>
-          <div class="orbit o1"></div>
-          <div class="orbit o2"></div>
-          <div class="orbit o3"></div>
-          <div class="moon"></div>
-          <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span
-          ><span class="glyph">天</span>
-        </div>
+        <div class="ornament" id="wheel" aria-hidden="true"></div>
+      </section>
+      <section class="shelf" aria-label="Tủ sách Thiên Thư">
+        <a href="#lap-la-so" id="tron-doi"
+          ><span class="art" id="life-art"></span
+          ><span><small>01 · Cá nhân</small><strong>Sách Trọn Đời</strong>Mệnh, Thân và từng đại hạn</span></a
+        >
+        <a href="#duyen-phan"
+          ><span class="art" id="love-art"></span
+          ><span
+            ><small>02 · Đôi lứa</small><strong>Sách Duyên Phận</strong>Hai lá số, một chuyện tình</span
+          ></a
+        >
+        <a href="#gia-dinh"
+          ><span class="art" id="kin-art"></span
+          ><span
+            ><small>03 · Người thân</small><strong>Sách Gia Đình</strong>Góc nhìn của từng thành viên</span
+          ></a
+        >
       </section>
       <div class="workspace" id="lap-la-so">
         <section class="paper form-panel">
+          <p class="eyebrow">Sách Trọn Đời</p>
           <h2>Thông tin lá số</h2>
           <p class="hint">Dữ liệu chỉ được xử lý trên thiết bị này.</p>
           <form id="birth" method="dialog" autocomplete="off">
@@ -153,7 +188,7 @@
           <p id="notice" role="status"></p>
           <p id="offline" class="hint" role="status"></p>
         </section>
-        <section class="paper result-panel" aria-labelledby="result-title">
+        <section class="result-panel" aria-labelledby="result-title">
           <div class="result-heading">
             <div>
               <p class="eyebrow">Bàn số</p>
@@ -162,10 +197,7 @@
             <button id="clear" type="button" class="secondary" hidden>Xóa kết quả</button>
           </div>
           <p id="status" role="status" aria-live="polite">Chưa có lá số. Điền thông tin để bắt đầu.</p>
-          <div id="placeholder" class="empty" aria-hidden="true">
-            <div class="empty-ring">✦</div>
-            <p>十二宮</p>
-          </div>
+          <div id="placeholder" hidden></div>
           <div id="result" hidden>
             <p class="candidate">
               Bản thử nghiệm · Chưa nghiệm thu trường phái Việt Nam · Chỉ để chiêm nghiệm
@@ -173,10 +205,32 @@
             <p id="normalized"></p>
             <p id="clock-note" class="hint" hidden></p>
             <p id="facts" class="hint"></p>
-            <div class="board" id="board"></div>
-            <section class="detail" id="detail" aria-live="polite"></section>
+            <nav id="jump" aria-label="Trong lá số">
+              <a href="#quick">Đọc nhanh</a><a href="#atlas">Bản đồ sao</a><a href="#book">Sách Trọn Đời</a
+              ><a href="#timeline">Đại hạn</a>
+            </nav>
+            <section id="quick" tabindex="-1">
+              <p class="eyebrow">Đọc nhanh</p>
+              <h2>3 điểm nổi bật trong lá số</h2>
+              <div id="cards"></div>
+            </section>
+            <section id="atlas" tabindex="-1">
+              <p class="eyebrow">Bản đồ sao</p>
+              <h2>Mười hai cung trên lá số</h2>
+              <div class="atlas">
+                <div class="board" id="board"></div>
+                <section class="detail" id="detail" tabindex="-1" aria-live="polite"></section>
+              </div>
+              <p class="hint">
+                Chọn một cung để đọc chi tiết. M · Miếu, V · Vượng, Đ · Đắc, B · Bình, H · Hãm. Màu sắc giúp
+                phân biệt các sao. Đường liền nối tam hợp, đường đứt nối đối cung.
+              </p>
+            </section>
+            <section id="book" tabindex="-1" class="book"></section>
             <div id="timeline">
               <h3>Nhịp vận theo tuổi mụ</h3>
+              <p id="year-now"></p>
+              <label>Năm xem (âm lịch)<input id="view-year" type="number" /></label>
               <div id="decades" class="tools" aria-label="Chọn đại hạn"></div>
               <label
                 >Chọn tuổi từ 1 đến 120<input id="age" type="number" min="1" max="120" value="1"
@@ -185,9 +239,9 @@
               <details id="reference">
                 <summary>Đối chiếu hai nguồn Việt và 17 lưu tinh</summary>
                 <p class="hint">
-                  Bàn số dùng lasotuvi. Cột đối chiếu và lưu tinh dùng littleduckcoding/horoscope
-                  (16b2622), giữ nguyên tháng nhuận sau khi quy đổi giờ sinh và lịch Việt UTC+7.
-                  Phần này chờ thẩm định, không thay đổi lá số hay lời luận.
+                  Bàn số dùng lasotuvi. Cột đối chiếu và lưu tinh dùng littleduckcoding/horoscope (16b2622),
+                  giữ nguyên tháng nhuận sau khi quy đổi giờ sinh và lịch Việt UTC+7. Phần này chờ thẩm định,
+                  không thay đổi lá số hay lời luận.
                 </p>
                 <div id="reference-body" aria-live="polite"></div>
               </details>
@@ -206,14 +260,58 @@
           </div>
         </section>
       </div>
+      <section id="shared" hidden>
+        <p class="eyebrow" id="kind"></p>
+        <h2 id="pair-title"></h2>
+        <p id="pair-intro"></p>
+        <form id="people" method="dialog" autocomplete="off">
+          <div class="tools">
+            <button type="button" class="secondary" id="pair-demo">Xem sách mẫu</button>
+            <button type="button" class="secondary" id="add-person">+ Thêm thành viên</button>
+            <button type="button" class="secondary" id="reset-people">Xóa dữ liệu nhóm</button>
+          </div>
+          <div id="people-forms"></div>
+          <p class="hint">
+            Hồ sơ Việt thử nghiệm · UTC+7 · 1976–2050 · Tý muộn sang ngày kế tiếp · Tháng nhuận chia nửa. Chỉ
+            nhập khi có sự đồng ý của người liên quan. Dữ liệu nhóm chỉ ở trong bộ nhớ của thẻ này.
+          </p>
+          <button class="primary" type="submit">Mở sách của chúng mình →</button>
+          <p id="pair-error" role="alert"></p>
+        </form>
+        <div id="group-book" class="book" tabindex="-1"></div>
+      </section>
+
+      <section id="utility" hidden>
+        <p class="eyebrow" id="tool-kind"></p>
+        <h2 id="tool-title"></h2>
+        <div class="tool-grid">
+          <form id="tool-form" class="paper" method="dialog" autocomplete="off">
+            <div id="tool-input"></div>
+            <p class="hint" id="tool-hint"></p>
+            <div class="tools">
+              <button type="submit" class="primary" id="run"></button
+              ><button class="secondary" type="reset">Xóa</button>
+            </div>
+          </form>
+          <div id="tool-output" aria-live="polite" tabindex="-1"></div>
+        </div>
+      </section>
       <details class="paper" id="lexicon">
         <summary>Tra cứu sao, tứ hóa và tổ hợp</summary>
         <p class="hint" id="lexicon-source"></p>
         <div class="pair">
-          <label>Tên sao trong nhóm hoặc dấu hóa
-            <input type="search" id="star-search" autocomplete="off" maxlength="64" placeholder="Ví dụ · Thái Âm hoặc thai am" />
+          <label
+            >Tên sao trong nhóm hoặc dấu hóa
+            <input
+              type="search"
+              id="star-search"
+              autocomplete="off"
+              maxlength="64"
+              placeholder="Ví dụ · Thái Âm hoặc thai am"
+            />
           </label>
-          <label>Nhóm
+          <label
+            >Nhóm
             <select id="star-kind">
               <option value="">Tất cả sao và dấu hóa</option>
               <option>Chính tinh</option>
@@ -236,10 +334,10 @@
         <h2>Nguồn & phương pháp</h2>
         <p>
           Hồ sơ Việt chuyển thể từ doanguyen/lasotuvi (ace8379, MIT). Phần chiêm nghiệm do ZIVYRA biên soạn
-          thử nghiệm. Bảng đối chiếu dùng thêm littleduckcoding/horoscope (16b2622, Apache-2.0). Thứ tự Thai và Dưỡng còn chờ duyệt. Hồ sơ tham chiếu iztro 2.6.1; phép tính sóc và trung
-          khí bằng Astronomy Engine 2.1.19; lịch Trung Quốc tham chiếu lunar-javascript 1.7.7. Dữ liệu từ
-          fork chưa nhập vào ứng dụng. Lá số chỉ phục vụ tìm hiểu truyền thống, không phải dự báo được kiểm
-          chứng khoa học.
+          thử nghiệm. Bảng đối chiếu dùng thêm littleduckcoding/horoscope (16b2622, Apache-2.0). Thứ tự Thai
+          và Dưỡng còn chờ duyệt. Hồ sơ tham chiếu iztro 2.6.1; phép tính sóc và trung khí bằng Astronomy
+          Engine 2.1.19; lịch Trung Quốc tham chiếu lunar-javascript 1.7.7. Dữ liệu từ fork chưa nhập vào ứng
+          dụng. Lá số chỉ phục vụ tìm hiểu truyền thống, không phải dự báo được kiểm chứng khoa học.
         </p>
         <a href="./NOTICE.txt">Giấy phép thư viện</a>
       </section>

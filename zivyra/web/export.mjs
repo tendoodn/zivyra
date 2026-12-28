@@ -104,9 +104,56 @@ export async function download(chart, format) {
     format === 'pdf'
       ? await pdf(canvas)
       : await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+  saveBlob(blob, 'zivyra.' + format);
+}
+function saveBlob(blob, filename) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'zivyra.' + format;
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+export async function slip(data) {
+  await document.fonts.ready;
+  const canvas = document.createElement('canvas');
+  canvas.width = 1240;
+  canvas.height = 1754;
+  const g = canvas.getContext('2d');
+  g.fillStyle = '#fbf6e9';
+  g.fillRect(0, 0, 1240, 1754);
+  g.strokeStyle = '#af8841';
+  g.lineWidth = 2;
+  for (const n of [46, 56]) g.strokeRect(n, n, 1240 - 2 * n, 1754 - 2 * n);
+  g.textAlign = 'center';
+  function line(text, y, size = 30, color = '#282019', x = 620, w = 1040) {
+    g.fillStyle = color;
+    g.font = size + 'px system-ui';
+    g.fillText(text, x, y, w);
+  }
+  const red = '#923c31',
+    gold = '#866224';
+  line('Z I V Y R A     ✦     T H I Ê N   T H Ư', 152, 27, gold);
+  line('PHIẾU XĂM KINH DỊCH', 256, 62, red);
+  line(data.time, 328);
+  const q = [...data.question];
+  for (let i = 0; i < q.length; i += 58) line(q.slice(i, i + 58).join(''), 425 + (i / 58) * 44);
+  for (const [i, part] of [data.main, data.next].entries()) {
+    if (!part) continue;
+    const x = data.next ? 365 + i * 510 : 620;
+    line(i ? 'QUẺ BIẾN' : 'QUẺ CHỦ', 650, 26, gold, x);
+    line(part.title, 730, 42, red, x, 475);
+    line(part.pair, 790, 26, gold, x);
+    part.bits.forEach((yang, j) => {
+      g.fillStyle = !i && data.moving.includes(j + 1) ? red : '#302a23';
+      const y = 1070 - 45 * j;
+      if (yang) g.fillRect(x - 130, y, 260, 22);
+      else for (const dx of [-130, 15]) g.fillRect(x + dx, y, 115, 22);
+    });
+  }
+  line('Hào từ dưới lên   ·   ' + data.values.join('   '), 1180);
+  line('Hào động   ·   ' + (data.moving.join(', ') || 'Không có'), 1240, 30, red);
+  line('GỢI Ý CHIÊM NGHIỆM', 1345, 25, gold);
+  for (const [i, part] of [data.main, data.next].entries()) if (part) line(part.text, 1410 + i * 64, 29);
+  line('Gợi ý do ZIVYRA biên soạn để tham khảo, không dự báo kết quả.', 1615, 24, gold);
+  saveBlob(await pdf(canvas), 'zivyra-phieu-xam.pdf');
 }

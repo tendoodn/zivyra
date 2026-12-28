@@ -43,6 +43,9 @@ with sync_playwright() as p:
                   el.scrollWidth<=el.clientWidth;
             }''')
             heading.screenshot(path=str(qa/f'heading-{theme}-{width}.png'))
+        assert page.locator('html.dark').count()==1
+        page.locator('#mode').click()
+        assert page.locator('html.dark').count()==0
         check_typography('light')
         def fill(day='17'):
             for key,val in {'day':day,'month':'2','year':'2007','clockHour':'12','clockMinute':'0'}.items():page.locator(f'[name={key}]').fill(val)
@@ -161,7 +164,7 @@ with sync_playwright() as p:
         assert page.locator('#board').inner_text()=='' and page.locator('#reference-body').inner_text()==''
         assert all(page.locator('#'+x).is_hidden() for x in ['save','png','pdf'])
         assert 'Thông tin đã đổi' in page.locator('#status').inner_text()
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#compare table').wait_for(timeout=10000)
         assert page.locator('#compare tr').count()==13
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -258,18 +261,18 @@ with sync_playwright() as p:
         fill('1')
         page.locator('[name=month]').fill('10')
         page.locator('[name=year]').fill('1978')
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.get_by_text('Âm 30/8/1978',exact=False).wait_for(timeout=8000)
         page.select_option('[name=profile]','iztro')
         assert page.locator('#result').is_hidden()
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#error:not([hidden])').wait_for(timeout=8000)
         assert 'HOLD' in page.locator('#error').inner_text()
         page.select_option('[name=calendar]','lunar-cn-reference')
         fill('1')
         page.locator('[name=month]').fill('1')
         page.select_option('[name=utcOffsetMinutes]','480')
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#result:not([hidden])').wait_for(timeout=10000)
         assert '18/2/2007' in page.locator('#normalized').inner_text()
         assert page.locator('#timeline').is_hidden()
@@ -284,7 +287,7 @@ with sync_playwright() as p:
         page.locator('[name=clockHour]').fill('8')
         page.locator('#birth summary').click()
         page.select_option('[name=leapPolicy]','origin-month')
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#reference > summary').click()
         khoa=page.locator('#reference tr.different').filter(has_text='Hóa Khoa')
         notes=page.locator('#reference .rule-notes')
@@ -295,7 +298,7 @@ with sync_playwright() as p:
         page.locator('#reference').screenshot(path=str(qa/f'schools-{width}.png'))
         assert 'Âm 26/4/2012 (nhuận)' in page.locator('#normalized').inner_text()
         page.select_option('[name=leapPolicy]','split')
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#reference > summary').click()
         assert 'Tháng an sao 5' in page.locator('#normalized').inner_text()
         assert 'Hóa Khoa (Mùi → Ngọ)' in notes.inner_text()
@@ -332,7 +335,7 @@ with sync_playwright() as p:
         fill('21')
         for k,v in [('month','5'),('year','2012'),('clockHour','0')]:
             page.locator('[name='+k+']').fill(v)
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#reference > summary').click()
         majors.locator('summary').click()
         assert 'Hai nguồn khác nhau về sinh khắc' in majors.inner_text()
@@ -345,7 +348,7 @@ with sync_playwright() as p:
         fill('8')
         page.locator('[name=year]').fill('1985')
         page.locator('[name=clockHour]').fill('0')
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#reference > summary').click()
         six.locator('summary').click()
         assert 'Ất Sửu · Âm nam · giờ Tý' in six.inner_text()
@@ -365,13 +368,13 @@ with sync_playwright() as p:
         page.locator('[name=longitude]').fill('105')
         for policy,day in [('current-day','28'),('next-day','29')]:
             page.select_option('[name=lateZi]',policy)
-            page.locator('[type=submit]').click()
+            page.locator('#birth [type=submit]').click()
             page.locator('#result:not([hidden])').wait_for(timeout=10000)
             assert 'hôm trước' in page.locator('#clock-note').inner_text()
             assert 'Tý muộn' in page.locator('#clock-note').inner_text()
             assert f'Ngày an sao {day}/1/2025' in page.locator('#normalized').inner_text()
         page.locator('[name=clockMinute]').fill('13')
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#error:not([hidden])').wait_for(timeout=8000)
         assert 'sát ranh' in page.locator('#error').inner_text()
         assert page.locator('#clock-note').inner_text()==''
@@ -386,7 +389,7 @@ with sync_playwright() as p:
           form.elements.day.value='18';
           form.elements.day.dispatchEvent(new Event('input',{bubbles:true}));
         }""")
-        assert page.locator('[type=submit]').is_enabled()
+        assert page.locator('#birth [type=submit]').is_enabled()
         assert page.locator('#result').is_hidden()
         assert 'Thông tin đã đổi' in page.locator('#status').inner_text()
         print(f'PASS {width}px stale result and in-flight edit invalidation, pin preserved')
@@ -404,7 +407,7 @@ with sync_playwright() as p:
           };
         }""")
         fill()
-        page.locator('[type=submit]').click()
+        page.locator('#birth [type=submit]').click()
         page.locator('#result:not([hidden])').wait_for(timeout=10000)
         assert 'sentinel' in page.locator('#detail').inner_text()
         assert page.locator('#qa-markup').count()==0

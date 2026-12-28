@@ -1,3 +1,6 @@
+import { sky, linkMap } from './cosmos.mjs';
+import { life, reader, highlights, majors } from './books.mjs';
+import { setupTools } from './tools.mjs';
 import { gradeId } from '../src/vn-profile.mjs';
 import { compareNatal, flowStars } from '../src/horoscope-reference.mjs';
 import { chapters, period } from '../src/interpretation.mjs';
@@ -58,14 +61,23 @@ $('lexicon-source').textContent =
 $('lexicon').addEventListener('toggle', searchStars);
 $('star-search').addEventListener('input', searchStars);
 $('star-kind').addEventListener('change', searchStars);
+function tone(s) {
+  if (!s.ref) return '';
+  if (s.marker === 95) return 'coral';
+  return ['aqua', 'amber', 'coral', 'jade', 'ivory'][s.ref % 5];
+}
 function showDetail(p) {
   const detail = $('detail');
-  detail.replaceChildren(node('h3', vn(p.id) + ' · ' + STEM_VN[p.stem] + ' ' + BRANCH_VN[p.branch]));
+  detail.replaceChildren(
+    node('h3', 'Cung ' + vn(p.id)),
+    node('p', pillar(p) + '  ·  Đại hạn ' + p.decade.join('–') + ' tuổi', 'chip'),
+  );
+  detail.scrollTop = 0;
   const chapter = reading?.[p.branch];
   if (chapter) {
     detail.append(
       node('strong', chapter.topic),
-      ...chapter.lines.map((x) => node('p', x)),
+
       node(
         'p',
         'Tam hợp cùng ' +
@@ -98,21 +110,44 @@ function showDetail(p) {
       detail.append(node('p', [p.tuan ? 'Tuần' : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' · ')));
   }
   const list = node('div', undefined, 'stars');
-  for (const s of p.stars) {
-    const text = [
-      vn(s.id),
-      vn(s.brightness),
-      s.transformation ? 'Hóa ' + vn(s.transformation) : '',
-      vn(s.markerBrightness),
-    ]
-      .filter(Boolean)
-      .join(' · ');
-    list.append(definition(text, meaning(s.ref) ?? 'Chưa có diễn giải đã duyệt cho sao này.'));
-  }
+  const addGroup = (label, stars) => {
+    if (!stars.length) return;
+    list.append(node('h4', label + ' · ' + stars.length, 'rubric'));
+    for (const s of stars) {
+      const text = [
+        vn(s.id),
+        vn(s.brightness),
+        s.transformation ? 'Hóa ' + vn(s.transformation) : '',
+        vn(s.markerBrightness),
+      ]
+        .filter(Boolean)
+        .join(' · ');
+      const item = definition(text, meaning(s.ref) ?? 'Chưa có diễn giải đã duyệt cho sao này.');
+      item.className = tone(s);
+      if (s.type === 'major' && chapter) {
+        const card = node('div', undefined, 'major-card');
+        card.append(node('strong', text, tone(s)), node('p', meaning(s.ref)));
+        list.append(card);
+      } else list.append(item);
+    }
+  };
+  addGroup('Chính tinh', majors(p));
+  addGroup(
+    'Phụ tinh',
+    p.stars.filter((s) => s.type !== 'major'),
+  );
+  if (chapter)
+    detail.append(
+      node('h4', 'Gợi ý đọc', 'rubric'),
+      ...chapter.lines.slice(majors(p).length).map((x) => node('p', x)),
+    );
+
   detail.append(list);
   if (p.borrowedStars.length)
     detail.append(node('p', 'Mượn đối cung: ' + p.borrowedStars.map(vn).join(', ')));
-  detail.append(node('p', 'Đại hạn: ' + p.decade.join('–')));
+  const back = node('a', '↑ Trở lại bàn số');
+  back.href = '#atlas';
+  detail.append(back);
 }
 function timeNote(n) {
   const clock = (...v) => v.map((x) => String(x).padStart(2, '0')).join(':');
@@ -142,14 +177,82 @@ function timeNote(n) {
     );
   return steps.join(' ');
 }
-function render(c, input) {
+function drawBook() {
+  const c = current,
+    n = c.normalized;
+  const age = $('age').valueAsNumber;
+  const chapter = Number($('book').dataset.chapter ?? 1);
+  const meta = [
+    'Âm lịch ' + fmt(n.lunar) + (n.lunar.leapMonth ? ' nhuận' : ''),
+    pillar(c.canChi.year),
+    c.polarity + ' ' + (n.genderForChart === 'male' ? 'Nam' : 'Nữ'),
+    'Mệnh ' + c.natalElement,
+    vn(c.fiveElementsClass),
+  ];
+  if (age >= 1 && age <= 120 && Number.isInteger(age)) meta.push('Năm xem ' + (n.effective.year + age - 1));
+  reader($('book'), 'Sách Trọn Đời', meta.join('  ·  '), life(c, reading, age), node, chapter);
+}
+function go(el) {
+  el.focus({ preventScroll: true });
+  el.scrollIntoView();
+}
+function drawQuick(c) {
+  const buttons = (text, fn) => {
+    const b = node('button', text);
+    b.onclick = fn;
+    return b;
+  };
+  for (const [i, card] of highlights(c).entries()) {
+    const box = node('article'),
+      links = node('div', undefined, 'read-more');
+    links.append(node('span', 'Tìm hiểu'));
+    for (const s of card.refs) links.append(buttons(vn(s.id), () => findStar(vn(s.id))));
+    if (i === 2) links.append(buttons('Hóa Kỵ', () => findStar('Hóa Kỵ')));
+    links.append(
+      buttons('Cung ' + vn(card.p.id), () => {
+        select(card.p);
+        go($('detail'));
+      }),
+    );
+    box.append(node('small', '0' + (i + 1), 'rubric'), node('h3', card.title), node('p', card.text), links);
+    $('cards').append(box);
+  }
+}
+function findStar(text = '') {
+  $('lexicon').open = true;
+  $('star-search').value = text;
+  $('star-kind').selectedIndex = 0;
+  searchStars();
+  if (text && $('matches').firstElementChild) $('matches').firstElementChild.open = true;
+  $('lexicon').scrollIntoView();
+  $('star-search').focus({ preventScroll: true });
+}
+function select(p) {
+  for (const x of $('board').querySelectorAll('button'))
+    x.setAttribute('aria-pressed', String(+x.dataset.branch === p.branch));
+  $('board').querySelector('.links')?.remove();
+  if (reading) $('board').querySelector('.center').prepend(linkMap(p));
+  showDetail(p);
+}
+function render(c, input, year) {
   current = c;
   sourceInput = input;
   reading = chapters(c);
   $('facts').textContent = c.canChi
     ? ['Năm', 'Tháng', 'Ngày', 'Giờ'].map((k, i) => k + ' ' + pillar(Object.values(c.canChi)[i])).join(' · ')
     : 'iztro · Chỉ tham chiếu, chưa có luận giải.';
-  $('timeline').hidden = !reading;
+  for (const id of ['quick', 'timeline', 'book', 'jump']) $(id).hidden = !reading;
+  $('life-link').href = reading ? '#book' : '#lap-la-so';
+  $('tron-doi').href = $('life-link').href;
+  if (reading) {
+    const age = year === null ? NaN : year - c.normalized.effective.year + 1;
+    $('age').value = age >= 1 && age <= 120 ? age : '';
+    $('year-now').textContent =
+      year === null
+        ? 'Ngoài giới hạn lịch Việt. Hãy chọn tuổi mụ.'
+        : 'Năm âm tại thời điểm lập · ' + year + ' (UTC+7)';
+    drawQuick(c);
+  }
   if (reading) {
     for (const p of [...c.palaces].sort((a, b) => a.decade[0] - b.decade[0])) {
       const b = node('button', p.decade.join('–'), 'secondary');
@@ -192,33 +295,64 @@ function render(c, input) {
   const board = $('board');
   board.replaceChildren();
   const center = node('div', undefined, 'center');
-  center.append(
-    node('strong', STEM_VN[c.yearStem] + ' ' + BRANCH_VN[c.yearBranch]),
-    node('p', vn(c.fiveElementsClass)),
-    node('span', c.soul ? 'Mệnh chủ: ' + vn(c.soul) : c.polarity + ' · Mệnh ' + c.natalElement),
-    node('span', c.body ? 'Thân chủ: ' + vn(c.body) : 'Hồ sơ Việt · thử nghiệm'),
-  );
+  center.append(node('strong', '✧ ZIVYRA'), node('small', 'THIÊN THƯ', 'rubric'));
+  const facts = node('dl');
+  function row(label, value) {
+    facts.append(node('dt', label), node('dd', value));
+  }
+  row('Năm sinh', pillar({ stem: c.yearStem, branch: c.yearBranch }));
+  row('Dương lịch', fmt(n.solar));
+  row('Âm lịch', fmt(n.lunar) + (n.lunar.leapMonth ? ' nhuận' : ''));
+  row('Giờ sinh', BRANCH_VN[n.branch]);
+  row('Cục', vn(c.fiveElementsClass));
+  if (reading) {
+    row('Bản mệnh', c.polarity + ' ' + (n.genderForChart === 'male' ? 'Nam' : 'Nữ') + ' · ' + c.natalElement);
+    row('Thân cư', vn(c.palaces.find((p) => p.isThan).id));
+    row('Năm xem', $('period').firstElementChild?.textContent ?? 'Chọn tuổi mụ');
+    facts.lastChild.id = 'center-year';
+  } else {
+    row('Mệnh chủ', vn(c.soul));
+    row('Thân chủ', vn(c.body));
+  }
+  center.append(facts);
   board.append(center);
   for (const p of c.palaces) {
     const b = node('button', undefined, 'palace' + (p.isMenh ? ' menh' : ''));
     b.type = 'button';
     b.dataset.branch = p.branch;
-    b.setAttribute('aria-pressed', 'false');
-    b.append(
-      node('span', vn(p.id) + (p.isThan ? ' · Thân' : ''), 'palace-title'),
-      node('span', STEM_VN[p.stem] + ' ' + BRANCH_VN[p.branch] + ' · ' + p.decade.join('–'), 'palace-meta'),
+    const top = node('span', undefined, 'palace-top');
+    top.append(
+      node('span', STEM_VN[p.stem][0] + '.' + BRANCH_VN[p.branch]),
+      node('strong', vn(p.id), 'palace-title'),
+      node('b', p.decade[0]),
     );
-    const majors = p.stars.filter((s) => s.type === 'major');
-    for (const s of majors)
-      b.append(node('span', vn(s.id) + (s.transformation ? ' · ' + vn(s.transformation) : ''), 'star'));
-    if (!majors.length) b.append(node('span', 'Vô chính diệu', 'palace-meta'));
-    b.addEventListener('click', () => {
-      for (const x of board.querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
-      showDetail(p);
-    });
+    b.append(top);
+    if (p.isThan) b.append(node('span', 'Thân', 'tag'));
+    const short = (s) => vn(s.id) + (s.brightness ? ' (' + vn(s.brightness)[0] + ')' : '');
+    for (const s of majors(p)) b.append(node('strong', short(s), 'star ' + tone(s)));
+    if (!majors(p).length) b.append(node('span', 'Vô chính diệu', 'vacant'));
+    const minor = node('span', undefined, 'minor');
+    const stage = p.stars.find((s) => s.ref >= 39 && s.ref <= 50);
+    for (const s of p.stars) {
+      if (s.type !== 'major' && s !== stage) minor.append(node('span', short(s), tone(s)));
+      if (s.transformation) minor.append(node('b', 'Hóa ' + vn(s.transformation), tone(s)));
+    }
+    b.append(
+      minor,
+      node(
+        'span',
+        [p.tuan ? 'Tuần' : '', stage ? vn(stage.id) : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' · '),
+        'stage',
+      ),
+    );
+    b.onclick = () => {
+      select(p);
+      if (matchMedia('(max-width: 1020px)').matches) go($('detail'));
+    };
     board.append(b);
   }
-  board.querySelector('.menh').click();
+  select(c.palaces.find((p) => p.isMenh));
+  go($(reading ? 'quick' : 'atlas'));
 }
 function stop() {
   if (worker) worker.terminate();
@@ -235,7 +369,11 @@ function clearResult() {
     $(key).replaceChildren();
   $('reference').open = false;
   $('reference-body').replaceChildren();
-  $('age').value = '1';
+  $('age').value = '';
+  for (const id of ['cards', 'book', 'year-now', 'view-year']) $(id).replaceChildren();
+  $('view-year').value = '';
+  delete $('book').dataset.chapter;
+  for (const id of ['life-link', 'tron-doi']) $(id).href = '#lap-la-so';
   $('result').hidden = true;
   $('clear').hidden = false;
   $('placeholder').hidden = false;
@@ -308,12 +446,12 @@ form.addEventListener('submit', (e) => {
     worker.onmessage = ({ data: response }) => {
       if (active !== worker) return;
       stop();
-      if (response.ok) render(response.chart, data);
+      if (response.ok) render(response.chart, data, response.year);
       else fail(response.message);
     };
     worker.onerror = () => active === worker && fail('Engine không hoạt động. Hãy thử lại.');
     timer = setTimeout(() => fail('Engine quá thời gian xử lý.'), 15000);
-    worker.postMessage(data);
+    worker.postMessage({ birth: data, at: Date.now() });
   } catch {
     fail('Không thể khởi động engine.');
   }
@@ -667,6 +805,12 @@ function updatePeriod() {
   if (!reading) return;
   const age = $('age').valueAsNumber,
     panel = $('period');
+  if (current) {
+    if (document.activeElement !== $('view-year'))
+      $('view-year').value = Number.isInteger(age) ? current.normalized.effective.year + age - 1 : '';
+    drawBook();
+    if ($('center-year')) $('center-year').textContent = 'Chọn tuổi mụ';
+  }
   if (!current || !Number.isInteger(age) || age < 1 || age > 120) {
     $('reference-body').replaceChildren();
     for (const b of $('decades').children) b.setAttribute('aria-pressed', 'false');
@@ -674,6 +818,7 @@ function updatePeriod() {
     return;
   }
   const a = period(current, age);
+  if ($('center-year')) $('center-year').textContent = 'Năm âm ' + a.year + ' · ' + pillar(a);
   showReference(age);
   for (const button of $('decades').children)
     button.setAttribute('aria-pressed', String(button.dataset.branch === String(a.decade)));
@@ -722,7 +867,8 @@ $('pin').onclick = () => {
 $('mode').onclick = () => {
   const dark = document.documentElement.classList.toggle('dark');
   $('mode').setAttribute('aria-pressed', String(dark));
-  $('mode').textContent = dark ? 'Giấy sáng' : 'Mực tối';
+  $('mode').title = dark ? 'Giấy sáng' : 'Mực tối';
+  $('mode').textContent = dark ? '☼' : '☾';
 };
 function setPolicy() {
   const cn = fields.calendar.value === 'lunar-cn-reference';
@@ -827,3 +973,33 @@ if ('serviceWorker' in navigator) {
       $('offline').textContent = 'Chưa thể lưu ứng dụng ngoại tuyến.';
     });
 }
+
+$('view-year').oninput = () => {
+  if (reading) {
+    const year = $('view-year').valueAsNumber;
+    $('age').value = Number.isInteger(year) ? year - current.normalized.effective.year + 1 : '';
+    updatePeriod();
+  }
+};
+$('find').onclick = () => findStar();
+$('demo').onclick = () => {
+  clearResult();
+  form.reset();
+  fields.calendar.dispatchEvent(new Event('change'));
+  fields.unknownTime.dispatchEvent(new Event('change'));
+  setPolicy();
+  for (const [key, value] of Object.entries({
+    year: 2007,
+    month: 2,
+    day: 17,
+    clockHour: 12,
+    clockMinute: 0,
+    genderForChart: 'male',
+    utcOffsetMinutes: 420,
+  }))
+    fields[key].value = value;
+  form.requestSubmit();
+};
+sky();
+setupTools(node);
+if (location.hash === '#mau') $('demo').click();
