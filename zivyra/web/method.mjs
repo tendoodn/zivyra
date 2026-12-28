@@ -13,9 +13,9 @@ export function yearlySeat(c, a) {
   const steps = [0, 6, 5, 6, 7, 8, 9, 10, 11, 12];
   return (a.decade + 12 + direction(c) * steps[year]) % 12;
 }
-export function overlay(c, stem) {
+export function overlay(c, stem, hosts = transformHosts) {
   const labels = ['Lộc', 'Quyền', 'Khoa', 'Kỵ'];
-  return transformHosts(stem).map((ref, i) => {
+  return hosts(stem).map((ref, i) => {
     const p = c.palaces.find((p) => p.stars.some((s) => s.ref === ref));
     return {
       ref,
@@ -183,4 +183,81 @@ export function guide(c, age) {
       sources,
     ),
   ];
+}
+
+// Independent comparison layer. Keep every stored host, marker and grade unchanged.
+export function toanThu(stem) {
+  if (stem === 6) return [5, 4, 8, 3];
+  if (stem === 8) return [12, 1, 61, 4];
+  return transformHosts(stem);
+}
+export function schools(c, a) {
+  const rows = [];
+  const layers = [['Sinh niên', c.canChi.year.stem]];
+  if (a.decade !== null) layers.push(['Đại hạn', c.palaces[a.decade].stem]);
+  layers.push(['Năm ' + a.year, a.stem]);
+  for (const [label, stem] of layers) {
+    const original = overlay(c, stem),
+      comparison = overlay(c, stem, toanThu);
+    const changes = comparison.filter((r, i) => r.ref !== original[i].ref);
+    rows.push(
+      label +
+        ' · ' +
+        can[stem] +
+        ' · ' +
+        comparison.map((x) => x.text).join(', ') +
+        '. ' +
+        (changes.length
+          ? 'Khác bảng đang an ở ' + changes.map((x) => x.label).join(' và ') + '.'
+          : 'Trùng bốn sao của bảng đang an.'),
+    );
+  }
+  const start = c.palaces.find((p) => p.isMenh).branch;
+  const palace = (i) => c.palaces[(start + i) % 12];
+  const axis = [0, 4, 8, 6].map(palace);
+  const position = new Map(axis.flatMap((p) => p.stars.map((s) => [s.ref, p])));
+  const sets = [
+    ['Sát Phá Tham', [13, 14, 9], 'Khi đổi cách làm, hãy chỉ rõ phần cần bỏ và điều đáng giữ.'],
+    [
+      'Cơ Nguyệt Đồng Lương',
+      [6, 8, 3, 12],
+      'Việc cần lắng nghe, tính trước và chăm nom lâu dài là nơi nên thử sức.',
+    ],
+    [
+      'Tử Phủ Vũ Tướng',
+      [1, 7, 4, 11],
+      'Gánh việc chung cần biết phân quyền, giữ của và chọn người cùng làm.',
+    ],
+    ['Cự Nhật', [10, 5], 'Có điều cần nói cho tỏ. Sức thuyết phục nằm ở chỗ lời nói có việc thật làm chứng.'],
+    ['Tả Hữu hội chiếu', [61, 62], 'Xem ai có thể cùng san việc và ai biết nhắc mình lúc quyết quá nhanh.'],
+    ['Xương Khúc hội chiếu', [57, 58], 'Học được điều hay, hãy thử viết lại sao cho người khác dùng được.'],
+    [
+      'Khôi Việt hội chiếu',
+      [59, 60],
+      'Khi được người đi trước chỉ đường, nên mang theo một câu hỏi đã nghĩ kỹ.',
+    ],
+    [
+      'Tam kỳ gia hội',
+      toanThu(c.canChi.year.stem).slice(0, 3),
+      'Lộc, Quyền và Khoa cùng hội theo bảng đối chiếu. Hãy xét từng cung nhận Hóa trước khi luận.',
+    ],
+  ];
+  if ([2, 8].includes(start) && position.get(1) === axis[0] && position.get(7) === axis[0])
+    sets.unshift([
+      'Tử Phủ đồng cung',
+      [1, 7],
+      'Mệnh cùng thấy hai sao ở Dần hoặc Thân. Nhìn thêm Thất Sát ở Thiên Di để xét lúc cần quyết đoán.',
+    ]);
+  const matches = sets
+    .filter(([, refs]) => refs.every((r) => position.has(r)))
+    .map(
+      ([label, refs, text]) =>
+        label + ' · ' + refs.map((r) => names[r] + ' ở ' + vn(position.get(r).id)).join(', ') + '. ' + text,
+    );
+  return {
+    rows,
+    matches,
+    groups: Array.from({ length: 4 }, (_, i) => [i, i + 4, i + 8].map((j) => vn(palace(j).id)).join(' – ')),
+    pairs: Array.from({ length: 6 }, (_, i) => [i, i + 6].map((j) => vn(palace(j).id)).join(' ↔ ')),
+  };
 }

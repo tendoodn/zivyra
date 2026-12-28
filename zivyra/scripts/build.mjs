@@ -40,8 +40,16 @@ await build({
   legalComments: 'eof',
   logLevel: 'info',
 });
-for (const file of ['index.html', 'styles.css', 'serif-vi.woff2', '_headers', 'icon.svg', 'manifest.webmanifest'])
+for (const file of [
+  'index.html',
+  'styles.css',
+  'serif-vi.woff2',
+  '_headers',
+  'icon.svg',
+  'manifest.webmanifest',
+])
   await copyFile('web/' + file, staging + '/' + file);
+for (const file of ['_worker.js', '_routes.json']) await copyFile('pages/' + file, staging + '/' + file);
 await writeFile(staging + '/NOTICE.txt', notices);
 const hash = createHash('sha256');
 for (const f of (await readdir(staging)).sort()) hash.update(await readFile(staging + '/' + f));

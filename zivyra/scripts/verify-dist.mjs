@@ -5,6 +5,8 @@ const files = (await readdir('dist')).sort();
 assert.deepEqual(files, [
   'NOTICE.txt',
   '_headers',
+  '_routes.json',
+  '_worker.js',
   'app.js',
   'icon.svg',
   'index.html',
@@ -33,7 +35,7 @@ for (const rule of [
   "form-action 'none'",
   "object-src 'none'",
   "frame-ancestors 'none'",
-  "X-Robots-Tag: noindex, nofollow, noarchive",
+  'X-Robots-Tag: noindex, nofollow, noarchive',
   "base-uri 'none'",
 ])
   assert.ok(headers.includes(rule));
@@ -47,7 +49,7 @@ for (const name of [...(await readdir('web'))].filter((n) => n.endsWith('.mjs') 
 }
 const notices = await readFile('dist/NOTICE.txt', 'utf8');
 assert.ok(notices.includes(await readFile('docs/NotoSerif-OFL.txt', 'utf8')));
-assert.equal((await readFile('dist/serif-vi.woff2')).subarray(0,4).toString(),'wOF2');
+assert.equal((await readFile('dist/serif-vi.woff2')).subarray(0, 4).toString(), 'wOF2');
 assert.match(notices, /2016 doanguyen/);
 const lock = JSON.parse(await readFile('package-lock.json', 'utf8'));
 for (const [path, item] of Object.entries(lock.packages)) {

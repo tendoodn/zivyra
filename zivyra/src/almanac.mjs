@@ -37,20 +37,29 @@ function slot(parent, branch) {
 }
 export function calendarDay(d) {
   const lunar = solarToVn(d);
-  const { year, month, day, hour = 12, minute = 0 } = d;
+  const { year, month, day, hour = 12, minute = 0, second = 0, millisecond = 0 } = d;
   if (
     !Number.isInteger(hour) ||
     hour < 0 ||
     hour > 23 ||
     !Number.isInteger(minute) ||
     minute < 0 ||
-    minute > 59
+    minute > 59 ||
+    !Number.isInteger(second) ||
+    second < 0 ||
+    second > 59 ||
+    !Number.isInteger(millisecond) ||
+    millisecond < 0 ||
+    millisecond > 999
   )
     throw Error('Giờ không hợp lệ');
   const utc = Date.UTC(year, month - 1, day);
   const jd = utc / 86400000 + 2440588;
   const sector = Math.floor(
-    ((SunPosition(new Date(utc + ((hour - 7) * 60 + minute) * 60000)).elon + 45) % 360) / 30,
+    ((SunPosition(new Date(utc + ((hour - 7) * 60 + minute) * 60000 + second * 1000 + millisecond)).elon +
+      45) %
+      360) /
+      30,
   );
   const y = year - (month <= 2 && sector >= 10 ? 1 : 0);
   const pair = (s, b) => ({ stem: s % 10, branch: b % 12 });
@@ -61,7 +70,15 @@ export function calendarDay(d) {
     ...pair(dy.stem * 2 + b, b),
     ...slot(dy.branch, b),
   }));
+  const endMonth =
+    (Math.floor(((SunPosition(new Date(utc + 17 * 3600000 - 1)).elon + 45) % 360) / 30) + 2) % 12;
+  const truc = (dy.branch - endMonth + 12) % 12;
   return {
+    truc,
+    trucName: trucNames[truc],
+    endMonth,
+    lunarSpirit: folkSlot(lunar.month + 1, dy.branch),
+    solarSpirit: folkSlot(endMonth, dy.branch),
     day,
     lunar,
     pillars: [yr, mo, dy, hours[Math.floor((hour + 1) / 2) % 12]],
@@ -73,4 +90,16 @@ export function monthDays(d) {
   return Array.from({ length: new Date(Date.UTC(d.year, d.month, 0)).getUTCDate() }, (_, i) =>
     calendarDay({ year: d.year, month: d.month, day: i + 1 }),
   );
+}
+
+// Folk calendar uses the whole civil day of giao tiết for Trực; the Four Pillars
+// and divination clock above retain the actual time within that day.
+const trucNames = 'Kiến Trừ Mãn Bình Định Chấp Phá Nguy Thành Thu Khai Bế'.split(' ');
+function folkSlot(parent, branch) {
+  const item = slot(parent, branch);
+  return {
+    ...item,
+    name:
+      { 'Thiên Đức': 'Kim Đường', 'Huyền Vũ': 'Nguyên Vũ', 'Câu Trần': 'Câu Trận' }[item.name] || item.name,
+  };
 }

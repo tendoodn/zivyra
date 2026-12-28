@@ -1,0 +1,104 @@
++ diff -qr --exclude=node_modules --exclude=dist /workspace/scratch/r24/rebuild/zivyra .
+Files /workspace/scratch/r24/rebuild/zivyra/web/divination.mjs and ./web/divination.mjs differ
+++ diff -qr --exclude=node_modules --exclude=dist /workspace/scratch/r24/rebuild/zivyra .
+++ wc -l
++ test 1 = 1
++ diff -u /workspace/scratch/r24/rebuild/zivyra/web/divination.mjs web/divination.mjs
+--- /workspace/scratch/r24/rebuild/zivyra/web/divination.mjs	2026-12-28 14:25:50.000000000 +0700
++++ web/divination.mjs	2026-12-28 14:28:45.000000000 +0700
+@@ -244,7 +244,12 @@
+     }
+     const board = lines(data, date.pillars[1], date.pillars[2]),
+       focus = counsel(board, data.topic);
+-    data.advice = focus.headline + ' ' + focus.advice;
++    const changes = board.rows.filter((r) => r.moving);
++    const movement = changes.length === 1
++      ? 'Hào ' + changes[0].n + ' · ' + changes[0].role + ' chuyển thành ' + changes[0].change.role +
++        ' (' + changes[0].back + '). '
++      : '';
++    data.advice = focus.headline + ' ' + movement + focus.advice;
+     const summary = node('article', undefined, 'paper');
+     summary.append(
+       node('small', 'Dụng thần · ' + focus.title, 'rubric'),
++ test 1 = 1
++ npm ci --ignore-scripts --no-audit --no-fund --offline
+
+added 9 packages in 12s
++ npm run build
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  885.3kb
+  .dist-staging/app.js     243.5kb
+
+⚡ Done in 4676ms
++ sha256sum dist/NOTICE.txt dist/_headers dist/_routes.json dist/_worker.js dist/app.js dist/icon.svg dist/index.html dist/manifest.webmanifest dist/serif-vi.woff2 dist/styles.css dist/sw.js dist/worker.js
++ npm run build
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  885.3kb
+  .dist-staging/app.js     243.5kb
+
+⚡ Done in 2874ms
++ sha256sum -c /workspace/scratch/r24/final.sha
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/_routes.json: OK
+dist/_worker.js: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
++ node scripts/verify-dist.mjs
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+_routes.json 55 gzip 69
+_worker.js 891 gzip 483
+app.js 249393 gzip 77910
+icon.svg 380 gzip 251
+index.html 25862 gzip 7629
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 26323 gzip 6731
+sw.js 1767 gzip 856
+worker.js 906542 gzip 279586
+total bytes 1273555
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
++ node --test tests/r24.test.mjs
+✔ Pages restricts dynamic route, forbids requests containing questions and issues one no-store receipt (790.511382ms)
+✔ Sấp 2, ngửa 3, six groups, reject incomplete and sparse receipts (12.847444ms)
+✔ Tiệm, Tổn, Thái and Chu Hi reading priorities (4.505839ms)
+✔ 4096 states, all 8 palaces × 8 stages, mutual and changed line structure (1193.511364ms)
+✔ 14 Sep Truân → Tỷ, hidden Tài under line 3 (801.422765ms)
+✔ 16 Sep Cấu → Tụng, active Hợi and hidden Dần (8.05574ms)
+✔ 20 Sep Hằng → Tiểu Quá, preserve multiple matches (3.690401ms)
+✔ 22 Sep Thăng → Tỉnh, transformed role uses Chấn, not Khảm (9.139685ms)
+✔ Mai Hoa, lunar 15/8 year Ngọ hour Thìn (14.801017ms)
+✔ Hàn lộ and lunar month change occur on different days (70.466876ms)
+✔ 1985 and 36 tuổi mụ, Tam Tai and age 66 (9.763304ms)
+✔ Bát Trạch, century change and male/female central palace (25.761872ms)
+✔ 51K-678.39, Hà Đồ and Mai Hoa plate example (181.519284ms)
+✔ Registration part only, leading zeros, series separators, no nút on SIM (16.772837ms)
+✔ All ten supplied transformation rows, as a separate overlay (257.716271ms)
+✔ Different readings use the actual element relation, changing paperwork and hidden role (8.149842ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6817.792305
++ PYTHONPATH=/workspace/scratch/r24/../r21/packages
++ python /workspace/scratch/r24/updated-assets.py
++ echo PASS
+PASS

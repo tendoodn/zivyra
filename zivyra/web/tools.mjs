@@ -1,14 +1,16 @@
 import { birthPillars, assessPillars, elements } from '../src/four-pillars.mjs';
 import { pillarReading } from '../src/changes.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
-import { throwCoins, analyzeSim } from './oracle.mjs';
+import { divination } from './divination.mjs';
+import { folkText } from './folk.mjs';
+import { rankDay } from '../src/day-rank.mjs';
 import { reader, together } from './books.mjs';
-import { slip } from './export.mjs';
+
 const $ = (id) => document.getElementById(id);
 const pair = (p) => can[p.stem] + ' ' + chi[p.branch];
 const dateVN = () => new Date(Date.now() + 7 * 3600000).toISOString();
 const pad = (x) => String(x).padStart(2, '0');
-// The lunar calendar supplies one day classification, shared by all occasions.
+
 const occasions = {
   'ngay-cuoi': [
     'cưới',
@@ -36,10 +38,13 @@ const tools = {
     Object.entries(occasions).map(([key, [what]]) => [key, ['Xem ngày ' + what, 'Tìm ngày trong tháng']]),
   ),
   'lich-am': ['Lịch âm Việt Nam', 'Đổi lịch'],
-  'ngay-tot': ['Xem ngày tốt trong tháng', 'Tra ngày hoàng đạo'],
+  'ngay-tot': ['Xem ngày tốt trong tháng', 'Xếp ngày trong tháng'],
   'gio-dep': ['Xem giờ đẹp trong ngày', 'Tra mười hai giờ'],
   'bat-tu': ['Bát Tự theo tiết khí', 'Lập bốn trụ'],
   'kinh-dich': ['Gieo quẻ Kinh Dịch', 'Gieo sáu hào'],
+  'cung-phi': ['Cung phi Bát Trạch', 'Tra cung và hướng'],
+  'bien-so': ['Xem biển số xe', 'Đọc dãy đăng ký'],
+  'xem-tuoi': ['Kim Lâu, Tam Tai và Hoang Ốc', 'Xem năm cưới hỏi, làm nhà'],
   sim: ['Xem sim số đẹp', 'Xem cấu trúc số'],
 };
 function task() {
@@ -240,79 +245,15 @@ export function setupTools(node) {
   const single = $('tool-form'),
     out = $('tool-output'),
     fields = $('tool-input');
+  const oracle = divination({ node, field, fields, out, calendar });
+  const folk = ['sim', 'bien-so', 'xem-tuoi', 'cung-phi'];
   function reset() {
+    oracle.cancel();
     calendar.cancel();
     out.replaceChildren();
   }
   single.oninput = reset;
   single.onreset = reset;
-  function showOracle() {
-    const question = fields.firstElementChild.lastElementChild.value.trim().normalize('NFC');
-    const data = {
-      ...throwCoins(),
-      question,
-      time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }) + ' · UTC+7',
-    };
-    out.append(node('small', data.time, 'rubric'), node('p', question));
-    const row = node('div', undefined, 'casts');
-    for (const [i, part] of [data.main, data.next].entries()) {
-      if (!part) continue;
-      const card = node('div');
-      card.append(
-        node('small', i ? 'Quẻ biến' : 'Quẻ chủ', 'rubric'),
-        node('h3', part.title),
-        node('small', part.pair),
-      );
-      for (let j = 5; j >= 0; j--)
-        card.append(
-          node(
-            'div',
-            undefined,
-            'bar ' + (part.bits[j] ? '' : 'yin ') + (!i && data.moving.includes(j + 1) ? 'moving' : ''),
-          ),
-        );
-      card.append(node('p', part.text));
-      row.append(card);
-    }
-    const save = node('button', 'Tải phiếu xăm PDF', 'primary');
-    save.id = 'slip';
-    save.onclick = async () => {
-      save.disabled = true;
-      try {
-        await slip(data);
-      } catch {
-        out.append(node('p', 'Chưa tạo được PDF. Hãy thử lại.'));
-      } finally {
-        save.disabled = false;
-      }
-    };
-    out.append(
-      row,
-      node('p', 'Hào từ dưới lên · ' + data.values.join(' · ')),
-      node(
-        'p',
-        data.next
-          ? 'Đọc quẻ chủ để xét thế ban đầu. Đổi riêng các hào động, ta có quẻ biến để suy ngẫm thêm một chiều chuyển khác.'
-          : 'Sáu hào đều tĩnh, chỉ đọc quẻ chủ. Quẻ tĩnh không có nghĩa là mọi việc sẽ đứng yên.',
-        'hint',
-      ),
-      ...data.moving.map((k) =>
-        node(
-          'p',
-          'Hào ' +
-            k +
-            ' · ' +
-            (data.values[k - 1] === 6 ? 'Lão âm (6) chuyển dương' : 'Lão dương (9) chuyển âm') +
-            ' · ' +
-            (k <= 3 ? 'Hạ quái' : 'Thượng quái'),
-          'hint',
-        ),
-      ),
-      node('p', 'Hào động · ' + (data.moving.join(', ') || 'Không có, giữ nguyên quẻ chủ')),
-      save,
-      node('p', 'Phiếu có chứa câu hỏi của bạn. Hãy giữ riêng tư.', 'hint'),
-    );
-  }
   function showDate({ date, days }) {
     const { lunar: l } = date;
     const rollover = fields.querySelector('[name=rollover]')?.value;
@@ -385,28 +326,67 @@ export function setupTools(node) {
       );
       return;
     }
+    const method = fields.querySelector('[name=solar]')?.checked ? 'solar' : 'lunar';
+    const birth = +fields.querySelector('[name=birth]')?.value;
+    const rank = (d) => rankDay(d, mode, birth, method);
+    const current = rank(date);
     out.append(
-      node('p', 'Ngày ' + pair(p[2]) + ' · ' + date.name + ' · ' + (date.bright ? 'Hoàng đạo' : 'Hắc đạo')),
+      node('h3', 'Ngày ' + pair(p[2]) + ' · Trực ' + date.trucName),
+      node(
+        'p',
+        current.name +
+          ' · ' +
+          (current.bright ? 'Hoàng đạo' : 'Hắc đạo') +
+          ' · Xung ' +
+          chi[(p[2].branch + 6) % 12],
+      ),
+      node(
+        'p',
+        'Theo tháng âm · ' +
+          date.lunarSpirit.name +
+          '. Theo tiết khí · ' +
+          date.solarSpirit.name +
+          '. Trực lấy tháng ' +
+          chi[date.endMonth] +
+          ' từ ngày giao tiết.',
+        'hint',
+      ),
     );
     if (mode === 'ngay-tot' || mode === 'lich-am' || Object.hasOwn(occasions, mode)) {
       const filter = fields.querySelector('select')?.value;
       const month = fields.querySelector('input').value.slice(0, 7);
       if (occasions[mode]) out.append(node('p', occasions[mode][1]));
       const group = node('div', undefined, 'dates');
+      if (mode !== 'lich-am') {
+        out.append(
+          node('p', 'Điểm ngày đã chọn · ' + current.total + ' (' + current.why + ').'),
+          node(
+            'p',
+            'Xếp từ cao xuống thấp. Điểm tham khảo theo thần trực, 12 Trực và xung chi năm sinh nếu có. Chưa xét sao ngày, nhị thập bát tú hoặc các kiêng kỵ khác.',
+            'hint',
+          ),
+        );
+        days.sort((a, b) => rank(b).total - rank(a).total || a.day - b.day);
+      }
       for (const d of days) {
-        if (mode !== 'lich-am' && !d.bright) continue;
+        const rating = rank(d);
         const weekday = new Date(month + '-' + pad(d.day) + 'T12:00:00+07:00').getUTCDay();
         const weekend = weekday === 0 || weekday === 6;
         if ((filter === 'weekend' && !weekend) || (filter === 'work' && weekend)) continue;
         const b = node(
           'button',
           (filter ? (weekday ? 'T' + (weekday + 1) : 'CN') + ' · ' : '') + d.day + ' · ' + pair(d.pillars[2]),
-          d.bright ? 'jade' : '',
+          rating.bright ? 'jade' : '',
         );
         b.append(
           node(
             'small',
-            d.name + ' · Âm ' + d.lunar.day + '/' + d.lunar.month + (d.lunar.leapMonth ? ' N' : ''),
+            (mode === 'lich-am' ? rating.name + ' · ' + d.trucName : rating.total + ' điểm · ' + rating.why) +
+              ' · Âm ' +
+              d.lunar.day +
+              '/' +
+              d.lunar.month +
+              (d.lunar.leapMonth ? ' N' : ''),
           ),
         );
         b.onclick = () => {
@@ -420,7 +400,7 @@ export function setupTools(node) {
         node(
           'h4',
           group.childElementCount
-            ? (mode === 'lich-am' ? 'Trong tháng' : 'Ngày hoàng đạo trong tháng') + ' · chọn ngày để xem'
+            ? (mode === 'lich-am' ? 'Trong tháng' : 'Thứ tự tham khảo trong tháng') + ' · chọn ngày để xem'
             : 'Chưa có ngày phù hợp. Hãy thử khung ngày khác.',
         ),
         group,
@@ -429,10 +409,14 @@ export function setupTools(node) {
     if (mode === 'gio-dep') {
       const grid = node('div', undefined, 'dates');
       date.hours.forEach((h, i) => {
-        const item = node('div', pair(h), h.bright ? 'jade' : '');
+        const clash = birth && Math.abs(((birth - 4) % 12) - i) === 6;
+        const item = node('div', pair(h), h.bright && !clash ? 'jade' : '');
         item.append(
           node('small', i ? pad(2 * i - 1) + ':00–' + pad(2 * i) + ':59' : '00:00–00:59 và 23:00–23:59'),
-          node('small', h.name + ' · ' + (h.bright ? 'Hoàng đạo' : 'Hắc đạo')),
+          node(
+            'small',
+            h.name + ' · ' + (h.bright ? 'Hoàng đạo' : 'Hắc đạo') + (clash ? ' · Xung tuổi' : ''),
+          ),
         );
         grid.append(item);
       });
@@ -442,14 +426,17 @@ export function setupTools(node) {
   single.onsubmit = (e) => {
     e.preventDefault();
     reset();
-    if (mode === 'sim') {
-      out.append(
-        node('h3', 'Dấu ấn dãy số'),
-        ...analyzeSim(single.querySelector('input').value).map((x) => node('p', x)),
-      );
-    } else if (mode === 'kinh-dich') showOracle();
+    if (folk.includes(mode)) {
+      try {
+        const [heading, ...content] = folkText(mode, fields);
+        out.append(node('h3', heading), ...content.map((t) => node('p', t)));
+      } catch (e) {
+        out.textContent = e.message;
+      }
+    } else if (mode === 'kinh-dich') oracle.submit();
     else {
-      const [d, t] = fields.querySelectorAll('input');
+      const d = fields.querySelector('[type=date]'),
+        t = fields.querySelector('[type=time]');
       const [year, month, day] = d.value.split('-').map(Number);
       const [hour, minute] = (t?.value || '12:00').split(':').map(Number);
       calendar.run({ date: { year, month, day, hour, minute } }, out, showDate);
@@ -457,6 +444,7 @@ export function setupTools(node) {
     if (matchMedia('(max-width:760px)').matches) out.scrollIntoView();
   };
   function tool(key) {
+    oracle.leave();
     mode = key;
     reset();
     fields.replaceChildren();
@@ -464,22 +452,34 @@ export function setupTools(node) {
     $('tool-kind').textContent = 'Thiên Thư · Công cụ';
     $('tool-title').textContent = title;
     $('run').textContent = run;
-    if (key === 'sim') {
-      field(fields, 'Số di động Việt Nam', 'tel', {
-        required: true,
-        maxLength: 24,
-        placeholder: 'Ví dụ · 09xx xxx xxx',
-      });
+    const year = (label, name, required = false) =>
+      field(fields, label, 'number', { name, min: 1900, max: 2099, required, placeholder: 'Ví dụ · 1990' });
+    const gender = (name) => {
+      const select = field(fields, 'Giới tính theo quy ước', 'select', { name });
+      select.append(new Option('Nam', 'male'), new Option('Nữ', 'female'));
+    };
+    if (folk.includes(key)) {
+      if (key === 'sim' || key === 'bien-so') {
+        const sim = key === 'sim';
+        field(fields, sim ? 'Số di động Việt Nam' : 'Biển số hoặc dãy đăng ký', sim ? 'tel' : 'text', {
+          name: 'digits',
+          required: true,
+          maxLength: 24,
+          placeholder: sim ? '09xx xxx xxx' : '51K-678.39',
+        });
+        year('Năm sinh âm lịch của chủ sở hữu (tùy chọn)', 'birth');
+      } else {
+        year('Năm sinh âm lịch', 'birth', true);
+        if (key === 'cung-phi') {
+          gender('gender');
+          year('Năm sinh âm lịch người thứ hai (tùy chọn)', 'other');
+          gender('gender2');
+        } else year('Năm muốn xem (âm lịch)', 'year', true);
+      }
       $('tool-hint').textContent =
-        'Nhận diện đuôi lặp, tiến, cặp đảo và đối xứng. Không định giá hay chấm vận may. Số không được lưu hoặc gửi đi.';
-    } else if (key === 'kinh-dich') {
-      field(fields, 'Điều bạn đang phân vân (tùy chọn)', 'textarea', {
-        maxLength: 174,
-        placeholder: 'Viết câu hỏi của bạn…',
-      });
-      $('tool-hint').textContent =
-        'Gieo ba đồng xu sáu lần từ dưới lên. Sấp tính 2, ngửa tính 3. Hào 6 và 9 đổi âm dương. Gợi ý do ZIVYRA biên soạn để chiêm nghiệm.';
-    } else {
+        'Năm âm đổi vào Tết. Nếu sinh trước Tết, dùng năm trước. Chỉ tham khảo tập quán dân gian. Dữ liệu được tính ngay trên máy.';
+    } else if (key === 'kinh-dich') oracle.setup();
+    else {
       field(fields, key === 'bat-tu' ? 'Ngày sinh dương lịch' : 'Ngày dương lịch', 'date', {
         min: '1976-01-01',
         max: '2050-12-31',
@@ -495,7 +495,7 @@ export function setupTools(node) {
       $('tool-hint').textContent =
         key === 'bat-tu'
           ? 'Bốn trụ thử nghiệm theo kinh độ Mặt Trời · UTC+7. Chưa thẩm định Tử Bình.'
-          : 'Tháng tiết khí lúc 12 giờ UTC+7. Dùng bảng Thần trực của lunar-javascript 1.7.7 để tra hoàng đạo theo chi tháng và chi ngày. Chỉ tham khảo, chưa xét từng công việc hoặc tuổi.';
+          : 'Thần trực theo tháng âm Việt Nam. Có thể chuyển sang tháng tiết khí để đối chiếu. Trực tính theo tiết khí ở cả hai cách.';
       if (Object.hasOwn(occasions, key)) {
         const filter = field(fields, 'Ngày có thể thu xếp', 'select');
         filter.add(new Option('Cả tuần', 'all'));
@@ -503,7 +503,13 @@ export function setupTools(node) {
         filter.add(new Option('Thứ Bảy và Chủ nhật', 'weekend'));
         filter.onchange = () => single.requestSubmit();
       }
-      if (key !== 'bat-tu') single.requestSubmit();
+      if (key !== 'bat-tu') {
+        const change = field(fields, 'Dùng tháng tiết khí cho thần trực', 'checkbox', { name: 'solar' });
+        change.parentNode.className = 'check';
+        change.onchange = () => single.requestSubmit();
+        if (key !== 'lich-am') year('Năm sinh âm lịch để xét xung (tùy chọn)', 'birth');
+        single.requestSubmit();
+      }
     }
     if (!out.hasChildNodes()) {
       const art = $('wheel').firstElementChild.cloneNode(true);

@@ -25,6 +25,10 @@ const transformations = [
 export const transformHosts = (stem) => [...transformations[stem]];
 const pair = (s, b) => ({ stem: s % 10, branch: wrap(b) });
 const yearPair = (y) => pair(y - 4, y - 4);
+export function natalForYear(year) {
+  const { stem, branch } = yearPair(year);
+  return elements[napAm(stem, branch)];
+}
 function pillars(n) {
   const { year, month } = n.effective,
     s = n.adjustedSolar;

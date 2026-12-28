@@ -1520,3 +1520,55 @@ legend {
     break-inside: avoid;
   }
 }
+
+/* Both the hexagram and its written reading use the same bottom-up numbering. */
+#oracle-reading,
+#oracle-learn {
+  overflow-wrap: anywhere;
+}
+#oracle-learn {
+  margin-top: 28px;
+}
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 26px 0 14px;
+}
+.reading-grid h3,
+#oracle-reading h3 {
+  margin: 12px 0;
+}
+.six-bars {
+  max-width: 146px;
+  margin: 30px auto;
+}
+.yao {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 18px;
+  padding: 18px;
+  border-top: 1px solid var(--border);
+}
+.yao p {
+  margin: 5px 0;
+}
+.focus-line {
+  box-shadow: inset 3px 0 var(--gold);
+  background: var(--selected);
+}
+#oracle-reading > article {
+  margin-top: 32px;
+}
+#oracle-reading > h3 {
+  margin-top: 38px;
+}
+@media (max-width: 800px) {
+  .reading-grid,
+  .yao {
+    grid-template-columns: 1fr;
+  }
+  .yao {
+    gap: 8px;
+  }
+}

@@ -1,6 +1,6 @@
 import { hexagramLessons } from '../src/changes.mjs';
 // Trigrams indexed by yang bits, bottom line least significant.
-const symbols = ['Khôn', 'Chấn', 'Khảm', 'Đoài', 'Cấn', 'Ly', 'Tốn', 'Càn'];
+export const symbols = ['Khôn', 'Chấn', 'Khảm', 'Đoài', 'Cấn', 'Ly', 'Tốn', 'Càn'];
 // King Wen sequence, columns lower trigram, rows upper.
 const order = [
   [2, 24, 7, 19, 15, 36, 46, 11],
@@ -16,32 +16,44 @@ const names =
   'Càn|Khôn|Truân|Mông|Nhu|Tụng|Sư|Tỷ|Tiểu Súc|Lý|Thái|Bĩ|Đồng Nhân|Đại Hữu|Khiêm|Dự|Tùy|Cổ|Lâm|Quán|Phệ Hạp|Bí|Bác|Phục|Vô Vọng|Đại Súc|Di|Đại Quá|Khảm|Ly|Hàm|Hằng|Độn|Đại Tráng|Tấn|Minh Di|Gia Nhân|Khuê|Kiển|Giải|Tổn|Ích|Quải|Cấu|Tụy|Thăng|Khốn|Tỉnh|Cách|Đỉnh|Chấn|Cấn|Tiệm|Quy Muội|Phong|Lữ|Tốn|Đoài|Hoán|Tiết|Trung Phu|Tiểu Quá|Ký Tế|Vị Tế'.split(
     '|',
   );
+export function figure(bits) {
+  const tri = (i) => bits[i] + 2 * bits[i + 1] + 4 * bits[i + 2];
+  const lo = tri(0),
+    hi = tri(3),
+    id = order[hi][lo];
+  return {
+    lo,
+    hi,
+    id,
+    bits,
+    title: 'Quẻ ' + id + ' · ' + names[id - 1],
+    pair: 'Thượng ' + symbols[hi] + ' · Hạ ' + symbols[lo],
+    text: hexagramLessons[id],
+  };
+}
 export function cast(values) {
-  if (values.length !== 6 || !values.every((x) => [6, 7, 8, 9].includes(x))) throw Error('Cần đủ sáu hào');
+  if (!Array.isArray(values) || values.length !== 6 || ![...values].every((x) => [6, 7, 8, 9].includes(x)))
+    throw Error('Cần đủ sáu hào, mỗi hào từ 6 đến 9.');
   const moving = values.flatMap((v, i) => (v === 6 || v === 9 ? [i + 1] : []));
-  function read(change) {
-    const bits = values.map((x, i) => x % 2 ^ (change && moving.includes(i + 1)));
-    const tri = (i) => bits[i] + 2 * bits[i + 1] + 4 * bits[i + 2];
-    const lo = tri(0),
-      hi = tri(3),
-      id = order[hi][lo];
-    return {
-      id,
-      bits,
-      title: 'Quẻ ' + id + ' · ' + names[id - 1],
-      pair: 'Thượng ' + symbols[hi] + ' · Hạ ' + symbols[lo],
-      text: hexagramLessons[id],
-    };
-  }
-  return { values, moving, main: read(false), next: moving.length ? read(true) : null };
+  const b = values.map((x) => x % 2);
+  return {
+    values,
+    moving,
+    main: figure(b),
+    support: figure([b[1], b[2], b[3], b[2], b[3], b[4]]),
+    next: moving.length ? figure(b.map((x, i) => x ^ moving.includes(i + 1))) : null,
+  };
+}
+export function fromCoins(coins) {
+  if (!Array.isArray(coins) || coins.length !== 18 || ![...coins].every((x) => x === 2 || x === 3))
+    throw Error('Lượt gieo không hợp lệ.');
+  return {
+    ...cast(Array.from({ length: 6 }, (_, i) => coins.slice(3 * i, 3 * i + 3).reduce((a, b) => a + b))),
+    coins,
+  };
 }
 export function throwCoins() {
-  const coins = crypto.getRandomValues(new Uint8Array(18));
-  return cast(
-    Array.from({ length: 6 }, (_, i) =>
-      coins.slice(i * 3, i * 3 + 3).reduce((sum, x) => sum + 2 + (x & 1), 0),
-    ),
-  );
+  return fromCoins(Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => 2 + (b & 1)));
 }
 export function analyzeSim(input) {
   const s = input

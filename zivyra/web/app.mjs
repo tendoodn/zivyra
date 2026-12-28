@@ -1,4 +1,4 @@
-import { yearLines } from './method.mjs';
+import { yearLines, schools } from './method.mjs';
 import { cleanName, nameReading } from './names.mjs';
 import { palaceText } from './reading.mjs';
 import { principal } from '../src/editorial.mjs';
@@ -923,6 +923,31 @@ function updatePeriod() {
     ...yearLines(current, a).map((t) => node('p', t)),
     node('small', 'Lớp vận thử nghiệm · Tứ Hóa theo can dùng bảng lasotuvi. Sao gốc giữ nguyên.', 'hint'),
   );
+  const other = schools(current, a);
+  const more = node('details', undefined, 'paper');
+  more.id = 'schools';
+  more.append(
+    node('summary', 'Cách cục và Tứ Hóa · Đối chiếu Toàn Thư'),
+    node(
+      'p',
+      'Đọc Mệnh cùng Quan Lộc, Tài Bạch và Thiên Di. Chỉ ghi bộ có đủ các sao trong bốn cung ấy. Độ sáng và sao đi cùng vẫn cần đọc riêng.',
+    ),
+    ...(other.matches.length
+      ? other.matches.map((x) => node('p', x))
+      : [node('p', 'Chưa đủ bộ trong chín nhóm đang xét.')]),
+    node('h4', 'Tứ Hóa theo bảng Toàn Thư được cung cấp'),
+    ...other.rows.map((x) => node('p', x)),
+    node(
+      'p',
+      'Bảng đối chiếu lấy Canh Thái Âm hóa Khoa, Thiên Đồng hóa Kỵ và Nhâm Tả Phù hóa Khoa. Lá số gốc vẫn dùng bảng lasotuvi.',
+      'hint',
+    ),
+    node('h4', 'Bốn nhóm tam hợp'),
+    ...other.groups.map((x) => node('p', x)),
+    node('h4', 'Sáu cặp xung chiếu'),
+    ...other.pairs.map((x) => node('p', x)),
+  );
+  panel.append(more);
 }
 $('age').addEventListener('input', updatePeriod);
 function describe(p) {

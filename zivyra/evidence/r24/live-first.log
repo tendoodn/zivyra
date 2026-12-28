@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/repo/zivyra/scripts/r24-qa.py", line 39, in <module>
+    assert r.ok and 'no-store' in r.headers['cache-control'],r.status
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 400

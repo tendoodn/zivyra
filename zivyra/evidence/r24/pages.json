@@ -1,0 +1,18 @@
+[
+  "zivyra.pages.dev",
+  false,
+  "dev/zivyra-r01-foundation",
+  "e0bbd1dd-3dd7-450c-81e5-5bde0185697f",
+  "success",
+  {
+    "uses_functions": true,
+    "routes": [
+      "/api/gieo-que"
+    ],
+    "previous_stable": "e488f776-ee13-454a-ba20-d6b1751190a5",
+    "superseded_400": "dc672147-a6f4-4511-9dfc-f20d171e89e4",
+    "account_target_checked": true,
+    "pages_concurrent_builds": 1,
+    "assets": 9
+  }
+]

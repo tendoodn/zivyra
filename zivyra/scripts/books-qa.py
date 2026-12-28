@@ -10,7 +10,7 @@ with sync_playwright() as engine:
         page=b.new_page(viewport={'width':width,'height':910},reduced_motion='reduce')
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.on('request',lambda r:errors.append('unexpected request') if r.method!='GET' or not r.url.startswith(base) or '?' in r.url else None)
+        page.on('request',lambda r:errors.append('unexpected request') if not (r.method=='GET' and r.url.startswith(base) and '?' not in r.url or r.method=='POST' and r.url==base+'api/gieo-que' and r.post_data is None) else None)
         page.goto(base)
         def snap(name):
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),name
@@ -36,7 +36,7 @@ with sync_playwright() as engine:
                 page.locator('#reset-people').click()
                 assert not page.locator('#group-book').inner_text()
             elif key=='sim':
-                page.locator('#tool-input input').fill('0900001234')
+                page.locator('#tool-input input[type=tel]').fill('0900001234')
                 page.locator('#run').click()
                 assert 'tiến' in page.locator('#tool-output').inner_text()
             elif key=='kinh-dich':

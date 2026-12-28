@@ -1,0 +1,13 @@
+PASS 1440 form, zodiac hour, name, 12 houses, 10 links, name chapter
+PASS printed A5 book, chapters 0–9, extracted text, pages 48
+PASS 1440 restore branch, no name, story, place or artificial time in restored form
+PASS 1440 seven steps, four pillars, two Zi policies and references
+PASS 1440 5 occasions, filter weekend, day drill-down, no external requests
+PASS 360 form, zodiac hour, name, 12 houses, 10 links, name chapter
+PASS 360 restore branch, no name, story, place or artificial time in restored form
+PASS 360 seven steps, four pillars, two Zi policies and references
+PASS 360 5 occasions, filter weekend, day drill-down, no external requests
+PASS 768 form, zodiac hour, name, 12 houses, 10 links, name chapter
+PASS 768 restore branch, no name, story, place or artificial time in restored form
+PASS 768 seven steps, four pillars, two Zi policies and references
+PASS 768 5 occasions, filter weekend, day drill-down, no external requests

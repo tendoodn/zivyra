@@ -137,37 +137,58 @@ export async function slip(data) {
     gold = '#866224';
   line('Z I V Y R A     ✦     T H I Ê N   T H Ư', 152, 27, gold);
   line('PHIẾU XĂM KINH DỊCH', 256, 62, red);
-  line(data.time, 328);
-  const q = [...data.question];
-  for (let i = 0; i < q.length; i += 58) line(q.slice(i, i + 58).join(''), 425 + (i / 58) * 44);
-  for (const [i, part] of [data.main, data.next].entries()) {
-    if (!part) continue;
-    const x = data.next ? 365 + i * 510 : 620;
-    line(i ? 'QUẺ BIẾN' : 'QUẺ CHỦ', 650, 26, gold, x);
-    line(part.title, 730, 42, red, x, 475);
-    line(part.pair, 790, 26, gold, x);
+  line(data.origin + ' · ' + data.time, 322, 27);
+  const wrap = (text, size) => {
+    g.font = size + 'px system-ui';
+    const rows = [''];
+    for (const word of text.split(/\s+/)) {
+      const more = (rows.at(-1) + ' ' + word).trim();
+      if (rows.at(-1) && g.measureText(more).width > 1000) rows.push(word);
+      else rows[rows.length - 1] = more;
+    }
+    return rows;
+  };
+  wrap(data.question, 27).forEach((t, i) => line(t, 390 + i * 35, 27));
+  const figures = [data.main, data.support, data.next].filter(Boolean);
+  for (const [i, part] of figures.entries()) {
+    const x = 620 + (i - (figures.length - 1) / 2) * 355;
+    line(['QUẺ CHỦ', 'QUẺ HỖ', 'QUẺ BIẾN'][i], 602, 24, gold, x);
+    line(part.title, 655, 32, red, x, 330);
+    line(part.pair, 704, 23, gold, x, 330);
     part.bits.forEach((yang, j) => {
       g.fillStyle = !i && data.moving.includes(j + 1) ? red : '#302a23';
-      const y = 1070 - 45 * j;
-      if (yang) g.fillRect(x - 130, y, 260, 22);
-      else for (const dx of [-130, 15]) g.fillRect(x + dx, y, 115, 22);
+      const y = 953 - 39 * j;
+      if (yang) g.fillRect(x - 108, y, 216, 19);
+      else for (const dx of [-108, 12]) g.fillRect(x + dx, y, 96, 19);
     });
   }
-  line('Hào từ dưới lên   ·   ' + data.values.join('   '), 1180);
-  line('Hào động   ·   ' + (data.moving.join(', ') || 'Không có'), 1240, 30, red);
-  line('GỢI Ý CHIÊM NGHIỆM', 1345, 25, gold);
-  for (const [i, part] of [data.main, data.next].entries())
-    if (part) {
-      g.font = '24px system-ui';
-      const rows = [''];
-      for (const word of part.text.split(' ')) {
-        const row = rows.length - 1,
-          more = (rows[row] + ' ' + word).trim();
-        if (g.measureText(more).width > 1020) rows.push(word);
-        else rows[row] = more;
-      }
-      rows.forEach((row, j) => line(row, 1380 + i * 117 + j * 28, 24));
+  line(
+    'Hào từ dưới lên   ·   ' +
+      data.values.join('   ') +
+      '       |       Động   ·   ' +
+      (data.moving.join(', ') || 'Không có'),
+    1042,
+    28,
+  );
+  line(data.order, 1099, 26, red);
+  line('GỢI Ý CHIÊM NGHIỆM', 1170, 25, gold);
+  const content = [
+    data.note || data.main.text,
+    data.note ? null : data.next?.text,
+    data.method,
+    data.advice,
+  ].filter(Boolean);
+  let size = 26;
+  const layout = () => content.map((t) => wrap(t, size));
+  while (layout().flat().length * (size + 6) + content.length * 13 > 387 && size > 16) size--;
+  let y = 1216;
+  for (const rows of layout()) {
+    for (const t of rows) {
+      line(t, y, size);
+      y += size + 6;
     }
+    y += 13;
+  }
   line('Gợi ý do ZIVYRA biên soạn để tham khảo, không dự báo kết quả.', 1630, 24, gold);
   saveBlob(await pdf(canvas), 'zivyra-phieu-xam.pdf');
 }

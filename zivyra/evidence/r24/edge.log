@@ -1,0 +1,3 @@
+PASS empty browser POST, null and empty byte stream
+PASS nonempty body refused
+PASS six lines and receipt available

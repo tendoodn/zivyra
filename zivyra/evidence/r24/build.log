@@ -1,0 +1,82 @@
++ npm run build
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  885.3kb
+  .dist-staging/app.js     243.5kb
+
+⚡ Done in 607ms
++ sha256sum -c /workspace/scratch/r24/fixed.sha
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/_routes.json: OK
+dist/_worker.js: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
++ node scripts/verify-dist.mjs
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+_routes.json 55 gzip 69
+_worker.js 1247 gzip 625
+app.js 249393 gzip 77910
+icon.svg 380 gzip 251
+index.html 25862 gzip 7629
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 26323 gzip 6731
+sw.js 1767 gzip 856
+worker.js 906542 gzip 279586
+total bytes 1273911
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
++ git diff --stat --cached
+ zivyra/pages/_routes.json      |   1 +
+ zivyra/pages/_worker.js        |  25 +++
+ zivyra/scripts/books-qa.py     |   4 +-
+ zivyra/scripts/build.mjs       |  10 +-
+ zivyra/scripts/r24-qa.py       | 134 +++++++++++++++
+ zivyra/scripts/reading-qa.py   |   4 +-
+ zivyra/scripts/serve-pages.mjs |  55 ++++++
+ zivyra/scripts/verify-dist.mjs |   6 +-
+ zivyra/src/almanac.mjs         |  35 +++-
+ zivyra/src/day-rank.mjs        |  51 ++++++
+ zivyra/src/vn-profile.mjs      |   4 +
+ zivyra/tests/r24.test.mjs      | 265 +++++++++++++++++++++++++++++
+ zivyra/web/app.mjs             |  27 ++-
+ zivyra/web/divination.mjs      | 367 +++++++++++++++++++++++++++++++++++++++++
+ zivyra/web/export.mjs          |  73 +++++---
+ zivyra/web/folk.mjs            | 220 ++++++++++++++++++++++++
+ zivyra/web/iching.mjs          | 364 ++++++++++++++++++++++++++++++++++++++++
+ zivyra/web/index.html          |  17 +-
+ zivyra/web/method.mjs          |  81 ++++++++-
+ zivyra/web/oracle.mjs          |  58 ++++---
+ zivyra/web/styles.css          |  52 ++++++
+ zivyra/web/tools.mjs           | 210 +++++++++++------------
+ zivyra/web/worker.mjs          |   7 +-
+ 23 files changed, 1904 insertions(+), 166 deletions(-)
++ git ls-remote origin refs/heads/dev/zivyra-r01-foundation refs/heads/main
+98d7ffd06ba1138eec5096cb9b4396c9b2531857	refs/heads/dev/zivyra-r01-foundation
+048daec203f9073a12246fadf579318942d650bf	refs/heads/main
++ df -B1 .
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 1929175040 6041960448  25% /
++ du -sb dist src web tests pages node_modules
+1273911	dist
+146833	src
+271374	web
+883128	tests
+1302	pages
+20872338	node_modules
++ cat /sys/fs/cgroup/cpu.max /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.current
+200000 100000
+8589934592
+491061248
++ echo PASS
+PASS

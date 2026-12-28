@@ -1,0 +1,12 @@
+PASS 1440 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 1440 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 1440 plate, year, palace pair, split month and Trực
+PASS 1440 Tứ Hóa, axes, private inputs and viewport
+PASS 360 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 360 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 360 plate, year, palace pair, split month and Trực
+PASS 360 Tứ Hóa, axes, private inputs and viewport
+PASS 768 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 768 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 768 plate, year, palace pair, split month and Trực
+PASS 768 Tứ Hóa, axes, private inputs and viewport

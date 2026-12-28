@@ -2,7 +2,12 @@ import { generateChart } from '../src/engine.mjs';
 import { calendarDay, monthDays, viewYear } from '../src/almanac.mjs';
 self.onmessage = ({ data }) => {
   try {
-    if (data.date) self.postMessage({ ok: true, date: calendarDay(data.date), days: monthDays(data.date) });
+    if (data.date)
+      self.postMessage({
+        ok: true,
+        date: calendarDay(data.date),
+        days: data.single ? [] : monthDays(data.date),
+      });
     else if (data.people) self.postMessage({ ok: true, charts: data.people.map(generateChart) });
     else self.postMessage({ ok: true, chart: generateChart(data.birth), year: viewYear(data.at) });
   } catch (e) {
