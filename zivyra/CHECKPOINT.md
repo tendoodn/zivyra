@@ -1,8 +1,10 @@
-# ZIVYRA — Checkpoint R03–R24
+# ZIVYRA — Checkpoint R03–R25
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md) · [Prompt R25](SESSION-RECOVERY.md)
+**Mới nhất · R25** [QA và tài nguyên](docs/R25-QA.md) · [Tiếp tục R26](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+
+**Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
 **R23** [Lá số Việt](https://zivyra.pages.dev/#lap-la-so) · [Kiểm thử và tiến độ](docs/R23-QA.md) · [Prompt R24](SESSION-RECOVERY.md)
 
@@ -798,3 +800,57 @@ zivyra/web/worker.mjs
 ```
 
 Mốc bàn giao kế tiếp chỉ sửa CHECKPOINT.md, SESSION-RECOVERY.md, README.md và docs/MASTER-PROMPT.md. Dùng git log -2 --format='%H %T %P %s' để định danh hai commit và git diff --binary 98d7ffd06ba1138eec5096cb9b4396c9b2531857 HEAD để trích toàn bộ thay đổi.
+
+## R25 · Tràng Sinh, Chu Dịch và lịch Việt
+
+R25 · HEAD f62502c345f62fe21f3f5375579bb1de251d711b · Tree 92487caafbca2c93d9fb0fcaf2069beac58edc6b · Parent 7aed620a745d2b9b2eef2c84d26d7d385b9afb8e
+
+Mốc đầu phiên R24 đã kiểm là 7aed620a745d2b9b2eef2c84d26d7d385b9afb8e, Tree 4248d72320707c4746a3a599015fc2a784b576d1, Parent 29039033baeacf1b8d32fd7be700d5c3bd370858. [QA và dung lượng](docs/R25-QA.md) · [So hai nguồn](evidence/r25/life.csv) · [Quẻ](evidence/r25/zhou.csv) · [Tiết khí](evidence/r25/terms.log) · [Build](evidence/r25/dist.log).
+
+PASS 234/234 ứng dụng, 2/2 hạ tầng mô phỏng, typecheck và 27/27 lệnh upstream, PWA và ba kích thước Chromium. 20.448 trường hợp vòng Tràng Sinh. Luận giải gốc giữ nguyên. Kiểm thứ tự 64 quẻ, 8 cung, Nạp Giáp và Tuần Không. Hỗ trợ đối chiếu Tết với Lập Xuân, thêm tuổi thứ hai khi cưới và tách điểm chọn ngày.
+
+WAIT thẩm định chuyên môn, thử máy thật, quyền dữ liệu. HOLD 180/900 mốc có phút nhập đầu tiên khác, Thai và Dưỡng, các sai khác R24. Kho nén 38,58 GB, ổ Cloud tại /workspace trống 5,96 GB đầu phiên nên thiếu 32,62 GB trước giải nén. Kiểm 4/66 tệp, 0/60 phần dữ liệu. Không tải bộ lớn, không triển khai R25, không sửa main, không tạo PR hay bật Actions. Bản thử công khai R24 chưa phải RC.
+
+Tệp của mốc triển khai
+
+```
+zivyra/docs/R25-QA.md
+zivyra/evidence/r25/base.log
+zivyra/evidence/r25/baseline.log
+zivyra/evidence/r25/book-regression.log
+zivyra/evidence/r25/dist.log
+zivyra/evidence/r25/legacy.log
+zivyra/evidence/r25/life.csv
+zivyra/evidence/r25/replay.log
+zivyra/evidence/r25/storage.log
+zivyra/evidence/r25/terms.log
+zivyra/evidence/r25/ui-base.log
+zivyra/evidence/r25/ui.log
+zivyra/evidence/r25/upstream.log
+zivyra/evidence/r25/verification.log
+zivyra/evidence/r25/zhou.csv
+zivyra/scripts/audit-life.py
+zivyra/scripts/r25-qa.py
+zivyra/scripts/reference-minors.py
+zivyra/scripts/storage-qa.mjs
+zivyra/scripts/terms.mjs
+zivyra/scripts/zhou-source.py
+zivyra/src/almanac.mjs
+zivyra/src/day-rank.mjs
+zivyra/src/horoscope-reference.mjs
+zivyra/src/offline-index.mjs
+zivyra/src/vn-tables.mjs
+zivyra/tests/fixtures/life-cycle.json
+zivyra/tests/index.test.mjs
+zivyra/tests/life.test.mjs
+zivyra/tests/r25.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/divination.mjs
+zivyra/web/folk.mjs
+zivyra/web/iching.mjs
+zivyra/web/oracle.mjs
+zivyra/web/tools.mjs
+```
+
+Mốc bàn giao kế tiếp chỉ thay bốn tài liệu. Trong gói bàn giao, xem HANDOFF.md và git.log để lấy SHA, tree, parent, kết quả đẩy nhánh và patches/ để lấy diff của từng mốc.

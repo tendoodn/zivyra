@@ -1,4 +1,8 @@
-**R24** · [Gieo quẻ](https://zivyra.pages.dev/#kinh-dich) · [Chọn ngày](https://zivyra.pages.dev/#ngay-tot) · [Cung phi](https://zivyra.pages.dev/#cung-phi) · [Xem tuổi](https://zivyra.pages.dev/#xem-tuoi) · [Biển số](https://zivyra.pages.dev/#bien-so) · [QA](docs/R24-QA.md) · [Tiếp tục R25](SESSION-RECOVERY.md)
+**R25 · Nhánh phát triển** · [Báo cáo QA và dung lượng](docs/R25-QA.md) · [Tiếp tục R26](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md)
+
+Đối chiếu 12 vị trí vòng Tràng Sinh, tra nguyên văn 64 quẻ, so mốc Tết với Lập Xuân và xem từng khoản điểm ngày. Chạy `node scripts/storage-qa.mjs .` để biết dung lượng trống trên ổ chứa thư mục hiện tại. R25 chưa triển khai, liên kết công khai bên dưới vẫn là R24.
+
+**R24** · [Gieo quẻ](https://zivyra.pages.dev/#kinh-dich) · [Chọn ngày](https://zivyra.pages.dev/#ngay-tot) · [Cung phi](https://zivyra.pages.dev/#cung-phi) · [Xem tuổi](https://zivyra.pages.dev/#xem-tuoi) · [Biển số](https://zivyra.pages.dev/#bien-so) · [QA](docs/R24-QA.md) · [Lịch sử](CHECKPOINT.md)
 
 Chỉ khi gieo ba đồng xu trên máy chủ, trình duyệt gửi một POST rỗng cùng nguồn, không kèm câu hỏi. Máy chủ trả 18 mặt xu và thời điểm. Câu hỏi và lượt gieo ở trong bộ nhớ trang đến khi tải lại. Có thể chọn gieo trên thiết bị, nhập sáu hào hoặc lập Mai Hoa theo giờ. Phiếu PDF có nội dung riêng tư. Điểm biển, SIM và lịch dùng để tham khảo văn hóa.
 
