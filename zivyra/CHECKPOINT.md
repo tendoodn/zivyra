@@ -1,4 +1,4 @@
-# ZIVYRA — Checkpoint R03–R21
+# ZIVYRA — Checkpoint R03–R22
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
@@ -640,3 +640,40 @@ Thay đổi trong zivyra/
 ## Bàn giao tài liệu sau R21
 
 Mốc đầu phiên 00757e74f004028fff9401f816492e0717dbcf7e, tree d105d130b86e2f94c7831e9c7b78c91a6127811f. Commit con cập nhật CHECKPOINT.md, README.md, SESSION-RECOVERY.md và docs/MASTER-PROMPT.md. Xác minh bằng git log -2 --format='%H %T %P %s'. Gói bàn giao chứa HANDOFF.md, git.log, danh sách tệp và diff từng mốc trong patches/.
+
+## R22 · Thiên Thư và công cụ
+
+R22 · HEAD 20b85a5c9b403d6c1afddff83ca3b6d5b5cd94d2 · Tree d468a20ea8d135ea07588ea3ad0a640071062597 · Parent 21ba3b43dad16be40be3c793adb90d015982f0c4
+
+[QA, tài nguyên và giới hạn](docs/R22-QA.md) · [Khôi phục](SESSION-RECOVERY.md) · [Diff GitHub](https://github.com/tendoodn/zivyra/compare/21ba3b43dad16be40be3c793adb90d015982f0c4...20b85a5c9b403d6c1afddff83ca3b6d5b5cd94d2)
+
+Nhánh dev/zivyra-r01-foundation của tendoodn/zivyra. Gói bàn giao có patches/R22.patch, Handoff.patch và complete.patch, danh sách .files, build, log và SHA của cả hai commit. Sau commit này chỉ cập nhật tài liệu bàn giao.
+
+```
+zivyra/docs/R22-QA.md
+zivyra/evidence/r22/base.log
+zivyra/evidence/r22/baseline.log
+zivyra/evidence/r22/books.log
+zivyra/evidence/r22/dist.log
+zivyra/evidence/r22/live.log
+zivyra/evidence/r22/pages.json
+zivyra/evidence/r22/public.log
+zivyra/evidence/r22/time.log
+zivyra/evidence/r22/verification.log
+zivyra/scripts/books-qa.py
+zivyra/scripts/browser-qa.py
+zivyra/scripts/year-offline-qa.py
+zivyra/src/almanac.mjs
+zivyra/tests/r22.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/cosmos.mjs
+zivyra/web/export.mjs
+zivyra/web/icon.svg
+zivyra/web/index.html
+zivyra/web/manifest.webmanifest
+zivyra/web/oracle.mjs
+zivyra/web/styles.css
+zivyra/web/tools.mjs
+zivyra/web/worker.mjs
+```

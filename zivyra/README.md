@@ -1,3 +1,5 @@
+**R22** · [Xem bản thử](https://zivyra.pages.dev/) · [Lá số mẫu](https://zivyra.pages.dev/#mau) · [Ba sách, công cụ và QA](docs/R22-QA.md) · [Tiếp tục R23](SESSION-RECOVERY.md)
+
 # ZIVYRA — Thiên Thư
 
 Thấu hiểu bản mệnh – Khai mở tương lai.

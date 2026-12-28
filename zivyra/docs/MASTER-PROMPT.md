@@ -1,4 +1,4 @@
-# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R21
+# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R22
 
 Owner Louis. Vai trò Lead Developer & Architect. Dự án độc lập AutoTax. Thấu hiểu bản mệnh – Khai mở tương lai.
 
@@ -10,3 +10,9 @@ Owner Louis. Vai trò Lead Developer & Architect. Dự án độc lập AutoTax.
 
 6. R09 có nguồn thứ hai littleduckcoding/horoscope tại 16b26221bd385c970f6dc17b55841da202c69216. Giữ đối chiếu tách biệt, bảo toàn NOTICE. R10 thử PWA nhiều thẻ và hủy khi đổi dữ liệu. R11 kiểm giờ Tý, Tết và nhuận. R12 kiểm khôi phục SQLite cục bộ. R13 và R16 đối chiếu 10 can, 28 tháng nhuận, 4 chính sách. R14 tra cứu 109 mục ngoại tuyến. R15 kiểm giới hạn đĩa SQLite, đổi bản và rollback. R17 kiểm 14 chính tinh, Mệnh – Cục và mức sáng theo can, 29 cặp, 3 nhóm tam hợp, chuyển phiên bản đồng thời. HOLD 12 ca Mệnh Thủy và Hỏa lục cục khác sinh khắc, thiếu độ sáng Thiên Phủ bên lasotuvi. R18 kiểm 14 phụ tinh theo 12 giờ và bốn chính sách, sáu cặp giáp cung, 25 cặp ngũ hành, vòng A → B → A và phục hồi SQLite. Giữ riêng khác biệt Khôi Việt, độ sáng Xương Khúc và tháng hiệu dụng. R19 kiểm sáu sát tinh, Hỏa Linh khác ở năm Sửu Tỵ Dậu. Can Canh khác cặp cung Khôi Việt. SQLite kiểm journal nhiều đoạn và snapshot nhất quán. R20 kiểm Lộc Tồn và vòng Bác Sĩ, 66.456 vị trí trùng, giữ riêng hai sao Quan và các mức sáng thiếu. SQLite cô lập bản sao dở và phạm vi thế hệ theo thư mục. R21 đã so vòng Thái Tuế, tách sao gốc và lưu tinh, thử bản sao SQLite mất tệp hoặc hỏng trang. Theo yêu cầu trực tiếp của Louis, bản thử đã chạy tại https://zivyra.pages.dev/ bằng Direct Upload. Đã thay phông tiêu đề bằng WOFF2 nội bộ có SIL OFL. Không deploy thêm khi chưa có yêu cầu. R22 ưu tiên vòng Tràng Sinh giữa hai nguồn Python, Thai và Dưỡng, tách ảnh hưởng mệnh cục và tháng nhuận. Mở rộng tri thức theo nguồn được phép, kiểm SQLite khi đổi thế hệ trong lúc xác minh. Chỉ dùng mẫu độc lập và dữ liệu thử hợp pháp.
 7. Mọi lần bàn giao luôn gửi prompt tiếp tục độc lập, báo cáo tiến độ và tài nguyên đã dùng, phần đã làm, PASS thực chạy, FAIL nếu còn, WAIT kèm nguyên nhân và điều kiện gỡ HOLD, việc tiếp theo. Có liên kết tới log, bản mã và diff. Phân biệt kiểm thử cục bộ với nghiệm thu chuyên gia và production. Không suy đoán tỷ lệ hoàn thành.
+
+## Mốc ưu tiên R22
+
+R22 · HEAD 20b85a5c9b403d6c1afddff83ca3b6d5b5cd94d2 · Tree d468a20ea8d135ea07588ea3ad0a640071062597 · Parent 21ba3b43dad16be40be3c793adb90d015982f0c4
+
+Đọc docs/R22-QA.md và SESSION-RECOVERY.md. Louis chọn giao diện nền sao tối và năm âm hiện hành UTC+7 khi lập lá số. Giữ dữ liệu nhập trên máy. Không dùng năm xem để thay đổi vị trí sao gốc. R23 tiếp tục Tràng Sinh, SQLite và đối chiếu tiết khí. Không tự triển khai tiếp.
