@@ -1,4 +1,4 @@
-import { cast, figure, fromCoins, symbols, throwCoins } from './oracle.mjs';
+import { cast, figure, zhouNames, fromCoins, symbols, throwCoins } from './oracle.mjs';
 import {
   classicalNote,
   counsel,
@@ -122,6 +122,17 @@ export function divination({ node, field, fields, out, calendar }) {
     controller = new AbortController();
     learn.hidden = true;
   }
+  function citation(q) {
+    const title = zhouNames[q.id - 1];
+    const link = node('a', 'Chu Dịch · ' + title + ' ↗');
+    link.href =
+      'https://zh.wikisource.org/wiki/' + encodeURIComponent('周易') + '/' + encodeURIComponent(title);
+    link.target = '_blank';
+    link.rel = 'noreferrer noopener';
+    const source = para('', 'hint');
+    source.append(link, ' · Lời chiêm nghiệm do ZIVYRA biên soạn.');
+    return source;
+  }
   function study() {
     learn.append(node('summary', 'Phép lập quẻ và tra cứu 64 quẻ'));
     const grid = node('div', undefined, 'reading-grid');
@@ -161,11 +172,13 @@ export function divination({ node, field, fields, out, calendar }) {
     const choose = field(learn, 'Tra theo thứ tự Văn Vương', 'select'),
       text = para('');
     all.forEach((q) => choose.add(new Option(q.title, q.id)));
+    const source = node('div');
     choose.onchange = () => {
       const q = all[choose.selectedIndex];
       text.textContent = q.pair + '. ' + q.text;
+      source.replaceChildren(citation(q));
     };
-    learn.append(text);
+    learn.append(text, source);
     choose.onchange();
   }
   function display(data, date, reused) {
@@ -218,7 +231,7 @@ export function divination({ node, field, fields, out, calendar }) {
               'bar ' + (q.bits[j] ? '' : 'yin ') + (!i && moving.includes(j + 1) ? 'moving' : ''),
             ),
           );
-        card.append(bars, para(q.text));
+        card.append(bars, para(q.text), citation(q));
       }
       grid.append(card);
     }
@@ -242,13 +255,22 @@ export function divination({ node, field, fields, out, calendar }) {
       );
       return;
     }
+    if (date.nearTerm) out.append(para(date.nearTerm, 'hint'));
     const board = lines(data, date.pillars[1], date.pillars[2]),
       focus = counsel(board, data.topic);
     const changes = board.rows.filter((r) => r.moving);
-    const movement = changes.length === 1
-      ? 'Hào ' + changes[0].n + ' · ' + changes[0].role + ' chuyển thành ' + changes[0].change.role +
-        ' (' + changes[0].back + '). '
-      : '';
+    const movement =
+      changes.length === 1
+        ? 'Hào ' +
+          changes[0].n +
+          ' · ' +
+          changes[0].role +
+          ' chuyển thành ' +
+          changes[0].change.role +
+          ' (' +
+          changes[0].back +
+          '). '
+        : '';
     data.advice = focus.headline + ' ' + movement + focus.advice;
     const summary = node('article', undefined, 'paper');
     summary.append(

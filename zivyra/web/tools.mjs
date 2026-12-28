@@ -277,6 +277,7 @@ export function setupTools(node) {
       grid,
     );
     if (mode === 'bat-tu') {
+      if (date.nearTerm) out.append(node('p', date.nearTerm, 'hint'));
       out.append(
         node('h3', 'Nhật chủ · ' + can[p[2].stem]),
         ...pillarReading(p, can, chi).map((t) => node('p', t)),
@@ -366,6 +367,21 @@ export function setupTools(node) {
             'hint',
           ),
         );
+        const details = node('details');
+        details.id = 'day-layers';
+        details.append(node('summary', 'Cách tính điểm và các yếu tố chưa xét'));
+        for (const [label, detail, score] of current.layers)
+          details.append(node('p', label + ' · ' + detail + ' · ' + (score > 0 ? '+' : '') + score));
+        details.append(
+          node(
+            'p',
+            'Tổng ' +
+              current.total +
+              ' điểm dùng để sắp thứ tự trong tháng. Kim Lâu, Tam Tai và Hoang Ốc xét riêng theo năm. Giờ hoàng đạo xét theo từng ngày. Các lớp này không thay đổi tổng điểm.',
+            'hint',
+          ),
+        );
+        out.append(details);
         days.sort((a, b) => rank(b).total - rank(a).total || a.day - b.day);
       }
       for (const d of days) {
@@ -427,12 +443,21 @@ export function setupTools(node) {
     e.preventDefault();
     reset();
     if (folk.includes(mode)) {
-      try {
-        const [heading, ...content] = folkText(mode, fields);
-        out.append(node('h3', heading), ...content.map((t) => node('p', t)));
-      } catch (e) {
-        out.textContent = e.message;
-      }
+      const render = (date) => {
+        try {
+          const [heading, ...content] = folkText(mode, fields, date);
+          out.append(node('h3', heading), ...content.map((t) => node('p', t)));
+        } catch (e) {
+          out.textContent = e.message;
+        }
+      };
+      const moment = fields.querySelector('[name=moment]')?.value;
+      if (moment) {
+        const [year, month, day, hour, minute] = moment.split(/[-T:]/).map(Number);
+        calendar.run({ date: { year, month, day, hour, minute }, single: true }, out, ({ date }) =>
+          render(date),
+        );
+      } else render();
     } else if (mode === 'kinh-dich') oracle.submit();
     else {
       const d = fields.querySelector('[type=date]'),
@@ -469,12 +494,25 @@ export function setupTools(node) {
         });
         year('Năm sinh âm lịch của chủ sở hữu (tùy chọn)', 'birth');
       } else {
-        year('Năm sinh âm lịch', 'birth', true);
+        year(
+          key === 'cung-phi' ? 'Năm sinh âm lịch (hoặc nhập ngày giờ bên dưới)' : 'Năm sinh âm lịch',
+          'birth',
+          key !== 'cung-phi',
+        );
         if (key === 'cung-phi') {
           gender('gender');
+          field(
+            fields,
+            'Đối chiếu Tết và Lập Xuân · ngày giờ sinh dương lịch người đầu (UTC+7, tùy chọn)',
+            'datetime-local',
+            { name: 'moment', min: '1976-01-01T00:00', max: '2050-12-31T23:59' },
+          );
           year('Năm sinh âm lịch người thứ hai (tùy chọn)', 'other');
           gender('gender2');
-        } else year('Năm muốn xem (âm lịch)', 'year', true);
+        } else {
+          year('Năm muốn xem (âm lịch)', 'year', true);
+          year('Xét thêm Kim Lâu khi cưới · năm âm của người thứ hai (tùy chọn)', 'partner');
+        }
       }
       $('tool-hint').textContent =
         'Năm âm đổi vào Tết. Nếu sinh trước Tết, dùng năm trước. Chỉ tham khảo tập quán dân gian. Dữ liệu được tính ngay trên máy.';

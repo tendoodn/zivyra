@@ -519,7 +519,19 @@ export async function verifySnapshot(root, active, previous) {
       throw Error('Stale snapshot reader');
     return state.generation;
   };
+  // A replacement of a frame file need not advance the channel generation.
+  // Compare both slots and the registry across the whole read in this private directory.
+  const identities = async () => {
+    const paths = [expected.channel, expected.file, ...(prior ? [prior.file] : [])];
+    return Promise.all(
+      paths.map(async (path) => {
+        const info = await lstat(path, { bigint: true });
+        return [info.dev, info.ino, info.mode, info.nlink, info.size, info.ctimeNs, info.mtimeNs].join('/');
+      }),
+    );
+  };
   const start = await checkState();
+  const before = await identities();
   for (const slot of [expected, prior]) {
     if (!slot) continue;
     const reader = await openFrameIndex(slot.file, JSON.parse(slot.spec));
@@ -531,6 +543,8 @@ export async function verifySnapshot(root, active, previous) {
   }
   if ((await directoryScope(root)) !== local || (await checkState()) !== start)
     throw Error('Snapshot changed during verification');
+  const after = await identities();
+  if (before.some((v, i) => v !== after[i])) throw Error('Snapshot files changed during verification');
   return pin(expected.spec, start, local);
 }
 

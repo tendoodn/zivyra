@@ -16,6 +16,12 @@ const names =
   'Càn|Khôn|Truân|Mông|Nhu|Tụng|Sư|Tỷ|Tiểu Súc|Lý|Thái|Bĩ|Đồng Nhân|Đại Hữu|Khiêm|Dự|Tùy|Cổ|Lâm|Quán|Phệ Hạp|Bí|Bác|Phục|Vô Vọng|Đại Súc|Di|Đại Quá|Khảm|Ly|Hàm|Hằng|Độn|Đại Tráng|Tấn|Minh Di|Gia Nhân|Khuê|Kiển|Giải|Tổn|Ích|Quải|Cấu|Tụy|Thăng|Khốn|Tỉnh|Cách|Đỉnh|Chấn|Cấn|Tiệm|Quy Muội|Phong|Lữ|Tốn|Đoài|Hoán|Tiết|Trung Phu|Tiểu Quá|Ký Tế|Vị Tế'.split(
     '|',
   );
+// Traditional headings transcribed from the book index. See evidence/r25/zhou.csv.
+export const zhouNames = Object.freeze(
+  '乾 坤 屯 蒙 需 訟 師 比 小畜 履 泰 否 同人 大有 謙 豫 隨 蠱 臨 觀 噬嗑 賁 剝 復 无妄 大畜 頤 大過 坎 離 咸 恒 遯 大壯 晉 明夷 家人 睽 蹇 解 損 益 夬 姤 萃 升 困 井 革 鼎 震 艮 漸 歸妹 豐 旅 巽 兌 渙 節 中孚 小過 既濟 未濟'.split(
+    ' ',
+  ),
+);
 export function figure(bits) {
   const tri = (i) => bits[i] + 2 * bits[i + 1] + 4 * bits[i + 2];
   const lo = tri(0),

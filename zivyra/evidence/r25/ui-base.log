@@ -1,0 +1,86 @@
++ server=3890
++ trap 'kill -TERM "$server" || true' EXIT
++ sleep 1
++ node scripts/serve-pages.mjs
+Pages loopback 3000
++ kill -0 3890
++ for check in r24-qa books-qa reading-qa reading-examples year-offline-qa
++ python -u scripts/r24-qa.py
+PASS 1440 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 1440 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 1440 plate, year, palace pair, split month and Trực
+PASS 1440 Tứ Hóa, axes, private inputs and viewport
+PASS 360 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 360 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 360 plate, year, palace pair, split month and Trực
+PASS 360 Tứ Hóa, axes, private inputs and viewport
+PASS 768 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 768 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 768 plate, year, palace pair, split month and Trực
+PASS 768 Tứ Hóa, axes, private inputs and viewport
+PASS controlled 503, explicit on-device only, no auto retry
++ for check in r24-qa books-qa reading-qa reading-examples year-offline-qa
++ python -u scripts/books-qa.py
+PASS 1440 cards, book and viewing year
+PASS 1440 duyen-phan
+PASS 1440 gia-dinh
+PASS 1440 sim
+PASS 1440 bat-tu
+PASS 1440 gio-dep
+PASS 1440 ngay-tot
+PASS 1440 kinh-dich
+PASS 360 cards, book and viewing year
+PASS 360 duyen-phan
+PASS 360 gia-dinh
+PASS 360 sim
+PASS 360 bat-tu
+PASS 360 gio-dep
+PASS 360 ngay-tot
+PASS 360 kinh-dich
+PASS 768 cards, book and viewing year
+PASS 768 duyen-phan
+PASS 768 gia-dinh
+PASS 768 sim
+PASS 768 bat-tu
+PASS 768 gio-dep
+PASS 768 ngay-tot
+PASS 768 kinh-dich
++ for check in r24-qa books-qa reading-qa reading-examples year-offline-qa
++ python -u scripts/reading-qa.py
+PASS 1440 form, zodiac hour, name, 12 houses, 10 links, name chapter
+PASS printed A5 book, chapters 0–9, extracted text, pages 48
+PASS 1440 restore branch, no name, story, place or artificial time in restored form
+PASS 1440 seven steps, four pillars, two Zi policies and references
+PASS 1440 5 occasions, filter weekend, day drill-down, no external requests
+PASS 360 form, zodiac hour, name, 12 houses, 10 links, name chapter
+PASS 360 restore branch, no name, story, place or artificial time in restored form
+PASS 360 seven steps, four pillars, two Zi policies and references
+PASS 360 5 occasions, filter weekend, day drill-down, no external requests
+PASS 768 form, zodiac hour, name, 12 houses, 10 links, name chapter
+PASS 768 restore branch, no name, story, place or artificial time in restored form
+PASS 768 seven steps, four pillars, two Zi policies and references
+PASS 768 5 occasions, filter weekend, day drill-down, no external requests
++ for check in r24-qa books-qa reading-qa reading-examples year-offline-qa
++ python -u scripts/reading-examples.py
+PASS offline, year 2026, seven-step example 1994
+PASS offline A5 Giáp Tuất, pages 47
+PASS offline, year 2026, seven-step example 1990
+PASS inert name, place and story, no change to 12 houses, no automatic IDB or identity fields in saved record
++ for check in r24-qa books-qa reading-qa reading-examples year-offline-qa
++ python -u scripts/year-offline-qa.py
+PASS offline, client America/New_York, Tết at 2026-02-16T16:59:59Z 2025
+PASS offline, client America/New_York, Tết at 2026-02-16T17:00:00Z 2026
+PASS offline slip
++ pdfinfo /workspace/scratch/r25/base/Sach-Tron-Doi.pdf
++ grep -E 'Pages|Page size'
+Pages:           48
+Page size:       420 x 594.96 pts (A5)
++ pdfinfo /workspace/scratch/r25/base/Thang-Tinh-1440.pdf
++ grep -E 'Pages|Page size'
+Pages:           1
+Page size:       595 x 842 pts (A4)
++ pdftoppm -singlefile -scale-to 600 -png /workspace/scratch/r25/base/Thang-Tinh-1440.pdf /workspace/scratch/r25/base/slip-proof
++ pdftoppm -singlefile -scale-to 600 -png /workspace/scratch/r25/base/Sach-Tron-Doi.pdf /workspace/scratch/r25/base/book-proof
++ echo PASS
+PASS
++ kill -TERM 3890

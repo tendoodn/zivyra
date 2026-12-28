@@ -241,10 +241,16 @@ export function counsel(board, key) {
       '.'
     );
   });
-  const guide = hidden
-    ? 'Vai cần tìm ẩn dưới hào hiện. Hãy xem điều kiện nào còn chưa lộ rõ trước khi quyết định.'
-    : focus.length > 1
-      ? 'Cùng một việc hiện ở nhiều hào. Hãy xét riêng vị trí từng hào và thế của nó trong tháng, tránh chọn riêng dấu hiệu hợp ý mình.'
+  const multiple = focus.length > 1;
+  const guide = multiple
+    ? 'Có ' +
+      focus.length +
+      ' hào cùng ứng với ' +
+      target +
+      (hidden ? ' ở thế phục.' : '.') +
+      ' Đọc từng hào theo việc đang hỏi. Hãy đối chiếu Thế, Ứng, sức của hào theo tháng và ngày, rồi xét động biến. Chưa đủ căn cứ để chọn một hào duy nhất.'
+    : hidden
+      ? 'Vai cần tìm ẩn dưới hào hiện. Hãy xem điều kiện nào còn chưa lộ rõ trước khi quyết định.'
       : focus[0]?.moving
         ? 'Điểm đang xét cũng là nơi chuyển động. Hãy xét kỹ điều gì thay đổi sau khi đã nhận lời.'
         : 'Hào đang xét còn tĩnh. Hãy lần sang những hào động để tìm điều kiện bên ngoài có thể làm thay đổi việc này.';
@@ -254,7 +260,7 @@ export function counsel(board, key) {
     headline: target + (hidden ? ' phục dưới ' : ' ở ') + where + '.',
     facts: [...facts, ...connections(board, focus, hidden, key)],
     guide:
-      !hidden && !board.rows.some((r) => r.moving)
+      !multiple && !hidden && !board.rows.some((r) => r.moving)
         ? 'Quẻ tĩnh, hãy xét điều đang duy trì cục diện trước khi mong có bước ngoặt.'
         : guide,
     advice,

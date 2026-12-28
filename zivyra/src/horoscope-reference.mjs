@@ -1,7 +1,7 @@
 // Adapted from littleduckcoding/horoscope 16b2622 (Apache-2.0, docs/horoscope-Apache-2.0.txt).
 // Changed to JS with zero-based branches and explicit years. Comparison only.
 import { gradeId, majorPositions, vietChart } from './vn-profile.mjs';
-import { names, grades, bacSiCycle, thaiTueCycle } from './vn-tables.mjs';
+import { names, grades, bacSiCycle, thaiTueCycle, lifeCycle } from './vn-tables.mjs';
 
 const wrap = (n) => ((n % 12) + 12) % 12;
 const elements = ['Mộc', 'Hỏa', 'Thổ', 'Kim', 'Thủy'];
@@ -138,6 +138,10 @@ export function referenceNatal(n) {
     84: wrap(6 + h),
     85: wrap(2 + h),
   };
+  // Horoscope puts Thai before Dưỡng. Keep the opposite lasotuvi order intact.
+  lifeCycle.forEach((id, i) => {
+    positions[id] = wrap(start + dir * i);
+  });
   // SaoThaiTue through SaoTrucPhu. The flow year never enters natal positions.
   thaiTueCycle.forEach((id, i) => {
     positions[id] = wrap(y + i);
@@ -159,8 +163,8 @@ export function referenceNatal(n) {
     relation,
     soul: names[[9, 10, 27, 58, 2, 4, 14, 4, 2, 58, 27, 10][menh]],
     body: names[[55, 11, 12, 3, 57, 6, 56, 11, 12, 3, 57, 6][y]],
-    thai: wrap(start - 2 * dir),
-    duong: wrap(start - dir),
+    thai: positions[49],
+    duong: positions[50],
     major,
     grades: major.map((branch, i) => (i === 6 ? 'MBMBVĐMĐMBVĐ' : grades[i + 1])[branch]).join(''),
     positions,
@@ -211,7 +215,7 @@ function project(palaces) {
 const minorIds = [61, 62, 57, 58, 59, 60, 63, 64, 65, 66, 67, 68, 84, 85];
 const maleficIds = [53, 54, 52, 51, 56, 55];
 const wealthIds = [27, ...bacSiCycle];
-const comparedIds = [...minorIds, ...maleficIds, ...wealthIds, ...thaiTueCycle];
+const comparedIds = [...minorIds, ...maleficIds, ...wealthIds, ...thaiTueCycle, ...lifeCycle];
 // horoscope sao.py uses 1-based enum TI = Tý, TY = Tỵ.
 // A missing grade stays null, including when both sources omit it.
 const referenceGrades = {
@@ -278,7 +282,14 @@ function compareMinors(chart, original, ref) {
     control: thaiTue.find((s) => s.id === 19),
     directions: { main: direction('main'), origin: direction('origin'), reference: direction('reference') },
   };
-  return { minors, malefics: maleficIds.map(compare), khoiViet, wealth, thaiTue };
+  return {
+    minors,
+    malefics: maleficIds.map(compare),
+    khoiViet,
+    wealth,
+    thaiTue,
+    life: lifeCycle.map(compare),
+  };
 }
 export function compareNatal(chart) {
   const n = chart.normalized;

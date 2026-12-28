@@ -1,0 +1,16 @@
+## dev/zivyra-r01-foundation...origin/dev/zivyra-r01-foundation
+origin	https://github.com/tendoodn/zivyra.git (fetch)
+origin	https://github.com/tendoodn/zivyra.git (push)
+7aed620a745d2b9b2eef2c84d26d7d385b9afb8e 4248d72320707c4746a3a599015fc2a784b576d1 29039033baeacf1b8d32fd7be700d5c3bd370858 Handoff: record R24 and resume R25
+29039033baeacf1b8d32fd7be700d5c3bd370858 90db593c8f55c173048772b23bd62bcc3c983285 98d7ffd06ba1138eec5096cb9b4396c9b2531857 R24: add private coin readings, Vietnamese calendar rules and chart comparisons
+98d7ffd06ba1138eec5096cb9b4396c9b2531857 976a464a945209728aa817a7271eb69147aec46b 725d2bcfd62f8d23741b0b5ba76e44b14b9bef22 Handoff: record R23 and resume R24
+zivyra/CHECKPOINT.md
+zivyra/README.md
+zivyra/SESSION-RECOVERY.md
+zivyra/docs/MASTER-PROMPT.md
+7aed620a745d2b9b2eef2c84d26d7d385b9afb8e	refs/heads/dev/zivyra-r01-foundation
+048daec203f9073a12246fadf579318942d650bf	refs/heads/main
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 2015752192 5955383296  26% /
+1273911	dist
+v24.22.3

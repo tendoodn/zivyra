@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import { renameSync } from 'node:fs';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { spawn, spawnSync } from 'node:child_process';
@@ -973,3 +974,33 @@ for (const slot of ['active', 'previous']) {
     },
   );
 }
+
+test('same-size file replacement after scanning a slot cannot pass a stable-generation check', async (t) => {
+  const { root, a, b, check } = await stagedPair(t);
+  const srcA = indexSource(a),
+    srcB = indexSource(b);
+  for (const slot of ['active', 'previous', 'registry']) {
+    const dir = await snapshotIndex(root, b);
+    const file = slot === 'registry' ? await registry(dir) : framePath(dir, slot === 'active' ? b : a);
+    const original = await readFile(file);
+    const replacement = file + '.replacement';
+    await writeFile(replacement, original, { mode: 0o600 });
+    // Swap once both frame scans have finished, before the registry recheck.
+    const close = DatabaseSync.prototype.close;
+    let count = 0;
+    const hook = t.mock.method(DatabaseSync.prototype, 'close', function () {
+      close.call(this);
+      if (++count === 3) renameSync(replacement, file);
+    });
+    try {
+      await assert.rejects(verifySnapshot(dir, srcB, srcA), /files changed during verification/);
+    } finally {
+      hook.mock.restore();
+    }
+    assert.deepEqual(await readFile(file), original);
+    const fresh = await verifySnapshot(dir, srcB, srcA);
+    const rolled = await switchIndex(dir, fresh, srcA, { rollback: true });
+    await verifySnapshot(dir, rolled, srcB);
+  }
+  await check(b, 'B');
+});

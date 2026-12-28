@@ -55,12 +55,16 @@ export function calendarDay(d) {
     throw Error('Giờ không hợp lệ');
   const utc = Date.UTC(year, month - 1, day);
   const jd = utc / 86400000 + 2440588;
-  const sector = Math.floor(
-    ((SunPosition(new Date(utc + ((hour - 7) * 60 + minute) * 60000 + second * 1000 + millisecond)).elon +
-      45) %
-      360) /
-      30,
-  );
+  const instant = utc + ((hour - 7) * 60 + minute) * 60000 + second * 1000 + millisecond;
+  const angle = (ms) => (SunPosition(new Date(ms)).elon + 45) % 360;
+  const longitude = angle(instant);
+  const sector = Math.floor(longitude / 30);
+  // Warn on both sides of a transition. Only evaluate extra positions near a boundary.
+  const nearTerm =
+    Math.abs(((longitude + 15) % 30) - 15) < 0.002 &&
+    Math.floor(angle(instant - 120000) / 30) !== Math.floor(angle(instant + 120000) / 30)
+      ? 'Sát giờ giao tiết (trong khoảng hai phút). Các bảng tiết khí có thể lệch nhau vài chục giây. Hãy đối chiếu giờ ghi sinh hoặc giờ gieo trước khi chốt trụ.'
+      : null;
   const y = year - (month <= 2 && sector >= 10 ? 1 : 0);
   const pair = (s, b) => ({ stem: s % 10, branch: b % 12 });
   const yr = pair(y - 4, y - 4),
@@ -74,6 +78,8 @@ export function calendarDay(d) {
     (Math.floor(((SunPosition(new Date(utc + 17 * 3600000 - 1)).elon + 45) % 360) / 30) + 2) % 12;
   const truc = (dy.branch - endMonth + 12) % 12;
   return {
+    solarYear: y,
+    nearTerm,
     truc,
     trucName: trucNames[truc],
     endMonth,

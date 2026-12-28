@@ -681,6 +681,64 @@ function cycleTable(stars) {
   }
   return table;
 }
+function showLife({ life, ref, majors, rows, shifted }) {
+  const group = node('details');
+  group.id = 'life-comparison';
+  const seat = (side) =>
+    'Mệnh tại ' +
+    BRANCH_VN[rows[0][side]] +
+    ', ' +
+    majors[side].cuc +
+    ', khởi ở ' +
+    BRANCH_VN[life[0][side].branch];
+  const forward = (life[1].origin.branch - life[0].origin.branch + 12) % 12 === 1;
+  const matches = life.filter((s) => !s.schoolMoved).length;
+  group.append(
+    node('summary', 'Vòng Tràng Sinh · ' + matches + '/12 vị trí trùng ở tháng gốc'),
+    node('h4', seat('origin')),
+    node(
+      'p',
+      'Năm sinh âm ' +
+        ref.year +
+        ' thuộc ' +
+        (ref.year % 2 ? 'âm' : 'dương') +
+        ', vòng đi ' +
+        (forward ? 'thuận' : 'nghịch') +
+        '. Dương nam, âm nữ đi thuận. Âm nam, dương nữ đi nghịch.',
+    ),
+    node(
+      'p',
+      'Thủy và Thổ khởi ở Thân, Mộc ở Hợi, Kim ở Tỵ, Hỏa ở Dần. Tràng Sinh và Trường Sinh cùng chỉ điểm khởi vòng.',
+    ),
+    cycleTable(life),
+    node(
+      'p',
+      'Sau Tuyệt, lasotuvi an Dưỡng rồi Thai. Nguồn horoscope an Thai rồi Dưỡng. Đây là khác biệt giữa hai nguồn, chưa có kết luận chọn bên nào. Dấu — chỉ độ sáng chưa ghi.',
+      'hint',
+    ),
+  );
+  if (shifted) {
+    const moved = life.filter((s) => s.monthMoved);
+    group.append(
+      node('h4', 'Khi đổi tháng an sao trong lasotuvi'),
+      node(
+        'p',
+        seat('main') +
+          '. ' +
+          (moved.length
+            ? moved.length + '/12 vị trí đổi cung.'
+            : 'Điểm khởi giữ nguyên nên cả vòng vẫn ở các cung cũ.'),
+      ),
+    );
+    if (moved.length) {
+      const delta = comparisonTable();
+      delta.row('th', 'Sao', 'Tháng gốc', 'Bàn số');
+      for (const s of moved) delta.row('td', s.name, BRANCH_VN[s.origin.branch], BRANCH_VN[s.main.branch]);
+      group.append(delta.table);
+    }
+  }
+  return group;
+}
 function showThaiTue({ thaiTue, shifted, ref }, year, annual) {
   const group = node('details');
   group.id = 'thai-tue-comparison';
@@ -784,6 +842,7 @@ function showWealth({ wealth: { stars, control, directions }, shifted, stem }) {
 function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
+  const lifeExpanded = $('life-comparison')?.open;
   const thaiTueExpanded = $('thai-tue-comparison')?.open;
   const wealthExpanded = $('wealth-comparison')?.open;
   const sixExpanded = $('malefic-comparison')?.open;
@@ -799,6 +858,8 @@ function showReference(age) {
   minors.open = Boolean(minorsExpanded);
   const six = showMinors(comparison, true);
   six.open = Boolean(sixExpanded);
+  const life = showLife(comparison);
+  life.open = Boolean(lifeExpanded);
   const wealth = showWealth(comparison);
   wealth.open = Boolean(wealthExpanded);
   const { table, row } = comparisonTable();
@@ -871,6 +932,7 @@ function showReference(age) {
     minors,
     six,
     wealth,
+    life,
     thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),

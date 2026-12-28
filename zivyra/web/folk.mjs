@@ -113,12 +113,20 @@ export function numberReading(input, plate, owner) {
     sum,
   };
 }
-export function folkText(key, fields) {
+export function kimLauCheck(age) {
+  if (!Number.isInteger(age) || age < 1) throw Error('Tuổi mụ không hợp lệ.');
+  const steps = [age];
+  while (steps.at(-1) >= 10) steps.push([...String(steps.at(-1))].reduce((n, x) => n + Number(x), 0));
+  return steps.join(' → ');
+}
+export function folkText(key, fields, date) {
   const value = (name) => fields.querySelector('[name="' + name + '"]')?.value;
-  const birth = Number(value('birth'));
+  const birth = Number(value('birth')) || date?.lunar.year || 0;
   if (key === 'xem-tuoi') {
     const year = +value('year'),
       r = folkYear(birth, year);
+    const partner = Number(value('partner'));
+    const second = partner ? folkYear(partner, year) : null;
     return [
       yearName(year) + ' · ' + r.age + ' tuổi mụ',
       'Sinh năm ' + yearName(birth) + '. Tính cả năm sinh là một tuổi, qua Tết tăng một tuổi.',
@@ -128,7 +136,21 @@ export function folkText(key, fields) {
         (r.age % 9) +
         ', ' +
         (r.kim ? 'ứng Kim Lâu ' + r.kim : 'không phạm theo cách chia 9') +
-        '. Dân gian còn có cách xét số cuối tuổi, dễ cho kết quả khác.',
+        '. Cộng dồn các chữ số tuổi mụ để kiểm lại · ' +
+        kimLauCheck(r.age) +
+        '. Tổng rút gọn 9 ứng với số dư 0. Chỉ lấy chữ số cuối là một cách khác, chưa dùng ở đây.',
+      ...(second
+        ? [
+            'Nếu gia đình xét cả hai tuổi khi cưới, người thứ hai sinh năm ' +
+              yearName(partner) +
+              ', ' +
+              second.age +
+              ' tuổi mụ, chia 9 dư ' +
+              (second.age % 9) +
+              (second.kim ? ', ứng Kim Lâu ' + second.kim : ', không phạm theo cách chia 9') +
+              '. Hai tuổi được xét riêng, không cộng trừ vào điểm ngày.',
+          ]
+        : []),
       'Tam Tai · Tuổi ' +
         chi[(birth - 4) % 12] +
         ' xét ba năm ' +
@@ -144,6 +166,10 @@ export function folkText(key, fields) {
     ];
   }
   if (key === 'cung-phi') {
+    if (date && birth !== date.lunar.year)
+      throw Error(
+        'Ngày giờ vừa nhập thuộc năm âm ' + date.lunar.year + '. Hãy kiểm lại năm sinh hoặc để trống ô năm.',
+      );
     const p = cungPhi(birth, value('gender')),
       other = Number(value('other'));
     const lines = [
@@ -155,6 +181,28 @@ export function folkText(key, fields) {
         p.digit +
         (p.digit === 5 ? ' quy về ' + p.n : '') +
         '. Nạp âm căn cứ can chi, cung phi còn xét giới tính.',
+      ...(date
+        ? [
+            'Theo Tết Việt Nam · ' +
+              birth +
+              ' (' +
+              yearName(birth) +
+              '), cung ' +
+              p.name +
+              '. Theo Lập Xuân · ' +
+              date.solarYear +
+              ' (' +
+              yearName(date.solarYear) +
+              '), cung ' +
+              cungPhi(date.solarYear, value('gender')).name +
+              '. ' +
+              (birth === date.solarYear
+                ? 'Hai mốc cùng cho một năm.'
+                : 'Ngày sinh nằm giữa hai lần đổi năm.') +
+              ' Phần hướng và đối chiếu hai người vẫn theo Tết.',
+            ...(date.nearTerm && value('moment')?.slice(5, 7) === '02' ? [date.nearTerm] : []),
+          ]
+        : ['Cung phi và hướng tính theo năm âm đổi ở Tết. Cần ngày giờ sinh để đối chiếu với Lập Xuân.']),
       'Bốn hướng thuận theo Bát Trạch',
       ...p.directions.slice(0, 4),
       'Bốn hướng cần cân nhắc',

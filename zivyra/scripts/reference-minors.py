@@ -1,4 +1,4 @@
-"""Offline R18–R21 exporter. See docs/R21-QA.md for input and licenses."""
+"""Offline R18–R21, R25 exporter. See docs/R25-QA.md for input and licenses."""
 import json
 from pathlib import Path
 import subprocess
@@ -12,6 +12,7 @@ profile = parser.add_mutually_exclusive_group()
 profile.add_argument('--malefics', action='store_true')
 profile.add_argument('--wealth', action='store_true')
 profile.add_argument('--thai-tue', action='store_true')
+profile.add_argument('--life', action='store_true')
 args = parser.parse_args()
 vn, other = args.vn.resolve(), args.other.resolve()
 for root, rev in [(vn, 'ace8379a3ea033674e8a9096f5b98a9e2041eace'),
@@ -49,6 +50,13 @@ if args.thai_tue:
     ids = [*range(15, 27), 38]
     names = ('ThaiTue ThieuDuong TangMon ThieuAm QuanPhuf TuPhu TuePha LongDuc '
              'BachHo PhucDuc DieuKhach TrucPhu QuanPhur').split()
+if args.life:
+    from lasotuvi import Sao as vn_stars
+    from lasotuvi.App import timCuc, nguHanh, ngayThangNamCanChi
+    from core.tuvi.utils import TuViUtil
+    ids = list(range(39, 51))
+    names = 'TruongSinh MocDuc QuanDoi LamQuan DeVuong Suy Benh Tu Mo Tuyet Thai Duong'.split()
+    local = {obj.saoID: obj.saoTen for obj in vars(vn_stars).values() if isinstance(obj, vn_stars.Sao)}
 classes = [getattr(sao, 'Sao'+name) for name in names]
 
 
@@ -57,6 +65,10 @@ def encode(values):
     pos, grades = zip(*values)
     if any(x not in range(12) for x in pos):
         raise ValueError('Invalid branch')
+    if args.life:
+        if sorted(pos) != list(range(12)) or any(grades):
+            raise ValueError('Not a full ungraded life cycle')
+        return ''.join('0123456789AB'[i] for i in pos)
     if args.wealth or args.thai_tue:
         if len(values) != len(ids) or any(g and g not in ('Đ','H','M','B','V') for g in grades):
             raise ValueError('Unknown identity or grade')
@@ -71,11 +83,16 @@ def first(day, month, year, h, gender):
     stars = {}
     for house in board.thapNhiCung[1:]:
         for star in house.cungSao:
-            if args.thai_tue and star['saoID'] in ids and star['saoID'] in stars:
+            if (args.thai_tue or args.life) and star['saoID'] in ids and star['saoID'] in stars:
                 raise ValueError('Duplicate star identity')
             stars[star['saoID']] = (house.cungSo-1, star['saoDacTinh'])
             star['saoDacTinh'] = None
-    return encode([stars[key] for key in ids])
+    code = encode([stars[key] for key in ids])
+    if args.life:
+        _, can, _ = ngayThangNamCanChi(day, month, year, False, 7)
+        number = nguHanh(timCuc(board.cungMenh, can))['cuc']
+        code = '0123456789AB'[board.cungMenh-1] + str(number) + code
+    return code
 
 
 def observe(date, h, gender, year, stars):
@@ -89,7 +106,13 @@ def observe(date, h, gender, year, stars):
 
 
 def second(date, h, gender, year=2024):
-    return encode(observe(date, h, gender, year, classes))
+    code = encode(observe(date, h, gender, year, classes))
+    if args.life:
+        birth = SolarDate(*date, 2*h, 0)
+        number = ['Thuỷ nhị cục', 'Mộc tam cục', 'Kim tứ cục', 'Thổ ngũ cục',
+                  'Hoả lục cục'].index(TuViUtil.tim_cuc(birth)) + 2
+        code = '0123456789AB'[TuViUtil.tim_vi_tri_menh(birth)-1] + str(number) + code
+    return code
 
 
 def project(vector):
@@ -133,11 +156,14 @@ inputs = json.loads(Path('tests/fixtures/majors.json').read_text())
 vectors = dict.fromkeys((y, m, d, g) for y, m, d, _, g in (row['input'] for row in inputs))
 # Month 12 is absent from R17. Four solar anchors in published.mjs, with synthetic genders.
 vectors.update(dict.fromkeys([(2026, 1, 19, 1), (2026, 2, 2, -1), (2027, 1, 8, 1), (2027, 1, 22, -1)]))
-if args.malefics or args.wealth or args.thai_tue:
+if args.malefics or args.wealth or args.thai_tue or args.life:
     # Reuse civil dates only. Both genders for each distinct date.
     dates = dict.fromkeys(key[:3] for key in vectors)
     vectors = [(*date, g) for date in dates for g in (1, -1)]
-if args.thai_tue:
+if args.life:
+    print(json.dumps({'ids': ids, 'local': [local[i] for i in ids],
+                      'labels': [c.name for c in classes]}, ensure_ascii=False)[:-1]+',"rows":[')
+elif args.thai_tue:
     print(json.dumps({'ids': ids, 'labels': [c.name for c in classes],
                       'annualIds': [15,17,23]}, ensure_ascii=False)[:-1]+',"rows":[')
 else:
