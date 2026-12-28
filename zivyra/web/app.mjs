@@ -1,3 +1,7 @@
+import { yearLines } from './method.mjs';
+import { cleanName, nameReading } from './names.mjs';
+import { palaceText } from './reading.mjs';
+import { principal } from '../src/editorial.mjs';
 import { sky, linkMap } from './cosmos.mjs';
 import { life, reader, highlights, majors } from './books.mjs';
 import { setupTools } from './tools.mjs';
@@ -126,7 +130,7 @@ function showDetail(p) {
       item.className = tone(s);
       if (s.type === 'major' && chapter) {
         const card = node('div', undefined, 'major-card');
-        card.append(node('strong', text, tone(s)), node('p', meaning(s.ref)));
+        card.append(node('strong', text, tone(s)), node('p', principal[s.ref][2]));
         list.append(card);
       } else list.append(item);
     }
@@ -138,8 +142,10 @@ function showDetail(p) {
   );
   if (chapter)
     detail.append(
-      node('h4', 'Gợi ý đọc', 'rubric'),
-      ...chapter.lines.slice(majors(p).length).map((x) => node('p', x)),
+      node('h4', 'Lời bàn', 'rubric'),
+      ...palaceText(current, p, reading)
+        .split('\n\n')
+        .map((x) => node('p', x)),
     );
 
   detail.append(list);
@@ -177,11 +183,28 @@ function timeNote(n) {
     );
   return steps.join(' ');
 }
+// Identity is kept out of the birth payload, comparison profiles and IndexedDB.
+function personal() {
+  const name = cleanName(fields.fullName.value),
+    place = cleanName(fields.place.value);
+  return { name, place, parts: nameReading(name, fields.story.value) };
+}
+function renderPersonal() {
+  const { name, parts } = personal();
+  $('result-title').textContent = name ? 'Lá số của ' + name : 'Lá số của bạn';
+  const el = $('name-note');
+  el.hidden = !parts.length || !reading;
+  if (!el.hidden) {
+    el.append(node('small', 'Danh tự · Lời gửi gắm', 'rubric'), node('h3', name));
+    for (const part of parts) el.append(node('p', part.text));
+    el.append(node('small', 'Đọc theo âm gọi và lời gia đình. Tên không dùng để an sao.', 'hint'));
+  }
+}
 function drawBook() {
   const c = current,
     n = c.normalized;
   const age = $('age').valueAsNumber;
-  const chapter = Number($('book').dataset.chapter ?? 1);
+  const chapter = Number($('book').dataset.chapter ?? 0);
   const meta = [
     'Âm lịch ' + fmt(n.lunar) + (n.lunar.leapMonth ? ' nhuận' : ''),
     pillar(c.canChi.year),
@@ -190,7 +213,16 @@ function drawBook() {
     vn(c.fiveElementsClass),
   ];
   if (age >= 1 && age <= 120 && Number.isInteger(age)) meta.push('Năm xem ' + (n.effective.year + age - 1));
-  reader($('book'), 'Sách Trọn Đời', meta.join('  ·  '), life(c, reading, age), node, chapter);
+  if (c.yearStem === 6) meta.push('Can Canh theo lasotuvi · Thiên Đồng hóa Khoa, Thái Âm hóa Kỵ');
+  if (c.yearStem === 8) meta.push('Can Nhâm theo lasotuvi · Thiên Phủ hóa Khoa');
+  if (n.lunar.leapMonth) meta.push('An sao theo tháng ' + n.effective.month);
+  const { name, place, parts } = personal();
+  const pages = life(c, reading, age);
+  if (parts.length) pages.push(['Danh tự · ' + name, parts]);
+  if (place) meta.unshift(place);
+  if (name) meta.unshift(name);
+  meta.push('Giờ ' + BRANCH_VN[n.branch]);
+  reader($('book'), 'Sách Trọn Đời', meta.join('  ·  '), pages, node, chapter);
 }
 function go(el) {
   el.focus({ preventScroll: true });
@@ -236,8 +268,14 @@ function select(p) {
 }
 function render(c, input, year) {
   current = c;
-  sourceInput = input;
+  sourceInput = { ...input, precision: fields.precision.value };
+  if (fields.precision.value === 'branch') {
+    sourceInput.birthBranch = fields.birthBranch.value;
+    delete sourceInput.clockHour;
+    delete sourceInput.clockMinute;
+  }
   reading = chapters(c);
+  renderPersonal();
   $('facts').textContent = c.canChi
     ? ['Năm', 'Tháng', 'Ngày', 'Giờ'].map((k, i) => k + ' ' + pillar(Object.values(c.canChi)[i])).join(' · ')
     : 'iztro · Chỉ tham chiếu, chưa có luận giải.';
@@ -300,10 +338,20 @@ function render(c, input, year) {
   function row(label, value) {
     facts.append(node('dt', label), node('dd', value));
   }
+  const { name, place } = personal();
+  if (name) row('Họ tên', name);
+  if (place) row('Nơi sinh', place);
   row('Năm sinh', pillar({ stem: c.yearStem, branch: c.yearBranch }));
   row('Dương lịch', fmt(n.solar));
   row('Âm lịch', fmt(n.lunar) + (n.lunar.leapMonth ? ' nhuận' : ''));
-  row('Giờ sinh', BRANCH_VN[n.branch]);
+  row(
+    'Giờ sinh',
+    fields.precision.value === 'branch'
+      ? fields.birthBranch.selectedOptions[0].textContent
+      : [n.clockHour, n.clockMinute].map((x) => String(x).padStart(2, '0')).join(':') +
+          ' · ' +
+          BRANCH_VN[n.branch],
+  );
   row('Cục', vn(c.fiveElementsClass));
   if (reading) {
     row('Bản mệnh', c.polarity + ' ' + (n.genderForChart === 'male' ? 'Nam' : 'Nữ') + ' · ' + c.natalElement);
@@ -377,6 +425,9 @@ function clearResult() {
   $('result').hidden = true;
   $('clear').hidden = false;
   $('placeholder').hidden = false;
+  $('name-note').replaceChildren();
+  $('name-note').hidden = true;
+  $('result-title').textContent = 'Lá số của bạn';
   $('board').replaceChildren();
   $('detail').replaceChildren();
   $('normalized').textContent = '';
@@ -392,11 +443,40 @@ function fail(message) {
 fields.calendar.addEventListener('change', () => {
   $('leap-row').hidden = fields.calendar.value === 'solar';
   if (fields.calendar.value === 'solar') fields.leapMonth.checked = false;
-  fields.utcOffsetMinutes.value = '';
+  fields.utcOffsetMinutes.value = fields.calendar.value === 'lunar-cn-reference' ? '480' : '420';
 });
-fields.unknownTime.addEventListener('change', () => {
-  for (const key of ['clockHour', 'clockMinute']) fields[key].disabled = fields.unknownTime.checked;
-});
+function syncForm() {
+  const byBranch = fields.precision.value === 'branch',
+    unknown = fields.unknownTime.checked;
+  $('branch-fields').hidden = !byBranch;
+  $('clock-fields').hidden = byBranch;
+  fields.birthBranch.disabled = !byBranch || unknown;
+  for (const key of ['clockHour', 'clockMinute']) fields[key].disabled = byBranch || unknown;
+  $('story-row').hidden = !cleanName(fields.fullName.value);
+  if ($('story-row').hidden) fields.story.value = '';
+  setPolicy();
+}
+for (const h of [0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23]) {
+  const label =
+    h === 0
+      ? 'Tý đầu ngày · 00:00–00:59'
+      : h === 23
+        ? 'Tý cuối ngày · 23:00–23:59'
+        : BRANCH_VN[(h + 1) / 2] +
+          ' · ' +
+          String(h).padStart(2, '0') +
+          ':00–' +
+          String(h + 1).padStart(2, '0') +
+          ':59';
+  fields.birthBranch.add(new Option(label, h));
+}
+for (const location of 'An Giang|Bà Rịa – Vũng Tàu|Bắc Giang|Bắc Kạn|Bạc Liêu|Bắc Ninh|Bến Tre|Bình Định|Bình Dương|Bình Phước|Bình Thuận|Cà Mau|Cần Thơ|Cao Bằng|Đà Nẵng|Đắk Lắk|Đắk Nông|Điện Biên|Đồng Nai|Đồng Tháp|Gia Lai|Hà Giang|Hà Nam|Hà Nội|Hà Tĩnh|Hải Dương|Hải Phòng|Hậu Giang|Hòa Bình|Huế|Hưng Yên|Khánh Hòa|Kiên Giang|Kon Tum|Lai Châu|Lâm Đồng|Lạng Sơn|Lào Cai|Long An|Nam Định|Nghệ An|Ninh Bình|Ninh Thuận|Phú Thọ|Phú Yên|Quảng Bình|Quảng Nam|Quảng Ngãi|Quảng Ninh|Quảng Trị|Sóc Trăng|Sơn La|Tây Ninh|Thái Bình|Thái Nguyên|Thanh Hóa|Thừa Thiên Huế|Tiền Giang|TP. Hồ Chí Minh|Trà Vinh|Tuyên Quang|Vĩnh Long|Vĩnh Phúc|Yên Bái'.split(
+  '|',
+))
+  $('provinces').append(new Option(location, location));
+fields.unknownTime.addEventListener('change', syncForm);
+fields.precision.addEventListener('change', syncForm);
+fields.fullName.addEventListener('input', syncForm);
 $('clear').addEventListener('click', () => {
   pinned = null;
   clearResult();
@@ -421,13 +501,15 @@ form.addEventListener('submit', (e) => {
     fail('Chưa biết giờ sinh: không thể lập một lá số duy nhất.');
     return;
   }
+  // The first hour represents a whole branch. No solar adjustment or invented minute is displayed.
+  const byBranch = fields.precision.value === 'branch';
   const data = {
     calendar: fields.calendar.value,
     year: Number(fields.year.value),
     month: Number(fields.month.value),
     day: Number(fields.day.value),
-    clockHour: Number(fields.clockHour.value),
-    clockMinute: Number(fields.clockMinute.value),
+    clockHour: byBranch ? Number(fields.birthBranch.value) : Number(fields.clockHour.value),
+    clockMinute: byBranch ? 0 : Number(fields.clockMinute.value),
     genderForChart: fields.genderForChart.value,
     utcOffsetMinutes: Number(fields.utcOffsetMinutes.value),
     unknownTime: false,
@@ -838,6 +920,8 @@ function updatePeriod() {
     ),
     node('p', 'Tiểu hạn · ' + at(a.minor) + ' · ' + a.minorTopic),
     node('p', 'Lưu niên · Thái Tuế tại ' + at(a.branch) + ' · ' + a.annualTopic),
+    ...yearLines(current, a).map((t) => node('p', t)),
+    node('small', 'Lớp vận thử nghiệm · Tứ Hóa theo can dùng bảng lasotuvi. Sao gốc giữ nguyên.', 'hint'),
   );
 }
 $('age').addEventListener('input', updatePeriod);
@@ -874,7 +958,7 @@ function setPolicy() {
   const cn = fields.calendar.value === 'lunar-cn-reference';
   if (cn) fields.profile.value = 'iztro';
   fields.profile.disabled = cn;
-  fields.trueSolar.disabled = fields.profile.value !== 'vn';
+  fields.trueSolar.disabled = fields.profile.value !== 'vn' || fields.precision.value === 'branch';
   if (fields.trueSolar.disabled) fields.trueSolar.checked = false;
   fields.longitude.disabled = $('lon').hidden = !fields.trueSolar.checked;
   fields.longitude.required = fields.trueSolar.checked;
@@ -893,7 +977,7 @@ function action(id, fn) {
     }
   };
 }
-for (const format of ['pdf', 'png']) action(format, () => download(current, format));
+for (const format of ['pdf', 'png']) action(format, () => download(current, format, personal().name));
 action('save', async () => {
   const key = await library('save', sourceInput);
   $('notice').textContent = 'Đã lưu bản ' + key + ' trên thiết bị.';
@@ -982,24 +1066,74 @@ $('view-year').oninput = () => {
   }
 };
 $('find').onclick = () => findStar();
+const sampleBirth = {
+  year: 2007,
+  month: 2,
+  day: 17,
+  clockHour: 12,
+  clockMinute: 0,
+  genderForChart: 'male',
+  utcOffsetMinutes: 420,
+};
 $('demo').onclick = () => {
   clearResult();
   form.reset();
   fields.calendar.dispatchEvent(new Event('change'));
   fields.unknownTime.dispatchEvent(new Event('change'));
   setPolicy();
-  for (const [key, value] of Object.entries({
-    year: 2007,
-    month: 2,
-    day: 17,
-    clockHour: 12,
-    clockMinute: 0,
-    genderForChart: 'male',
-    utcOffsetMinutes: 420,
-  }))
-    fields[key].value = value;
+  for (const [key, value] of Object.entries(sampleBirth)) fields[key].value = value;
   form.requestSubmit();
 };
+syncForm();
 sky();
 setupTools(node);
+if (matchMedia('(min-width:1001px)').matches) {
+  const preview = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+  preview.onerror = () => preview.terminate();
+  preview.onmessage = ({ data }) => {
+    preview.terminate();
+    if (!data.ok) return;
+    const sample = $('mini-chart');
+    const center = node('div', undefined, 'sample-center');
+    center.append(
+      node('img'),
+      node('strong', 'Lá số Tử Vi', 'rubric'),
+      node('span', '12 cung · 14 chính tinh'),
+      node('small', 'Tứ Hóa · Tuần · Triệt'),
+    );
+    center.firstChild.src = './icon.svg';
+    center.firstChild.alt = '';
+    center.firstChild.width = 56;
+    sample.append(center);
+    for (const branch of [5, 6, 7, 8, 4, 9, 3, 10, 2, 1, 0, 11]) {
+      const p = data.charts[0].palaces[branch],
+        cell = node('div', undefined, p.isMenh ? 'sample-m' : '');
+      cell.append(
+        node('b', vn(p.id)),
+        node(
+          'span',
+          majors(p)
+            .map((s) => vn(s.id))
+            .join(', ') || 'Vô chính diệu',
+        ),
+      );
+      sample.append(cell);
+    }
+    $('sample-panel').hidden = false;
+  };
+  preview.postMessage({
+    people: [
+      {
+        ...sampleBirth,
+        profile: 'vn',
+        calendar: 'solar',
+        lateZi: 'next-day',
+        leapPolicy: 'split',
+        unknownTime: false,
+        trueSolar: false,
+        leapMonth: false,
+      },
+    ],
+  });
+}
 if (location.hash === '#mau') $('demo').click();

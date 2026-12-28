@@ -21,6 +21,8 @@ const transformations = [
   [12, 1, 7, 4],
   [14, 10, 8, 9],
 ];
+// Expose a copy for separate year and decade readings, without changing natal placements.
+export const transformHosts = (stem) => [...transformations[stem]];
 const pair = (s, b) => ({ stem: s % 10, branch: wrap(b) });
 const yearPair = (y) => pair(y - 4, y - 4);
 function pillars(n) {
@@ -184,11 +186,7 @@ export function vietChart(n) {
   for (const p of palaces)
     p.borrowedStars = majors(p).length ? [] : majors(palaces[p.oppositeBranch]).map((a) => a.id);
   const stars = palaces.flatMap((p) => p.stars);
-  if (
-    stars.length !== 105 ||
-    stars.filter((a) => a.marker).length !== 4 ||
-    stars.some((a) => !names[a.ref])
-  )
+  if (stars.length !== 105 || stars.filter((a) => a.marker).length !== 4 || stars.some((a) => !names[a.ref]))
     throw Error('HOLD: sai bảng sao Việt');
   return {
     schemaVersion: 2,

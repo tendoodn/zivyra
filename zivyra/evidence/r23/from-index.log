@@ -1,0 +1,66 @@
++ cd ..
+++ git write-tree
++ tar -xf - -C /workspace/scratch/r23/from-index
++ git archive ead72a0457dd96545e58e9db81e984d069e8851c zivyra
++ cd /workspace/scratch/r23/from-index/zivyra
++ npm ci --ignore-scripts --no-audit --no-fund --offline
+
+added 9 packages in 2s
++ npm run build
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  884.7kb
+  .dist-staging/app.js     208.5kb
+
+⚡ Done in 348ms
++ sha256sum -c /workspace/scratch/r23/dist.log
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
++ node scripts/verify-dist.mjs
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+app.js 213467 gzip 65786
+icon.svg 380 gzip 251
+index.html 23091 gzip 6540
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 25446 gzip 6516
+sw.js 1767 gzip 858
+worker.js 905920 gzip 279365
+total bytes 1232413
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
++ node --test tests/r23.test.mjs
+✔ Họ tên tự nguyện, giữ dấu và ưu tiên ý người đặt tên (7.229199ms)
+✔ Luận Thiên Cơ miếu vượng ở Quan Lộc chỉ khi đủ điều kiện (0.523791ms)
+✔ Đủ chủ đề cho 12 cung, 14 chính tinh, 24 cặp và 12 vị trí vòng Thái Tuế (0.292812ms)
+✔ Quẻ tĩnh có 64 lời bàn riêng, hào 9 của Càn đổi thành Khôn khi cả sáu cùng động (1.145227ms)
+✔ Nhật chủ Mộc sinh Hỏa, khắc Thổ, bị Kim khắc và được Thủy sinh (0.489114ms)
+✔ Mười lời mở sách trỏ đúng đoạn có căn cứ, giữ nguyên kết quả an sao (113.505762ms)
+✔ Kiểm tra tính toàn vẹn lời văn trên 60 năm, quét 12 giờ chi, hai giới, không làm chuẩn an sao (595.948031ms)
+✔ Tuần theo sáu tuần Giáp, Triệt theo mười can · bảng 60 năm từ Giáp Tý (43.90922ms)
+✔ Nữ 12/08/1994 10:30 · bảy bước, đại hạn và năm 2026 theo hồ sơ minh họa (1.895823ms)
+✔ Nam 25/07/1990 01:30 · so Tuần Triệt, không gộp hai bảng Tứ Hóa Canh (2.152857ms)
+✔ Bát Tự 31/01/1990 14:20 trước Lập Xuân và 20/06/1995 07:40 sau Mang chủng (1.773641ms)
+✔ Đối chiếu thứ tự tàng can của 12 chi từ thư viện MIT và mười vai với Nhật chủ Nhâm (0.467251ms)
+✔ Tý muộn · Quý Hợi sang Giáp Tý, giữ nguyên thời điểm tiết khí và cùng can giờ (0.233629ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1117.087115
++ echo PASS
+PASS

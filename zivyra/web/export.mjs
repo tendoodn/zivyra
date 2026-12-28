@@ -41,7 +41,7 @@ async function pdf(canvas) {
   write('trailer\n<< /Root 1 0 R /Size 6 >>\nstartxref\n' + xref + '\n%%EOF\n');
   return new Blob(parts, { type: 'application/pdf' });
 }
-export async function download(chart, format) {
+export async function download(chart, format, name = '') {
   const face = getComputedStyle(document.documentElement).getPropertyValue('--serif').trim();
   await document.fonts.ready;
   const canvas = document.createElement('canvas');
@@ -97,7 +97,10 @@ export async function download(chart, format) {
       row(vn(s.id) + (s.transformation ? ' · Hóa ' + vn(s.transformation) : ''), 185 + 32 * j, 23),
     );
   });
-  line('Thiên Thư', 558, 1100, 77, red);
+  ctx.textAlign = 'center';
+  line('Thiên Thư', 744, 1080, 77, red, 630);
+  if (name) line(name, 744, 1170, 43, '#292822', 620);
+  ctx.textAlign = 'start';
   line('Bản thử nghiệm   ·   Chỉ dùng để chiêm nghiệm văn hóa', 64, 1940, 29, red);
   line('Đã lược ngày sinh và giờ đồng hồ. Lá số vẫn là dữ liệu riêng tư.', 64, 1990, 24);
   const blob =
@@ -153,7 +156,18 @@ export async function slip(data) {
   line('Hào từ dưới lên   ·   ' + data.values.join('   '), 1180);
   line('Hào động   ·   ' + (data.moving.join(', ') || 'Không có'), 1240, 30, red);
   line('GỢI Ý CHIÊM NGHIỆM', 1345, 25, gold);
-  for (const [i, part] of [data.main, data.next].entries()) if (part) line(part.text, 1410 + i * 64, 29);
-  line('Gợi ý do ZIVYRA biên soạn để tham khảo, không dự báo kết quả.', 1615, 24, gold);
+  for (const [i, part] of [data.main, data.next].entries())
+    if (part) {
+      g.font = '24px system-ui';
+      const rows = [''];
+      for (const word of part.text.split(' ')) {
+        const row = rows.length - 1,
+          more = (rows[row] + ' ' + word).trim();
+        if (g.measureText(more).width > 1020) rows.push(word);
+        else rows[row] = more;
+      }
+      rows.forEach((row, j) => line(row, 1380 + i * 117 + j * 28, 24));
+    }
+  line('Gợi ý do ZIVYRA biên soạn để tham khảo, không dự báo kết quả.', 1630, 24, gold);
   saveBlob(await pdf(canvas), 'zivyra-phieu-xam.pdf');
 }

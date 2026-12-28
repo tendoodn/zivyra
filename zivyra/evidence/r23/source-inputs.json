@@ -1,0 +1,36 @@
+{
+  "origin": "Louis · Huyền Cơ, văn bản được cung cấp",
+  "usage": "Đối chiếu dữ kiện và phương pháp. Không kèm văn bản nguồn, không cấp phép tái bản.",
+  "inputs": [
+    {
+      "topic": "Phương pháp lập số và luận giải",
+      "bytes": 13693,
+      "sha256": "694d7ae7a08658bd0f4d241caaa4f7ba6d1fd684f34bed1990df1f3cc656a6e6"
+    },
+    {
+      "topic": "Cách xem lá số Tử Vi cho người mới",
+      "bytes": 10978,
+      "sha256": "42075ec4ea6349b45843549bd1b64f5024061ab49176b0773a7c87b7172a65d6"
+    },
+    {
+      "topic": "Tuần và Triệt",
+      "bytes": 8573,
+      "sha256": "fafd3d249a73d3d8b432b6805f3ca014d96629517919c9f31b6aa687d5ab7dde"
+    },
+    {
+      "topic": "Đại hạn, tiểu hạn và lưu niên",
+      "bytes": 10158,
+      "sha256": "2e4ebde953041ad969cfa01c8ba2012b958eca14132acb8d494a4bc087c7a9fc"
+    },
+    {
+      "topic": "Tứ Trụ theo tiết khí",
+      "bytes": 10009,
+      "sha256": "d9c4f3f47154d56e3f3aa4dde556918452d423793f8760200822c3761a6bd9cb"
+    },
+    {
+      "topic": "Nhật chủ và Thập Thần",
+      "bytes": 9804,
+      "sha256": "b636d5ad06c8bac74466690b3255defd3b1c9b22aa4940168a7f2758f52a5066"
+    }
+  ]
+}

@@ -1,15 +1,6 @@
+import { hexagramLessons } from '../src/changes.mjs';
 // Trigrams indexed by yang bits, bottom line least significant.
 const symbols = ['Khôn', 'Chấn', 'Khảm', 'Đoài', 'Cấn', 'Ly', 'Tốn', 'Càn'];
-const prompts = [
-  'Lắng nghe trước khi nhận thêm trách nhiệm.',
-  'Chọn một bước khởi đầu vừa sức.',
-  'Nhận diện rủi ro và tìm người có kinh nghiệm.',
-  'Chia sẻ điều làm bạn vui với người liên quan.',
-  'Tạm dừng để nhìn rõ giới hạn của mình.',
-  'Kiểm tra điều mình biết và điều còn phỏng đoán.',
-  'Thử một thay đổi nhỏ và theo dõi tác động.',
-  'Chủ động nói rõ mục tiêu và cam kết của mình.',
-];
 // King Wen sequence, columns lower trigram, rows upper.
 const order = [
   [2, 24, 7, 19, 15, 36, 46, 11],
@@ -39,7 +30,7 @@ export function cast(values) {
       bits,
       title: 'Quẻ ' + id + ' · ' + names[id - 1],
       pair: 'Thượng ' + symbols[hi] + ' · Hạ ' + symbols[lo],
-      text: prompts[lo] + (lo === hi ? '' : ' ' + prompts[hi]),
+      text: hexagramLessons[id],
     };
   }
   return { values, moving, main: read(false), next: moving.length ? read(true) : null };

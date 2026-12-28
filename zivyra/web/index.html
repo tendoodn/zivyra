@@ -36,6 +36,11 @@
               <p class="rubric">Ngày, giờ &amp; con số</p>
               <a href="#lich-am">Lịch âm Việt Nam<small>Đổi ngày dương sang âm lịch</small></a>
               <a href="#ngay-tot">Xem ngày tốt<small>Ngày hoàng đạo trong tháng</small></a>
+              <a href="#ngay-cuoi">Xem ngày cưới<small>Ngày hai bên gia đình cùng thu xếp</small></a>
+              <a href="#nhap-trach">Xem ngày nhập trạch<small>Về nhà mới, chuyển nhà</small></a>
+              <a href="#dong-tho">Xem ngày động thổ<small>Khởi công, sửa nhà</small></a>
+              <a href="#khai-truong">Xem ngày khai trương<small>Mở hàng, khai trương cửa tiệm</small></a>
+              <a href="#xuat-hanh">Xem ngày xuất hành<small>Đi xa, lên đường</small></a>
               <a href="#gio-dep">Xem giờ đẹp<small>Mười hai giờ theo địa chi</small></a>
               <a href="#bat-tu">Bát Tự<small>Bốn trụ theo tiết khí</small></a>
               <a href="#sim">Xem sim số đẹp<small>Số lặp, số tiến và đối xứng</small></a>
@@ -99,95 +104,190 @@
         >
       </section>
       <div class="workspace" id="lap-la-so">
-        <section class="paper form-panel">
-          <p class="eyebrow">Sách Trọn Đời</p>
-          <h2>Thông tin lá số</h2>
-          <p class="hint">Dữ liệu chỉ được xử lý trên thiết bị này.</p>
-          <form id="birth" method="dialog" autocomplete="off">
-            <label
-              >Hồ sơ an sao<select name="profile">
-                <option value="vn">Việt · lasotuvi thử nghiệm</option>
-                <option value="iztro">iztro · tham chiếu R02</option>
-              </select></label
-            ><label
-              >Loại lịch<select name="calendar">
-                <option value="solar">Dương lịch · Việt Nam</option>
-                <option value="lunar-vn">Âm lịch Việt Nam</option>
-                <option value="lunar-cn-reference">Âm lịch Trung Quốc (tham chiếu)</option>
-              </select></label
-            >
-            <div class="pair triple">
-              <label>Ngày<input name="day" type="number" min="1" max="31" required /></label
-              ><label>Tháng<input name="month" type="number" min="1" max="12" required /></label
-              ><label>Năm<input name="year" type="number" min="1900" max="2050" required /></label>
-            </div>
-            <label class="check" id="leap-row" hidden
-              ><input name="leapMonth" type="checkbox" /> Tháng nhuận</label
-            >
-            <div class="pair">
-              <label>Giờ sinh<input name="clockHour" type="number" min="0" max="23" required /></label
-              ><label>Phút<input name="clockMinute" type="number" min="0" max="59" required /></label>
-            </div>
-            <label class="check"><input name="unknownTime" type="checkbox" /> Không rõ giờ sinh</label>
-            <label
-              >Tham số an sao<select name="genderForChart" required>
-                <option value="">Chọn theo quy tắc truyền thống</option>
-                <option value="male">Nam</option>
-                <option value="female">Nữ</option>
-              </select></label
-            >
-            <label
-              >Múi giờ ngày sinh<select name="utcOffsetMinutes" required>
-                <option value="">Xác nhận múi giờ</option>
-                <option value="420">UTC+07:00</option>
-                <option value="480">UTC+08:00 (tham chiếu)</option>
-              </select></label
-            >
-            <details>
-              <summary>Quy tắc lịch pháp</summary>
-              <label
-                >Giờ Tý từ 23:00<select name="lateZi">
-                  <option value="next-day">Tính sang ngày kế tiếp</option>
-                  <option value="current-day">Giữ ngày hiện tại</option>
-                </select></label
-              ><label
-                >Tháng nhuận<select name="leapPolicy">
-                  <option value="split">Ngày 1–15 tháng gốc, 16+ tháng sau</option>
-                  <option value="prev-month">Tháng gốc (không nhuận)</option>
-                  <option value="next-month">Tháng kế tiếp</option>
-                  <option value="origin-month">Giữ nguyên tháng nhuận</option>
-                </select></label
-              ><label class="check"
-                ><input type="checkbox" name="trueSolar" />Giờ mặt trời xấp xỉ (hồ sơ Việt)</label
-              ><label hidden id="lon"
-                >Kinh độ Đông (102–110°)<input
-                  type="number"
-                  name="longitude"
-                  step="any"
-                  min="102"
-                  max="110"
-                  disabled
-              /></label>
-            </details>
-            <p class="hint">
-              Lịch Việt thử nghiệm: 1976–2050, UTC+7. Mặc định: Tý muộn sang ngày; tháng nhuận chia nửa.
+        <div class="birth-layout">
+          <section class="form-panel">
+            <p class="eyebrow">Tử Vi Việt Nam · Thiên Thư</p>
+            <h2>Lập lá số Tử Vi của bạn</h2>
+            <p>
+              Xem Mệnh, Thân, mười hai cung, Tứ Hóa và đại hạn đang đi. Nhập thêm tên để đọc lời bàn về tên
+              gọi trong Sách Trọn Đời.
             </p>
-            <button class="primary" type="submit">An sao thử nghiệm</button>
-            <p id="error" role="alert" hidden></p>
-          </form>
-          <details id="privacy">
-            <summary>Riêng tư &amp; lá số đã lưu</summary>
-            <p class="hint">
-              Chỉ lưu khi bạn bấm Lưu trên máy. Thông tin sinh nằm trong trình duyệt, không mã hóa riêng và
-              tồn tại đến khi xóa. Người dùng chung thiết bị có thể xem. Không đồng bộ.
-            </p>
-            <button class="secondary" id="list">Xem bản lưu</button>
-            <div id="saved"></div>
-            <button class="secondary" hidden id="erase">Xóa tất cả bản lưu</button>
-          </details>
-          <p id="notice" role="status"></p>
-          <p id="offline" class="hint" role="status"></p>
-        </section>
+            <div class="paper">
+              <form id="birth" method="dialog" autocomplete="off">
+                <div class="name-row">
+                  <label
+                    >Họ tên (không bắt buộc)<input
+                      name="fullName"
+                      maxlength="72"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="Nguyễn Minh An"
+                  /></label>
+                  <label
+                    >Giới tính<select name="genderForChart" required>
+                      <option value="">Chọn</option>
+                      <option value="male">Nam</option>
+                      <option value="female">Nữ</option>
+                    </select></label
+                  >
+                </div>
+                <label id="story-row" hidden
+                  >Ý gia đình khi đặt tên (tùy chọn)<input
+                    name="story"
+                    maxlength="180"
+                    spellcheck="false"
+                    placeholder="Điều người nhà gửi gắm qua tên gọi…"
+                /></label>
+                <label class="birth-choice"
+                  >Ngày sinh<select name="calendar">
+                    <option value="solar">Dương lịch</option>
+                    <option value="lunar-vn">Âm lịch Việt Nam</option>
+                    <option value="lunar-cn-reference">Âm lịch Trung Quốc (tham chiếu)</option>
+                  </select></label
+                >
+                <div class="pair triple">
+                  <input
+                    aria-label="Ngày"
+                    placeholder="Ngày"
+                    name="day"
+                    type="number"
+                    min="1"
+                    max="31"
+                    required
+                  />
+                  <input
+                    aria-label="Tháng"
+                    placeholder="Tháng"
+                    name="month"
+                    type="number"
+                    min="1"
+                    max="12"
+                    required
+                  />
+                  <input
+                    aria-label="Năm"
+                    placeholder="Năm"
+                    name="year"
+                    type="number"
+                    min="1900"
+                    max="2050"
+                    required
+                  />
+                </div>
+                <label class="check" id="leap-row" hidden
+                  ><input name="leapMonth" type="checkbox" /> Tháng nhuận</label
+                >
+                <label class="birth-choice"
+                  >Giờ sinh<select name="precision">
+                    <option value="exact">Giờ phút</option>
+                    <option value="branch">Canh giờ</option>
+                  </select></label
+                >
+                <div id="clock-fields" class="pair">
+                  <input
+                    aria-label="Giờ sinh"
+                    placeholder="Giờ"
+                    name="clockHour"
+                    type="number"
+                    min="0"
+                    max="23"
+                    required
+                  />
+                  <input
+                    aria-label="Phút"
+                    placeholder="Phút"
+                    name="clockMinute"
+                    type="number"
+                    min="0"
+                    max="59"
+                    required
+                  />
+                </div>
+                <label id="branch-fields" hidden
+                  >Chọn khoảng giờ đồng hồ
+                  <select name="birthBranch" required disabled>
+                    <option value="">Chọn canh giờ</option>
+                  </select>
+                  <small
+                    >Chỉ dùng chi giờ, không hiệu chỉnh giờ mặt trời. Tý đầu và cuối ngày có quy ước
+                    riêng.</small
+                  >
+                </label>
+                <label class="check"><input name="unknownTime" type="checkbox" /> Không rõ giờ sinh</label>
+                <div class="name-row">
+                  <label
+                    >Nơi sinh (tùy chọn)<input
+                      name="place"
+                      list="provinces"
+                      maxlength="60"
+                      placeholder="Chọn hoặc nhập tỉnh, thành phố"
+                      spellcheck="false" /><datalist id="provinces"></datalist
+                  ></label>
+                  <label
+                    >Múi giờ<select name="utcOffsetMinutes" required>
+                      <option value="420">UTC+7 · Việt Nam</option>
+                      <option value="480">UTC+8 · Tham chiếu</option>
+                    </select></label
+                  >
+                </div>
+                <details>
+                  <summary>Quy tắc lịch pháp và hồ sơ đối chiếu</summary>
+                  <label
+                    >Hồ sơ an sao<select name="profile">
+                      <option value="vn">Việt · lasotuvi thử nghiệm</option>
+                      <option value="iztro">iztro · tham chiếu R02</option>
+                    </select></label
+                  >
+                  <label
+                    >Giờ Tý từ 23:00<select name="lateZi">
+                      <option value="next-day">Tính sang ngày kế tiếp</option>
+                      <option value="current-day">Giữ ngày hiện tại</option>
+                    </select></label
+                  ><label
+                    >Tháng nhuận<select name="leapPolicy">
+                      <option value="split">Ngày 1–15 tháng gốc, 16+ tháng sau</option>
+                      <option value="prev-month">Tháng gốc (không nhuận)</option>
+                      <option value="next-month">Tháng kế tiếp</option>
+                      <option value="origin-month">Giữ nguyên tháng nhuận</option>
+                    </select></label
+                  ><label class="check"
+                    ><input type="checkbox" name="trueSolar" />Giờ mặt trời xấp xỉ (hồ sơ Việt)</label
+                  ><label hidden id="lon"
+                    >Kinh độ Đông (102–110°)<input
+                      type="number"
+                      name="longitude"
+                      step="any"
+                      min="102"
+                      max="110"
+                      disabled
+                  /></label>
+                </details>
+                <p class="hint">
+                  Lịch Việt thử nghiệm 1976–2050. Tên và nơi sinh chỉ hiển thị trên máy và bản xuất, không lưu
+                  cùng hồ sơ. Địa danh không tự đổi múi giờ.
+                </p>
+                <button class="primary" type="submit">Lập lá số miễn phí →</button>
+                <p id="error" role="alert" hidden></p>
+              </form>
+              <details id="privacy">
+                <summary>Riêng tư &amp; lá số đã lưu</summary>
+                <p class="hint">
+                  Chỉ lưu khi bạn bấm Lưu trên máy. Thông tin sinh nằm trong trình duyệt, không mã hóa riêng
+                  và tồn tại đến khi xóa. Người dùng chung thiết bị có thể xem. Không đồng bộ.
+                </p>
+                <button class="secondary" id="list">Xem bản lưu</button>
+                <div id="saved"></div>
+                <button class="secondary" hidden id="erase">Xóa tất cả bản lưu</button>
+              </details>
+              <p id="notice" role="status"></p>
+              <p id="offline" class="hint" role="status"></p>
+            </div>
+          </section>
+          <aside id="sample-panel" hidden>
+            <div id="mini-chart"></div>
+            <p class="hint">Lá số minh họa · Dữ liệu mẫu của ZIVYRA</p>
+          </aside>
+        </div>
         <section class="result-panel" aria-labelledby="result-title">
           <div class="result-heading">
             <div>
@@ -213,6 +313,7 @@
               <p class="eyebrow">Đọc nhanh</p>
               <h2>3 điểm nổi bật trong lá số</h2>
               <div id="cards"></div>
+              <div id="name-note" hidden></div>
             </section>
             <section id="atlas" tabindex="-1">
               <p class="eyebrow">Bản đồ sao</p>
@@ -338,6 +439,23 @@
           và Dưỡng còn chờ duyệt. Hồ sơ tham chiếu iztro 2.6.1; phép tính sóc và trung khí bằng Astronomy
           Engine 2.1.19; lịch Trung Quốc tham chiếu lunar-javascript 1.7.7. Dữ liệu từ fork chưa nhập vào ứng
           dụng. Lá số chỉ phục vụ tìm hiểu truyền thống, không phải dự báo được kiểm chứng khoa học.
+        </p>
+        <h3>Tài liệu tham khảo</h3>
+        <ol>
+          <li>
+            <cite>Tử Vi Đẩu Số Tân Biên</cite> của Vân Đằng Thái Thứ Lang · Cách an sao, độ sáng và vận hạn
+            trên lá số Việt Nam.
+          </li>
+          <li><cite>Tử Vi Đẩu Số Toàn Thư</cite> · Tính chất sao, cách cục và bảng Tứ Hóa.</li>
+        </ol>
+        <p>
+          Đây là hai đầu sách để tra cứu. ZIVYRA đã đối chiếu một số bảng và ví dụ trong các bài nhập môn
+          Huyền Cơ được cung cấp, chưa kiểm chứng trực tiếp từng ấn bản. Lời bàn do ZIVYRA viết. Khi các bảng
+          khác nhau, lá số giữ quy tắc của hồ sơ đang chọn.
+        </p>
+        <p>
+          Tuần và Triệt xét theo năm âm. Tử Vi lấy tuổi mụ từ Tết. Bát Tự xét năm từ Lập Xuân, có thể chọn mốc
+          đổi trụ ngày. Họ tên và lời gia đình chỉ giúp đọc thêm ý tên, không tham gia tính sao.
         </p>
         <a href="./NOTICE.txt">Giấy phép thư viện</a>
       </section>

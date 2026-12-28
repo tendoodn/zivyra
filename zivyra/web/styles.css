@@ -651,27 +651,141 @@ fieldset,
   color: var(--gold);
   line-height: 0;
 }
+
+.birth-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
 .form-panel {
-  max-width: 1050px;
-  margin: auto;
-  padding: clamp(18px, 3vw, 48px);
+  min-width: 0;
+}
+.form-panel h2 {
+  font-size: clamp(30px, 3.25vw, 56px);
+}
+.form-panel > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 18px;
 }
 #birth {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
-#birth > :not(label, .pair),
-#leap-row,
-#birth .check {
-  grid-column: 1/-1;
+#birth > label:not(.check),
+.name-row label {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
 }
-#birth .check {
-  order: 1;
+#birth input,
+#birth select {
+  font-weight: 400;
 }
-#birth details,
-#birth > p,
-#birth > .primary {
-  order: 2;
+#birth .pair input {
+  text-align: center;
+  font-size: 18px;
+}
+#birth .hint,
+#offline {
+  margin: 0;
+}
+.birth-choice,
+.name-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 12px;
+}
+.birth-choice select {
+  color: var(--red);
+  min-height: 39px;
+  font-size: 14px;
+}
+.birth-choice {
+  grid-template-columns: 1fr minmax(0, 50%);
+}
+#sample-panel {
+  position: sticky;
+  top: 100px;
+  text-align: center;
+  align-self: start;
+  margin-top: 118px;
+}
+#mini-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(110px, 1fr));
+  aspect-ratio: 1.12;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+#mini-chart > div {
+  background: var(--paper);
+  text-align: left;
+  padding: 12px;
+  font-size: clamp(12px, 1vw, 16px);
+}
+#mini-chart b {
+  display: block;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.85em;
+  margin-bottom: 6px;
+}
+#mini-chart .sample-m {
+  background: var(--selected);
+  color: var(--red);
+}
+#mini-chart .sample-center {
+  grid-area: 2/2/4/4;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  justify-items: center;
+  gap: 12px;
+  background: radial-gradient(ellipse, #97753e22, transparent 72%), var(--bg);
+}
+#name-note {
+  padding: 22px 0;
+  margin-top: 22px;
+  border-block: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+#name-note p {
+  max-width: 75ch;
+  color: var(--muted);
+}
+#result-title,
+.book-head,
+#board dd,
+.book-actions,
+.center {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+@media (max-width: 1000px) {
+  .birth-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #sample-panel {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .name-row {
+    grid-template-columns: 1fr;
+  }
+  .birth-choice {
+    grid-template-columns: 1fr 60%;
+  }
+  #birth .pair input {
+    font-size: 16px;
+    padding-inline: 4px;
+  }
 }
 form input,
 form select,
@@ -1160,7 +1274,6 @@ legend {
   .tool-grid,
   #people-forms,
   #cards,
-  #birth,
   #lexicon .pair {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -1298,5 +1411,112 @@ legend {
   }
   .shelf a {
     font-size: 13px;
+  }
+}
+.book-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 10px;
+}
+.book article .passage + .passage {
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+}
+.book article .passage p + p {
+  margin-top: 14px;
+}
+.crossref {
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--red);
+  text-align: left;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.crossref:hover {
+  text-decoration: underline;
+}
+.passage {
+  scroll-margin-top: 100px;
+}
+.volume {
+  display: none;
+}
+@page {
+  size: A5;
+  margin: 16mm 14mm 17mm;
+  @bottom-center {
+    content: 'Z I V Y R A     ·     ' counter(page);
+    font: 8pt sans-serif;
+    color: #755730;
+  }
+}
+@media print {
+  body:has(> .volume) > :not(.volume) {
+    display: none !important;
+  }
+  html:has(.volume),
+  body:has(.volume) {
+    background: white;
+    color: #29251e;
+    color-scheme: light;
+  }
+  .volume {
+    display: block;
+    font: 10.5pt/1.48 var(--serif);
+    overflow-wrap: anywhere;
+    --red: #765222;
+    --muted: #645c4d;
+    orphans: 3;
+    widows: 3;
+  }
+  .volume .cover {
+    border-top: 2pt solid #ad8447;
+    padding-top: 9mm;
+  }
+  .cover h1 {
+    font: 24pt/1.3 var(--serif);
+    margin-block: 8mm 3mm;
+    letter-spacing: 0;
+  }
+  .cover ol {
+    list-style: none;
+    padding: 4mm 0;
+    border-block: 1px solid #c7ac78;
+    line-height: 1.9;
+    font: 10pt/1.9 system-ui;
+  }
+  .volume article {
+    break-before: page;
+  }
+  .volume h3 {
+    font: 17pt/1.32 var(--serif);
+    margin: 2mm 0 6mm;
+    letter-spacing: 0;
+    break-after: avoid;
+  }
+  .volume h4 {
+    font: 600 11pt/1.35 system-ui;
+    letter-spacing: 0;
+    color: #75471d;
+    margin: 5mm 0 1.5mm;
+    break-after: avoid;
+  }
+  .volume p {
+    margin: 0 0 2mm;
+  }
+  .volume .hint,
+  .volume .crossref {
+    display: block;
+    font: 8.5pt/1.45 system-ui;
+    break-before: avoid;
+    break-inside: avoid;
+    padding: 0;
+  }
+  .volume .passage {
+    break-inside: avoid;
   }
 }

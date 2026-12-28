@@ -1,0 +1,9 @@
+HTTPS https://zivyra.pages.dev/
+HTTP 200, headers and bytes match NOTICE.txt 25083 cc6069e3ce91e26ecc9ba9b190224744738796cef620326a61af0952d894d6ee
+HTTP 200, headers and bytes match app.js 213467 81f1dc5e40d7cf26d5a2d6073e505e64c717578aa361a75600b202bd8bff7e8c
+HTTP 200, headers and bytes match icon.svg 380 279c0ee4bcda8ceffa1f622d3fa5d7c691b6eeac3ed19dc2f1a23cf81024d7ae
+Traceback (most recent call last):
+  File "/workspace/scratch/r23/../r22/public.py", line 12, in <module>
+    assert data==f.read_bytes(),(f.name,len(data),len(f.read_bytes()))
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('index.html', 17747, 23091)

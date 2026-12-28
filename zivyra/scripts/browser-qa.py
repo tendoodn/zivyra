@@ -50,7 +50,7 @@ with sync_playwright() as p:
         def fill(day='17'):
             for key,val in {'day':day,'month':'2','year':'2007','clockHour':'12','clockMinute':'0'}.items():page.locator(f'[name={key}]').fill(val)
             page.select_option('[name=genderForChart]','male'); page.select_option('[name=utcOffsetMinutes]','420')
-        fill(); page.get_by_role('button',name='An sao thử nghiệm').click()
+        fill(); page.get_by_role('button',name='Lập lá số miễn phí').click()
         page.locator('#result:not([hidden])').wait_for(timeout=20000)
         assert page.locator('.palace').count()==12
         assert page.locator('#normalized').inner_text().find('1/1/2007')>=0
@@ -247,10 +247,10 @@ with sync_playwright() as p:
         page.get_by_role('button',name='Xóa kết quả').click()
         assert page.locator('#result').is_hidden()
         assert page.locator('[name=year]').input_value()==''
-        fill('30');page.get_by_role('button',name='An sao thử nghiệm').click()
+        fill('30');page.get_by_role('button',name='Lập lá số miễn phí').click()
         page.locator('#error:not([hidden])').wait_for(timeout=20000)
         assert page.locator('#result').is_hidden()
-        fill();page.check('[name=unknownTime]');page.get_by_role('button',name='An sao thử nghiệm').click()
+        fill();page.check('[name=unknownTime]');page.get_by_role('button',name='Lập lá số miễn phí').click()
         assert 'Chưa biết giờ sinh' in page.locator('#error').inner_text()
         assert page.locator('#result').is_hidden()
         print(f'PASS {width}px clear, invalid date and unknown time')
@@ -263,7 +263,9 @@ with sync_playwright() as p:
         page.locator('[name=year]').fill('1978')
         page.locator('#birth [type=submit]').click()
         page.get_by_text('Âm 30/8/1978',exact=False).wait_for(timeout=8000)
+        page.locator('#birth summary').click()
         page.select_option('[name=profile]','iztro')
+        page.locator('#birth summary').click()
         assert page.locator('#result').is_hidden()
         page.locator('#birth [type=submit]').click()
         page.locator('#error:not([hidden])').wait_for(timeout=8000)
