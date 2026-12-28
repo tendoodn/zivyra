@@ -1,8 +1,10 @@
-# ZIVYRA — Checkpoint R03–R23
+# ZIVYRA — Checkpoint R03–R24
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R23** [Lá số Việt](https://zivyra.pages.dev/#lap-la-so) · [Kiểm thử và tiến độ](docs/R23-QA.md) · [Prompt R24](SESSION-RECOVERY.md)
+**Mới nhất · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md) · [Prompt R25](SESSION-RECOVERY.md)
+
+**R23** [Lá số Việt](https://zivyra.pages.dev/#lap-la-so) · [Kiểm thử và tiến độ](docs/R23-QA.md) · [Prompt R24](SESSION-RECOVERY.md)
 
 **R21** [Trang thử nghiệm công khai](https://zivyra.pages.dev/) · [QA, tiến độ và tài nguyên](docs/R21-QA.md) · [Vòng Thái Tuế](evidence/r21/cycle.csv) · [Prompt R22](SESSION-RECOVERY.md). Xem hai mốc cuối tệp.
 
@@ -731,3 +733,68 @@ zivyra/web/reading.mjs
 zivyra/web/styles.css
 zivyra/web/tools.mjs
 ~~~
+
+## R24 · Kinh Dịch, lịch Việt và các phép đối chiếu
+
+R24 · HEAD 29039033baeacf1b8d32fd7be700d5c3bd370858 · Tree 90db593c8f55c173048772b23bd62bcc3c983285 · Parent 98d7ffd06ba1138eec5096cb9b4396c9b2531857
+
+[QA và tài nguyên](docs/R24-QA.md) · [Khôi phục](SESSION-RECOVERY.md) · [Diff GitHub](https://github.com/tendoodn/zivyra/compare/98d7ffd06ba1138eec5096cb9b4396c9b2531857...29039033baeacf1b8d32fd7be700d5c3bd370858)
+
+Bản thử [Pages](https://zivyra.pages.dev/#kinh-dich) e0bbd1dd-3dd7-450c-81e5-5bde0185697f. Louis duyệt cập nhật R24 sau QA, gồm một hàm nhận POST rỗng để trả mặt xu và giờ gieo. Không nối Git vào Pages. Đã kiểm mã băm chín tài sản, chính sách trình duyệt, nhận phiếu và nhánh phát triển. Xem HANDOFF.md trong gói R24 để đối chiếu SHA tài liệu, git.log, patches, test và build.
+
+PASS ứng dụng 222/222, 27/27 upstream, 2/2 hạ tầng cục bộ. Kế thừa 4/66 tài sản, 0/60 shard. Chưa RC. WAIT thẩm định ấn bản và thiết bị thật. HOLD nghiệp vụ, quyền dữ liệu, tích hợp cloud dữ liệu và phát hành.
+
+Tệp của mốc triển khai
+
+```
+zivyra/docs/R24-QA.md
+zivyra/evidence/r24/base.log
+zivyra/evidence/r24/baseline.log
+zivyra/evidence/r24/books-qa.log
+zivyra/evidence/r24/build.log
+zivyra/evidence/r24/classics.log
+zivyra/evidence/r24/correction.log
+zivyra/evidence/r24/dist.log
+zivyra/evidence/r24/edge-live.log
+zivyra/evidence/r24/edge.log
+zivyra/evidence/r24/final-build.log
+zivyra/evidence/r24/finish-ui.log
+zivyra/evidence/r24/inventory.log
+zivyra/evidence/r24/live-first.log
+zivyra/evidence/r24/live.log
+zivyra/evidence/r24/pages.json
+zivyra/evidence/r24/pdf.log
+zivyra/evidence/r24/public.log
+zivyra/evidence/r24/reading-examples.log
+zivyra/evidence/r24/reading-qa.log
+zivyra/evidence/r24/rebuild.log
+zivyra/evidence/r24/source-inputs.json
+zivyra/evidence/r24/upstream.log
+zivyra/evidence/r24/verification.log
+zivyra/evidence/r24/year-offline-qa.log
+zivyra/pages/_routes.json
+zivyra/pages/_worker.js
+zivyra/scripts/books-qa.py
+zivyra/scripts/build.mjs
+zivyra/scripts/r24-qa.py
+zivyra/scripts/reading-qa.py
+zivyra/scripts/serve-pages.mjs
+zivyra/scripts/verify-dist.mjs
+zivyra/src/almanac.mjs
+zivyra/src/day-rank.mjs
+zivyra/src/vn-profile.mjs
+zivyra/tests/r24.test.mjs
+zivyra/web/app.mjs
+zivyra/web/divination.mjs
+zivyra/web/export.mjs
+zivyra/web/folk.mjs
+zivyra/web/iching.mjs
+zivyra/web/index.html
+zivyra/web/method.mjs
+zivyra/web/oracle.mjs
+zivyra/web/styles.css
+zivyra/web/tools.mjs
+zivyra/web/worker.mjs
+```
+
+Mốc bàn giao kế tiếp chỉ sửa CHECKPOINT.md, SESSION-RECOVERY.md, README.md và docs/MASTER-PROMPT.md. Dùng git log -2 --format='%H %T %P %s' để định danh hai commit và git diff --binary 98d7ffd06ba1138eec5096cb9b4396c9b2531857 HEAD để trích toàn bộ thay đổi.

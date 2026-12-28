@@ -1,4 +1,8 @@
-**R23** · [Lập lá số](https://zivyra.pages.dev/#lap-la-so) · [Bát Tự](https://zivyra.pages.dev/#bat-tu) · [Luận tên, sách A5 và QA](docs/R23-QA.md) · [Tiếp tục R24](SESSION-RECOVERY.md)
+**R24** · [Gieo quẻ](https://zivyra.pages.dev/#kinh-dich) · [Chọn ngày](https://zivyra.pages.dev/#ngay-tot) · [Cung phi](https://zivyra.pages.dev/#cung-phi) · [Xem tuổi](https://zivyra.pages.dev/#xem-tuoi) · [Biển số](https://zivyra.pages.dev/#bien-so) · [QA](docs/R24-QA.md) · [Tiếp tục R25](SESSION-RECOVERY.md)
+
+Chỉ khi gieo ba đồng xu trên máy chủ, trình duyệt gửi một POST rỗng cùng nguồn, không kèm câu hỏi. Máy chủ trả 18 mặt xu và thời điểm. Câu hỏi và lượt gieo ở trong bộ nhớ trang đến khi tải lại. Có thể chọn gieo trên thiết bị, nhập sáu hào hoặc lập Mai Hoa theo giờ. Phiếu PDF có nội dung riêng tư. Điểm biển, SIM và lịch dùng để tham khảo văn hóa.
+
+**R23** · [Lập lá số](https://zivyra.pages.dev/#lap-la-so) · [Bát Tự](https://zivyra.pages.dev/#bat-tu) · [Luận tên, sách A5 và QA](docs/R23-QA.md) · [Lịch sử](CHECKPOINT.md)
 
 **R22** · [Xem bản thử](https://zivyra.pages.dev/) · [Lá số mẫu](https://zivyra.pages.dev/#mau) · [Ba sách, công cụ và QA](docs/R22-QA.md) · [Lịch sử](CHECKPOINT.md)
 
@@ -16,10 +20,10 @@ npm ci --ignore-scripts --no-fund --no-audit
 npm test
 npm run dataset:check
 npm run build
-python -m http.server 3000 --bind 127.0.0.1 --directory dist
+node scripts/serve-pages.mjs
 ```
 
-Mở http://127.0.0.1:3000/ trên cùng máy. Server Python cơ bản không áp dụng _headers. Chạy bash scripts/local-qa.sh với Python Playwright và Chromium để thử CSP, build lặp lại, offline và tải tệp. Sau khi build, chạy thêm `timeout 150 python -u scripts/pwa-qa.py` để thử nâng phiên bản với hai thẻ. Có thể đặt CHROMIUM_PATH và QA_DIR. Kết quả ảnh QA mặc định trong evidence/browser-local bị loại khỏi Git. Chạy npm audit riêng nếu có mạng. Bộ kiểm thử SQL có lock riêng dưới [infra](infra/README.md). Không áp dụng SQL cho dự án thật.
+Mở http://127.0.0.1:3000/ trên cùng máy. Bộ phục vụ cục bộ dùng _headers và hàm gieo quẻ trong dist. Chạy bash scripts/local-qa.sh với Python Playwright và Chromium để thử CSP, build lặp lại, offline và tải tệp. Sau khi build, chạy thêm `timeout 150 python -u scripts/pwa-qa.py` để thử nâng phiên bản với hai thẻ. Có thể đặt CHROMIUM_PATH và QA_DIR. Kết quả ảnh QA mặc định trong evidence/browser-local bị loại khỏi Git. Chạy npm audit riêng nếu có mạng. Bộ kiểm thử SQL có lock riêng dưới [infra](infra/README.md). Không áp dụng SQL cho dự án thật.
 
 ## Phạm vi
 
@@ -33,7 +37,7 @@ Mở http://127.0.0.1:3000/ trên cùng máy. Server Python cơ bản không áp
 
 Dùng Node 24 như môi trường QA. Các mẫu tổng hợp đã đóng băng trong tests/fixtures. Bộ thử giờ mặt trời dùng astronomy-engine đã khóa phiên bản. Chạy `node --test tests/boundaries.test.mjs tests/horoscope.test.mjs tests/index.test.mjs` để kiểm nhanh. Chạy `node scripts/bench.mjs --grid` cho 8.640 khóa giả lập và `node scripts/bench.mjs` cho 24 dòng lớn. Cả hai dùng tệp tạm, không cần tải dữ liệu. Không dùng kết quả này làm căn cứ cấp phép hoặc suy ra tương thích kho upstream.
 
-Mở “Tra cứu sao, tứ hóa và tổ hợp” khi chưa nhập thông tin sinh. Gõ tên có dấu hoặc không dấu, lọc chính tinh, phụ tinh hoặc tứ hóa. 109 mục, 31 cặp đồng cung, ba nhóm tam hợp và bảy cặp giáp cung là gợi ý tự biên soạn, chờ thẩm định. Trong đối chiếu, thay đổi vị trí vì chọn tháng nhuận và khác biệt sao mang hóa theo nguồn được trình bày riêng.
+Mở “Tra cứu sao, tứ hóa và tổ hợp” khi chưa nhập thông tin sinh. Gõ tên có dấu hoặc không dấu, lọc chính tinh, phụ tinh hoặc tứ hóa. 109 mục, 32 cặp đồng cung, ba nhóm tam hợp và bảy cặp giáp cung là gợi ý tự biên soạn, chờ thẩm định. Trong đối chiếu, thay đổi vị trí vì chọn tháng nhuận và khác biệt sao mang hóa theo nguồn được trình bày riêng.
 
 Chạy `node --test tests/stems.test.mjs tests/reading.test.mjs tests/index.test.mjs` để kiểm phần mới. Xem [R16](docs/R16-QA.md) để tái tạo các mẫu ngày nhuận, [R15](docs/R15-QA.md) để dùng hạn mức, chuyển phiên bản và quay lui SQLite trong thư mục thử riêng. Không nối chỉ mục mẫu vào web.
 
