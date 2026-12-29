@@ -1,4 +1,8 @@
-**R27 · Nhánh phát triển** · [QA và tài nguyên](docs/R27-QA.md) · [Tiếp tục R28](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md)
+**R28 · Nhánh phát triển** · [QA và tài nguyên](docs/R28-QA.md) · [Tiếp tục R29](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
+
+Trong lá số Việt, mở phần đối chiếu **Thiên Đức và Nguyệt Đức**. Với Bát Tự, thử 03 giờ 02 phút ngày 4/2/2026 để xem ba mốc Lập Xuân. Ở Kinh Dịch, chọn quẻ Thăng, hào 4 rồi mở **So hai bản**. Phần tra cứu chạy ngoại tuyến. Bản Pages công khai vẫn là R24.
+
+**R27** · [QA và tài nguyên](docs/R27-QA.md) · [Lịch sử R27](CHECKPOINT.md)
 
 Lập lá số Việt, mở **Thiên Khốc và Thiên Hư** trong phần đối chiếu rồi đổi tuổi để so sao gốc và sao lưu. Ở Bát Tự, thử 23 giờ 02 phút ngày 5/3/2014 để xem giao tiết gần đầu giờ Tý. Ở Kinh Dịch, tra Thăng hào 5 hoặc nhập sáu hào 879777 từ dưới lên để đọc Cấu biến Tụng. Có nguyên văn cho 64 quẻ và lời bàn do ZIVYRA viết cho 6 quẻ. Trang công khai vẫn là R24.
 
