@@ -1,0 +1,126 @@
++ wc -l /workspace/scratch/r28/checked
+446 /workspace/scratch/r28/checked
++ cmp - /workspace/ZIVYRA-R27/patches/complete.patch
++ git diff --binary --full-index HEAD~2 HEAD
++ git -C /workspace/scratch/r28/../vn log -1 '--format=%H %T'
+ace8379a3ea033674e8a9096f5b98a9e2041eace f58b0b038588dbc9e400f32b803e5695a6e57b03
++ git -C /workspace/scratch/r28/../r09/littleduckcoding log -1 '--format=%H %T'
+16b26221bd385c970f6dc17b55841da202c69216 26f9d2a3c911469a96723a2e98747be9b99b52a6
++ cmp - evidence/r26/year-stars.csv
++ python scripts/audit-year-stars.py
++ python -B scripts/zhou-source.py /workspace/scratch/r28/../r25
++ cmp - evidence/r25/zhou.csv
++ OPENBLAS_NUM_THREADS=1
++ PYTHONPATH=/workspace/scratch/r28/../r26/astro
++ python -B scripts/terms-erfa.py
++ cmp - evidence/r26/erfa.csv
++ cmp - evidence/r26/edges.csv
++ node scripts/audit-terms.mjs
++ cmp /workspace/scratch/r28/computed.log evidence/r26/terms.log
++ cmp - src/term-reference.json
++ node scripts/audit-terms.mjs --data
+{
+  "n": 900,
+  "engine": {
+    "meanAbsoluteSeconds": 11.652,
+    "maxAbsoluteSeconds": 51.743
+  },
+  "table": {
+    "meanAbsoluteSeconds": 0.806,
+    "maxAbsoluteSeconds": 4.432
+  },
+  "minuteMatches": {
+    "both": 712,
+    "engineOnly": 7,
+    "tableOnly": 173,
+    "neither": 8
+  },
+  "priorMinuteDifferences": 180
+}
++ node scripts/audit-midnight.mjs
++ cmp - evidence/r26/midnight.csv
++ python -B scripts/reference-horoscope.py /workspace/scratch/r28/../r09/littleduckcoding
++ cmp - tests/fixtures/horoscope.json
++ bash /workspace/scratch/r28/check.sh
++ python -B scripts/audit-khoc-hu.py
++ cmp - evidence/r27/pair.csv
++ cmp /workspace/scratch/r28/checkgrades evidence/r27/grades.log
++ python scripts/zhou-lines.py /workspace/scratch/r28/../r25
++ cmp - src/zhou-lines.json
++ for timezone in UTC America/Los_Angeles
++ TZ=UTC
++ node scripts/audit-hours.mjs
++ cmp - evidence/r27/hours.csv
++ cmp /workspace/scratch/r28/edge1 evidence/r27/hours.log
++ for timezone in UTC America/Los_Angeles
++ cmp - evidence/r27/hours.csv
++ TZ=America/Los_Angeles
++ node scripts/audit-hours.mjs
++ cmp /workspace/scratch/r28/edge1 evidence/r27/hours.log
++ cmp - tests/fixtures/khoc-hu.json
++ nice -n 5 python -B scripts/reference-minors.py /workspace/scratch/r28/../vn /workspace/scratch/r28/../r09/littleduckcoding --khoc-hu
++ nice -n 5 python -B scripts/reference-minors.py /workspace/scratch/r28/../vn /workspace/scratch/r28/../r09/littleduckcoding --year-stars
++ cmp - tests/fixtures/year-stars.json
++ sha256sum tests/fixtures/khoc-hu.json tests/fixtures/year-stars.json src/zhou-lines.json evidence/r27/pair.csv evidence/r27/hours.csv
+c06b33d07173f0c49628b7a2fa49fa0391545e905f69262f2299578ceab7c7ba  tests/fixtures/khoc-hu.json
+fe70022b0dc10f6e9c5b565f956f9ee9c6d76c4db4da5c604bd88a80d47daba1  tests/fixtures/year-stars.json
+6c794d6ee0b29f1016d493b7d2bca334f14e1e74cd0a8497bcf4a7a7a4e76302  src/zhou-lines.json
+d6b2e503f93e756616a80cecf904f97fe2c4c071bfc5246e8b765650af6b1e44  evidence/r27/pair.csv
+ecd89563f4e8188bdaef257cd6e0d90cfe69b9894a1df7685dbdafb1e0f861b9  evidence/r27/hours.csv
++ echo PASS
+PASS
++ node scripts/storage-qa.mjs /workspace /workspace/scratch/r28/../meta/MANIFEST.json
+{
+  "bytes": {
+    "volume": 8417406976,
+    "available": 5327220736,
+    "compressedRelease": 38577854830,
+    "additionalSpaceForCompleteCopy": 33250634094,
+    "largestAsset": 655085949
+  },
+  "unpacked": {
+    "manifestSha256": "sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd",
+    "bytes": {
+      "smallestRawShard": 39257724859,
+      "largestRawShard": 39499511611,
+      "additionalSpaceForSmallestRawShardOnly": 33930504123,
+      "rawRelease": 2362348330494
+    }
+  },
+  "shards": 60,
+  "downloaded": 0,
+  "scope": "Separate storage scenarios. Excludes index, work files and reserve. Field rights on HOLD."
+}
++ node scripts/release-qa.mjs /workspace/scratch/r28/../meta
+{ count: 66, totalBytes: 38577854830, shards: 60 }
+MANIFEST.json sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd VERIFIED
+SHA256SUMS.txt sha256:31193611db0b86d70a5b0e94fbe6d13961d4f283ec0dcf2aa872775f9b9326f1 VERIFIED
+query-offline.mjs sha256:634e6a187fe0a67f1256bc47c8a39ab5d35039465fbcaf77bb3e17142a80488c VERIFIED
+Manifest 64 and SHA256SUMS 65 entries match catalog {
+  structureAndEngineText: 'CC BY 4.0',
+  tianjiQuotes: 'CC BY-NC-SA 4.0',
+  ziweiQuanshu: 'Public Domain',
+  geoNamesCoordinates: 'CC BY 4.0'
+}
+solar-to-universal-bc4713-ad2099.jsonl.zst sha256:518f7a660ee88772dabea29cc1bb358389f013b16352bd84acd8ea089c26e8a2 VERIFIED { count: 2488070, total: 201890940 } ms 36122.832381 peak KiB 204704
+README key confirmed, 10k exact index lookups ms 27.254462999997486
++ node scripts/bench.mjs
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 2698.8344179999995,
+  reopenMs: 1.9581490000000485,
+  readAndCheckMs: 1670.3318180000006,
+  peakKiB: 170916
+}
++ node scripts/bench.mjs --grid
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 14993.581795999999,
+  reopenMs: 259.19974399999774,
+  readAndCheckMs: 5151.088890999999,
+  peakKiB: 140680
+}
++ echo PASS
+PASS

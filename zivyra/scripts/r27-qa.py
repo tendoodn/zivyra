@@ -99,7 +99,7 @@ with sync_playwright() as p:
         run.click()
         expect(body).to_contain_text('Cấu → Quẻ 6 · Tụng')
         reading = f('#zhou-reading')
-        reading.locator('summary').click()
+        reading.locator(':scope > summary').click()
         detail = reading.locator('[data-hexagram="44"][data-line="3"]')
         expect(detail).to_contain_text('其行次且')
         expect(detail).to_contain_text('Ngồi thì đau')

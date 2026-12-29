@@ -1,0 +1,15 @@
+kit 21 50528 b9559e316d4984e0119b6d5308e4798ecfcc0c668fab5b0e899fd9c118082937
+✔ Desktop inventory · empty, partial, changed and simulated complete remain unlicensed (96.246356ms)
+✔ Exact target selection across all 518400 potential keys. No fallback or identity in output (4586.898162ms)
+✔ Calendar coverage totals distinguish physical dates from distinct Ouranic keys (2.562969ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5586.156581
+PASS standalone, verified 0 missing 66
+PASS standalone, verified 4 missing 62
+PASS

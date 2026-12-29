@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 
 base = 'http://127.0.0.1:3000/'
 chapters = json.loads(Path('src/zhou-lines.json').read_text(encoding='utf-8'))
+other = json.loads(Path('src/zhou-zhengyi.json').read_text(encoding='utf-8'))
 assert len(chapters) == 64
 with sync_playwright() as play:
     browser = play.chromium.launch(executable_path='/usr/bin/chromium')
@@ -37,16 +38,29 @@ with sync_playwright() as play:
               view.dataset.hexagram !== option.value || +view.dataset.line !== i ||
               group.scrollWidth > group.clientWidth || document.documentElement.scrollWidth > innerWidth)
             throw Error('Focus, passage or width at ' + option.value + '/' + i);
-          return Array.from(view.querySelectorAll('blockquote[lang=zh-Hant]'), el => el.textContent);
+          const alt = view.querySelector('.zhou-compare');
+          if (alt) {
+            alt.open = true;
+            if (group.scrollWidth > group.clientWidth || document.documentElement.scrollWidth > innerWidth)
+              throw Error('Comparison width at ' + option.value + '/' + i);
+          }
+          const quotes = Array.from(view.querySelectorAll('blockquote[lang=zh-Hant]'), el => el.textContent);
+          return [quotes, alt && [decodeURI(alt.querySelector('a').href), alt.querySelector('p').textContent]];
         });
         return [decodeURI(source.href), views];
       });
     }""")
     assert len(result) == len(chapters)
-    for chapter, (url, views) in zip(chapters, result):
+    for i, (chapter, (url, views)) in enumerate(zip(chapters, result), 1):
         assert url == 'https://zh.wikisource.org/wiki/周易/' + chapter['name'], url
-        assert views == [[chapter['statement'], chapter['image']], *[[line] for line in chapter['lines']]]
+        edition = other.get(str(i))
+        if edition:
+            target = 'https://zh.wikisource.org/wiki/周易正義/' + edition['chapter']
+            assert [x[1] for x in views] == [None, *[[target, line] for line in edition['lines']]]
+        else:
+            assert all(x[1] is None for x in views)
+        assert [x[0] for x in views] == [[chapter['statement'], chapter['image']], *[[line] for line in chapter['lines']]]
     assert sum(len(v) for _, v in result) == 450
     assert not errors, errors
-    print('PASS offline shell at 360px, all 64 sources, 450 selections, 514 Chinese passages, no outbound requests')
+    print('PASS offline shell at 360px, all 64 sources, 450 selections, 514 Chinese passages and 50 parallel texts, no outbound requests')
     browser.close()

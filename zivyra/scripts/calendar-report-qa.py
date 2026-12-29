@@ -1,0 +1,56 @@
+"""Verify the generated local HTML report on loopback with no external requests."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import sys
+
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
+
+report = Path(sys.argv[1]).read_bytes()
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path != '/':
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(report)
+    def log_message(self, *args):
+        pass
+
+server = HTTPServer(('127.0.0.1', 0), Handler)
+url = f'http://127.0.0.1:{server.server_port}/'
+Thread(target=server.serve_forever, daemon=True).start()
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path='/usr/bin/chromium')
+    for w in (360, 1440):
+        page = browser.new_page(viewport={'width':w, 'height':900}, timezone_id='America/Los_Angeles')
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.on('request', lambda r: errors.append('outbound') if r.url != url else None)
+        page.goto(url)
+        page.context.set_offline(True)
+        assert page.locator('#rows tr').count() == 61
+        assert page.locator('#grid button').count() == 75
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert 'Khác năm can chi, tháng' in page.locator('#answer').inner_text()
+        page.screenshot(path=str(Path(sys.argv[2])/f'report-{w}.png'))
+        for date, expected in [('1985-01-20','Khác tháng'),('1985-02-19','Khác năm can chi'),
+                               ('1985-03-21','Trùng cả ba'), ('2051-01-01','Chọn ngày')]:
+            page.locator('input').fill(date)
+            assert expected in page.locator('#answer').inner_text()
+        assert page.evaluate("""() => [...document.querySelectorAll('#grid button')].every(b=>{
+            b.click();
+            const days=[...document.querySelectorAll('tbody tr')].reduce((a,t)=>a+Number(t.cells[2].textContent),0);
+            return days===Number(b.lastChild.textContent) && b.getAttribute('aria-pressed')==='true';
+        })""")
+        page.locator('#reset').click()
+        assert page.locator('#rows tr').count() == 61
+        assert page.evaluate('!localStorage.length && !sessionStorage.length') and not errors, errors
+        print('PASS',w,'offline, 75 annual totals, 61 intervals, rollover and invalid dates, no outbound requests')
+        page.close()
+    browser.close()
+server.shutdown()
+server.server_close()
+print('PASS')

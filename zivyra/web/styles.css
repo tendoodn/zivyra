@@ -1645,3 +1645,15 @@ legend {
   color: var(--amber);
   font-weight: 700;
 }
+
+.gate-choice, .zhou-compare {
+  margin-block: 1rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--amber);
+  border-radius: .55rem;
+}
+.gate-choice > :first-child { margin-top: 0; }
+.gate-choice > :last-child { margin-bottom: 0; }
+.zhou-compare summary { color: var(--amber); }
+.zhou-compare .zhou-original { font: 1.2rem/1.85 serif; margin: .8rem 0; }
+.zhou-compare a { display: inline-block; padding-block: .5rem; }

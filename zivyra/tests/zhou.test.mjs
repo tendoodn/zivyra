@@ -33,7 +33,7 @@ test('Received text · pinned 64 judgments, 64 Great Images, 384 bottom-up lines
       const p = passage(+id, n);
       assert.doesNotMatch(p.quote + (p.image || ''), /[a-zA-Z0-9<>]|一作/);
       if (p.note) notes.add(p.note);
-      assert.equal(!!p.note, [6, 44, 46, 48, 53, 57].includes(+id));
+      assert.equal(!!p.note, [1, 2, 6, 44, 46, 48, 53, 57].includes(+id));
       if (n === 0) continue;
       assert.equal(p.image, null);
       assert.equal(p.quote, chapter.lines[n - 1]);
@@ -44,7 +44,7 @@ test('Received text · pinned 64 judgments, 64 Great Images, 384 bottom-up lines
       assert.ok(p.title.includes(sign === '九' ? 'Cửu' : 'Lục'));
     }
   }
-  assert.equal(notes.size, 42);
+  assert.equal(notes.size, 58);
   assert.equal(passage(1, 7).title, 'Dụng Cửu');
   assert.equal(passage(2, 7).title, 'Dụng Lục');
   assert.throws(() => passage(3, 7), RangeError);

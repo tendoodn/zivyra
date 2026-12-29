@@ -1,0 +1,6 @@
+exit 2 confirmed 0 missing 66 conflicts 0 neededBytes 38577854830
+exit 2 confirmed 1 missing 65 conflicts 0 neededBytes 38577831832
+exit 3 confirmed 1 missing 62 conflicts 3 neededBytes 38577831832
+PASS unchanged files, symlink blocked, wrong length and wrong digest isolated
+exit 2 confirmed 4 missing 62 conflicts 0 neededBytes 38564945810
+PASS

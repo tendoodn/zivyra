@@ -10,6 +10,12 @@ export function hourBoundary(times) {
 }
 const pad = (n) => String(n).padStart(2, '0');
 const stamp = (t) => [Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].map(pad).join(':');
+// Compare whole-second thresholds only. Never alter a pillar or apply majority voting.
+export function gateStatus({ times, month }, clock) {
+  const after = times.map((t) => clock >= t);
+  const fields = month === 2 ? 'năm và tháng' : 'tháng';
+  return { after, fields, split: new Set(after).size > 1 };
+}
 export function gatePanel(node, date) {
   const view = node('section', undefined, 'gate-panel');
   view.append(node('p', date.nearTerm, 'hint'));
@@ -49,6 +55,40 @@ export function gatePanel(node, date) {
       'hint',
     ),
   );
+  if (Number.isInteger(date.clock)) {
+    const { after, fields, split } = gateStatus(check, date.clock);
+    const names = ['ZIVYRA', 'Lunar JS', 'ERFA'];
+    const list = (value) => names.filter((_, i) => after[i] === value).join(' và ');
+    const box = node('section', undefined, 'gate-choice');
+    box.append(
+      node('h4', label(date.clock, 8) + ' · ' + (after[0] ? 'Đã sang ' : 'Chưa sang ') + term),
+      node(
+        'p',
+        split
+          ? list(true) + ' đã qua mốc giao tiết. ' + list(false) + ' còn ở tiết trước.'
+          : 'Cả ba nguồn cùng phía mốc giao tiết.',
+      ),
+    );
+    if (split)
+      box.append(
+        node(
+          'p',
+          'Lá số dùng mốc ZIVYRA. Nếu giờ ghi chỉ chính xác tới phút, hãy đối chiếu trụ ' +
+            fields +
+            ' ở hai phút ' +
+            label(Math.ceil(Math.min(...times) / 60) * 60 - 60, 5) +
+            ' và ' +
+            label(Math.ceil(Math.max(...times) / 60) * 60, 5) +
+            '.',
+          'hint',
+        ),
+      );
+    if (month === 2)
+      box.append(
+        node('p', 'Lập Xuân đổi cả trụ năm và trụ tháng của Bát Tự. Năm âm lịch vẫn đổi vào Tết.', 'hint'),
+      );
+    view.append(box);
+  }
   const boundary = hourBoundary(times);
   if (boundary) {
     const { hour, branch, offsets } = boundary;

@@ -1,0 +1,17 @@
++ d=/workspace/scratch/r28
++ python -c 'import zstandard;print(zstandard.__version__)'
+0.25.0
++ python -B scripts/reference-vn.py /workspace/scratch/r28/../vn --calendar
++ sha256sum /workspace/scratch/r28/hnd-fresh.txt
+f066338ea25f2a6a342939fa6bdbfb2c5e5e2789d052b8ea764a56df5380c47e  /workspace/scratch/r28/hnd-fresh.txt
++ cmp /workspace/scratch/r28/hnd-fresh.txt /workspace/scratch/r28/../hnd.txt
++ node scripts/check-calendar.mjs
+{ days: 27394, differences: 0 }
++ python -B scripts/check-calendar-gaps.py /workspace/scratch/r28/../meta /workspace/scratch/r28/hnd-fresh.txt
++ wc -l /workspace/scratch/r28/gaps.csv
+62 /workspace/scratch/r28/gaps.csv
++ sha256sum evidence/r28/calendar.csv /workspace/scratch/r28/gaps.csv
+e9fa446988d5d31028678552258a4549f95f3be441123fccb056d6d0b5cc2b21  evidence/r28/calendar.csv
+f1abd8e55c677a39592cb67d65214634a0ea9c80bc031a401177f6b72c89478f  /workspace/scratch/r28/gaps.csv
++ echo PASS
+PASS

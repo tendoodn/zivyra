@@ -1,6 +1,26 @@
 // Vietnamese reflections on the imagery, not a translation of a modern edition.
 // The array index is the bottom-up line number. Index zero is the judgment.
 export const zhouNotes = {
+  1: [
+    'Trời vận hành chẳng nghỉ. Sức của Càn nằm ở chỗ giữ được công phu qua nhiều ngày. Việc định làm hôm nay, nếu mai chẳng ai nhắc, ta còn tự mình làm tiếp được chăng?',
+    'Rồng còn ẩn dưới sâu. Lúc mới học nghề, chớ vội lấy một lần làm được mà nhận hết việc khó. Hãy tập đến khi gặp việc trái ý vẫn giữ được tay nghề.',
+    'Rồng hiện nơi đồng, người trong thiên hạ đã nhìn thấy nhau. Đem việc mình làm ra nhờ một người từng trải chỉ lỗi, ấy cũng là một cách hiểu hai chữ “lợi kiến”.',
+    'Suốt ngày gắng sức, đến tối vẫn dè chừng. Người có trách nhiệm hay tự hỏi đã làm đủ chưa. Trước khi nghỉ, hãy rà lại một lời đã hứa và một việc còn bỏ ngỏ.',
+    'Rồng có thể nhảy lên mà vẫn ở bên vực. Bước chuyển còn tùy thời. Khi tính đổi nghề, thử sức ở một việc có đầu có cuối sẽ cho ta biết mình còn thiếu gì.',
+    'Rồng bay trên trời, tầm mắt đã rộng. Người ở ngôi cao càng cần nghe người tận tay làm việc. Có chuyện ở dưới vừa chớm, khi tới tai người trên đã thành chuyện lớn.',
+    'Rồng lên quá cao thì có điều phải tiếc. Một việc đã thành mà còn muốn tự tay quyết hết, người sau lấy đâu ra dịp trưởng thành? Nên nghĩ đến người có thể nhận việc từ hôm nay.',
+    'Dụng Cửu nói đến bầy rồng không con nào tranh đứng đầu. Khi những người cùng giỏi chung một việc, hãy để người hiểu từng khâu cầm việc ở khâu ấy.',
+  ],
+  2: [
+    'Đất dày nâng muôn vật. Người gánh việc chung thường giỏi thu xếp cho người khác, đôi khi quên tính sức mình. Muốn giữ đường dài, nên rõ điều mình nhận và điều cần người cùng lo.',
+    'Bước chân gặp sương, chợt nhớ ngày băng giá. Trong nhà, một chuyện nhỏ lặp đi lặp lại đáng để ngồi xuống hỏi nhau từ sớm, khi lời còn dễ nói.',
+    'Thẳng, vuông, rộng là ba nét của đất trong hào này. Khi chia việc, nói thẳng phần khó, định rõ phần mỗi người và để nhau có chỗ liệu sức.',
+    'Giữ vẻ đẹp ở bên trong. Khi cùng người làm việc lớn, có lúc phần khó nhất là theo đến cuối một việc ít ai nhìn thấy. Nên ghi nhận cả công của người đứng phía sau.',
+    'Miệng túi thắt lại. Có chuyện nghe được giữa người thân, đem kể thêm chỉ khiến đôi bên khó gặp mặt. Trước khi nói thay ai, hãy hỏi người ấy có muốn gửi lời hay không.',
+    'Xiêm vàng ở ngôi giữa gợi cách giữ lễ khi được trọng dụng. Người làm chủ một cuộc bàn bạc có thể nhường lời trước cho người ít có dịp lên tiếng.',
+    'Rồng tranh nơi đồng, đôi bên đều mang thương tích. Khi lời qua tiếng lại đã thành hơn thua, hãy tạm gác chuyện ai phải để lo điều cả hai đang có nguy cơ đánh mất.',
+    'Dụng Lục quý ở sự bền lâu. Lời hứa chăm lo một người chỉ thành thực khi có cả thời giờ, sức lực và người thay nhau lúc mỏi.',
+  ],
   6: [
     'Trời đi lên, nước chảy xuống. Việc đã khác hướng từ đầu thì càng tranh càng xa. Hãy quay về lúc hai bên nhận lời, xem điều nào mỗi người đã hiểu một cách.',
     'Chữ bất vĩnh là đừng kéo dài. Có lời qua tiếng lại, biết dừng khi câu chuyện còn nhỏ thì vẫn giữ được lối gặp nhau.',

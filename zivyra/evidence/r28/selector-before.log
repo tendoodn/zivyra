@@ -1,0 +1,3 @@
+playwright._impl._errors.Error: Locator.click: Error: strict mode violation: locator("#zhou-reading").locator("summary") resolved to 2 elements:
+    1) <summary>Tra lời kinh · Quẻ 44 · Cấu · Hào 3 · Cửu Tam</summary> aka get_by_text("Tra lời kinh · Quẻ 44 · Cấu")
+    2) <summary>So hai bản · Khác chữ</summary> aka get_by_text("So hai bản · Khác chữ")

@@ -1,0 +1,15 @@
++ cmp - src/zhou-zhengyi.json
++ python -B scripts/zhou-compare.py /workspace/scratch/r28
++ cmp - evidence/r28/shards.json
++ node scripts/manifest-shards.mjs /workspace/scratch/r28/../meta/MANIFEST.json
++ cmp - evidence/r28/coverage.csv
++ node scripts/coverage.mjs /workspace/scratch/r28/../meta
++ python -B scripts/reference-minors.py /workspace/scratch/r28/../vn /workspace/scratch/r28/../r09/littleduckcoding --duc
++ cmp - tests/fixtures/duc.json
++ sha256sum tests/fixtures/duc.json src/zhou-zhengyi.json evidence/r28/coverage.csv evidence/r28/shards.json
+112fae94ec5bbf1d44bb71fa6846cf487fa9a21fac60609790f3df0a19b75d79  tests/fixtures/duc.json
+4435d4e0bbf0837ab642fdebf278641674aafe07569ba617f24f7b318dd9ad57  src/zhou-zhengyi.json
+270c7848e636af71a72f1c4ecc5444607d720a1ac045d0d3402a9fe39f25532b  evidence/r28/coverage.csv
+7617fd2bc42fae2d0891988e5632455d45f18214cf290a2ef00968b49677b16a  evidence/r28/shards.json
++ echo PASS
+PASS

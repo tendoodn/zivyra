@@ -154,6 +154,9 @@ export function referenceNatal(n) {
   thaiTueCycle.forEach((id, i) => {
     positions[id] = wrap(y + i);
   });
+  // SaoThienDuc follows SaoPhucDuc, SaoNguyetDuc follows SaoTuPhu.
+  positions[71] = positions[24];
+  positions[72] = positions[20];
   // SaoBacSy co-locates with SaoLocTon. SaoQuanPhur (38) ends the cycle.
   bacSiCycle.forEach((id, i) => {
     positions[id] = wrap(locTon[s] + dir * i);
@@ -226,6 +229,8 @@ const wealthIds = [27, ...bacSiCycle];
 const yearStarIds = [98, 78, 79, 80, 104, 105];
 const khocHuIds = [69, 70];
 const comparedIds = [
+  71,
+  72,
   ...khocHuIds,
   ...yearStarIds,
   ...minorIds,
@@ -311,6 +316,7 @@ function compareMinors(chart, original, ref) {
     thaiTue,
     life: lifeCycle.map(compare),
     yearStars: yearStarIds.map(compare),
+    duc: [71, 72].map(compare),
     khocHu: khocHuIds.map(compare),
   };
 }

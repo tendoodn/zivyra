@@ -5,7 +5,11 @@ self.onmessage = ({ data }) => {
   try {
     if (data.date) {
       const date = calendarDay(data.date);
-      if (date.nearTerm) date.gate = termCheck(data.date);
+      if (date.nearTerm) {
+        date.gate = termCheck(data.date);
+        const { day, hour = 12, minute = 0, second = 0 } = data.date;
+        date.clock = (day - 1) * 86400 + hour * 3600 + minute * 60 + second;
+      }
       self.postMessage({
         ok: true,
         date,

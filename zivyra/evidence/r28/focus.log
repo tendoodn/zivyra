@@ -1,0 +1,22 @@
+✔ Desktop inventory · empty, partial, changed and simulated complete remain unlicensed (70.76949ms)
+✔ Exact target selection across all 518400 potential keys. No fallback or identity in output (3854.863189ms)
+✔ Calendar coverage totals distinguish physical dates from distinct Ouranic keys (34.6735ms)
+✔ Đức · pin both spellings and check the control identities separately against Thái Tuế (101.835867ms)
+✔ Đức · both natal stars, no annual or brightness · origin-month (8902.771543ms)
+✔ Đức · both natal stars, no annual or brightness · prev-month (4806.695477ms)
+✔ Đức · both natal stars, no annual or brightness · split (7658.386742ms)
+✔ Đức · both natal stars, no annual or brightness · next-month (6925.524837ms)
+✔ 188 disputed minutes · boundaries before, inside, after, including 18 spring gates (2918.580359ms)
+✔ Midnight and odd-hour collisions · phase before and exactly at each source second (83.29852ms)
+✔ Zhengyi · 48 lines and both all-changing uses, two witnesses and no normalization of variants (6.650109ms)
+✔ Received text · pinned 64 judgments, 64 Great Images, 384 bottom-up lines and two uses (78.665602ms)
+✔ Priority images · example words are preserved without editorial variants (0.584507ms)
+✔ All 4096 casts point at the right primary text, secondary text and figure (606.293624ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42324.6013

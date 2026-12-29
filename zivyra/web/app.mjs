@@ -739,6 +739,49 @@ function showLife({ life, ref, majors, rows, shifted }) {
   }
   return group;
 }
+function showDuc({ duc, thaiTue, ref }) {
+  const group = node('details');
+  group.id = 'duc-comparison';
+  group.append(
+    node('summary', 'Thiên Đức và Nguyệt Đức · vòng Thái Tuế'),
+    node('h4', 'Năm sinh âm ' + ref.year + ' · ' + BRANCH_VN[(ref.year - 4) % 12]),
+    cycleTable(duc),
+  );
+  for (const [i, s] of duc.entries()) {
+    const companion = thaiTue[i === 0 ? 9 : 5];
+    const palace = current.palaces.find((p) => p.branch === s.main.branch);
+    group.append(
+      node('h4', s.name + ' tại ' + BRANCH_VN[s.main.branch] + ' · cung ' + vn(palace.id)),
+      node(
+        'p',
+        'Từ Thái Tuế, đếm thuận thêm ' +
+          (i === 0 ? '9' : '5') +
+          ' cung. ' +
+          (s.main.branch === companion.main.branch
+            ? s.name + ' cùng cung với sao ' + companion.name + '.'
+            : 'Vị trí trên bàn số cần kiểm tra lại.') +
+          (i === 0
+            ? ' Tên sao Phúc Đức và tên cung Phúc Đức có thể xuất hiện ở hai nơi khác nhau.'
+            : ' Trong horoscope, sao Tử Phù được ghi là Tử Phủ.'),
+      ),
+      node(
+        'p',
+        i === 0
+          ? 'Khi có việc khó, ai thường đứng ra giảng hòa, và điều gì giúp người ấy được lắng nghe?'
+          : 'Trong chuyện vừa qua, có điều gì bạn muốn nói nhẹ hơn mà vẫn giữ được ý mình?',
+        'hint',
+      ),
+    );
+  }
+  group.append(
+    node(
+      'p',
+      'Dấu — nghĩa là cả hai nguồn đều để trống độ sáng. Hai sao này an theo năm sinh. Đổi tuổi xem vẫn giữ nguyên vị trí vì bộ đối chiếu chưa có hai sao lưu tương ứng.',
+      'hint',
+    ),
+  );
+  return group;
+}
 function showKhocHu({ khocHu, ref }, year, annual) {
   const group = node('details');
   group.id = 'khoc-hu-comparison';
@@ -963,6 +1006,7 @@ function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
   const lifeExpanded = $('life-comparison')?.open;
+  const ducExpanded = $('duc-comparison')?.open;
   const khocExpanded = $('khoc-hu-comparison')?.open;
   const yearExpanded = $('year-star-comparison')?.open;
   const thaiTueExpanded = $('thai-tue-comparison')?.open;
@@ -1044,6 +1088,8 @@ function showReference(age) {
   out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
+  const ducGroup = showDuc(comparison);
+  ducGroup.open = Boolean(ducExpanded);
   const khocGroup = showKhocHu(comparison, year, stars);
   khocGroup.open = Boolean(khocExpanded);
   const yearGroup = showYearStars(comparison, year, stars);
@@ -1061,6 +1107,7 @@ function showReference(age) {
     life,
     yearGroup,
     khocGroup,
+    ducGroup,
     thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),

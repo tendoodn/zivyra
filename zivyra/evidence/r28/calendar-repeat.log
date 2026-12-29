@@ -1,0 +1,6 @@
+TZ=America/Los_Angeles node scripts/compare-calendar-index.mjs META
+e9fa446988d5d31028678552258a4549f95f3be441123fccb056d6d0b5cc2b21  /workspace/scratch/r28/recheck.csv
+e9fa446988d5d31028678552258a4549f95f3be441123fccb056d6d0b5cc2b21  evidence/r28/calendar.csv
+node scripts/calendar-report.mjs
+846cca373ffd2ffe09f285df5c72573b40c610f91731315e670ef2acec9f6d51  /workspace/ZIVYRA-R28/doi-chieu-lich.html
+PASS

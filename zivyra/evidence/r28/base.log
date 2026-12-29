@@ -1,0 +1,16 @@
+## dev/zivyra-r01-foundation...origin/dev/zivyra-r01-foundation
+origin	https://github.com/tendoodn/zivyra.git (fetch)
+origin	https://github.com/tendoodn/zivyra.git (push)
+b1e51279b76b3dbed6f019a2507cbbc887eb5b5e b5013caa1cb793420bf0b01d5791349754bd531b 5666c5cf82bb29292e16aae106cafa55ea33e384 Handoff: record R27 and resume R28
+5666c5cf82bb29292e16aae106cafa55ea33e384 1109f2ad32deaf01ee8c972ae4a6a6d6c6494731 613dc23ff28c11435a5bd9699801f29d4d58e119 R27: compare natal and annual Khoc Hu, show Zi boundaries and verify offline Zhou Yi passages
+613dc23ff28c11435a5bd9699801f29d4d58e119 1f96d61fb628e94c718ff9319ff2e6571f31ec7a 68de0385c83150ad675ae30dd02d2273a5338122 Handoff: record R26 and resume R27
+zivyra/CHECKPOINT.md
+zivyra/README.md
+zivyra/SESSION-RECOVERY.md
+zivyra/docs/MASTER-PROMPT.md
+b1e51279b76b3dbed6f019a2507cbbc887eb5b5e	refs/heads/dev/zivyra-r01-foundation
+048daec203f9073a12246fadf579318942d650bf	refs/heads/main
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 2574110720 5397024768  33% /
+v24.22.3
+200000 100000

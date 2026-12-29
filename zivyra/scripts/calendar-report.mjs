@@ -1,0 +1,121 @@
+// Build a self-contained aid for QA, outside web/ and dist/. No data fetches.
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const rows = (name) =>
+  readFileSync(new URL('../evidence/r28/' + name + '.csv', import.meta.url), 'utf8')
+    .trim()
+    .split('\n')
+    .slice(1)
+    .map((row) => row.split(','));
+const spans = rows('gaps');
+const years = rows('calendar').filter(([p, m, y]) => p === 'VN' && m === 'split' && y !== 'TOTAL');
+const audit = new Map();
+const start = '1976-01-01',
+  end = '2050-12-31';
+const day = 86400000;
+assert.equal(years.length, 75);
+assert.equal(spans.length, 61);
+let prev = '';
+for (const [a, b, size, flags] of spans) {
+  assert.match(flags, /^(?:jiazi|month|day)(?:\+(?:month|day))*$/);
+  assert.ok(a > prev && a >= start && b >= a && b <= end);
+  for (const iso of [a, b]) assert.equal(new Date(iso).toISOString().slice(0, 10), iso);
+  assert.equal((Date.parse(b) - Date.parse(a)) / day + 1, Number(size));
+  prev = b;
+  for (let t = Date.parse(a); t <= Date.parse(b); t += day) {
+    const y = new Date(t).getUTCFullYear();
+    const counts = audit.get(y) || [0, 0, 0, 0];
+    counts[0]++;
+    ['jiazi', 'month', 'day'].forEach((key, i) => {
+      if (flags.split('+').includes(key)) counts[i + 1]++;
+    });
+    audit.set(y, counts);
+  }
+}
+const data = years.map((row, i) => {
+  const [y, days, same, different, ...rest] = row.slice(2).map(Number);
+  assert.equal(y, i + 1976);
+  assert.equal(days, (Date.UTC(y + 1, 0) - Date.UTC(y, 0)) / day);
+  assert.equal(days, same + different);
+  assert.deepEqual([different, ...rest.slice(0, 3)], audit.get(y) || [0, 0, 0, 0]);
+  return different;
+});
+assert.equal(
+  data.reduce((a, b) => a + b),
+  929,
+);
+const payload = JSON.stringify({ spans, data }).replaceAll('<', '\\u003c');
+console.log(`<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R28</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 90% 0,#30261966,transparent 53%),#0e0d0c;color:#f3ecdb;font:16px/1.55 system-ui,sans-serif;margin:0;color-scheme:dark}
+main{width:min(950px,92%);margin:4vh auto}header{display:flex;justify-content:space-between;color:#dfbf7e;font:13px monospace;letter-spacing:.14em;border-bottom:1px solid #5c4c35;padding:15px 0}
+h1,h2{font-family:Georgia,serif;line-height:1.18;margin-bottom:12px}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:26px;margin-top:36px}p,footer{color:#c6bba9;max-width:78ch}
+section{background:#191610;border:1px solid #645237;border-radius:12px;padding:20px;display:grid;grid-template-columns:1fr 2fr;gap:18px;align-items:center;margin:26px 0}
+input,button,select{background:#141311;border:1px solid #756342;border-radius:7px;color:inherit;font:inherit;padding:10px;max-width:100%}
+input{display:block;width:100%;margin-top:6px}button,select{cursor:pointer}button:hover,button:focus,button[aria-pressed=true]{border-color:#ffe1a1;outline:2px solid #ffe1a1}
+output strong{display:block;color:#efbc7b}output.good strong{color:#9ed8c5}
+#grid{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:12px 0}
+#grid button{font-size:14px;padding:7px 0;color:#fff6e9;border:1px solid #ffffff1c}
+#grid button b{display:block;font-size:16px}#grid button[aria-pressed=true]{outline:2px solid #ffdc89}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 2px;border-bottom:1px solid #433b2e}th{color:#dabc85}
+footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
+@media(max-width:780px){#grid{grid-template-columns:repeat(8,1fr)}section{grid-template-columns:1fr}}
+@media(max-width:520px){#grid{grid-template-columns:repeat(5,1fr)}table{font-size:13px}th,td{padding:9px 1px}header{letter-spacing:.07em}}
+</style></head>
+<body><main><header><span>✦ ZIVYRA</span><span>R28 · KIỂM TRA LỊCH</span></header>
+<h1>Khi nào hai lịch khác nhau?</h1>
+<p>Trong 27.394 ngày từ 1976 đến 2050, có <b>929 ngày</b> mà năm can chi, tháng hoặc ngày âm của lịch Việt khác chỉ mục Ouranic. Cả hai bên đều chuyển sang tháng kế tiếp từ ngày 16 của tháng nhuận.</p>
+<section><label for="date">Chọn ngày dương lịch<input type="date" id="date" autocomplete="off" min="${start}" max="${end}" value="1985-01-21"></label>
+<output id="answer" for="date" aria-live="polite"></output></section>
+<h2>Số ngày khác nhau theo năm</h2>
+<p>Ô càng đậm màu hổ phách, số ngày lệch càng nhiều. Chọn năm để lọc các khoảng bên dưới. Chọn lại để xem toàn bộ.</p>
+<div id="grid"></div>
+<h2 id="count"></h2>
+<button id="reset" type="button">Xem cả 61 khoảng</button>
+<table><thead><tr><th>Từ ngày</th><th>Đến hết</th><th>Số ngày</th><th>Phần lệch</th></tr></thead><tbody id="rows"></tbody></table>
+<footer>Bản kiểm tra ngoại tuyến · Không gửi hoặc lưu ngày nhập. Chỉ so cùng ngày dân sự trước hiệu chỉnh giờ sinh. Trùng lịch chưa đủ để kết luận trùng lá số hay lời luận. Nguồn đối chiếu gồm lịch Việt UTC+7, Hồ Ngọc Đức và chỉ mục Ouranic · 王多鱼AI · final-edition.</footer>
+</main><script>
+const {spans,data}=${payload};
+const byId=id=>document.getElementById(id);
+const fmt=s=>s.split('-').reverse().join('/');
+const names=s=>s.split('+').map(k=>({jiazi:'năm can chi',month:'tháng',day:'ngày'})[k]).join(', ');
+const make=(name,txt)=>{const el=document.createElement(name);el.textContent=txt;return el};
+const input=byId('date'), answer=byId('answer');
+function inspect(){
+ const d=input.value;
+ answer.className='';
+ if(!d||!input.validity.valid){answer.textContent='Chọn ngày hợp lệ trong giai đoạn 1976–2050.';return}
+ const match=spans.find(([a,b])=>a<=d&&d<=b);
+ if(match)answer.replaceChildren(make('strong','Khác '+names(match[3])),'Từ '+fmt(match[0])+' đến hết '+fmt(match[1])+'. Cần đối chiếu lịch trước khi tra cứu.');
+ else{answer.className='good';answer.replaceChildren(make('strong','Trùng cả ba thành phần lịch'),'Chưa so giờ sinh, vị trí sao hoặc nội dung luận giải.')}
+}
+input.addEventListener('input',inspect);inspect();
+let active=0;
+function show(y){
+ active=y;
+ const table=byId('rows');table.replaceChildren();
+ let count=0;
+ for(const [lo,hi,,fields] of spans){
+  if(y&&(+hi.slice(0,4)<y||+lo.slice(0,4)>y))continue;
+  const a=y&&lo<y+'-01-01'?y+'-01-01':lo;
+  const b=y&&hi>y+'-12-31'?y+'-12-31':hi;
+  const days=(Date.parse(b)-Date.parse(a))/86400000+1;
+  const tr=document.createElement('tr');
+  for(const v of [fmt(a),fmt(b),days,names(fields)])tr.append(make('td',v));
+  table.append(tr);count+=days;
+ }
+ byId('count').textContent=(y?'Năm '+y:'1976–2050')+' · '+count+' ngày khác nhau';
+ for(const el of byId('grid').children)el.setAttribute('aria-pressed',String(+el.dataset.year===y));
+}
+data.forEach((n,i)=>{
+ const y=1976+i,b=make('button',y);
+ b.append(make('b',n));b.dataset.year=y;
+ b.style.background=n?'rgba(187,113,34,'+(.19+.66*n/94)+')':'#1b1b19';
+ b.setAttribute('aria-label','Năm '+y+' có '+n+' ngày lệch');
+ b.onclick=()=>show(y===active?0:y);byId('grid').append(b)
+});
+byId('reset').onclick=()=>show(0);show(0);
+</script></body></html>`);

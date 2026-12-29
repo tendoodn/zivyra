@@ -1,6 +1,7 @@
 // See scripts/zhou-lines.py and evidence/r25/zhou.csv. Quoted text is
 // separated from ZIVYRA's Vietnamese reading, never injected as HTML.
 import text from '../src/zhou-lines.json' with { type: 'json' };
+import alt from '../src/zhou-zhengyi.json' with { type: 'json' };
 import { zhouNotes } from '../src/zhou-notes.mjs';
 
 function lineTitle(number, quote) {
@@ -44,6 +45,18 @@ export function selectedPassages({ moving, main, next }) {
       return main.id <= 2 ? [pick('chủ', 7)] : [pick('biến')];
   }
 }
+export function compareLine(id, n) {
+  if (!n || !alt[id]) return null;
+  const first = passage(id, n).quote;
+  const { chapter, lines } = alt[id];
+  const second = lines[n - 1];
+  const strip = (s) => Array.from(s.replace(/[，。：、！？；]/gu, ''));
+  const a = strip(first),
+    b = strip(second);
+  if (a.length !== b.length) throw Error('Cần đối chiếu lại độ dài lời hào.');
+  const pairs = [...new Set(a.flatMap((ch, i) => (ch === b[i] ? [] : [ch + ' / ' + b[i]])))];
+  return { chapter, second, pairs, kind: first === second ? 'same' : pairs.length ? 'chars' : 'punct' };
+}
 function display(node, q, number) {
   const { title, quote, image, note } = passage(q.id, number);
   const box = node('article', undefined, 'zhou-excerpt');
@@ -57,6 +70,23 @@ function display(node, q, number) {
   }
   box.append(original(quote));
   if (image) box.append(node('small', 'Đại Tượng', 'rubric'), original(image));
+  const altLine = compareLine(q.id, number);
+  if (altLine) {
+    const { chapter, second, pairs, kind } = altLine;
+    const more = node('details', undefined, 'zhou-compare');
+    const caption = kind === 'chars' ? 'Khác chữ' : kind === 'same' ? 'Trùng nguyên văn' : 'Khác dấu câu';
+    const printed = node('p', second, 'zhou-original');
+    printed.lang = 'zh-Hant';
+    const link = node('a', 'Chu Dịch Chính Nghĩa · ' + chapter + ' ↗');
+    link.target = '_blank';
+    link.rel = 'noreferrer noopener';
+    link.href =
+      'https://zh.wikisource.org/wiki/' + encodeURIComponent('周易正義') + '/' + encodeURIComponent(chapter);
+    more.append(node('summary', 'So hai bản · ' + caption), printed);
+    if (pairs.length) more.append(node('p', 'Chữ ở bản trên / bản đối chiếu · ' + pairs.join(' · ')));
+    more.append(link);
+    box.append(more);
+  }
   if (note) box.append(node('small', 'Lời bàn của ZIVYRA', 'rubric'), node('p', note));
   return box;
 }
