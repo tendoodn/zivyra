@@ -1,3 +1,4 @@
+import { pairEssay, deepenLife, sharedBook, turn, yearEssay, decadeStory } from './essays.mjs';
 import { guide, yearLines } from './method.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
 import { domains, principal } from '../src/editorial.mjs';
@@ -18,7 +19,7 @@ import {
 } from './reading.mjs';
 export { house, majors, highlights } from './reading.mjs';
 
-const source = 'Lời bàn của ZIVYRA · Bản thử R30 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R31 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
 const yearName = (a) => can[a.stem] + ' ' + chi[a.branch];
 const seat = (p) => (p ? 'cung ' + title(p) : '');
 const questionOf = (p) => domains[p.id].subject;
@@ -70,6 +71,10 @@ function annualPage(c, i) {
       relation +
       ' ' +
       domains[p.id].practice +
+      '\n\n' +
+      yearEssay(c, a) +
+      '\n\n' +
+      turn(c, p, y, i) +
       '\n\n' +
       yearLines(c, a).join('\n\n'),
     [
@@ -133,6 +138,7 @@ function decade(c, p, i, rows) {
     p.decade.join('–') + ' tuổi · ' + vn(p.id) + ' · ' + order.join('–'),
     [
       lead + ' ' + body,
+      decadeStory(c, p),
       turns.join(' '),
       next
         ? 'Đến khi sắp sang hạn ' + vn(next.id) + ', nên thu xếp dần chuyện ' + questionOf(next) + '.'
@@ -183,132 +189,108 @@ export function life(c, reading, age) {
   };
   const firstYear = c.normalized.effective.year + m.decade[0] - 1;
   const barriers = ordered.filter((p) => p.tuan || p.triet);
-  return [
-    ['Mười lời đúc kết', opening(c, reading)],
+  return deepenLife(
     [
-      'Những năm đầu đời',
+      ['Mười lời đúc kết', opening(c, reading)],
       [
-        block(
-          'Nếp dạy trong nhà',
-          'Trẻ nhỏ học cách người lớn đối đãi với nhau trước khi hiểu hết những điều được răn dạy. Xem cung Phụ Mẫu ở ' +
-            chi[home.branch] +
-            ', có một điều đáng ngẫm. ' +
-            core(c, home) +
-            '\n\n' +
-            domains[home.id].example,
-          evidence(c, home),
-        ),
-        block(
-          'Lần đầu tự mình lo liệu',
-          'Từ năm âm ' +
-            firstYear +
-            ' đến ' +
-            (firstYear + 9) +
-            ', đại hạn đầu đi qua cung Mệnh. Hãy hình dung lần đầu một đứa trẻ được giao trông nom một việc trong nhà. Cách nó bắt đầu, lúc nó chịu nhờ người lớn và cả cách sửa một lỗi nhỏ đều cho thấy đôi nét về đường lập thân. ' +
-            core(c, m),
-          proof(m) + ' · ' + m.decade.join('–') + ' tuổi mụ',
-        ),
-        block(
-          'Điều còn ở lại',
-          'Đặt cung Phúc Đức bên cạnh Phụ Mẫu, ta xét thêm những điều được truyền lại ngoài lời dạy. ' +
-            core(c, fortune) +
-            '\n\n' +
-            domains[fortune.id].example,
-          proof(home) + ' · ' + proof(fortune),
+        'Những năm đầu đời',
+        [
+          block(
+            'Nếp dạy trong nhà',
+            'Trẻ nhỏ học cách người lớn đối đãi với nhau trước khi hiểu hết những điều được răn dạy. Xem cung Phụ Mẫu ở ' +
+              chi[home.branch] +
+              ', có một điều đáng ngẫm. ' +
+              core(c, home) +
+              '\n\n' +
+              domains[home.id].example,
+            evidence(c, home),
+          ),
+          block(
+            'Lần đầu tự mình lo liệu',
+            'Từ năm âm ' +
+              firstYear +
+              ' đến ' +
+              (firstYear + 9) +
+              ', đại hạn đầu đi qua cung Mệnh. Hãy hình dung lần đầu một đứa trẻ được giao trông nom một việc trong nhà. Cách nó bắt đầu, lúc nó chịu nhờ người lớn và cả cách sửa một lỗi nhỏ đều cho thấy đôi nét về đường lập thân. ' +
+              core(c, m),
+            proof(m) + ' · ' + m.decade.join('–') + ' tuổi mụ',
+          ),
+          block(
+            'Điều còn ở lại',
+            'Đặt cung Phúc Đức bên cạnh Phụ Mẫu, ta xét thêm những điều được truyền lại ngoài lời dạy. ' +
+              core(c, fortune) +
+              '\n\n' +
+              domains[fortune.id].example,
+            proof(home) + ' · ' + proof(fortune),
+          ),
+        ],
+      ],
+      ['Mười hai cung và các tổ hợp sao', ordered.map(page)],
+      ['Từng đại hạn', byAge.map((p, i) => decade(c, p, i, byAge))],
+      ['Ba năm trước năm xem', annual(age - 3, age - 1)],
+      ['Năm xem và mười năm tiếp theo', annual(age, age + 10)],
+      [
+        'Mười hai tháng chiêm nghiệm',
+        ordered.map((p, i) =>
+          block(
+            'Tháng ' + (i + 1) + ' · ' + monthly[i],
+            domains[p.id].practice +
+              ' ' +
+              (majors(p).length
+                ? 'Theo cung ' + vn(p.id) + ', điều có thể tập trong tháng là ' + motif(p) + '.'
+                : 'Cung ' +
+                  vn(p.id) +
+                  ' vô chính diệu. Hãy đọc thêm ' +
+                  vn(c.palaces[p.oppositeBranch].id) +
+                  ' ở phía đối diện.'),
+            'Lịch đọc mỗi tháng một cung, chưa an hạn tháng. ' + proof(p),
+            [2, i],
+          ),
         ),
       ],
-    ],
-    ['Mười hai cung và các tổ hợp sao', ordered.map(page)],
-    ['Từng đại hạn', byAge.map((p, i) => decade(c, p, i, byAge))],
-    ['Ba năm trước năm xem', annual(age - 3, age - 1)],
-    ['Năm xem và mười năm tiếp theo', annual(age, age + 10)],
-    [
-      'Mười hai tháng chiêm nghiệm',
-      ordered.map((p, i) =>
-        block(
-          'Tháng ' + (i + 1) + ' · ' + monthly[i],
-          domains[p.id].practice +
-            ' ' +
-            (majors(p).length
-              ? 'Theo cung ' + vn(p.id) + ', điều có thể tập trong tháng là ' + motif(p) + '.'
-              : 'Cung ' +
-                vn(p.id) +
-                ' vô chính diệu. Hãy đọc thêm ' +
-                vn(c.palaces[p.oppositeBranch].id) +
-                ' ở phía đối diện.'),
-          'Lịch đọc mỗi tháng một cung, chưa an hạn tháng. ' + proof(p),
-          [2, i],
-        ),
-      ),
-    ],
-    [
-      'Lời dặn về đường dài',
       [
-        block(
-          'Chọn việc để theo',
-          'Chọn nghề, hãy xét phần mình làm được ngày này qua ngày khác, kể cả khi chẳng còn ai khen. Lá số đặt hai việc cạnh nhau. Ở Quan Lộc là ' +
-            motif(work) +
-            '. Ở Tài Bạch là ' +
-            motif(money) +
-            '. Khi hai điều ấy chưa thể vẹn cả, nên tính trước mình nuôi được nghề trong bao lâu.',
-          proof(work) + ' · ' + proof(money),
-        ),
-        block(
-          'Chỗ nên chậm lại',
-          'Tuần và Triệt ở các cung dưới đây là lời nhắc xét kỹ điều kiện ban đầu. Việc nào còn trông vào lời hứa của người khác, hãy đợi cho rõ phần đôi bên làm được. Gặp trở ngại ở một giai đoạn cũng chưa đủ để kết luận việc ấy suốt đời chẳng thành.',
-          barriers
-            .map(
-              (p) =>
-                [p.tuan ? 'Tuần' : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' và ') +
-                ' · ' +
-                title(p),
-            )
-            .join(' · '),
-        ),
-        block(
-          'Hậu vận và phần gửi lại',
-          'Về sau, điều còn đọng lại trong nhà có khi là một nghề được truyền, một việc khó đã được thu xếp hay một mối bất hòa đã kịp cởi. Phúc Đức ở ' +
-            chi[fortune.branch] +
-            ' gợi chuyện ' +
-            motif(fortune) +
-            '. ' +
-            domains[fortune.id].practice,
-          proof(fortune),
-        ),
+        'Lời dặn về đường dài',
+        [
+          block(
+            'Chọn việc để theo',
+            'Chọn nghề, hãy xét phần mình làm được ngày này qua ngày khác, kể cả khi chẳng còn ai khen. Lá số đặt hai việc cạnh nhau. Ở Quan Lộc là ' +
+              motif(work) +
+              '. Ở Tài Bạch là ' +
+              motif(money) +
+              '. Khi hai điều ấy chưa thể vẹn cả, nên tính trước mình nuôi được nghề trong bao lâu.',
+            proof(work) + ' · ' + proof(money),
+          ),
+          block(
+            'Chỗ nên chậm lại',
+            'Tuần và Triệt ở các cung dưới đây là lời nhắc xét kỹ điều kiện ban đầu. Việc nào còn trông vào lời hứa của người khác, hãy đợi cho rõ phần đôi bên làm được. Gặp trở ngại ở một giai đoạn cũng chưa đủ để kết luận việc ấy suốt đời chẳng thành.',
+            barriers
+              .map(
+                (p) =>
+                  [p.tuan ? 'Tuần' : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' và ') +
+                  ' · ' +
+                  title(p),
+              )
+              .join(' · '),
+          ),
+          block(
+            'Hậu vận và phần gửi lại',
+            'Về sau, điều còn đọng lại trong nhà có khi là một nghề được truyền, một việc khó đã được thu xếp hay một mối bất hòa đã kịp cởi. Phúc Đức ở ' +
+              chi[fortune.branch] +
+              ' gợi chuyện ' +
+              motif(fortune) +
+              '. ' +
+              domains[fortune.id].practice,
+            proof(fortune),
+          ),
+        ],
       ],
+      ['Bảy bước tự đọc lá số', guide(c, age)],
     ],
-    ['Bảy bước tự đọc lá số', guide(c, age)],
-  ];
+    c,
+  );
 }
-export function together(charts, labels, family) {
+export function together(charts, labels, family, start) {
   if (charts.some((c) => c.engineVersion !== 'vn-lasotuvi-ace8379-r03')) return null;
-  const shared = (id, question) => [
-    question,
-    charts.map((c, i) => {
-      const p = house(c, id);
-      return block(
-        labels[i] + ' · ' + title(p),
-        [core(c, p), gradeForPair(c, p), domains[id].practice].filter(Boolean).join('\n\n'),
-        labels[i] + ' · ' + evidence(c, p),
-      );
-    }),
-  ];
-  function gradeForPair(c, p) {
-    const other = c.palaces[p.oppositeBranch];
-    return (
-      'Xét thêm ' +
-      vn(other.id) +
-      ' ở phía đối diện, mối liên hệ giữa ' +
-      questionOf(p) +
-      ' và ' +
-      questionOf(other) +
-      ' đáng được nói ra trong nhà. ' +
-      p.stars
-        .filter((s) => s.marker)
-        .map((s) => changeText(p, s))
-        .join(' ')
-    );
-  }
   const pairs = [];
   for (let i = 0; i < charts.length; i++)
     for (let j = i + 1; j < charts.length; j++) {
@@ -321,20 +303,6 @@ export function together(charts, labels, family) {
       const one = family ? '福德' : '夫妻',
         first = house(a, one),
         second = house(b, one);
-      const focus = family ? 'Khi cùng lo việc nhà' : 'Trong chuyện đôi lứa';
-      const same = motif(first) === motif(second);
-      const voices = same
-        ? 'cả hai cùng để tâm đến ' +
-          motif(first) +
-          '. Cùng một điều coi trọng, đôi khi lại dễ đợi người kia mở lời trước.'
-        : labels[i] +
-          ' có thể coi trọng việc ' +
-          motif(first) +
-          ', trong khi ' +
-          labels[j] +
-          ' lại để tâm đến ' +
-          motif(second) +
-          '. Mỗi người cứ làm điều mình cho là chu đáo, người bên cạnh vẫn có thể thấy thiếu điều họ chờ đợi.';
       pairs.push(
         block(
           labels[i] + ' và ' + labels[j],
@@ -359,11 +327,7 @@ export function together(charts, labels, family) {
                 labels[i] +
                 '.') +
             '\n\n' +
-            focus +
-            ', ' +
-            voices +
-            '\n\n' +
-            (family ? domains.福德.example : domains.夫妻.example),
+            pairEssay(a, b, labels[i], labels[j], one, ab, ba, family),
           labels[i] +
             ' · ' +
             proof(ma) +
@@ -388,16 +352,7 @@ export function together(charts, labels, family) {
       proof(loc) + ' · ' + proof(ky),
     );
   });
-  return [
-    [family ? 'Những người cùng một mái nhà' : 'Hai lá số gặp nhau', pairs],
-    shared('命宫', 'Mỗi người coi trọng điều gì?'),
-    ...(family
-      ? [shared('父母', 'Những điều học từ cha mẹ'), shared('子女', 'Cùng con trưởng thành')]
-      : [shared('夫妻', 'Cách hai người lắng nghe nhau')]),
-    shared('财帛', 'Cùng bàn chuyện chi tiêu'),
-    shared('田宅', 'Một nơi để trở về'),
-    ['Điều muốn trao và điều còn vướng', changes],
-  ];
+  return sharedBook(charts, labels, family, pairs, changes, start);
 }
 export function reader(root, name, subtitle, pages, node, index = 0) {
   const top = node('div', undefined, 'book-head'),
@@ -424,6 +379,7 @@ export function reader(root, name, subtitle, pages, node, index = 0) {
   const label = (i) => (i ? 'Chương ' + i : 'Mở đầu');
   function write(container, i, paper = false) {
     container.replaceChildren(node('small', label(i), 'rubric'), node('h3', pages[i][0]));
+    if (pages[i][2]) container.append(...pages[i][2].split('\n\n').map((t) => node('p', t, 'book-lead')));
     for (const [n, part] of pages[i][1].entries()) {
       const section = node('section', undefined, 'passage');
       const heading = node('h4', (i === 0 ? String(n + 1).padStart(2, '0') + ' · ' : '') + part.title);

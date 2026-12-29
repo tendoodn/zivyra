@@ -1,0 +1,35 @@
++ d=/workspace/scratch/r31
++ npm run build
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  900.8kb
+  .dist-staging/app.js     411.1kb
+
+⚡ Done in 506ms
++ sha256sum dist/NOTICE.txt dist/_headers dist/_routes.json dist/_worker.js dist/app.js dist/icon.svg dist/index.html dist/manifest.webmanifest dist/serif-vi.woff2 dist/styles.css dist/sw.js dist/worker.js
++ cmp /workspace/scratch/r31/shipped.sha /workspace/scratch/r31/ready.sha
++ node scripts/verify-dist.mjs
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+_routes.json 55 gzip 69
+_worker.js 1247 gzip 625
+app.js 420935 gzip 121977
+icon.svg 380 gzip 251
+index.html 27656 gzip 8249
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 28839 gzip 7301
+sw.js 1767 gzip 856
+worker.js 922410 gzip 286302
+total bytes 1465631
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
++ timeout 220 python -u scripts/pwa-qa.py
+PASS migrate exact legacy shell and preserve unrelated caches
+PASS failed worker asset 503 leaves active shell intact without broken cache
+PASS pending notice and version A held until both tabs close, A retired on activation
+PASS offline launch of version B after update despite long HTTP max-age, 9 static entries including the font
++ echo PASS
+PASS

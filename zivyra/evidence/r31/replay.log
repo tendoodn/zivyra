@@ -1,0 +1,139 @@
++ d=/workspace/scratch/r31
++ p=/workspace/scratch/r28
++ m=/workspace/scratch/meta
++ python scripts/source-check.py /workspace/attachments
+R23 6/6
+R24 17/17
++ node scripts/desktop-check.mjs /workspace/scratch/meta
++ test 2 = 2
++ python scripts/desktop-qa.py /workspace/scratch/meta
+exit 2 confirmed 0 missing 66 conflicts 0 neededBytes 38577854830
+exit 2 confirmed 1 missing 65 conflicts 0 neededBytes 38577831832
+exit 3 confirmed 1 missing 62 conflicts 3 neededBytes 38577831832
+PASS unchanged files, symlink blocked, wrong length and wrong digest isolated
+exit 2 confirmed 4 missing 62 conflicts 0 neededBytes 38564945810
+PASS
++ python -B scripts/zhou-source.py /workspace/scratch/r28/../r25
++ cmp - evidence/r25/zhou.csv
++ OPENBLAS_NUM_THREADS=1
++ PYTHONPATH=/workspace/scratch/r28/../r26/astro
++ python -B scripts/terms-erfa.py
++ cmp - evidence/r26/erfa.csv
++ node scripts/audit-terms.mjs --data
++ cmp - src/term-reference.json
++ cmp /workspace/scratch/r31/terms evidence/r26/terms.log
++ cmp - evidence/r26/midnight.csv
++ node scripts/audit-midnight.mjs
++ python scripts/audit-year-stars.py
++ cmp - evidence/r26/year-stars.csv
++ python -B scripts/reference-horoscope.py /workspace/scratch/r28/../r09/littleduckcoding
++ cmp - tests/fixtures/horoscope.json
++ bash /workspace/scratch/r31/gaps.sh
++ d=/workspace/scratch/r31
++ python -c 'import zstandard;print(zstandard.__version__)'
+0.25.0
++ python -B scripts/reference-vn.py /workspace/scratch/r31/../vn --calendar
++ sha256sum /workspace/scratch/r31/hnd-fresh.txt
+f066338ea25f2a6a342939fa6bdbfb2c5e5e2789d052b8ea764a56df5380c47e  /workspace/scratch/r31/hnd-fresh.txt
++ cmp /workspace/scratch/r31/hnd-fresh.txt /workspace/scratch/r31/../hnd.txt
++ node scripts/check-calendar.mjs
+{ days: 27394, differences: 0 }
++ python -B scripts/check-calendar-gaps.py /workspace/scratch/r31/../meta /workspace/scratch/r31/hnd-fresh.txt
++ wc -l /workspace/scratch/r31/gaps.csv
+62 /workspace/scratch/r31/gaps.csv
++ sha256sum evidence/r28/calendar.csv /workspace/scratch/r31/gaps.csv
+e9fa446988d5d31028678552258a4549f95f3be441123fccb056d6d0b5cc2b21  evidence/r28/calendar.csv
+f1abd8e55c677a39592cb67d65214634a0ea9c80bc031a401177f6b72c89478f  /workspace/scratch/r31/gaps.csv
++ echo PASS
+PASS
++ cmp /workspace/scratch/r31/gaps.csv evidence/r28/gaps.csv
++ bash /workspace/scratch/r28/independent.sh
++ python -B scripts/zhou-compare.py /workspace/scratch/r28
++ cmp - src/zhou-zhengyi.json
++ cmp - evidence/r28/shards.json
++ node scripts/manifest-shards.mjs /workspace/scratch/r28/../meta/MANIFEST.json
++ node scripts/coverage.mjs /workspace/scratch/r28/../meta
++ cmp - evidence/r28/coverage.csv
++ python -B scripts/reference-minors.py /workspace/scratch/r28/../vn /workspace/scratch/r28/../r09/littleduckcoding --duc
++ cmp - tests/fixtures/duc.json
++ sha256sum tests/fixtures/duc.json src/zhou-zhengyi.json evidence/r28/coverage.csv evidence/r28/shards.json
+112fae94ec5bbf1d44bb71fa6846cf487fa9a21fac60609790f3df0a19b75d79  tests/fixtures/duc.json
+4435d4e0bbf0837ab642fdebf278641674aafe07569ba617f24f7b318dd9ad57  src/zhou-zhengyi.json
+270c7848e636af71a72f1c4ecc5444607d720a1ac045d0d3402a9fe39f25532b  evidence/r28/coverage.csv
+7617fd2bc42fae2d0891988e5632455d45f18214cf290a2ef00968b49677b16a  evidence/r28/shards.json
++ echo PASS
+PASS
++ bash /workspace/scratch/r31/check.sh
++ cmp - evidence/r27/pair.csv
++ python -B scripts/audit-khoc-hu.py
++ cmp /workspace/scratch/r31/checkgrades evidence/r27/grades.log
++ python scripts/zhou-lines.py /workspace/scratch/r31/../r25
++ cmp - src/zhou-lines.json
++ for timezone in UTC America/Los_Angeles
++ cmp - evidence/r27/hours.csv
++ TZ=UTC
++ node scripts/audit-hours.mjs
++ cmp /workspace/scratch/r31/edge1 evidence/r27/hours.log
++ for timezone in UTC America/Los_Angeles
++ TZ=America/Los_Angeles
++ node scripts/audit-hours.mjs
++ cmp - evidence/r27/hours.csv
++ cmp /workspace/scratch/r31/edge1 evidence/r27/hours.log
++ nice -n 5 python -B scripts/reference-minors.py /workspace/scratch/r31/../vn /workspace/scratch/r31/../r09/littleduckcoding --khoc-hu
++ cmp - tests/fixtures/khoc-hu.json
++ nice -n 5 python -B scripts/reference-minors.py /workspace/scratch/r31/../vn /workspace/scratch/r31/../r09/littleduckcoding --year-stars
++ cmp - tests/fixtures/year-stars.json
++ sha256sum tests/fixtures/khoc-hu.json tests/fixtures/year-stars.json src/zhou-lines.json evidence/r27/pair.csv evidence/r27/hours.csv
+c06b33d07173f0c49628b7a2fa49fa0391545e905f69262f2299578ceab7c7ba  tests/fixtures/khoc-hu.json
+fe70022b0dc10f6e9c5b565f956f9ee9c6d76c4db4da5c604bd88a80d47daba1  tests/fixtures/year-stars.json
+6c794d6ee0b29f1016d493b7d2bca334f14e1e74cd0a8497bcf4a7a7a4e76302  src/zhou-lines.json
+d6b2e503f93e756616a80cecf904f97fe2c4c071bfc5246e8b765650af6b1e44  evidence/r27/pair.csv
+ecd89563f4e8188bdaef257cd6e0d90cfe69b9894a1df7685dbdafb1e0f861b9  evidence/r27/hours.csv
++ echo PASS
+PASS
++ python -B scripts/reference-minors.py /workspace/scratch/vn /workspace/scratch/r09/littleduckcoding --giai
++ cmp - tests/fixtures/giai.json
++ node scripts/audit-zi-calendar.mjs /workspace/scratch/meta
++ cmp - evidence/r29/zi.csv
++ cmp /workspace/scratch/r31/zi.json evidence/r29/zi.json
++ node scripts/compare-calendar-index.mjs /workspace/scratch/meta
++ cmp - evidence/r28/calendar.csv
++ node scripts/release-qa.mjs /workspace/scratch/meta
+{ count: 66, totalBytes: 38577854830, shards: 60 }
+MANIFEST.json sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd VERIFIED
+SHA256SUMS.txt sha256:31193611db0b86d70a5b0e94fbe6d13961d4f283ec0dcf2aa872775f9b9326f1 VERIFIED
+query-offline.mjs sha256:634e6a187fe0a67f1256bc47c8a39ab5d35039465fbcaf77bb3e17142a80488c VERIFIED
+Manifest 64 and SHA256SUMS 65 entries match catalog {
+  structureAndEngineText: 'CC BY 4.0',
+  tianjiQuotes: 'CC BY-NC-SA 4.0',
+  ziweiQuanshu: 'Public Domain',
+  geoNamesCoordinates: 'CC BY 4.0'
+}
+solar-to-universal-bc4713-ad2099.jsonl.zst sha256:518f7a660ee88772dabea29cc1bb358389f013b16352bd84acd8ea089c26e8a2 VERIFIED { count: 2488070, total: 201890940 } ms 44226.15844100001 peak KiB 204316
+README key confirmed, 10k exact index lookups ms 47.56576599999971
++ node scripts/bench.mjs
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 8507.37225,
+  reopenMs: 11.033478999999716,
+  readAndCheckMs: 4282.122153999999,
+  peakKiB: 191980
+}
++ node scripts/bench.mjs --grid
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 13667.056428000002,
+  reopenMs: 342.5373630000031,
+  readAndCheckMs: 3001.4110569999975,
+  peakKiB: 134604
+}
++ python -B scripts/reference-minors.py /workspace/scratch/vn /workspace/scratch/r09/littleduckcoding --phuong
++ cmp - tests/fixtures/phuong.json
++ node scripts/solar-edges.mjs
++ cmp - evidence/r30/solar.json
++ node scripts/solar-calendar.mjs /workspace/scratch/meta
++ cmp - evidence/r30/cross.json
++ echo PASS
+PASS

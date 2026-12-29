@@ -752,6 +752,38 @@ function showLife({ life, ref, majors, rows, shifted }) {
   }
   return group;
 }
+function showQuanPhuc({ quanPhuc, stem }) {
+  const group = node('details');
+  group.id = 'quan-phuc-comparison';
+  const [quan, phuc] = quanPhuc.map((star) => star.main.branch);
+  const place = (b) => BRANCH_VN[b] + ' · cung ' + vn(current.palaces.find((p) => p.branch === b).id);
+  const together = quan === phuc;
+  group.append(
+    node('summary', 'Thiên Quan và Thiên Phúc · can ' + STEM_VN[stem]),
+    node('h4', together ? 'Đồng cung tại ' + place(quan) : 'Thiên Quan tại ' + place(quan)),
+  );
+  if (!together) group.append(node('p', 'Thiên Phúc tại ' + place(phuc)));
+  group.append(
+    cycleTable(quanPhuc),
+    node(
+      'p',
+      'Cả hai sao an theo can năm sinh âm lịch. Đổi tuổi xem hay cách chia tháng nhuận vẫn giữ nguyên địa chi của hai sao. Dấu — chỉ độ sáng chưa được ghi.',
+    ),
+    node('h4', 'Hai cách ghi hành của Thiên Phúc'),
+    node(
+      'p',
+      'Hai nguồn cùng ghi Thiên Quan thuộc Hỏa. Với Thiên Phúc, lasotuvi ghi Hỏa, horoscope ghi Thổ. Điểm khác này còn chờ thẩm định.',
+    ),
+    node(
+      'p',
+      together
+        ? 'Lời chỉ dẫn và bàn tay giúp sức cùng gợi về một cung. Nghĩ đến chuyện ở cung ấy, ai đã giúp mình nhìn rõ lối đi, rồi còn ở lại đỡ mình bước đầu?'
+        : 'Có người giúp ta bằng một lời chỉ dẫn, có người lặng lẽ đỡ đần lúc khó. Nhìn lại hai cung trên, việc nào cần hỏi người từng trải, việc nào mình có thể san sẻ với người khác?',
+      'hint',
+    ),
+  );
+  return group;
+}
 function showPhuong({ phuong, ref }) {
   const group = node('details');
   group.id = 'phuong-comparison';
@@ -1115,6 +1147,7 @@ function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
   const lifeExpanded = $('life-comparison')?.open;
+  const quanPhucExpanded = $('quan-phuc-comparison')?.open;
   const phuongExpanded = $('phuong-comparison')?.open;
   const giaiExpanded = $('giai-comparison')?.open;
   const ducExpanded = $('duc-comparison')?.open;
@@ -1199,6 +1232,8 @@ function showReference(age) {
   out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
+  const quanPhucGroup = showQuanPhuc(comparison);
+  quanPhucGroup.open = Boolean(quanPhucExpanded);
   const phuongGroup = showPhuong(comparison);
   phuongGroup.open = Boolean(phuongExpanded);
   const giaiGroup = showGiai(comparison, current.normalized);
@@ -1224,6 +1259,7 @@ function showReference(age) {
     khocGroup,
     ducGroup,
     giaiGroup,
+    quanPhucGroup,
     phuongGroup,
     thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),

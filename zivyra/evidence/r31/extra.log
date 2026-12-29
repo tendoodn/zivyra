@@ -1,0 +1,24 @@
++ cmp - evidence/r31/gates.csv
++ TZ=America/Los_Angeles
++ node scripts/audit-solar-gates.mjs
++ cmp /workspace/scratch/r31/recheck.json evidence/r31/gates.json
++ cmp - tests/fixtures/quan-phuc.json
++ python -B scripts/reference-minors.py /workspace/scratch/vn /workspace/scratch/r09/littleduckcoding --quan-phuc
++ node --test tests/quan-phuc.test.mjs tests/solar-gate.test.mjs
+✔ Thiên Quan and Thiên Phúc · two names and a documented element disagreement (20.825856ms)
+✔ Thiên Quan and Thiên Phúc · origin-month (12875.947985ms)
+✔ Thiên Quan and Thiên Phúc · prev-month (12536.313011ms)
+✔ Thiên Quan and Thiên Phúc · split (10214.22734ms)
+✔ Thiên Quan and Thiên Phúc · next-month (13499.717638ms)
+✔ Kinh Trập · one instant, two apparent branches, mixed sources unchanged (47.63386ms)
+✔ sample hours protect the boundary, reject incomplete minutes and mark adjacent days (1.189379ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54725.372212
++ echo PASS
+PASS

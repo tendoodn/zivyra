@@ -1516,8 +1516,12 @@ legend {
     break-inside: avoid;
     padding: 0;
   }
+  .volume p {
+    orphans: 2;
+    widows: 2;
+  }
   .volume .passage {
-    break-inside: avoid;
+    break-inside: auto;
   }
 }
 
@@ -1657,3 +1661,14 @@ legend {
 .zhou-compare summary { color: var(--amber); }
 .zhou-compare .zhou-original { font: 1.2rem/1.85 serif; margin: .8rem 0; }
 .zhou-compare a { display: inline-block; padding-block: .5rem; }
+
+.book article .book-lead {
+  font-family: var(--serif);
+  font-size: 1.1em;
+  line-height: 1.78;
+  margin: .95em 0;
+}
+.book article .book-lead + .passage {
+  border-top: 1px solid #a682453d;
+  padding-top: 1.2em;
+}

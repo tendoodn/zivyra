@@ -1,3 +1,4 @@
+import { solarGate } from '../src/solar-gate.mjs';
 import { BRANCH_VN } from './labels.mjs';
 // The UTC+7 two-hour periods open at 01:00, 03:00 ... 23:00.
 // The gate times are the first whole seconds, not minute-rounded inputs.
@@ -88,6 +89,45 @@ export function gatePanel(node, date) {
         node('p', 'Lập Xuân đổi cả trụ năm và trụ tháng của Bát Tự. Năm âm lịch vẫn đổi vào Tết.', 'hint'),
       );
     view.append(box);
+    const rows = solarGate(check, date.clock);
+    if (rows.length) {
+      const demo = node('details');
+      demo.className = 'solar-gate';
+      demo.append(
+        node('summary', 'So giờ mặt trời tại lúc giao tiết'),
+        node(
+          'p',
+          'Cùng lúc ' +
+            label(date.clock, 8) +
+            ' (UTC+7), đồng hồ mặt trời ở ba kinh độ mẫu có thể chỉ ba giờ khác nhau. Mốc ' +
+            term +
+            ' vẫn là một thời điểm.',
+        ),
+      );
+      const list = node('ul');
+      for (const r of rows) {
+        const when = r.dayOffset === -1 ? ' hôm trước' : r.dayOffset === 1 ? ' hôm sau' : '';
+        list.append(
+          node(
+            'li',
+            r.longitude +
+              '° Đông · ' +
+              (r.branch === null
+                ? 'Sát ranh ±2 phút, chưa chọn giờ chi'
+                : [r.hour, r.minute, r.second].map(pad).join(':') + when + ' · giờ ' + BRANCH_VN[r.branch]),
+          ),
+        );
+      }
+      demo.append(
+        list,
+        node(
+          'p',
+          'Giờ mặt trời chỉ để đối chiếu. Bốn trụ trên vẫn tính theo giờ Việt Nam. Không lấy giờ đã hiệu chỉnh để xét lại tiết khí.',
+          'hint',
+        ),
+      );
+      view.append(demo);
+    }
   }
   const boundary = hourBoundary(times);
   if (boundary) {

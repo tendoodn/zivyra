@@ -1,3 +1,4 @@
+import { solarGate } from '../src/solar-gate.mjs';
 import { solarClock } from '../src/solar-clock.mjs';
 // Build a self-contained aid for QA, outside web/ and dist/. No data fetches.
 import { readFileSync } from 'node:fs';
@@ -45,9 +46,16 @@ assert.equal(
   data.reduce((a, b) => a + b),
   929,
 );
-const payload = JSON.stringify({ spans, data }).replaceAll('<', '\\u003c');
+const gates = readFileSync(new URL('../evidence/r31/gates.csv',import.meta.url),'utf8').trim().split('\n').slice(1).map((line,i)=>{
+  const [y,m,name,...fields]=line.split(',');
+  assert.equal((+y-1976)*12 + Number(m)-1,i);
+  assert.ok(fields.every(f=>Number.isInteger(Number(f))));
+  return [+y,+m,name,...fields.slice(0,5).map(Number)];
+});
+assert.equal(gates.length,900);
+const payload = JSON.stringify({ spans, data, gates }).replaceAll('<', '\\u003c');
 console.log(`<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R30</title>
+<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R31</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
 <style>
@@ -66,7 +74,7 @@ footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
 @media(max-width:780px){#grid{grid-template-columns:repeat(8,1fr)}section{grid-template-columns:1fr}}
 @media(max-width:520px){#grid{grid-template-columns:repeat(5,1fr)}table{font-size:13px}th,td{padding:9px 1px}header{letter-spacing:.07em}}
 </style></head>
-<body><main><header><span>✦ ZIVYRA</span><span>R30 · KIỂM TRA LỊCH</span></header>
+<body><main><header><span>✦ ZIVYRA</span><span>R31 · KIỂM TRA LỊCH</span></header>
 <h1>Khi nào hai lịch khác nhau?</h1>
 <p>Trong 27.394 ngày từ 1976 đến 2050, có <b>929 ngày</b> mà năm can chi, tháng hoặc ngày âm của lịch Việt khác chỉ mục Ouranic. Cả hai bên đều chuyển sang tháng kế tiếp từ ngày 16 của tháng nhuận.</p>
 <section><div><label for="date">Chọn ngày dương lịch<input type="date" id="date" autocomplete="off" min="${start}" max="${end}" value="1985-01-21"></label>
@@ -82,6 +90,13 @@ footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
 <label for="rule">Nếu giờ mặt trời từ 23 giờ<select id="rule"><option value="keep">Giữ ngày</option><option value="next">Sang hôm sau</option></select></label>
 </div></div>
 <output id="answer" for="date zi" aria-live="polite"></output></section>
+<h2>Giờ mặt trời lúc chuyển tiết</h2>
+<p>Chọn một trong 900 mốc tiết từ 1976 đến 2050. So giờ ở ba kinh độ vào cùng một phút. Giờ mặt trời không làm thay đổi thời điểm chuyển tiết.</p>
+<section id="term"><div>
+<label for="tyear">Năm dương lịch</label><select id="tyear"></select>
+<label for="tmonth">Tiết mở tháng</label><select id="tmonth"></select>
+<label for="toffset">So với phút đầu của ZIVYRA</label><select id="toffset"><option value="-2">Trước 2 phút</option><option value="-1">Trước 1 phút</option><option selected value="0">Phút đầu</option><option value="1">Sau 1 phút</option><option value="2">Sau 2 phút</option></select>
+</div><output id="tresult" aria-live="polite"></output></section>
 <h2>Số ngày khác nhau theo năm</h2>
 <p>Ô càng đậm màu hổ phách, số ngày lệch càng nhiều. Chọn năm để lọc các khoảng bên dưới. Chọn lại để xem toàn bộ.</p>
 <div id="grid"></div>
@@ -91,7 +106,8 @@ footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
 <footer>Bản kiểm tra ngoại tuyến · Không gửi hoặc lưu ngày nhập. Chế độ giờ mặt trời dùng xấp xỉ NOAA với kinh độ mẫu tại UTC+7. Dừng trong vòng hai phút quanh ranh giờ chi hoặc ngày. Bảng năm và danh sách bên trên luôn theo ngày lịch dùng để tra. Trùng lịch chưa đủ để kết luận trùng lá số hay lời luận. Nguồn đối chiếu gồm lịch Việt UTC+7, Hồ Ngọc Đức và chỉ mục Ouranic · 王多鱼AI · final-edition.</footer>
 </main><script>
 ${solarClock.toString()}
-const {spans,data}=${payload};
+${solarGate.toString()}
+const {spans,data,gates}=${payload};
 const byId=id=>document.getElementById(id);
 const fmt=s=>s.split('-').reverse().join('/');
 const names=s=>s.split('+').map(k=>({jiazi:'năm can chi',month:'tháng',day:'ngày'})[k]).join(', ');
@@ -161,4 +177,24 @@ data.forEach((n,i)=>{
  b.onclick=()=>show(y===active?0:y);byId('grid').append(b)
 });
 byId('reset').onclick=()=>show(0);show(0);
+const yearBox=byId('tyear'),monthBox=byId('tmonth'),offsetBox=byId('toffset');
+for(let y=1976;y<=2050;y++)yearBox.add(new Option(y,y));
+for(const [,m,name] of gates.slice(0,12))monthBox.add(new Option(name,m));
+yearBox.value='2014';monthBox.value='3';
+function showTerm(){
+ const [year,month,name,a,b,c,near,split]=gates[(+yearBox.value-1976)*12+Number(monthBox.value)-1];
+ const clock=(Math.ceil(a/60)+Number(offsetBox.value))*60;
+ const time=t=>new Date(t*1000).toISOString().slice(11,19);
+ const stamp=t=>Math.floor(t/86400)+1+'/'+month+' · '+time(t);
+ const result=byId('tresult');
+ result.replaceChildren(make('strong',name+' · '+stamp(clock)+' UTC+7'));
+ [a,b,c].forEach((t,i)=>result.append(make('div',['ZIVYRA','Lunar JS','ERFA'][i]+' · '+stamp(t)+(t<=clock?' · đã qua':' · chưa qua'))));
+ result.append(make('p',(split?'Khác phút đầu. ':'Cùng phút đầu. ')+(near?'Có mốc cách ranh giờ chi không quá 5 phút.':'')),make('strong','Giờ mặt trời xấp xỉ'));
+ for(const r of solarGate({year,month},clock)){
+  const text=r.branch===null?'Sát ranh ±2 phút, tạm dừng':time(clock+r.shift)+(r.dayOffset<0?' hôm trước':r.dayOffset>0?' hôm sau':'')+' · giờ '+'Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi'.split(' ')[r.branch];
+  result.append(make('div',r.longitude+'° Đông · '+text));
+ }
+}
+for(const el of [yearBox,monthBox,offsetBox])el.onchange=showTerm;
+showTerm();
 </script></body></html>`);

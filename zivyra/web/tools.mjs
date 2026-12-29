@@ -218,7 +218,7 @@ export function setupTools(node) {
         leapPolicy: 'split',
       };
     });
-    work.run({ people: list }, $('pair-error'), ({ charts }) => {
+    work.run({ people: list, at: Date.now() }, $('pair-error'), ({ charts, year }) => {
       const meta = charts.map(
         (c, i) => labels[i] + ' · ' + pair(c.canChi.year) + ' · Mệnh ' + c.natalElement,
       );
@@ -226,7 +226,7 @@ export function setupTools(node) {
         group,
         family ? 'Sách Gia Đình' : 'Sách Duyên Phận',
         meta.join('   /   '),
-        together(charts, labels, family),
+        together(charts, labels, family, year),
         node,
       );
       const diagram = node('div', undefined, 'diagram');

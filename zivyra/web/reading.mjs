@@ -215,7 +215,11 @@ export function palaceText(c, p, reading) {
     '. Hai cung tam hợp là ' +
     tr.map(title).join(' và ') +
     '.';
-  const links = related.map(groupLine);
+  const links = related.filter((g) => g.kind === 'Tam hợp').map(groupLine);
+  const positions = related
+    .filter((g) => g.kind !== 'Tam hợp')
+    .map((g) => g.kind + ' · ' + g.members.map((x) => x.name + ' ở ' + chi[x.branch]).join(', '));
+  if (positions.length) links.push(positions.join('. ') + '.');
   return [
     d.lesson,
     core(c, p),

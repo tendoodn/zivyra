@@ -77,6 +77,20 @@ with sync_playwright() as p:
         assert page.locator('#rows tr').count() == 61
         assert page.evaluate('!localStorage.length && !sessionStorage.length') and not errors, errors
         print('PASS',w,'offline, 75 annual totals, 61 intervals, rollover and invalid dates, no outbound requests')
+        assert '22:37:58 · giờ Hợi' in page.locator('#tresult').inner_text()
+        assert '23:09:58 · giờ Tý' in page.locator('#tresult').inner_text()
+        page.locator('#term').screenshot(path=str(Path(sys.argv[2])/f'term-{w}.png'))
+        assert page.evaluate('''() => {
+          const y=document.querySelector('#tyear'),m=document.querySelector('#tmonth'),o=document.querySelector('#toffset');
+          for (let i=0;i<900;i++){
+            y.value=1976+Math.floor(i/12);m.value=1+i%12;o.value=i%5-2;
+            o.dispatchEvent(new Event('change'));
+            const result=document.querySelector('#tresult');
+            if(result.querySelectorAll('div').length!==6||!result.textContent.startsWith(m.selectedOptions[0].text)||result.textContent.includes('undefined'))return false;
+          }
+          return document.documentElement.scrollWidth<=innerWidth;
+        }''') and not errors, errors
+        print('PASS', w, '900 term selectors, corrected solar times, no overflow')
         page.close()
     browser.close()
 server.shutdown()

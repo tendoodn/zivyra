@@ -68,3 +68,9 @@ Trong mã dự án đầy đủ, chạy node scripts/audit-zi-calendar.mjs "DIR"
 Mở `doi-chieu-lich.html` trực tiếp khi máy ngoại tuyến. Chọn **Thử giờ mặt trời** và nhập 29/01/2025 lúc 00 giờ 05, kinh độ mẫu 105° Đông. Giờ hiệu chỉnh xấp xỉ 23 giờ 52 phút 29 giây ngày 28/01. Giữ ngày sẽ tra 28/01. Chọn sang hôm sau sẽ tra 29/01, tức mùng Một Tết. Thử 00 giờ 13 để thấy bảng dừng khi giờ hiệu chỉnh quá gần nửa đêm.
 
 Các kinh độ dùng để thử, không định vị người xem. Quy ước UTC+7, từ 1976 đến 2050. [Kết quả đối chiếu](../evidence/r30/solar.json) chỉ áp dụng cho mẫu đã thử. Bảng không mở kho lá số. Có thể tái tạo bằng `node scripts/calendar-report.mjs > bang-thu.html` từ thư mục đã giải nén.
+
+## R31 · Giờ mặt trời lúc chuyển tiết
+
+Trong bảng tra ngoại tuyến, cuộn tới **Giờ mặt trời lúc chuyển tiết**. Chọn năm 2014, Kinh Trập, phút đầu. Lúc 23 giờ 02 ngày 05/03, Zivyra vừa qua mốc giao tiết, còn Lunar JS và ERFA chưa qua. Thử chuyển sang phút kế tiếp. Giờ mặt trời ở 102° Đông và 110° Đông có thể thuộc hai giờ chi khác nhau tại cùng một thời điểm.
+
+Bảng dùng [900 mốc](../evidence/r31/gates.csv) tính từ đầu tháng dương lịch UTC+7 theo giây. Mỗi hàng ghi năm, tháng, tên tiết, giây đầu của ba nguồn, cờ gần ranh giờ chi, cờ khác phút đầu và số lượt dừng, đổi chi, đổi ngày trong 15 mẫu. Xem [kết quả tổng hợp](../evidence/r31/gates.json). Dữ liệu minh họa không yêu cầu nhập thông tin cá nhân.

@@ -15,7 +15,8 @@ self.onmessage = ({ data }) => {
         date,
         days: data.single ? [] : monthDays(data.date),
       });
-    } else if (data.people) self.postMessage({ ok: true, charts: data.people.map(generateChart) });
+    } else if (data.people)
+      self.postMessage({ ok: true, charts: data.people.map(generateChart), year: viewYear(data.at) });
     else self.postMessage({ ok: true, chart: generateChart(data.birth), year: viewYear(data.at) });
   } catch (e) {
     self.postMessage({

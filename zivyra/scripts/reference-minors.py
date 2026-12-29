@@ -16,10 +16,11 @@ profile.add_argument('--life', action='store_true')
 profile.add_argument('--year-stars', action='store_true')
 profile.add_argument('--khoc-hu', action='store_true')
 profile.add_argument('--phuong', action='store_true')
+profile.add_argument('--quan-phuc', action='store_true')
 profile.add_argument('--giai', action='store_true')
 profile.add_argument('--duc', action='store_true')
 args = parser.parse_args()
-ungraded_pair = args.duc or args.giai or args.phuong
+ungraded_pair = args.duc or args.giai or args.phuong or args.quan_phuc
 vn, other = args.vn.resolve(), args.other.resolve()
 for root, rev in [(vn, 'ace8379a3ea033674e8a9096f5b98a9e2041eace'),
                   (other, '16b26221bd385c970f6dc17b55841da202c69216')]:
@@ -65,7 +66,9 @@ if args.life:
     local = {obj.saoID: obj.saoTen for obj in vars(vn_stars).values() if isinstance(obj, vn_stars.Sao)}
 if args.year_stars or args.khoc_hu or ungraded_pair:
     from lasotuvi import Sao as vn_stars
-    if args.phuong:
+    if args.quan_phuc:
+        ids, names = [100, 101], ["ThienQuan", "ThienPhuc"]
+    elif args.phuong:
         ids, names = [83, 64], ['GiaiThan', 'PhuongCac']
     elif args.giai:
         ids, names = [81, 82], ['ThienGiai', 'DiaGiai']
@@ -215,10 +218,10 @@ if args.malefics or args.wealth or args.thai_tue or args.life or args.year_stars
     vectors = [(*date, g) for date in dates for g in (1, -1)]
 if args.year_stars or args.khoc_hu or ungraded_pair:
     extra = {}
-    if args.phuong:
+    if args.phuong or args.quan_phuc:
         from lasotuvi.AmDuong import nguHanh as element
         extra['elements'] = [[element(obj.saoNguHanh)['tenHanh'] for obj in
-                              (vn_stars.saoGiaiThan, vn_stars.saoPhuongCac)],
+                              [getattr(vn_stars, "sao" + name) for name in names]],
                              [c.ngu_hanh.name for c in classes]]
     print(json.dumps({**extra, 'ids': ids, 'local': [local[i] for i in ids],
                       'labels': [c.name for c in classes],
