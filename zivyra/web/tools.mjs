@@ -1,3 +1,4 @@
+import { gatePanel } from './gate-panel.mjs';
 import { birthPillars, assessPillars, elements } from '../src/four-pillars.mjs';
 import { pillarReading } from '../src/changes.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
@@ -277,7 +278,7 @@ export function setupTools(node) {
       grid,
     );
     if (mode === 'bat-tu') {
-      if (date.nearTerm) out.append(node('p', date.nearTerm, 'hint'));
+      if (date.nearTerm) out.append(gatePanel(node, date));
       out.append(
         node('h3', 'Nhật chủ · ' + can[p[2].stem]),
         ...pillarReading(p, can, chi).map((t) => node('p', t)),
@@ -447,6 +448,7 @@ export function setupTools(node) {
         try {
           const [heading, ...content] = folkText(mode, fields, date);
           out.append(node('h3', heading), ...content.map((t) => node('p', t)));
+          if (date?.nearTerm && date.gate?.month === 2) out.append(gatePanel(node, date));
         } catch (e) {
           out.textContent = e.message;
         }

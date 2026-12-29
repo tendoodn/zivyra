@@ -1,0 +1,69 @@
++ git -C /workspace/scratch/r26/../vn log -1 '--format=%H %T'
+ace8379a3ea033674e8a9096f5b98a9e2041eace f58b0b038588dbc9e400f32b803e5695a6e57b03
++ git -C /workspace/scratch/r26/../r09/littleduckcoding log -1 '--format=%H %T'
+16b26221bd385c970f6dc17b55841da202c69216 26f9d2a3c911469a96723a2e98747be9b99b52a6
++ git diff --full-index --binary HEAD~2 HEAD
++ cmp - /workspace/ZIVYRA-R25/patches/complete.patch
++ cmp evidence/r25/life.csv -
++ python scripts/audit-life.py
++ node scripts/terms.mjs
++ cmp - evidence/r25/terms.log
++ python scripts/zhou-source.py /workspace/scratch/r26/../r25
++ cmp - evidence/r25/zhou.csv
++ node scripts/storage-qa.mjs /workspace /workspace/scratch/r26/../meta/MANIFEST.json
+{
+  "bytes": {
+    "volume": 8417406976,
+    "available": 5792030720,
+    "compressedRelease": 38577854830,
+    "additionalSpaceForCompleteCopy": 32785824110,
+    "largestAsset": 655085949
+  },
+  "unpacked": {
+    "manifestSha256": "sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd",
+    "bytes": {
+      "smallestRawShard": 39257724859,
+      "largestRawShard": 39499511611,
+      "additionalSpaceForSmallestRawShardOnly": 33465694139,
+      "rawRelease": 2362348330494
+    }
+  },
+  "shards": 60,
+  "downloaded": 0,
+  "scope": "Separate storage scenarios. Excludes index, work files and reserve. Field rights on HOLD."
+}
++ node scripts/release-qa.mjs /workspace/scratch/r26/../meta
+{ count: 66, totalBytes: 38577854830, shards: 60 }
+MANIFEST.json sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd VERIFIED
+SHA256SUMS.txt sha256:31193611db0b86d70a5b0e94fbe6d13961d4f283ec0dcf2aa872775f9b9326f1 VERIFIED
+query-offline.mjs sha256:634e6a187fe0a67f1256bc47c8a39ab5d35039465fbcaf77bb3e17142a80488c VERIFIED
+Manifest 64 and SHA256SUMS 65 entries match catalog {
+  structureAndEngineText: 'CC BY 4.0',
+  tianjiQuotes: 'CC BY-NC-SA 4.0',
+  ziweiQuanshu: 'Public Domain',
+  geoNamesCoordinates: 'CC BY 4.0'
+}
+solar-to-universal-bc4713-ad2099.jsonl.zst sha256:518f7a660ee88772dabea29cc1bb358389f013b16352bd84acd8ea089c26e8a2 VERIFIED { count: 2488070, total: 201890940 } ms 25665.003585 peak KiB 203652
+README key confirmed, 10k exact index lookups ms 17.382998000000953
++ node scripts/bench.mjs
+Synthetic keys, sizes and compression not representative of release qa-ascii-v1 { count: 24, total: 109200844 } {
+  sourceBytes: 4521,
+  indexBytes: 24576,
+  indexMs: 2826.6380969999996,
+  reopenMs: 1.5029059999997116,
+  readAndCheckMs: 1307.8844490000001,
+  peakKiB: 169880
+}
++ node scripts/bench.mjs --grid
+Synthetic keys, sizes and compression not representative of release qa-ordinal-v1 { count: 8640, total: 3678377 } {
+  sourceBytes: 51550,
+  indexBytes: 4198400,
+  indexMs: 9203.128361,
+  reopenMs: 112.1240629999993,
+  readAndCheckMs: 3008.8221140000005,
+  peakKiB: 133400
+}
++ cmp tests/fixtures/life-cycle.json -
++ python -B scripts/reference-minors.py /workspace/scratch/r26/../vn /workspace/scratch/r26/../r09/littleduckcoding --life
++ echo PASS
+PASS

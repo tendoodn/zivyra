@@ -1,0 +1,16 @@
+## dev/zivyra-r01-foundation...origin/dev/zivyra-r01-foundation
+origin	https://github.com/tendoodn/zivyra.git (fetch)
+origin	https://github.com/tendoodn/zivyra.git (push)
+cb67bbccd9e922baf406f27c8e7b10822d812e9e 53c28fbba17a35ea11dcd133ff7cbabdb3972216 f62502c345f62fe21f3f5375579bb1de251d711b Handoff: record R25 and resume R26
+f62502c345f62fe21f3f5375579bb1de251d711b 92487caafbca2c93d9fb0fcaf2069beac58edc6b 7aed620a745d2b9b2eef2c84d26d7d385b9afb8e R25: compare life-cycle placements, verify Zhou Yi and expose calendar boundaries
+7aed620a745d2b9b2eef2c84d26d7d385b9afb8e 4248d72320707c4746a3a599015fc2a784b576d1 29039033baeacf1b8d32fd7be700d5c3bd370858 Handoff: record R24 and resume R25
+zivyra/CHECKPOINT.md
+zivyra/README.md
+zivyra/SESSION-RECOVERY.md
+zivyra/docs/MASTER-PROMPT.md
+cb67bbccd9e922baf406f27c8e7b10822d812e9e	refs/heads/dev/zivyra-r01-foundation
+048daec203f9073a12246fadf579318942d650bf	refs/heads/main
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 2170716160 5800419328  28% /
+v24.22.3
+1280753	dist

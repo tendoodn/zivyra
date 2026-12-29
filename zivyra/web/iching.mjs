@@ -153,6 +153,35 @@ export function lines(data, month, day) {
       '.',
   };
 }
+// Explain the placement, without adding an auspice or adjudicating multiple targets.
+export function changeGuide(board) {
+  const changing = board.rows.filter((r) => r.moving);
+  const covered = board.rows.filter((r) => r.hidden);
+  const movement = changing.length
+    ? changing
+        .map((r) => 'Hào ' + r.n + ' từ ' + r.name + ' biến thành ' + r.change.name + ' (' + r.back + ').')
+        .join(' ')
+    : 'Sáu hào đều tĩnh. Chỉ đọc các vai ở quẻ chủ và xét phục thần nếu có vai còn thiếu.';
+  const hidden = covered.length
+    ? 'Tra quẻ thuần ' +
+      symbols[board.base] +
+      ' của cung quẻ chủ. ' +
+      covered
+        .map(
+          (r) =>
+            r.hidden.role +
+            ' (' +
+            r.hidden.name +
+            ') phục dưới hào ' +
+            r.n +
+            ', có ' +
+            r.name +
+            ' làm phi thần.',
+        )
+        .join(' ')
+    : 'Cả năm vai đều hiện trên quẻ chủ. Không cần tìm phục thần ở quẻ thuần.';
+  return [movement, hidden];
+}
 export function readingOrder({ moving, main }) {
   const still = [1, 2, 3, 4, 5, 6].filter((x) => !moving.includes(x));
   return [

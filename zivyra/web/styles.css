@@ -1572,3 +1572,27 @@ legend {
     gap: 8px;
   }
 }
+
+.gate-panel {
+  margin-block: 1.25rem;
+  padding: clamp(0.6rem, 2vw, 1.15rem);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  background: var(--paper);
+  border-radius: 0.65rem;
+}
+.gate-panel > :first-child { margin-top: 0; }
+.gate-panel > :last-child { margin-bottom: 0; }
+.gate-panel table {
+  border-collapse: collapse;
+  font-size: clamp(0.77rem, 2vw, 0.95rem);
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+.gate-panel :is(th, td) {
+  text-align: right;
+  padding: 0.45rem 0.15rem;
+  border-bottom: 1px solid var(--border);
+}
+.gate-panel th:first-child { text-align: left; }
+.gate-panel tr:first-child { color: var(--amber); }

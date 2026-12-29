@@ -200,7 +200,6 @@ export function folkText(key, fields, date) {
                 ? 'Hai mốc cùng cho một năm.'
                 : 'Ngày sinh nằm giữa hai lần đổi năm.') +
               ' Phần hướng và đối chiếu hai người vẫn theo Tết.',
-            ...(date.nearTerm && value('moment')?.slice(5, 7) === '02' ? [date.nearTerm] : []),
           ]
         : ['Cung phi và hướng tính theo năm âm đổi ở Tết. Cần ngày giờ sinh để đối chiếu với Lập Xuân.']),
       'Bốn hướng thuận theo Bát Trạch',

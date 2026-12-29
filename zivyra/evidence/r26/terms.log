@@ -1,0 +1,18 @@
+{
+  "n": 900,
+  "engine": {
+    "meanAbsoluteSeconds": 11.652,
+    "maxAbsoluteSeconds": 51.743
+  },
+  "table": {
+    "meanAbsoluteSeconds": 0.806,
+    "maxAbsoluteSeconds": 4.432
+  },
+  "minuteMatches": {
+    "both": 712,
+    "engineOnly": 7,
+    "tableOnly": 173,
+    "neither": 8
+  },
+  "priorMinuteDifferences": 180
+}

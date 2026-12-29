@@ -739,6 +739,60 @@ function showLife({ life, ref, majors, rows, shifted }) {
   }
   return group;
 }
+function showYearStars({ yearStars, ref, shifted }, year, annual) {
+  const group = node('details');
+  group.id = 'year-star-comparison';
+  const seat = (branch) => {
+    const palace = current.palaces.find((p) => p.branch === branch);
+    return BRANCH_VN[branch] + ' · ' + vn(palace.id);
+  };
+  const [horse, , loan, hy] = yearStars;
+  const matches = yearStars.filter((s) => !s.schoolMoved).length;
+  group.append(
+    node('summary', 'Sáu phụ tinh theo năm sinh · ' + matches + '/6 vị trí trùng'),
+    node('h4', 'Sao gốc · Năm sinh âm ' + ref.year),
+    node(
+      'p',
+      'Hồng Loan ở ' +
+        seat(loan.main.branch) +
+        ', đối diện Thiên Hỷ ở ' +
+        seat(hy.main.branch) +
+        '. Thiên Hỷ khác Hỷ Thần của vòng Bác Sĩ.',
+    ),
+    cycleTable(yearStars),
+    node(
+      'p',
+      'Dấu — là chỗ nguồn không ghi độ sáng.' +
+        (horse.origin.grade === null && horse.reference.grade !== null
+          ? ' Ở ' +
+            BRANCH_VN[horse.origin.branch] +
+            ', chỉ horoscope ghi Thiên Mã hãm. Bàn số giữ trống mục này.'
+          : ''),
+      'hint',
+    ),
+  );
+  if (shifted && !yearStars.some((s) => s.monthMoved))
+    group.append(
+      node('p', 'Đổi tháng an sao giữ nguyên sáu địa chi. Tên cung bên dưới theo bàn số đang xem.'),
+    );
+  const { table, row } = comparisonTable();
+  row('th', 'Sao', 'Gốc ' + ref.year, 'Lưu ' + year);
+  for (const star of yearStars) {
+    const flow = annual.find((f) => f.ref === star.id);
+    if (flow) row('td', star.name, seat(star.main.branch), seat(flow.branch));
+  }
+  group.append(
+    node('h4', 'Lưu tinh · Năm ' + year + ' · ' + (year - ref.year + 1) + ' tuổi mụ'),
+    node('p', 'Đọc theo cột để thấy năm này sao đi tới cung nào trên bàn gốc. Đổi tuổi xem chỉ đổi cột lưu.'),
+    table,
+    node(
+      'p',
+      'Trong sáu sao này, bản horoscope đối chiếu chỉ có ba sao lưu. Chưa có dữ liệu lưu cho Thiên Hỷ, Kiếp Sát và Hoa Cái.',
+      'hint',
+    ),
+  );
+  return group;
+}
 function showThaiTue({ thaiTue, shifted, ref }, year, annual) {
   const group = node('details');
   group.id = 'thai-tue-comparison';
@@ -843,6 +897,7 @@ function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
   const lifeExpanded = $('life-comparison')?.open;
+  const yearExpanded = $('year-star-comparison')?.open;
   const thaiTueExpanded = $('thai-tue-comparison')?.open;
   const wealthExpanded = $('wealth-comparison')?.open;
   const sixExpanded = $('malefic-comparison')?.open;
@@ -922,6 +977,8 @@ function showReference(age) {
   out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
+  const yearGroup = showYearStars(comparison, year, stars);
+  yearGroup.open = Boolean(yearExpanded);
   const thaiTue = showThaiTue(comparison, year, stars);
   thaiTue.open = Boolean(thaiTueExpanded);
   const list = node('ul', undefined, 'stars');
@@ -933,6 +990,7 @@ function showReference(age) {
     six,
     wealth,
     life,
+    yearGroup,
     thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),

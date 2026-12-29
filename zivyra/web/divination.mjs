@@ -1,5 +1,7 @@
+import { gatePanel } from './gate-panel.mjs';
 import { cast, figure, zhouNames, fromCoins, symbols, throwCoins } from './oracle.mjs';
 import {
+  changeGuide,
   classicalNote,
   counsel,
   lines,
@@ -255,7 +257,7 @@ export function divination({ node, field, fields, out, calendar }) {
       );
       return;
     }
-    if (date.nearTerm) out.append(para(date.nearTerm, 'hint'));
+    if (date.nearTerm) out.append(gatePanel(node, date));
     const board = lines(data, date.pillars[1], date.pillars[2]),
       focus = counsel(board, data.topic);
     const changes = board.rows.filter((r) => r.moving);
@@ -280,7 +282,17 @@ export function divination({ node, field, fields, out, calendar }) {
       para(focus.guide),
       para(focus.advice),
     );
-    extra.append(summary, node('h3', 'Lục Hào · Nạp Giáp'), para(board.summary));
+    const guide = node('details');
+    guide.id = 'change-guide';
+    guide.append(
+      node('summary', 'Cách đọc hào biến và phục thần'),
+      ...changeGuide(board).map((text) => para(text)),
+      para(
+        'Hào động đổi nét âm dương. Hào tĩnh giữ nét, nhưng khi quái đổi, can chi ở cùng hàng cũng có thể đổi. Chỉ xét chiều sinh khắc ngược ở hàng có hào động.',
+        'hint',
+      ),
+    );
+    extra.append(summary, node('h3', 'Lục Hào · Nạp Giáp'), para(board.summary), guide);
     for (const row of [...board.rows].reverse()) {
       const n = row.n,
         cell = node('div', undefined, 'yao' + (focus.focus.includes(n) ? ' focus-line' : ''));

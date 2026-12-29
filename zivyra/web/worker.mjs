@@ -1,14 +1,17 @@
 import { generateChart } from '../src/engine.mjs';
 import { calendarDay, monthDays, viewYear } from '../src/almanac.mjs';
+import { termCheck } from '../src/term-check.mjs';
 self.onmessage = ({ data }) => {
   try {
-    if (data.date)
+    if (data.date) {
+      const date = calendarDay(data.date);
+      if (date.nearTerm) date.gate = termCheck(data.date);
       self.postMessage({
         ok: true,
-        date: calendarDay(data.date),
+        date,
         days: data.single ? [] : monthDays(data.date),
       });
-    else if (data.people) self.postMessage({ ok: true, charts: data.people.map(generateChart) });
+    } else if (data.people) self.postMessage({ ok: true, charts: data.people.map(generateChart) });
     else self.postMessage({ ok: true, chart: generateChart(data.birth), year: viewYear(data.at) });
   } catch (e) {
     self.postMessage({

@@ -1,0 +1,29 @@
++ git -C /workspace/scratch/r26/../vn log -1 '--format=%H %T'
+ace8379a3ea033674e8a9096f5b98a9e2041eace f58b0b038588dbc9e400f32b803e5695a6e57b03
++ git -C /workspace/scratch/r26/../r09/littleduckcoding log -1 '--format=%H %T'
+16b26221bd385c970f6dc17b55841da202c69216 26f9d2a3c911469a96723a2e98747be9b99b52a6
++ cmp tests/fixtures/horoscope.json -
++ python -B scripts/reference-horoscope.py /workspace/scratch/r26/../r09/littleduckcoding
++ python scripts/audit-year-stars.py
++ cmp evidence/r26/year-stars.csv -
++ export OPENBLAS_NUM_THREADS=1 PYTHONPATH=/workspace/scratch/r26/astro
++ OPENBLAS_NUM_THREADS=1
++ PYTHONPATH=/workspace/scratch/r26/astro
++ python -B -c 'import erfa,numpy,platform;print(platform.python_version(),erfa.__version__,erfa.version.erfa_version,numpy.__version__)'
+3.12.14 2.0.1.5 2.0.1 2.3.5
++ python -B scripts/terms-erfa.py
++ cmp evidence/r26/erfa.csv -
++ node scripts/audit-terms.mjs
++ cmp evidence/r26/edges.csv -
++ cmp /workspace/scratch/r26/compare.log evidence/r26/terms.log
++ node scripts/audit-terms.mjs --data
++ cmp src/term-reference.json -
++ cmp /workspace/scratch/r26/compare.log evidence/r26/terms.log
++ nice -n 10 python -B scripts/reference-minors.py /workspace/scratch/r26/../vn /workspace/scratch/r26/../r09/littleduckcoding --year-stars
++ cmp tests/fixtures/year-stars.json -
+++ git -C /workspace/scratch/r26/../r09/littleduckcoding status --porcelain
++ test -z ''
+++ git -C /workspace/scratch/r26/../vn status --porcelain
++ test -z ''
++ echo PASS
+PASS
