@@ -1,4 +1,8 @@
-**R26 · Nhánh phát triển** · [QA và tài nguyên](docs/R26-QA.md) · [Tiếp tục R27](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md)
+**R27 · Nhánh phát triển** · [QA và tài nguyên](docs/R27-QA.md) · [Tiếp tục R28](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md)
+
+Lập lá số Việt, mở **Thiên Khốc và Thiên Hư** trong phần đối chiếu rồi đổi tuổi để so sao gốc và sao lưu. Ở Bát Tự, thử 23 giờ 02 phút ngày 5/3/2014 để xem giao tiết gần đầu giờ Tý. Ở Kinh Dịch, tra Thăng hào 5 hoặc nhập sáu hào 879777 từ dưới lên để đọc Cấu biến Tụng. Có nguyên văn cho 64 quẻ và lời bàn do ZIVYRA viết cho 6 quẻ. Trang công khai vẫn là R24.
+
+**R26** · [QA và tài nguyên](docs/R26-QA.md) · [Lịch sử R26](CHECKPOINT.md)
 
 Trong phần đối chiếu lá số Việt, mở **Sáu phụ tinh theo năm sinh** và đổi tuổi mụ để xem ba lưu tinh thay đổi. Với Bát Tự, thử mốc 03 giờ 02 phút ngày 4 tháng 2 năm 2026 để so ba giờ Lập Xuân. Trong Kinh Dịch, nhập sáu hào 879777 từ dưới lên để đọc Cấu biến Tụng và vị trí phục thần. Bản công khai vẫn là R24.
 

@@ -1,8 +1,8 @@
-# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R26
+# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R27
 
 Owner Louis. Vai trò Lead Developer & Architect. Dự án độc lập AutoTax. Thấu hiểu bản mệnh – Khai mở tương lai.
 
-1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code 68de0385c83150ad675ae30dd02d2273a5338122. Commit bàn giao kế tiếp chỉ sửa tài liệu.
+1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code 5666c5cf82bb29292e16aae106cafa55ea33e384. Commit bàn giao kế tiếp chỉ sửa tài liệu.
 2. Chỉ làm trong zivyra/ trên dev/zivyra-r01-foundation của https://github.com/tendoodn/zivyra. Giữ main và Renhuai123/ziwei-doushu nguyên trạng. Không PR, force push, merge, Actions, lịch tự chạy, deploy, dịch vụ trả phí, đăng ký tên miền, telemetry, đưa secrets vào repo, đổi model hoặc chạy migration thật. Chỉ dùng tài nguyên miễn phí. Không công bố sản phẩm.
 3. Implementation first. Chạy lại QA trước rồi xử lý các HOLD trong báo cáo. Ưu tiên nguồn Việt độc lập có thẩm định, hồ sơ giờ theo vùng, trường phái và lưu tinh. Không thay expected bằng kết quả engine đang kiểm thử. Bảo toàn đường đi R02 và VN riêng. Chưa bật AI, chưa suy luận chắc chắn. Duyệt thuật ngữ và quyền từng trường trước dịch. Không trả lá số tương tự.
 4. Dữ liệu đích đủ 66 tệp, 60 shard. Không dùng corpus rút gọn. Không tải lớn khi chưa có quyền, tài nguyên và quyết định Owner. Đọc ba metadata, xác minh lại SHA, đo nguồn thật có kiểm soát sau khi được phép. Không đưa corpus vào Git hay bộ nhớ toàn phần. Cloudflare Pages và Supabase chỉ có dự thảo. Không lưu dữ liệu sinh trên cloud mặc định.
@@ -35,10 +35,18 @@ R25 · HEAD f62502c345f62fe21f3f5375579bb1de251d711b · Tree 92487caafbca2c93d9f
 
 Theo SESSION-RECOVERY.md, docs/R25-QA.md và evidence/r25. Đọc lịch sử R24 để phân biệt công khai và nhánh dev. Chỉ đẩy nhánh phát triển, giữ nguyên Pages R24. Ghi đủ tiến độ, PASS và HOLD, dung lượng, SHA/tree/parent, danh sách tệp, diff và log từng mốc. Đo lại dung lượng tại nơi xử lý bằng scripts/storage-qa.mjs, đừng tải bộ lớn hay đăng lại lên GitHub. Duy trì các so sánh độc lập và chưa chốt khác biệt học phái.
 
-## Mốc ưu tiên R26
+## Mốc R26
 
 R26 · HEAD 68de0385c83150ad675ae30dd02d2273a5338122 · Tree 16b609285fe1db08c7f1f76f0f3d0393263c2659 · Parent cb67bbccd9e922baf406f27c8e7b10822d812e9e
 
 Đọc SESSION-RECOVERY.md, docs/R26-QA.md và evidence/r26 trước khi bắt đầu R27. Giữ tên và ngày sinh trong máy. Không tự cập nhật Pages R24. Chỉ đẩy nhánh phát triển sau QA, giữ main và upstream, không PR hoặc Actions. Ghi PASS, FAIL, WAIT, HOLD, dung lượng, SHA/tree/parent, log từng mốc và các bản vá.
 
 Tách sáu sao gốc khỏi ba sao lưu. Kiểm thêm Thiên Khốc và Thiên Hư bằng hai bản Python sạch. Hai nguồn thiên văn tham khảo không đổi cách tính trụ. Giữ kiểm thử 4.096 trường hợp Lục Hào độc lập với bộ tính, chờ thẩm định lời quẻ và lời hào. Đừng tải dữ liệu lớn hay phát hành lại. Chỉ đo SQLite trên mẫu tổng hợp.
+
+## Mốc ưu tiên R27
+
+R27 · HEAD 5666c5cf82bb29292e16aae106cafa55ea33e384 · Tree 1109f2ad32deaf01ee8c972ae4a6a6d6c6494731 · Parent 613dc23ff28c11435a5bd9699801f29d4d58e119
+
+Bắt đầu R28 từ SESSION-RECOVERY.md, docs/R27-QA.md và evidence/r27. Đối chiếu SHA, tree, parent và tình trạng GitHub trước khi sửa. Chỉ đẩy nhánh phát triển sau QA, giữ main và upstream, không PR, Actions hoặc cập nhật Pages R24. Giữ FREE ONLY và AUTOMATION OFF. Báo cáo theo từng mốc, kèm log, danh sách tệp, diff, tài nguyên, PASS, FAIL, WAIT, HOLD và prompt tiếp theo.
+
+Duy trì bảng Thiên Khốc, Thiên Hư tách sao năm sinh và năm xem. Ưu tiên kiểm thêm Thiên Đức, Nguyệt Đức khi xác minh được định danh. Giữ 188 mốc giao tiết chưa cùng phút và cả hai quy ước ngày giờ Tý. Dùng bằng chứng 64 quẻ và 4.096 tổ hợp. Giữ phần lời bàn tiếng Việt tách khỏi nguyên văn. Chờ thẩm định và kiểm dị bản từ nguồn được phép. Chỉ dùng dữ liệu giả lập cho SQLite, giữ 60 phần dữ liệu ở GitHub Releases gốc.

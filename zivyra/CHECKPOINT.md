@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R26
+# ZIVYRA — Checkpoint R03–R27
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R26** [QA và tài nguyên](docs/R26-QA.md) · [Tiếp tục R27](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R27** [QA và tài nguyên](docs/R27-QA.md) · [Tiếp tục R28](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -914,3 +914,60 @@ zivyra/web/worker.mjs
 ```
 
 Mốc kế tiếp chỉ cập nhật CHECKPOINT.md, SESSION-RECOVERY.md, README.md và docs/MASTER-PROMPT.md. Trong gói R26, HANDOFF.md và git.log ghi hai SHA, tree, parent và trạng thái remote. Xem patches/R26.patch, patches/Handoff.patch và patches/complete.patch cùng danh sách tệp tương ứng.
+
+## R27 · Thiên Khốc, Thiên Hư, giờ Tý và lời kinh
+
+R27 · HEAD 5666c5cf82bb29292e16aae106cafa55ea33e384 · Tree 1109f2ad32deaf01ee8c972ae4a6a6d6c6494731 · Parent 613dc23ff28c11435a5bd9699801f29d4d58e119
+
+Bàn giao R26 · HEAD 613dc23ff28c11435a5bd9699801f29d4d58e119 · Tree 1f96d61fb628e94c718ff9319ff2e6571f31ec7a · Parent 68de0385c83150ad675ae30dd02d2273a5338122
+
+Chỉ trên nhánh dev. Giữ bản Pages R24, không đổi dịch vụ thật. [Báo cáo QA](docs/R27-QA.md) · [Kết quả](evidence/r27/verification.log) · [Giao diện](evidence/r27/ui.log) · [Bản dựng](evidence/r27/dist.log).
+
+PASS 10.224 vị trí gốc, 1.226.880 vị trí lưu, 14.182 thời điểm theo hai cách tính trụ ngày. Ngoại tuyến đủ 514 đoạn từ 64 quẻ, kiểm 4.096 tổ hợp. ZIVYRA biên soạn 42 lời bàn cho 6 quẻ. 253/253 bài ứng dụng, 2/2 hạ tầng mô phỏng, typecheck và 27/27 lệnh upstream, hai lần dựng khớp 12 tệp, Chromium ba chiều rộng, PWA cục bộ và PDF.
+
+FAIL nếu yêu cầu các nguồn trùng tuyệt đối. 3.552 lượt độ sáng khác nhau, 4.992 lượt chỉ một nguồn ghi, 188/900 mốc giao tiết chưa cùng phút đầu. Giữ các HOLD trước. Chờ duyệt chuyên môn, thiết bị thật, quyền dữ liệu và dung lượng miễn phí. Lúc QA còn 5,48 GB, thiếu 33,10 GB để lưu đủ bản nén trên ổ Codex. Chưa RC.
+
+Tệp của mốc triển khai
+
+```
+zivyra/docs/R27-QA.md
+zivyra/evidence/r27/base.log
+zivyra/evidence/r27/baseline.log
+zivyra/evidence/r27/dist.log
+zivyra/evidence/r27/grades.log
+zivyra/evidence/r27/hours.csv
+zivyra/evidence/r27/hours.log
+zivyra/evidence/r27/independent.log
+zivyra/evidence/r27/offline.log
+zivyra/evidence/r27/pair.csv
+zivyra/evidence/r27/pdf.log
+zivyra/evidence/r27/replay.log
+zivyra/evidence/r27/storage.log
+zivyra/evidence/r27/ui-base.log
+zivyra/evidence/r27/ui.log
+zivyra/evidence/r27/upstream.log
+zivyra/evidence/r27/verification.log
+zivyra/scripts/audit-hours.mjs
+zivyra/scripts/audit-khoc-hu.py
+zivyra/scripts/r27-qa.py
+zivyra/scripts/reference-minors.py
+zivyra/scripts/zhou-lines.py
+zivyra/scripts/zhou-offline-qa.py
+zivyra/src/horoscope-reference.mjs
+zivyra/src/zhou-lines.json
+zivyra/src/zhou-notes.mjs
+zivyra/tests/fixtures/khoc-hu.json
+zivyra/tests/hour-edge.test.mjs
+zivyra/tests/khoc-hu.test.mjs
+zivyra/tests/zhou.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/divination.mjs
+zivyra/web/gate-panel.mjs
+zivyra/web/index.html
+zivyra/web/styles.css
+zivyra/web/tools.mjs
+zivyra/web/zhou.mjs
+```
+
+Mốc bàn giao kế tiếp chỉ cập nhật CHECKPOINT.md, SESSION-RECOVERY.md, README.md và docs/MASTER-PROMPT.md. Trong gói R27, HANDOFF.md và git.log ghi cả hai SHA, tree, parent và kết quả kiểm tra remote. Xem patches/R27.patch, patches/Handoff.patch và patches/complete.patch cùng danh sách tệp tương ứng. PROMPT-R28.md là hướng dẫn độc lập cho phiên sau.
