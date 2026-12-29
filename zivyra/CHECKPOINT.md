@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R31
+# ZIVYRA — Checkpoint R03–R32
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R31** [QA và tài nguyên](docs/R31-QA.md) · [Tiếp tục R32](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R32** [QA và tài nguyên](docs/R32-QA.md) · [Tiếp tục R33](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -1197,3 +1197,50 @@ zivyra/web/worker.mjs
 ```
 
 Mốc bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log, patches/complete.patch, patches/complete.files và PROMPT-R32.md trong gói R31 để lấy cả hai mốc và lệnh khôi phục.
+
+## R32 · Ba cuốn sách, Thiên Tài và Thiên Thọ
+
+R32 · HEAD e60f0fb18ffb341d183ee5d70b989fd041c42eb5 · Tree 5544d3b1dfda8e8185319106f659d96e6903d514 · Parent cde64594393e0a04db7436c17d47cc67678af4b7
+
+Bàn giao R31 · HEAD cde64594393e0a04db7436c17d47cc67678af4b7 · Tree 55cef281b0a648c0a81ee89fe55fe5994bb78320 · Parent 63473391fab18b3729c116c7817605f9068c5e16
+
+[QA](docs/R32-QA.md) · [Bản dựng](evidence/r32/dist.log) · [Xuất A5](evidence/r32/editions.log)
+
+294/294 ứng dụng, 2/2 mô phỏng, 27 lệnh upstream. Hai nguồn khác vị trí Thiên Tài ở 4.272/5.112 lượt tháng gốc. 80 ca giao tiết qua ngày. Cloud còn 3,95 GB, thiếu 34,63 GB để chứa thêm một bản nén mới. Giữ các HOLD, chờ chuyên gia và máy bàn. Public R24.
+
+```
+zivyra/docs/DESKTOP-01-01.md
+zivyra/docs/R32-QA.md
+zivyra/evidence/r32/cal.log
+zivyra/evidence/r32/compare.log
+zivyra/evidence/r32/dist.log
+zivyra/evidence/r32/editions.log
+zivyra/evidence/r32/focus.log
+zivyra/evidence/r32/kit.log
+zivyra/evidence/r32/midnight.csv
+zivyra/evidence/r32/midnight.json
+zivyra/evidence/r32/older.log
+zivyra/evidence/r32/pages.log
+zivyra/evidence/r32/pdf.log
+zivyra/evidence/r32/replay.log
+zivyra/evidence/r32/storage.log
+zivyra/evidence/r32/ui.log
+zivyra/evidence/r32/up.log
+zivyra/evidence/r32/verification.log
+zivyra/scripts/calendar-report-qa.py
+zivyra/scripts/calendar-report.mjs
+zivyra/scripts/editions-qa.py
+zivyra/scripts/r31-qa.py
+zivyra/scripts/reference-minors.py
+zivyra/scripts/solar-zi-gates.mjs
+zivyra/src/horoscope-reference.mjs
+zivyra/tests/editions.test.mjs
+zivyra/tests/fixtures/tai-tho.json
+zivyra/tests/tai-tho.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/essays.mjs
+zivyra/web/styles.css
+```
+
+Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.

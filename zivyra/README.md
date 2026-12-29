@@ -1,4 +1,8 @@
-**R31 · Nhánh phát triển** · [QA và tài nguyên](docs/R31-QA.md) · [Tiếp tục R32](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
+**R32 · Nhánh phát triển** · [Báo cáo](docs/R32-QA.md) · [Tiếp tục R33](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Ba bản sách A5 dùng hồ sơ mẫu. Thử nhóm sao Thiên Tài, Thiên Thọ trong phần đối chiếu và 80 mẫu nửa đêm trong bảng tra ngoại tuyến. Chưa triển khai R32.
+
+**R31** · [QA và tài nguyên](docs/R31-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
 
 Đọc ba bản mẫu Trọn Đời, Duyên Phận và Gia Đình trong gói bàn giao. Xem scripts/editions-qa.py để xuất lại.
 
