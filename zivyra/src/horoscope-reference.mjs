@@ -143,6 +143,9 @@ export function referenceNatal(n) {
     98: wrap(2 - 3 * y),
     104: wrap(5 - 3 * y),
     105: wrap(4 - 3 * y),
+    // Both reference stars advance one branch per original lunar month.
+    81: wrap(m + 7),
+    82: wrap(m + 6),
     84: wrap(6 + h),
     85: wrap(2 + h),
   };
@@ -229,6 +232,8 @@ const wealthIds = [27, ...bacSiCycle];
 const yearStarIds = [98, 78, 79, 80, 104, 105];
 const khocHuIds = [69, 70];
 const comparedIds = [
+  81,
+  82,
   71,
   72,
   ...khocHuIds,
@@ -316,6 +321,7 @@ function compareMinors(chart, original, ref) {
     thaiTue,
     life: lifeCycle.map(compare),
     yearStars: yearStarIds.map(compare),
+    giai: [81, 82].map(compare),
     duc: [71, 72].map(compare),
     khocHu: khocHuIds.map(compare),
   };

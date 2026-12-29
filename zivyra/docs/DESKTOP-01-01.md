@@ -54,3 +54,11 @@ node scripts/calendar-report.mjs > lich-moi.html
 Trong PowerShell cũ, dùng bộ chuyển hướng của cmd hoặc lưu đầu ra UTF-8. So cùng ngày dương trước điều chỉnh giờ, tách tháng nhuận từ ngày 16. Cột jiazi chỉ năm can chi, month chỉ tháng hiệu dụng, day chỉ ngày âm. Hai đầu mỗi khoảng đều được tính. Ví dụ 21/01 đến 19/02/1985 lệch năm can chi và tháng. Không dùng khoảng này để tự động sửa lịch Việt. Cần kiểm riêng cả các ngày trùng khóa trước khi ghép lời luận. Phần này chỉ là báo cáo thử nghiệm của R28, độc lập với kho nội dung.
 
 Để lập lại kết quả từ đầu, dùng mã dự án đầy đủ đã cài theo khóa, scripts/compare-calendar-index.mjs, scripts/reference-vn.py và scripts/check-calendar-gaps.py theo docs/R28-QA.md. Bộ kiểm tra gọn chỉ cần Node và các số liệu đã tính sẵn.
+
+## R29 · Kiểm giờ Tý trước khi thử liên kết dữ liệu
+
+Mở doi-chieu-lich.html trong gói R29. Chọn ngày 20/03/1985 và lần lượt chọn giữ ngày hoặc sang hôm sau lúc 23 giờ. Nếu giữ ngày, kết quả khác tháng. Nếu đổi ngày, 21/03 trùng cả ba thành phần lịch. Đây là phép so sánh ở cùng ngày đã chuẩn hóa cho cả hai bên. Không dùng kết quả này để tự quyết định quy ước sinh.
+
+[Danh sách mốc 23 giờ](../evidence/r29/zi.csv) ghi ngày dân sự ban đầu ở cột civilDay. Hai cột kế tiếp cho biết các trường lệch khi giữ ngày và sang ngày tiếp. Có 31 ngày từ trùng sang lệch, 31 ngày từ lệch sang trùng, 30 ngày đổi nhóm trường lệch. Dòng cuối là 31/12/2050, phải dừng khi đổi ngày. Nhãn same nghĩa là trùng ba trường lịch, không xác nhận nội dung bên trong kho. Danh sách khoảng bên dưới bảng tra vẫn tính theo ngày dùng để tra.
+
+Trong mã dự án đầy đủ, chạy node scripts/audit-zi-calendar.mjs "DIR" sau khi cài theo khóa. Đầu ra chuẩn là bảng CSV, luồng lỗi chuẩn chứa thống kê JSON khi chạy thành công. So với [tổng kiểm](../evidence/r29/zi.json). Không chạy trên dữ liệu cá nhân, không nạp kho nội dung. Giữ nguyên phân loại quyền của R04.

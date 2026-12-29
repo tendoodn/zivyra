@@ -46,7 +46,7 @@ assert.equal(
 );
 const payload = JSON.stringify({ spans, data }).replaceAll('<', '\\u003c');
 console.log(`<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R28</title>
+<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R29</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
 <style>
@@ -54,7 +54,7 @@ console.log(`<!doctype html>
 main{width:min(950px,92%);margin:4vh auto}header{display:flex;justify-content:space-between;color:#dfbf7e;font:13px monospace;letter-spacing:.14em;border-bottom:1px solid #5c4c35;padding:15px 0}
 h1,h2{font-family:Georgia,serif;line-height:1.18;margin-bottom:12px}h1{font-size:clamp(32px,5vw,52px)}h2{font-size:26px;margin-top:36px}p,footer{color:#c6bba9;max-width:78ch}
 section{background:#191610;border:1px solid #645237;border-radius:12px;padding:20px;display:grid;grid-template-columns:1fr 2fr;gap:18px;align-items:center;margin:26px 0}
-input,button,select{background:#141311;border:1px solid #756342;border-radius:7px;color:inherit;font:inherit;padding:10px;max-width:100%}
+select{display:block;width:100%;margin-top:6px;font-size:15px!important}input,button,select{background:#141311;border:1px solid #756342;border-radius:7px;color:inherit;font:inherit;padding:10px;max-width:100%}
 input{display:block;width:100%;margin-top:6px}button,select{cursor:pointer}button:hover,button:focus,button[aria-pressed=true]{border-color:#ffe1a1;outline:2px solid #ffe1a1}
 output strong{display:block;color:#efbc7b}output.good strong{color:#9ed8c5}
 #grid{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:12px 0}
@@ -65,18 +65,23 @@ footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
 @media(max-width:780px){#grid{grid-template-columns:repeat(8,1fr)}section{grid-template-columns:1fr}}
 @media(max-width:520px){#grid{grid-template-columns:repeat(5,1fr)}table{font-size:13px}th,td{padding:9px 1px}header{letter-spacing:.07em}}
 </style></head>
-<body><main><header><span>✦ ZIVYRA</span><span>R28 · KIỂM TRA LỊCH</span></header>
+<body><main><header><span>✦ ZIVYRA</span><span>R29 · KIỂM TRA LỊCH</span></header>
 <h1>Khi nào hai lịch khác nhau?</h1>
 <p>Trong 27.394 ngày từ 1976 đến 2050, có <b>929 ngày</b> mà năm can chi, tháng hoặc ngày âm của lịch Việt khác chỉ mục Ouranic. Cả hai bên đều chuyển sang tháng kế tiếp từ ngày 16 của tháng nhuận.</p>
-<section><label for="date">Chọn ngày dương lịch<input type="date" id="date" autocomplete="off" min="${start}" max="${end}" value="1985-01-21"></label>
-<output id="answer" for="date" aria-live="polite"></output></section>
+<section><div><label for="date">Chọn ngày dương lịch<input type="date" id="date" autocomplete="off" min="${start}" max="${end}" value="1985-01-21"></label>
+<label for="zi">Quy ước giờ Tý<select id="zi">
+<option value="day">Trước 23 giờ</option>
+<option value="keep">23 giờ · giữ ngày</option>
+<option value="next">23 giờ · sang hôm sau</option>
+</select></label></div>
+<output id="answer" for="date zi" aria-live="polite"></output></section>
 <h2>Số ngày khác nhau theo năm</h2>
 <p>Ô càng đậm màu hổ phách, số ngày lệch càng nhiều. Chọn năm để lọc các khoảng bên dưới. Chọn lại để xem toàn bộ.</p>
 <div id="grid"></div>
 <h2 id="count"></h2>
 <button id="reset" type="button">Xem cả 61 khoảng</button>
 <table><thead><tr><th>Từ ngày</th><th>Đến hết</th><th>Số ngày</th><th>Phần lệch</th></tr></thead><tbody id="rows"></tbody></table>
-<footer>Bản kiểm tra ngoại tuyến · Không gửi hoặc lưu ngày nhập. Chỉ so cùng ngày dân sự trước hiệu chỉnh giờ sinh. Trùng lịch chưa đủ để kết luận trùng lá số hay lời luận. Nguồn đối chiếu gồm lịch Việt UTC+7, Hồ Ngọc Đức và chỉ mục Ouranic · 王多鱼AI · final-edition.</footer>
+<footer>Bản kiểm tra ngoại tuyến · Không gửi hoặc lưu ngày nhập. Tra theo ngày đã chọn và quy ước giờ Tý, chưa chỉnh giờ mặt trời. Bảng năm và danh sách bên trên luôn theo ngày lịch dùng để tra. Trùng lịch chưa đủ để kết luận trùng lá số hay lời luận. Nguồn đối chiếu gồm lịch Việt UTC+7, Hồ Ngọc Đức và chỉ mục Ouranic · 王多鱼AI · final-edition.</footer>
 </main><script>
 const {spans,data}=${payload};
 const byId=id=>document.getElementById(id);
@@ -85,14 +90,28 @@ const names=s=>s.split('+').map(k=>({jiazi:'năm can chi',month:'tháng',day:'ng
 const make=(name,txt)=>{const el=document.createElement(name);el.textContent=txt;return el};
 const input=byId('date'), answer=byId('answer');
 function inspect(){
- const d=input.value;
+ let d=input.value;
  answer.className='';
  if(!d||!input.validity.valid){answer.textContent='Chọn ngày hợp lệ trong giai đoạn 1976–2050.';return}
+ const mode=byId('zi').value;
+ if(mode==='next'){
+  if(d===endDate){answer.textContent='Đổi ngày sẽ sang 01/01/2051, ngoài phạm vi đã kiểm. Dừng tra cứu.';return}
+  d=new Date(Date.parse(d)+86400000).toISOString().slice(0,10);
+ }
  const match=spans.find(([a,b])=>a<=d&&d<=b);
  if(match)answer.replaceChildren(make('strong','Khác '+names(match[3])),'Từ '+fmt(match[0])+' đến hết '+fmt(match[1])+'. Cần đối chiếu lịch trước khi tra cứu.');
- else{answer.className='good';answer.replaceChildren(make('strong','Trùng cả ba thành phần lịch'),'Chưa so giờ sinh, vị trí sao hoặc nội dung luận giải.')}
+ else{answer.className='good';answer.replaceChildren(make('strong','Trùng cả ba thành phần lịch'),'Chưa so vị trí sao hoặc nội dung luận giải.')}
+ if(mode!=='day'){
+  const prefix=make('div','Ngày tra '+fmt(d));
+  answer.prepend(prefix);
+  if(input.value!==endDate){
+   const other=mode==='keep'?new Date(Date.parse(d)+86400000).toISOString().slice(0,10):input.value;
+   const alt=spans.find(([a,b])=>a<=other&&other<=b);
+   answer.append(make('div',(mode==='keep'?'Nếu sang hôm sau':'Nếu giữ ngày')+' ('+fmt(other)+') · '+(alt?'khác '+names(alt[3]):'trùng cả ba thành phần')+'.'));
+  } else answer.append(make('div','Nếu sang hôm sau, ngày tra sẽ vượt phạm vi đã kiểm.'));
+ }
 }
-input.addEventListener('input',inspect);inspect();
+const endDate='2050-12-31';byId('zi').addEventListener('change',inspect);input.addEventListener('input',inspect);inspect();
 let active=0;
 function show(y){
  active=y;

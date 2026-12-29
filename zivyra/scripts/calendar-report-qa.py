@@ -35,7 +35,18 @@ with sync_playwright() as p:
         assert page.locator('#grid button').count() == 75
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert 'Khác năm can chi, tháng' in page.locator('#answer').inner_text()
+        page.locator('#zi').select_option('next')
+        expect_text = page.locator('#answer').inner_text()
+        assert '22/01/1985' in expect_text and 'Nếu giữ ngày' in expect_text
+        page.locator('input').fill('1985-03-20')
+        assert 'Trùng cả ba' in page.locator('#answer').inner_text() and 'khác tháng' in page.locator('#answer').inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.screenshot(path=str(Path(sys.argv[2])/f'report-{w}.png'))
+        page.locator('input').fill('2050-12-31')
+        assert 'Dừng tra cứu' in page.locator('#answer').inner_text()
+        page.locator('#zi').select_option('keep')
+        assert '31/12/2050' in page.locator('#answer').inner_text()
+        page.locator('#zi').select_option('day')
         for date, expected in [('1985-01-20','Khác tháng'),('1985-02-19','Khác năm can chi'),
                                ('1985-03-21','Trùng cả ba'), ('2051-01-01','Chọn ngày')]:
             page.locator('input').fill(date)

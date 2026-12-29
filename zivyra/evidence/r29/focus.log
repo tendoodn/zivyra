@@ -1,0 +1,13 @@
+✔ Giải · distinguish identities, absence of grades and annual classes in pinned sources (48.786096ms)
+✔ Giải · source vs effective month · origin-month (3887.045791ms)
+✔ Giải · source vs effective month · prev-month (3414.798183ms)
+✔ Giải · source vs effective month · split (4183.598493ms)
+✔ Giải · source vs effective month · next-month (4541.752229ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17574.734254

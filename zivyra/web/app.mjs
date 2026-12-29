@@ -739,6 +739,69 @@ function showLife({ life, ref, majors, rows, shifted }) {
   }
   return group;
 }
+function showGiai({ giai, shifted }, { lunar, effective }) {
+  const group = node('details');
+  group.id = 'giai-comparison';
+  const [thien, dia] = giai;
+  const place = (s) => BRANCH_VN[s.branch];
+  const month = lunar.month + (lunar.leapMonth ? ' nhuận' : '');
+  group.append(
+    node('summary', 'Thiên Giải và Địa Giải · tháng ' + month),
+    node('h4', 'Đối chiếu theo tháng gốc'),
+    cycleTable(giai),
+    node(
+      'p',
+      'Thiên Giải khởi ở Thân vào tháng Giêng. Sang mỗi tháng, lasotuvi tiến hai cung, horoscope tiến một cung. ' +
+        (thien.schoolMoved
+          ? 'Vì vậy, tháng này hai nguồn lần lượt an tại ' +
+            place(thien.origin) +
+            ' và ' +
+            place(thien.reference) +
+            '.'
+          : 'Tháng Giêng là điểm khởi đầu nên cả hai cùng an tại Thân.'),
+    ),
+    node(
+      'p',
+      'Địa Giải khởi ở Mùi, mỗi tháng tiến một cung. Cả hai nguồn cùng an tại ' + place(dia.origin) + '.',
+    ),
+    node('h4', 'Trên lá số đang xem'),
+    node(
+      'p',
+      shifted
+        ? 'Theo quy ước tháng nhuận đã chọn, tháng ' +
+            month +
+            ' được tính như tháng ' +
+            effective.month +
+            '. Việc đổi tháng tác động đến cả hai sao, riêng biệt với cách đếm cung của từng nguồn.'
+        : 'Lá số giữ tháng ' + month + ' và dùng cách an của lasotuvi.',
+    ),
+  );
+  for (const star of giai) {
+    const palace = current.palaces.find((p) => p.branch === star.main.branch);
+    group.append(
+      node(
+        'p',
+        star.name +
+          ' tại ' +
+          place(star.main) +
+          ' · cung ' +
+          vn(palace.id) +
+          '. ' +
+          (star.id === 81
+            ? 'Khi gặp việc khó, lời khuyên của ai giúp bạn nhìn ra chỗ vướng?'
+            : 'Trong những điều có thể tự thu xếp, việc nhỏ nào làm ngay sẽ giúp bạn bớt một mối lo?'),
+      ),
+    );
+  }
+  group.append(
+    node(
+      'p',
+      'Dấu — chỉ độ sáng chưa được ghi. Hai sao an theo tháng sinh, giữ nguyên khi đổi tuổi xem.',
+      'hint',
+    ),
+  );
+  return group;
+}
 function showDuc({ duc, thaiTue, ref }) {
   const group = node('details');
   group.id = 'duc-comparison';
@@ -1006,6 +1069,7 @@ function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
   const lifeExpanded = $('life-comparison')?.open;
+  const giaiExpanded = $('giai-comparison')?.open;
   const ducExpanded = $('duc-comparison')?.open;
   const khocExpanded = $('khoc-hu-comparison')?.open;
   const yearExpanded = $('year-star-comparison')?.open;
@@ -1088,6 +1152,8 @@ function showReference(age) {
   out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
+  const giaiGroup = showGiai(comparison, current.normalized);
+  giaiGroup.open = Boolean(giaiExpanded);
   const ducGroup = showDuc(comparison);
   ducGroup.open = Boolean(ducExpanded);
   const khocGroup = showKhocHu(comparison, year, stars);
@@ -1108,6 +1174,7 @@ function showReference(age) {
     yearGroup,
     khocGroup,
     ducGroup,
+    giaiGroup,
     thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),

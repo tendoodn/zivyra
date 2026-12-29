@@ -1,0 +1,32 @@
+{
+  "current-day 2259": {
+    "same": 26465,
+    "different": 929,
+    "blocked": 0
+  },
+  "current-day 2300": {
+    "same": 26465,
+    "different": 929,
+    "blocked": 0
+  },
+  "current-day 2359": {
+    "same": 26465,
+    "different": 929,
+    "blocked": 0
+  },
+  "next-day 2259": {
+    "same": 26465,
+    "different": 929,
+    "blocked": 0
+  },
+  "next-day 2300": {
+    "same": 26464,
+    "different": 929,
+    "blocked": 1
+  },
+  "next-day 2359": {
+    "same": 26464,
+    "different": 929,
+    "blocked": 1
+  }
+}
