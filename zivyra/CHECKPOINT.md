@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R25
+# ZIVYRA — Checkpoint R03–R26
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R25** [QA và tài nguyên](docs/R25-QA.md) · [Tiếp tục R26](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R26** [QA và tài nguyên](docs/R26-QA.md) · [Tiếp tục R27](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -854,3 +854,63 @@ zivyra/web/tools.mjs
 ```
 
 Mốc bàn giao kế tiếp chỉ thay bốn tài liệu. Trong gói bàn giao, xem HANDOFF.md và git.log để lấy SHA, tree, parent, kết quả đẩy nhánh và patches/ để lấy diff của từng mốc.
+
+## R26 · Sáu phụ tinh theo năm, giao tiết và Lục Hào
+
+R26 · HEAD 68de0385c83150ad675ae30dd02d2273a5338122 · Tree 16b609285fe1db08c7f1f76f0f3d0393263c2659 · Parent cb67bbccd9e922baf406f27c8e7b10822d812e9e
+
+Bàn giao R25 · HEAD cb67bbccd9e922baf406f27c8e7b10822d812e9e · Tree 53c28fbba17a35ea11dcd133ff7cbabdb3972216 · Parent f62502c345f62fe21f3f5375579bb1de251d711b
+
+Giữ Pages R24, tắt tự động hóa. Chỉ nhánh dev. Hai nguồn Python cùng 30.672 vị trí gốc. Kiểm 214.704 vị trí của ba sao lưu và 4.096 tổ hợp quẻ. Bảng ba giờ giao tiết giúp tra các phút còn lệch. [Báo cáo](docs/R26-QA.md) ghi cách tái tạo, giới hạn và tài nguyên.
+
+PASS ứng dụng 243/243, hạ tầng mô phỏng 2/2, typecheck và 27/27 lệnh upstream, hai lần build cùng 12 mã băm, Chromium ba chiều rộng và PWA cục bộ.
+
+FAIL đồng nhất tuyệt đối phút đầu ở 188/900 mốc. HOLD độ sáng Thiên Mã ở Thân và Hợi, các khác biệt trường phái trước, quyền dữ liệu và dung lượng. WAIT chuyên môn, thiết bị thật và duyệt riêng để triển khai. Chưa RC.
+
+Tệp của mốc triển khai
+
+```
+zivyra/docs/R26-QA.md
+zivyra/evidence/r26/base.log
+zivyra/evidence/r26/baseline.log
+zivyra/evidence/r26/dist.log
+zivyra/evidence/r26/edges.csv
+zivyra/evidence/r26/erfa.csv
+zivyra/evidence/r26/midnight.csv
+zivyra/evidence/r26/pdf.log
+zivyra/evidence/r26/phone-retest.log
+zivyra/evidence/r26/replay.log
+zivyra/evidence/r26/sources.log
+zivyra/evidence/r26/storage.log
+zivyra/evidence/r26/terms.log
+zivyra/evidence/r26/ui-base.log
+zivyra/evidence/r26/ui.log
+zivyra/evidence/r26/upstream.log
+zivyra/evidence/r26/verification.log
+zivyra/evidence/r26/year-stars.csv
+zivyra/scripts/audit-midnight.mjs
+zivyra/scripts/audit-terms.mjs
+zivyra/scripts/audit-year-stars.py
+zivyra/scripts/r26-qa.py
+zivyra/scripts/reference-minors.py
+zivyra/scripts/terms-erfa.py
+zivyra/src/horoscope-reference.mjs
+zivyra/src/term-check.mjs
+zivyra/src/term-reference.json
+zivyra/tests/change.test.mjs
+zivyra/tests/fixtures/year-stars.json
+zivyra/tests/term-check.test.mjs
+zivyra/tests/year-stars.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/divination.mjs
+zivyra/web/folk.mjs
+zivyra/web/gate-panel.mjs
+zivyra/web/iching.mjs
+zivyra/web/index.html
+zivyra/web/styles.css
+zivyra/web/tools.mjs
+zivyra/web/worker.mjs
+```
+
+Mốc kế tiếp chỉ cập nhật CHECKPOINT.md, SESSION-RECOVERY.md, README.md và docs/MASTER-PROMPT.md. Trong gói R26, HANDOFF.md và git.log ghi hai SHA, tree, parent và trạng thái remote. Xem patches/R26.patch, patches/Handoff.patch và patches/complete.patch cùng danh sách tệp tương ứng.

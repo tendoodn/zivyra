@@ -1,4 +1,8 @@
-**R25 · Nhánh phát triển** · [Báo cáo QA và dung lượng](docs/R25-QA.md) · [Tiếp tục R26](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md)
+**R26 · Nhánh phát triển** · [QA và tài nguyên](docs/R26-QA.md) · [Tiếp tục R27](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md)
+
+Trong phần đối chiếu lá số Việt, mở **Sáu phụ tinh theo năm sinh** và đổi tuổi mụ để xem ba lưu tinh thay đổi. Với Bát Tự, thử mốc 03 giờ 02 phút ngày 4 tháng 2 năm 2026 để so ba giờ Lập Xuân. Trong Kinh Dịch, nhập sáu hào 879777 từ dưới lên để đọc Cấu biến Tụng và vị trí phục thần. Bản công khai vẫn là R24.
+
+**R25** · [Báo cáo QA và dung lượng](docs/R25-QA.md) · [Lịch sử R25](CHECKPOINT.md)
 
 Đối chiếu 12 vị trí vòng Tràng Sinh, tra nguyên văn 64 quẻ, so mốc Tết với Lập Xuân và xem từng khoản điểm ngày. Chạy `node scripts/storage-qa.mjs .` để biết dung lượng trống trên ổ chứa thư mục hiện tại. R25 chưa triển khai, liên kết công khai bên dưới vẫn là R24.
 
