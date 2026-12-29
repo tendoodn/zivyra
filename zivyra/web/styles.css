@@ -1596,3 +1596,52 @@ legend {
 }
 .gate-panel th:first-child { text-align: left; }
 .gate-panel tr:first-child { color: var(--amber); }
+
+.zi-option,
+.zhou-excerpt {
+  padding: clamp(0.8rem, 2vw, 1.2rem);
+  margin-block: 0.9rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+.zi-option > :first-child,
+.zhou-excerpt > :first-child { margin-top: 0; }
+.zi-option > :last-child,
+.zhou-excerpt > :last-child { margin-bottom: 0; }
+.hour-boundary {
+  border-top: 1px solid var(--border);
+  padding-top: 0.7rem;
+}
+.zhou-box { margin-block: 1.1rem; }
+.zhou-excerpt blockquote {
+  font: 1.17rem/1.9 'Noto Serif CJK TC', 'Songti TC', serif;
+  color: var(--ink);
+  margin: 0.6rem 0 1rem;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+.zhou-excerpt h4 { margin: 0.45rem 0; }
+.zhou-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.zhou-tabs button {
+  color: var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  flex: 1 0 4.2rem;
+  min-height: 44px;
+  white-space: nowrap;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+}
+.zhou-tabs button[aria-pressed='true'] {
+  background: var(--selected);
+  border-color: var(--gold);
+  color: var(--amber);
+  font-weight: 700;
+}

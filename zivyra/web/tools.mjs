@@ -279,6 +279,24 @@ export function setupTools(node) {
     );
     if (mode === 'bat-tu') {
       if (date.nearTerm) out.append(gatePanel(node, date));
+      if (Number(fields.querySelector('[type=time]').value.slice(0, 2)) === 23) {
+        const zi = node('section', undefined, 'zi-option');
+        const early = birthPillars(date.pillars, 23, 'zi');
+        const late = birthPillars(date.pillars, 23, 'midnight');
+        zi.append(
+          node('h4', 'Giờ Tý · Hai cách tính trụ ngày'),
+          node('p', 'Đổi từ 23 giờ · ' + pair(early[2]) + (rollover === 'zi' ? ' · Đang dùng' : '')),
+          node('p', 'Đổi từ 0 giờ · ' + pair(late[2]) + (rollover === 'midnight' ? ' · Đang dùng' : '')),
+          node(
+            'p',
+            'Cả hai cùng an giờ ' +
+              pair(early[3]) +
+              '. Việc đổi trụ ngày không dời thời điểm giao tiết hay ngày âm lịch.',
+            'hint',
+          ),
+        );
+        out.append(zi);
+      }
       out.append(
         node('h3', 'Nhật chủ · ' + can[p[2].stem]),
         ...pillarReading(p, can, chi).map((t) => node('p', t)),

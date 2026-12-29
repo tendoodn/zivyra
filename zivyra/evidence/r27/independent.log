@@ -1,0 +1,27 @@
++ python -B scripts/audit-khoc-hu.py
++ cmp - evidence/r27/pair.csv
++ cmp /workspace/scratch/r27/checkgrades evidence/r27/grades.log
++ cmp - src/zhou-lines.json
++ python scripts/zhou-lines.py /workspace/scratch/r27/../r25
++ for timezone in UTC America/Los_Angeles
++ cmp - evidence/r27/hours.csv
++ TZ=UTC
++ node scripts/audit-hours.mjs
++ cmp /workspace/scratch/r27/edge1 evidence/r27/hours.log
++ for timezone in UTC America/Los_Angeles
++ TZ=America/Los_Angeles
++ cmp - evidence/r27/hours.csv
++ node scripts/audit-hours.mjs
++ cmp /workspace/scratch/r27/edge1 evidence/r27/hours.log
++ nice -n 5 python -B scripts/reference-minors.py /workspace/scratch/r27/../vn /workspace/scratch/r27/../r09/littleduckcoding --khoc-hu
++ cmp - tests/fixtures/khoc-hu.json
++ nice -n 5 python -B scripts/reference-minors.py /workspace/scratch/r27/../vn /workspace/scratch/r27/../r09/littleduckcoding --year-stars
++ cmp - tests/fixtures/year-stars.json
++ sha256sum tests/fixtures/khoc-hu.json tests/fixtures/year-stars.json src/zhou-lines.json evidence/r27/pair.csv evidence/r27/hours.csv
+c06b33d07173f0c49628b7a2fa49fa0391545e905f69262f2299578ceab7c7ba  tests/fixtures/khoc-hu.json
+fe70022b0dc10f6e9c5b565f956f9ee9c6d76c4db4da5c604bd88a80d47daba1  tests/fixtures/year-stars.json
+6c794d6ee0b29f1016d493b7d2bca334f14e1e74cd0a8497bcf4a7a7a4e76302  src/zhou-lines.json
+d6b2e503f93e756616a80cecf904f97fe2c4c071bfc5246e8b765650af6b1e44  evidence/r27/pair.csv
+ecd89563f4e8188bdaef257cd6e0d90cfe69b9894a1df7685dbdafb1e0f861b9  evidence/r27/hours.csv
++ echo PASS
+PASS

@@ -1,3 +1,4 @@
+import { readingPanel, referencePanel } from './zhou.mjs';
 import { gatePanel } from './gate-panel.mjs';
 import { cast, figure, zhouNames, fromCoins, symbols, throwCoins } from './oracle.mjs';
 import {
@@ -178,7 +179,7 @@ export function divination({ node, field, fields, out, calendar }) {
     choose.onchange = () => {
       const q = all[choose.selectedIndex];
       text.textContent = q.pair + '. ' + q.text;
-      source.replaceChildren(citation(q));
+      source.replaceChildren(citation(q), referencePanel(node, q));
     };
     learn.append(text, source);
     choose.onchange();
@@ -244,6 +245,7 @@ export function divination({ node, field, fields, out, calendar }) {
         'hint',
       ),
     );
+    extra.append(readingPanel(node, data, citation));
     if (data.note) extra.append(node('h3', 'Lời bàn từ Chu Dịch'), para(data.note));
     if (data.method) {
       data.advice = topics[data.topic][2];

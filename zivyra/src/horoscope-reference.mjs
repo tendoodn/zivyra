@@ -135,6 +135,8 @@ export function referenceNatal(n) {
     62: wrap(11 - m),
     63: wrap(4 + y),
     64: wrap(10 - y),
+    69: wrap(6 - y),
+    70: wrap(6 + y),
     78: wrap(9 - 3 * y),
     79: wrap(3 - y),
     80: wrap(9 - y),
@@ -222,7 +224,16 @@ const minorIds = [61, 62, 57, 58, 59, 60, 63, 64, 65, 66, 67, 68, 84, 85];
 const maleficIds = [53, 54, 52, 51, 56, 55];
 const wealthIds = [27, ...bacSiCycle];
 const yearStarIds = [98, 78, 79, 80, 104, 105];
-const comparedIds = [...yearStarIds, ...minorIds, ...maleficIds, ...wealthIds, ...thaiTueCycle, ...lifeCycle];
+const khocHuIds = [69, 70];
+const comparedIds = [
+  ...khocHuIds,
+  ...yearStarIds,
+  ...minorIds,
+  ...maleficIds,
+  ...wealthIds,
+  ...thaiTueCycle,
+  ...lifeCycle,
+];
 // horoscope sao.py uses 1-based enum TI = Tý, TY = Tỵ.
 // A missing grade stays null, including when both sources omit it.
 const referenceGrades = {
@@ -239,6 +250,8 @@ const referenceGrades = {
   56: 'HHĐĐĐĐĐHHHHH',
   57: 'HĐHHĐĐHĐHĐĐH',
   58: 'ĐĐHHĐHHĐHHĐĐ',
+  69: 'ĐHĐHHHĐHĐHHH',
+  70: 'ĐHĐHHHĐHĐHHH',
   98: '--Đ--Đ--H--H',
 };
 function compareMinors(chart, original, ref) {
@@ -298,6 +311,7 @@ function compareMinors(chart, original, ref) {
     thaiTue,
     life: lifeCycle.map(compare),
     yearStars: yearStarIds.map(compare),
+    khocHu: khocHuIds.map(compare),
   };
 }
 export function compareNatal(chart) {

@@ -1,3 +1,13 @@
+import { BRANCH_VN } from './labels.mjs';
+// The UTC+7 two-hour periods open at 01:00, 03:00 ... 23:00.
+// The gate times are the first whole seconds, not minute-rounded inputs.
+export function hourBoundary(times) {
+  const start = Math.floor(times[0] / 7200) * 7200 + 3600;
+  const offsets = times.map((t) => t - start);
+  if (Math.min(...offsets.map(Math.abs)) > 300) return null;
+  const hour = (start / 3600) % 24;
+  return { hour, branch: ((hour + 1) / 2) % 12, offsets };
+}
 const pad = (n) => String(n).padStart(2, '0');
 const stamp = (t) => [Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].map(pad).join(':');
 export function gatePanel(node, date) {
@@ -39,5 +49,27 @@ export function gatePanel(node, date) {
       'hint',
     ),
   );
+  const boundary = hourBoundary(times);
+  if (boundary) {
+    const { hour, branch, offsets } = boundary;
+    const label = (offset) =>
+      offset === 0 ? 'đúng mốc' : (offset < 0 ? 'trước ' : 'sau ') + Math.abs(offset) + ' giây';
+    const line = node(
+      'p',
+      'Giờ ' +
+        BRANCH_VN[branch] +
+        ' bắt đầu lúc ' +
+        pad(hour) +
+        ':00. So với mốc này, giây đầu của ZIVYRA ' +
+        label(offsets[0]) +
+        ', Lunar JS ' +
+        label(offsets[1]) +
+        ', ERFA ' +
+        label(offsets[2]) +
+        '. Đổi tiết xét trụ tháng. Giờ chi đổi theo đồng hồ UTC+7.',
+      'hour-boundary',
+    );
+    view.append(line);
+  }
   return view;
 }

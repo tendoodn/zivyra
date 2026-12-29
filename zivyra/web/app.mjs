@@ -739,6 +739,72 @@ function showLife({ life, ref, majors, rows, shifted }) {
   }
   return group;
 }
+function showKhocHu({ khocHu, ref }, year, annual) {
+  const group = node('details');
+  group.id = 'khoc-hu-comparison';
+  const seat = (branch) =>
+    BRANCH_VN[branch] + ' · ' + vn(current.palaces.find((p) => p.branch === branch).id);
+  const [khoc, hu] = khocHu;
+  const a = khoc.main.branch,
+    b = hu.main.branch;
+  const head = a === b ? 'Cùng ở ' + seat(a) : 'Thiên Khốc ở ' + seat(a) + ', Thiên Hư ở ' + seat(b);
+  group.append(
+    node('summary', 'Thiên Khốc và Thiên Hư · sao gốc và sao lưu'),
+    node('h4', 'Năm sinh âm ' + ref.year + ' · ' + BRANCH_VN[(ref.year - 4) % 12]),
+    node(
+      'p',
+      head +
+        '. Từ Ngọ, lấy năm Tý làm điểm đầu. Mỗi năm sau, Thiên Khốc lùi một cung, Thiên Hư tiến một cung.',
+    ),
+    cycleTable(khocHu),
+  );
+  const gradeNames = (flag) =>
+    khocHu
+      .filter((s) => s.schoolGradeChanged === flag)
+      .map((s) => s.name)
+      .join(' và ');
+  if (gradeNames(true))
+    group.append(
+      node(
+        'p',
+        'Hai nguồn ghi khác độ sáng của ' + gradeNames(true) + '. Bàn số giữ mức của lasotuvi.',
+        'hint',
+      ),
+    );
+  if (gradeNames(null))
+    group.append(
+      node(
+        'p',
+        'Dấu — cho biết lasotuvi không ghi độ sáng của ' +
+          gradeNames(null) +
+          '. Chưa đủ dữ liệu để so mức sáng.',
+        'hint',
+      ),
+    );
+  if (gradeNames(false))
+    group.append(node('p', 'Cả hai nguồn cùng ghi đắc cho ' + gradeNames(false) + '.', 'hint'));
+  const { table, row } = comparisonTable();
+  row('th', 'Sao', 'Gốc ' + ref.year, 'Lưu ' + year);
+  const flow = khocHu.map((star) => annual.find((f) => f.ref === star.id));
+  khocHu.forEach((star, i) => row('td', star.name, seat(star.main.branch), seat(flow[i].branch)));
+  const same = flow[0].branch === flow[1].branch;
+  group.append(
+    node('h4', year + ' · ' + BRANCH_VN[(year - 4) % 12] + ' · ' + (year - ref.year + 1) + ' tuổi mụ'),
+    table,
+    node(
+      'p',
+      same
+        ? 'Năm này hai sao lưu cùng đến ' + seat(flow[0].branch) + '.'
+        : 'Năm này hai sao lưu đi tới hai cung khác nhau.',
+    ),
+    node(
+      'p',
+      'Cột lưu lấy chi của năm xem theo horoscope. Nguồn này không ghi độ sáng cho hai sao lưu. Đổi tuổi xem vẫn giữ nguyên sao gốc.',
+      'hint',
+    ),
+  );
+  return group;
+}
 function showYearStars({ yearStars, ref, shifted }, year, annual) {
   const group = node('details');
   group.id = 'year-star-comparison';
@@ -897,6 +963,7 @@ function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
   const lifeExpanded = $('life-comparison')?.open;
+  const khocExpanded = $('khoc-hu-comparison')?.open;
   const yearExpanded = $('year-star-comparison')?.open;
   const thaiTueExpanded = $('thai-tue-comparison')?.open;
   const wealthExpanded = $('wealth-comparison')?.open;
@@ -977,6 +1044,8 @@ function showReference(age) {
   out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
+  const khocGroup = showKhocHu(comparison, year, stars);
+  khocGroup.open = Boolean(khocExpanded);
   const yearGroup = showYearStars(comparison, year, stars);
   yearGroup.open = Boolean(yearExpanded);
   const thaiTue = showThaiTue(comparison, year, stars);
@@ -991,6 +1060,7 @@ function showReference(age) {
     wealth,
     life,
     yearGroup,
+    khocGroup,
     thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),

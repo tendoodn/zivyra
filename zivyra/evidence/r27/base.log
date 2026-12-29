@@ -1,0 +1,16 @@
+## dev/zivyra-r01-foundation...origin/dev/zivyra-r01-foundation
+origin	https://github.com/tendoodn/zivyra.git (fetch)
+origin	https://github.com/tendoodn/zivyra.git (push)
+613dc23ff28c11435a5bd9699801f29d4d58e119 1f96d61fb628e94c718ff9319ff2e6571f31ec7a 68de0385c83150ad675ae30dd02d2273a5338122 Handoff: record R26 and resume R27
+68de0385c83150ad675ae30dd02d2273a5338122 16b609285fe1db08c7f1f76f0f3d0393263c2659 cb67bbccd9e922baf406f27c8e7b10822d812e9e R26: compare six natal stars and three flows, audit solar terms and changing lines
+cb67bbccd9e922baf406f27c8e7b10822d812e9e 53c28fbba17a35ea11dcd133ff7cbabdb3972216 f62502c345f62fe21f3f5375579bb1de251d711b Handoff: record R25 and resume R26
+zivyra/CHECKPOINT.md
+zivyra/README.md
+zivyra/SESSION-RECOVERY.md
+zivyra/docs/MASTER-PROMPT.md
+613dc23ff28c11435a5bd9699801f29d4d58e119	refs/heads/dev/zivyra-r01-foundation
+048daec203f9073a12246fadf579318942d650bf	refs/heads/main
+Filesystem      1B-blocks       Used  Available Use% Mounted on
+overlay        8417406976 2329866240 5641269248  30% /
+v24.22.3
+1301998	dist

@@ -1,0 +1,58 @@
+// Vietnamese reflections on the imagery, not a translation of a modern edition.
+// The array index is the bottom-up line number. Index zero is the judgment.
+export const zhouNotes = {
+  6: [
+    'Trời đi lên, nước chảy xuống. Việc đã khác hướng từ đầu thì càng tranh càng xa. Hãy quay về lúc hai bên nhận lời, xem điều nào mỗi người đã hiểu một cách.',
+    'Chữ bất vĩnh là đừng kéo dài. Có lời qua tiếng lại, biết dừng khi câu chuyện còn nhỏ thì vẫn giữ được lối gặp nhau.',
+    'Người tự biết mình khó thắng kiện lui về ấp nhỏ. Cái đáng quý của bước lui ấy là người chung quanh khỏi bị cuốn vào việc riêng.',
+    'Hào này nói đến nếp đức xưa. Giữa lúc đôi co, cứ làm đúng phần đã nhận, đừng vì muốn được ghi công mà tự nhận thêm điều chưa rõ.',
+    'Không đi tiếp đường tranh tụng, người trong hào trở về điều đã định. Xem lại giao ước, có khi chỉ một câu cần sửa để đôi bên yên lòng.',
+    'Hào năm ở ngôi giữa của ngoại quái. Người phân xử cần nghe cho hết lời hai phía, cả lời của bên mình ít thuận tai.',
+    'Dải đai vừa được ban đã bị tước ba lần trong một buổi sáng. Thắng được một lời mà mất tín nhiệm, cái được ấy giữ được bao lâu?',
+  ],
+  44: [
+    'Gió thổi dưới trời, sự gặp gỡ đến bất chợt. Trước một mối mới, nên cho nhau thời gian thấy rõ cách mỗi người giữ lời.',
+    'Chiếc hãm bằng kim loại giữ xe từ lúc vừa chớm lăn. Điều khó nói về ranh giới, tốt hơn cả là nói khi hai bên còn dễ nghe.',
+    'Đã có cá trong bọc, chưa tiện đem đãi khách. Việc riêng mới thành hình cần được gìn giữ trước khi kể rộng ra ngoài.',
+    'Ngồi thì đau, đi lại chần chừ. Khi ở hay đi đều bất tiện, hãy gọi tên điều khiến mình khó xử rồi mới chọn bước kế.',
+    'Bọc không còn cá. Có khi mải tính chuyện xa mà mối gần đã lỏng. Hãy hỏi người cùng gánh việc xem họ còn muốn đi tiếp hay không.',
+    'Quả dưa được bọc trong lá kỷ. Có phần việc chỉ lớn được khi còn được che chở. Hãy để kết quả tự lên tiếng lúc đủ đầy.',
+    'Gặp nhau bằng sừng, lời đầu đã thành đối chọi. Lúc hai bên cùng cứng, một lời xin hẹn lại cũng giữ được phép giao tiếp.',
+  ],
+  46: [
+    'Cây mọc trong đất, từng chút một góp thành thân cao. Muốn tiến xa, trước hết nên tìm người biết nghề để hỏi cho rõ bậc kế tiếp.',
+    'Bước đầu được thuận vì ý người dưới và người trên gặp nhau. Trước khi khởi sự, hãy cùng nói rõ điều cả hai muốn làm cho xong.',
+    'Lễ dâng tuy mỏng mà lòng thành có thật. Một việc nhỏ làm đúng hẹn đôi khi giúp người ta tin nhau hơn một lời hứa lớn.',
+    'Tiến vào ấp trống, đường trước mặt rộng mở. Dễ đi cũng nên hỏi nơi ấy còn thiếu gì và ai sẽ cùng mình ở lại.',
+    'Hình ảnh nhà vua làm lễ ở núi Kỳ gợi sự kính cẩn khi nhận việc lớn. Biết mình tiếp nối công ai thì dễ giữ đúng phép của việc ấy.',
+    'Lên thềm phải qua từng bậc. Nếu đang xin nhận việc lớn hơn, hãy chỉ ra việc cũ đã làm đến đâu và ai có thể tiếp tay.',
+    'Cứ đi lên giữa tối thì khó thấy chỗ đặt chân. Điều nên bền ở đây là công phu sửa mình, kể cả lúc phải dừng đường tiến.',
+  ],
+  48: [
+    'Ấp có thể dời, giếng vẫn ở đó. Gần kéo được nước lên mà vỡ bình thì công sức chưa tới người cần. Hãy xem lại khâu trao nhận cuối cùng.',
+    'Giếng lầy đến nỗi chim cũng thôi tìm. Muốn dùng lại một nền cũ, phải khơi sạch chỗ bồi lấp trước khi mong người trở về.',
+    'Có nước mà vò sứt rò. Xét việc thu chi, thử lần theo từng chỗ nước đi qua để biết công sức hao ở đâu.',
+    'Giếng đã vét trong mà chưa ai uống. Làm ra điều hữu ích còn cần có người biết đến và có đường đưa nó tới tay họ.',
+    'Kè thành giếng là lúc phải tạm ngừng múc. Dành thời gian sửa phần chịu lực cũng là giữ nước cho những ngày sau.',
+    'Nước suối trong mát đã có thể uống. Giá trị của một tay nghề hiện rõ khi điều làm ra thực sự giúp được người khác.',
+    'Nước đã kéo lên, miệng giếng để ngỏ. Điều tốt mình đã học có thể truyền lại, miễn là ai đến sau cũng biết cách giữ nguồn.',
+  ],
+  53: [
+    'Trên núi có cây, rễ bám sâu rồi tán mới rộng. Mối gắn bó cũng cần những bước có trước sau để đôi bên cùng theo kịp.',
+    'Chim hồng mới tới mé nước, chỗ đứng còn thấp. Người mới vào việc dễ chịu lời bàn. Hãy nghe điều có ích và cho mình thời gian quen chỗ.',
+    'Chim đậu trên tảng đá, cùng ăn uống thảnh thơi. Dấu hiệu của chỗ đứng vững có khi là một bữa cơm mà đôi bên đều yên lòng.',
+    'Chim lên đất cao, lời hào nhắc cảnh người đi xa và nhà thiếu người đỡ đần. Trước một cuộc đi dài, hãy bàn kỹ ai lo phần ở lại.',
+    'Chim đến cành cây rồi tìm được nhánh ngang. Nếu hoàn cảnh chưa thật hợp, hãy tìm điểm tựa vừa sức trước khi tính chuyện ở lâu.',
+    'Chim đến gò cao, hai bên có lúc phải đợi nhau. Điều cần hỏi là trở ngại nào còn ở giữa và khi nào cùng nhìn lại.',
+    'Lông chim có thể dùng trong lễ. Đường đã đi đủ dài thì cách mình giữ nề nếp cũng thành điều để người sau học theo.',
+  ],
+  57: [
+    'Gió tiếp gió, lời dặn cần được nhắc cho thông rồi mới thi hành. Hãy để người nhận việc nói lại bằng lời của họ.',
+    'Tiến rồi lại lui. Đến lúc đã xét đủ, cần một điều tự giữ như phép quân hành để khỏi đổi ý chỉ vì một lời bên ngoài.',
+    'Cúi xuống tận gầm giường là hình ảnh tìm vào chỗ khuất. Việc còn ngờ nên hỏi người biết rõ đầu đuôi.',
+    'Hết lần này đến lần khác đều nhún theo, lâu dần khó giữ ý mình. Hãy nói ra phần nào có thể nhường, phần nào cần giữ.',
+    'Đi săn thu được ba phẩm. Khi nhiều người cùng góp sức, nên nghĩ trước cách chia phần để công của từng người được nhìn nhận.',
+    'Ba ngày trước Canh và ba ngày sau Canh gợi cả việc chuẩn bị lẫn xem lại sau đổi thay. Sửa một lệ cũ cần có người theo đến cùng.',
+    'Cúi quá sâu rồi mất cả tư trang và rìu. Nhún nhường đến mức không còn phương tiện làm việc thì cần xét lại giới hạn của mình.',
+  ],
+};
