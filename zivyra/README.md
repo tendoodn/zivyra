@@ -1,4 +1,8 @@
-**R29 · Nhánh phát triển** · [QA và tài nguyên](docs/R29-QA.md) · [Tiếp tục R30](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
+**R30 · Nhánh phát triển** · [QA và tài nguyên](docs/R30-QA.md) · [Tiếp tục R31](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
+
+Thử 15/07/1990 lúc 08 giờ, chọn chia tháng nhuận từ ngày 16, mở **Giải Thần và Phượng Các**. Trong bảng tra lịch, thử ngày 29/01/2025 lúc 00 giờ 05 tại 105° Đông và đổi quy ước Tý muộn. Trang công khai giữ R24.
+
+**R29** · [QA và tài nguyên](docs/R29-QA.md) · [Lịch sử R29](CHECKPOINT.md)
 
 Trong lá số Việt, chọn ngày mẫu 15/07/1990 lúc 08 giờ, chia tháng nhuận từ ngày 16. Mở **Thiên Giải và Địa Giải** để so tháng gốc và tháng dùng trên lá số. Trong gói ngoại tuyến, thử ngày 20/03/1985 ở hai quy ước giờ Tý. Trang công khai giữ R24.
 
