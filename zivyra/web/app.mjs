@@ -752,6 +752,23 @@ function showLife({ life, ref, majors, rows, shifted }) {
   }
   return group;
 }
+function showTaiTho({ taiTho }) {
+  const group = node('details');
+  group.id = 'tai-tho-comparison';
+  const [talent, endurance] = taiTho;
+  const place = (s) => BRANCH_VN[s.main.branch] + ' · ' + vn(current.palaces.find(p => p.branch === s.main.branch).id);
+  group.append(
+    node('summary', 'Thiên Tài và Thiên Thọ · từ Mệnh và Thân'),
+    node('h4', 'Thiên Tài tại ' + place(talent)),
+    node('h4', 'Thiên Thọ tại ' + place(endurance)),
+    node('p', 'Bảng dưới giữ tháng gốc ở cả hai nguồn. Lấy Tý làm bước đầu, đếm đến chi năm sinh. Với Thiên Tài, lasotuvi đi thuận từ Mệnh, horoscope đi nghịch. Với Thiên Thọ, cả hai đi thuận từ Thân.'),
+    cycleTable(taiTho),
+    node('p', talent.schoolMoved ? 'Hai cách an Thiên Tài cho hai vị trí khác nhau. Lá số chính giữ cách đi thuận.' : 'Ở năm Tý và Ngọ, đếm hai chiều cùng về một cung dù quy tắc khác nhau.'),
+    node('p', 'Hai nguồn cùng ghi hành Thổ. Dấu — chỉ độ sáng chưa ghi. Thiên Thọ không cho biết tuổi thọ của một người.'),
+  );
+  if (talent.monthMoved) group.append(node('p','Lá số đang chuyển tháng nhuận sang tháng kế. Mệnh, Thân và cả hai sao cùng dịch một cung so với cột lasotuvi.'));
+  return group;
+}
 function showQuanPhuc({ quanPhuc, stem }) {
   const group = node('details');
   group.id = 'quan-phuc-comparison';
@@ -1147,6 +1164,7 @@ function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
   const lifeExpanded = $('life-comparison')?.open;
+  const taiThoExpanded = $('tai-tho-comparison')?.open;
   const quanPhucExpanded = $('quan-phuc-comparison')?.open;
   const phuongExpanded = $('phuong-comparison')?.open;
   const giaiExpanded = $('giai-comparison')?.open;
@@ -1232,6 +1250,8 @@ function showReference(age) {
   out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
+  const taiThoGroup = showTaiTho(comparison);
+  taiThoGroup.open = Boolean(taiThoExpanded);
   const quanPhucGroup = showQuanPhuc(comparison);
   quanPhucGroup.open = Boolean(quanPhucExpanded);
   const phuongGroup = showPhuong(comparison);
@@ -1260,6 +1280,7 @@ function showReference(age) {
     ducGroup,
     giaiGroup,
     quanPhucGroup,
+    taiThoGroup,
     phuongGroup,
     thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),

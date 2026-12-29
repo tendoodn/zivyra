@@ -91,6 +91,16 @@ with sync_playwright() as p:
           return document.documentElement.scrollWidth<=innerWidth;
         }''') and not errors, errors
         print('PASS', w, '900 term selectors, corrected solar times, no overflow')
+        assert page.evaluate('''() => {
+          const list=document.querySelector('#change');
+          for(let i=0;i<80;i++){
+            list.value=i;list.dispatchEvent(new Event('change'));
+            if(!document.querySelector('#tresult').textContent.includes('Ngày âm sau hiệu chỉnh'))return false;
+          }
+          return list.options.length===81 && document.documentElement.scrollWidth<=innerWidth;
+        }''') and not errors,errors
+        page.locator('#term').screenshot(path=str(Path(sys.argv[2])/f'midnight-{w}.png'))
+        print('PASS',w,'80 midnight cases')
         page.close()
     browser.close()
 server.shutdown()

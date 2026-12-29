@@ -1,4 +1,4 @@
-"""Offline R18–R21, R25–R30 exporter. See docs/R28-QA.md for input and licenses."""
+"""Offline R18–R21, R25–R32 exporter. See docs/R28-QA.md for input and licenses."""
 import json
 from pathlib import Path
 import subprocess
@@ -16,11 +16,12 @@ profile.add_argument('--life', action='store_true')
 profile.add_argument('--year-stars', action='store_true')
 profile.add_argument('--khoc-hu', action='store_true')
 profile.add_argument('--phuong', action='store_true')
+profile.add_argument('--tai-tho', action='store_true')
 profile.add_argument('--quan-phuc', action='store_true')
 profile.add_argument('--giai', action='store_true')
 profile.add_argument('--duc', action='store_true')
 args = parser.parse_args()
-ungraded_pair = args.duc or args.giai or args.phuong or args.quan_phuc
+ungraded_pair = args.duc or args.giai or args.phuong or args.quan_phuc or args.tai_tho
 vn, other = args.vn.resolve(), args.other.resolve()
 for root, rev in [(vn, 'ace8379a3ea033674e8a9096f5b98a9e2041eace'),
                   (other, '16b26221bd385c970f6dc17b55841da202c69216')]:
@@ -66,7 +67,9 @@ if args.life:
     local = {obj.saoID: obj.saoTen for obj in vars(vn_stars).values() if isinstance(obj, vn_stars.Sao)}
 if args.year_stars or args.khoc_hu or ungraded_pair:
     from lasotuvi import Sao as vn_stars
-    if args.quan_phuc:
+    if args.tai_tho:
+        ids, names = [86, 87], ["ThienTai", "ThienTho"]
+    elif args.quan_phuc:
         ids, names = [100, 101], ["ThienQuan", "ThienPhuc"]
     elif args.phuong:
         ids, names = [83, 64], ['GiaiThan', 'PhuongCac']
@@ -153,7 +156,7 @@ def project(vector):
                   reference=[second((y, m, d), h, gender) for h in range(12)])
     if leap:
         result['next'] = [first(day, month % 12+1, year+int(month == 12), h, gender) for h in range(12)]
-    if args.wealth or args.thai_tue or args.year_stars or args.khoc_hu or ungraded_pair:
+    if args.wealth or args.thai_tue or args.year_stars or args.khoc_hu or (ungraded_pair and not args.tai_tho):
         # Lossless only after checking each source across all 12 hours.
         for key in ('origin', 'reference', 'next'):
             if key not in result:
@@ -179,7 +182,7 @@ def project(vector):
         # No explicit annual classes. Vary the observation year without creating a flow.
         for age in (1, 2, 120):
             for h in range(12):
-                if second((y, m, d), h, gender, year + age - 1) != result['reference']:
+                if second((y, m, d), h, gender, year + age - 1) != (result["reference"][h] if args.tai_tho else result["reference"]):
                     raise ValueError('Natal values changed with observation year')
     if args.year_stars or args.khoc_hu:
         result['annual'] = []
@@ -218,7 +221,7 @@ if args.malefics or args.wealth or args.thai_tue or args.life or args.year_stars
     vectors = [(*date, g) for date in dates for g in (1, -1)]
 if args.year_stars or args.khoc_hu or ungraded_pair:
     extra = {}
-    if args.phuong or args.quan_phuc:
+    if args.phuong or args.quan_phuc or args.tai_tho:
         from lasotuvi.AmDuong import nguHanh as element
         extra['elements'] = [[element(obj.saoNguHanh)['tenHanh'] for obj in
                               [getattr(vn_stars, "sao" + name) for name in names]],

@@ -40,3 +40,22 @@ test('A continuous life essay and twelve house stories are specific to the board
   );
   assert.ok(new Set(books.map((b) => b[0][2])).size > 1);
 });
+test('Chapter callbacks, named portraits and distinct scenes across synthetic households',()=>{
+  for(const n of [2,3,4,5]){
+    const group=charts.slice(0,n);
+    const labels=group.map((_,i)=>'Bạn '+i);
+    const read=inputs=>together(inputs,labels,n>2,2026).slice(2,8);
+    const pages=read(group);
+    assert.equal(new Set(pages.map(page=>page[1].at(-1).text)).size,6);
+    assert.doesNotMatch(JSON.stringify(pages),/Nếu cần một câu để bắt đầu/);
+    for(const [i,page] of pages.entries()){
+      assert.equal(page[1].length,n+2);
+      for(const row of page[1].slice(1,-1)) assert.ok(row.note && row.text.length>100);
+      assert.notEqual(page[1][1].text,read(group.slice().reverse())[i][1][1].text);
+    }
+  }
+  for(const c of charts){
+    const book=life(c,chapters(c),36);
+    assert.ok(book[3][2].includes('người học việc') && book[5][2].includes('người học việc'));
+  }
+});

@@ -1,0 +1,22 @@
+✔ Shared reading includes every pair and a bounded yearly walk · 2 (103.660383ms)
+✔ Shared reading includes every pair and a bounded yearly walk · 3 (28.321897ms)
+✔ Shared reading includes every pair and a bounded yearly walk · 5 (93.849658ms)
+✔ A continuous life essay and twelve house stories are specific to the board (257.99638ms)
+✔ Chapter callbacks, named portraits and distinct scenes across synthetic households (421.326256ms)
+origin-month { shifts: 0, disagreements: 4272 }
+prev-month { shifts: 0, disagreements: 4272 }
+split { shifts: 2928, disagreements: 4272 }
+next-month { shifts: 5616, disagreements: 4272 }
+✔ Tài and Thọ · identities, no annual classes (10.192693ms)
+✔ Thiên Tài and Thiên Thọ · origin-month (5866.125699ms)
+✔ Thiên Tài and Thiên Thọ · prev-month (3325.956243ms)
+✔ Thiên Tài and Thiên Thọ · split (4361.966212ms)
+✔ Thiên Tài and Thiên Thọ · next-month (4599.124319ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23321.891871

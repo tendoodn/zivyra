@@ -9,6 +9,8 @@ const rows = (name) =>
     .split('\n')
     .slice(1)
     .map((row) => row.split(','));
+const changes = readFileSync(new URL('../evidence/r32/midnight.csv',import.meta.url),'utf8').trim().split('\n').slice(1).map(line=>line.split(','));
+assert.equal(changes.length,80);
 const spans = rows('gaps');
 const years = rows('calendar').filter(([p, m, y]) => p === 'VN' && m === 'split' && y !== 'TOTAL');
 const audit = new Map();
@@ -55,7 +57,7 @@ const gates = readFileSync(new URL('../evidence/r31/gates.csv',import.meta.url),
 assert.equal(gates.length,900);
 const payload = JSON.stringify({ spans, data, gates }).replaceAll('<', '\\u003c');
 console.log(`<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R31</title>
+<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R32</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
 <style>
@@ -74,7 +76,7 @@ footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
 @media(max-width:780px){#grid{grid-template-columns:repeat(8,1fr)}section{grid-template-columns:1fr}}
 @media(max-width:520px){#grid{grid-template-columns:repeat(5,1fr)}table{font-size:13px}th,td{padding:9px 1px}header{letter-spacing:.07em}}
 </style></head>
-<body><main><header><span>✦ ZIVYRA</span><span>R31 · KIỂM TRA LỊCH</span></header>
+<body><main><header><span>✦ ZIVYRA</span><span>R32 · KIỂM TRA LỊCH</span></header>
 <h1>Khi nào hai lịch khác nhau?</h1>
 <p>Trong 27.394 ngày từ 1976 đến 2050, có <b>929 ngày</b> mà năm can chi, tháng hoặc ngày âm của lịch Việt khác chỉ mục Ouranic. Cả hai bên đều chuyển sang tháng kế tiếp từ ngày 16 của tháng nhuận.</p>
 <section><div><label for="date">Chọn ngày dương lịch<input type="date" id="date" autocomplete="off" min="${start}" max="${end}" value="1985-01-21"></label>
@@ -97,6 +99,9 @@ footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
 <label for="tmonth">Tiết mở tháng</label><select id="tmonth"></select>
 <label for="toffset">So với phút đầu của ZIVYRA</label><select id="toffset"><option value="-2">Trước 2 phút</option><option value="-1">Trước 1 phút</option><option selected value="0">Phút đầu</option><option value="1">Sau 1 phút</option><option value="2">Sau 2 phút</option></select>
 </div><output id="tresult" aria-live="polite"></output></section>
+<label for="change">80 lượt qua nửa đêm ở kinh độ mẫu</label>
+<select id="change" style="width:100%"><option value="">Chọn một lần đổi ngày</option></select>
+<p>Thử đổi ngày lúc 0 giờ và lúc 23 giờ. Trong 80 lượt này, hiệu chỉnh làm đổi ngày âm ở quy ước 0 giờ. Nếu tính sang ngày mới từ 23 giờ, cả hai phía nửa đêm đều thuộc cùng một ngày an sao. Thời điểm giao tiết vẫn giữ nguyên.</p>
 <h2>Số ngày khác nhau theo năm</h2>
 <p>Ô càng đậm màu hổ phách, số ngày lệch càng nhiều. Chọn năm để lọc các khoảng bên dưới. Chọn lại để xem toàn bộ.</p>
 <div id="grid"></div>
@@ -193,8 +198,21 @@ function showTerm(){
  for(const r of solarGate({year,month},clock)){
   const text=r.branch===null?'Sát ranh ±2 phút, tạm dừng':time(clock+r.shift)+(r.dayOffset<0?' hôm trước':r.dayOffset>0?' hôm sau':'')+' · giờ '+'Tý Sửu Dần Mão Thìn Tỵ Ngọ Mùi Thân Dậu Tuất Hợi'.split(' ')[r.branch];
   result.append(make('div',r.longitude+'° Đông · '+text));
+  if(r.dayOffset){
+   const match=changes.find(([y,m,,s,l])=>+y===year && +m===month && +s===60*Number(offsetBox.value) && +l===r.longitude);
+   const lunarDate=t=>{const [y,m,d,leap]=t.split('/');return d+'/'+m+'/'+y+(+leap?' nhuận':'')};
+   result.append(make('p','Ngày âm sau hiệu chỉnh nếu đổi lúc 0 giờ là '+lunarDate(match[9])+', nếu đổi lúc 23 giờ là '+lunarDate(match[10])+'.'));
+  }
  }
 }
-for(const el of [yearBox,monthBox,offsetBox])el.onchange=showTerm;
+const changes=${JSON.stringify(changes)}, choice=byId('change');
+changes.forEach(([y,m,t,s,l],i)=>choice.add(new Option(t+' '+y+' · '+s/60+' phút · '+l+'°Đ',i)));
+choice.onchange=()=>{
+ if(choice.value==='')return;
+ const [y,m,,s]=changes[choice.value];
+ yearBox.value=y;monthBox.value=m;offsetBox.value=s/60;showTerm();
+ byId('term').scrollIntoView({block:'center'});
+};
+for(const el of [yearBox,monthBox,offsetBox])el.onchange=()=>{choice.value='';showTerm()};
 showTerm();
 </script></body></html>`);

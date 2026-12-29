@@ -127,6 +127,7 @@ input:focus-visible,
 select:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--red);
+  outline-offset: 2px;
 }
 [hidden] {
   display: none !important;
@@ -1519,6 +1520,9 @@ legend {
   .volume p {
     orphans: 2;
     widows: 2;
+  }
+  .volume article .passage:last-child:not(:has(.hint)) {
+    break-inside: avoid;
   }
   .volume .passage {
     break-inside: auto;

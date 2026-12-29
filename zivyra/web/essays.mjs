@@ -97,7 +97,7 @@ function lens(c, id) {
   };
 }
 const join = (...lines) => lines.filter(Boolean).join('\n\n');
-const cite = (...views) => [...new Set(views.map((v) => v.basis))].join(' · ');
+const cite = (x, op) => proof(x.p) + " · Đối cung " + proof(op.p);
 function firstPage(c) {
   const self = lens(c, '命宫'),
     road = lens(c, '迁移'),
@@ -206,6 +206,17 @@ export function deepenLife(pages, c) {
     'Ở mỗi năm, hãy bắt đầu từ việc đang dở trong đời mình. Trước hết nhìn tiểu hạn, rồi tìm xem sao nào mang Lộc, Quyền, Khoa hoặc Kỵ đi vào việc ấy. Khi nhiều dấu hiệu cùng trở về một cung, hãy dành thêm thời giờ suy xét, đừng vội đếm thành nhiều lần may rủi.';
   pages[6][2] =
     'Mười hai tháng dưới đây là lịch để đọc lại chính mình. Mỗi tháng thử một việc, rồi ghi điều thật sự diễn ra. Tháng Giêng bắt đầu ở Mệnh. Đến tháng Chạp, câu chuyện đã đi một vòng qua những người gần gũi nhất. Chưa dùng phép an lưu nguyệt để đoán việc từng tháng.';
+  const work = lens(c, '官禄'), money = lens(c, '财帛'), self = lens(c, '命宫');
+  pages[2][2] = join(pages[2][2],
+    'Trở lại lần nhận lời ở đầu sách. ' + self.text + ' gợi cái duyên ban đầu, khi ta có dịp ' + self.gift +
+    '. Đến lúc người ta trả công đều đặn cho việc ấy, câu hỏi đã khác. Nếu ngày mai được trả gấp đôi, bạn muốn làm thêm hay muốn có người cùng gánh?');
+  pages[3][2] = join(pages[3][2],
+    'Hãy đặt hai đoạn vừa đọc cạnh nhau. ' + work.text + ' gợi cách bạn làm nghề, còn ' + money.text +
+    ' nhắc đến phần thu về. Có năm tay nghề tiến rất xa mà tiền dành dụm vẫn thế. Thử nhớ xem công sức năm ấy đã đi đâu. Có người nhận dạy một người mới, có người học lại từ đầu một nghề mình từng nghĩ đã thạo.',
+    'Ở Quan Lộc, chỗ đáng giữ là khả năng ' + work.gift + '. Nhưng khi tính phần mình, hãy coi chừng lúc vô tình ' + money.cost +
+    '. Thử chọn một việc từng làm không lấy tiền rồi tự hỏi, nếu người học việc của mình cũng nhận lời như vậy, mình sẽ khuyên họ điều gì?');
+  pages[5][2] = join(pages[5][2],
+    'Còn nhớ người học việc ở chương đại hạn chứ? Khi đọc đến một năm đã qua, hãy thử kể cho người ấy nghe một quyết định mình từng đổi ý. Nhớ cả điều mình chưa biết lúc đó. Như thế ta dễ công bằng hơn với người đã phải chọn ngày ấy, là chính mình.');
   pages[7][1].at(-1).text +=
     '\n\nCòn lần nhận lời ở đầu sách, bây giờ nhìn lại, có việc nào bạn vẫn muốn nhận thêm lần nữa? Nếu có, hãy nhớ cả những bàn tay từng đỡ mình khi mới học việc. Biết đâu lúc này, điều nên làm nhất là để một người khác có được lần đầu tiên như mình ngày trước.';
   for (const p of c.palaces) {
@@ -351,7 +362,16 @@ function weave(charts, labels, id) {
       '. Người giống nhau ở chỗ cùng biết ' +
       voices[shared[0].ref][0] +
       ' đôi khi lại đợi nhau làm cùng một việc. Khi ấy, thử hỏi ai sẽ nhận phần còn bỏ trống.'
-    : 'Cùng một việc, mỗi người có thể bắt đầu từ một chỗ khác nhau.';
+    : {
+        夫妻: 'Khi một cuộc hẹn lỡ dở, mỗi người sẽ muốn bù đắp bằng cách nào?',
+        官禄: 'Nếu cùng ngồi xuống tính chuyện đi xa, ai sẽ nghĩ tới điều gì trước?',
+        财帛: 'Hãy thử đọc từng phần dưới đây như lời đề nghị của một người được giao giữ tiền chung.',
+        父母: 'Trong chuyện báo hiếu, ai cũng có một sở trường từng được người lớn trong nhà trông cậy.',
+        福德: 'Có thể nhìn vào những gì mỗi người thường làm để lòng mình yên trở lại.',
+        田宅: 'Thử hình dung căn nhà ấy được thu xếp theo ý riêng của từng người.',
+        子女: 'Lúc một đứa trẻ đem chuyện khó ra kể, nó có thể nhận được những cách giúp rất khác nhau.',
+        兄弟: 'Khi chia nhau việc nhà, thử để mỗi người nhận phần mình làm thuận tay nhất.',
+      }[id];
   const line = views.map((v, i) => labels[i] + ' có thể ' + v.gift).join('. ') + '.';
   return { text: intro + ' ' + line, basis: views.map((v, i) => labels[i] + ' · ' + v.basis).join(' / ') };
 }
@@ -641,6 +661,40 @@ function sharedYears(charts, labels, family, start) {
   }
   return list;
 }
+// Echo an earlier scene with a different decision in each chapter.
+const endings = [
+  ['Sau tin nhắn “Ừ”', 'Thử đọc lại tin nhắn ấy với một chi tiết mới. Người chờ đã mặc áo khoác, đi được nửa đường và đang đứng dưới mái hiên một quán đóng cửa. Biết thêm chừng ấy, có lẽ câu đầu tiên ta muốn hỏi khi gọi lại sẽ khác.'],
+  ['Sáu tháng xa nhà', 'Hôm lỡ hẹn, chỉ một người biết mình đã đứng đợi ở đâu. Lần này, trước khi nhận việc xa, hai người thử cùng đi hết một ngày thứ Bảy sắp tới trong trí tưởng tượng. Đến đoạn nào có người phải bỏ một việc mình quý, hãy dừng ở đó.'],
+  ['Giá của một lần về thăm', 'Trong khoản lương tăng thêm của sáu tháng xa nhà, hãy thử dành ra tiền vé về thăm nhau. Nếu vừa nhìn thấy con số ấy đã có người bảo “thôi, để dành”, xin hỏi thêm một câu. Nếu được chọn mà chẳng phải áy náy chuyện tiền, mình muốn gặp nhau bao lâu một lần?'],
+  ['Hai tấm vé', 'Có khi vé đã mua mà người được về thăm cha mẹ vẫn buồn. Điều họ mong là có người cùng ngồi xuống ăn bữa cơm bên nhà mình. Một chuyến đi riêng và một lần cùng về có thể tốn bằng ấy ngày phép, song tình ý gửi trong đó khác nhau.'],
+  ['Khi cửa mở lại', 'Người đi theo có thể ngồi xuống. Người khép cửa có thể nói vọng ra “Đợi mình rửa mặt rồi mình kể tiếp”. Với một người từng đứng chờ dưới mái hiên, điều quý trong câu ấy là biết cuộc hẹn còn đó.'],
+  ['Ánh đèn phía bên kia', 'Một buổi tối rất lâu sau lần lỡ hẹn đầu tiên, người về muộn thấy đèn bếp còn sáng. Trên bàn có mảnh giấy “Phần của mình trong nồi. Mai kể tiếp nhé”. Có những lời hẹn giữ được chỉ vì người ta đã học cách để nhau ngủ yên.'],
+  ['Bát canh để phần', 'Đến khi người về muộn ngồi xuống, có khi cả nhà đã dọn xong. Một người kéo ghế ngồi lại, nhặt mấy cọng rau còn sót trên bàn. Chỉ lúc ấy mới nghe được câu “Hôm nay con suýt xin nghỉ việc”. Ai trong nhà thường có mặt vào những phút sau bữa ăn?'],
+  ['Chiếc kệ ngang tầm tay', 'Đứng đúng chỗ người vẫn hâm canh mỗi tối, thử với lấy chiếc bát ở kệ mới. Bỗng ta hiểu vì sao bà muốn giữ chiếc kệ cũ. Cũng có khi bà đã muốn thôi đứng bếp từ lâu, chỉ chưa ai hỏi bà muốn dành buổi chiều của mình vào việc gì.'],
+  ['Một chỗ bên bàn', 'Kéo ghế lại gần con như đã từng ngồi với người về muộn. Nếu con chỉ vào một dòng trong bài và bảo “Từ đây con không hiểu”, xin khoan giở sang trang có điểm. Con vừa chỉ cho mình đúng chỗ để cùng bắt đầu lại.'],
+  ['Nửa ngày công', 'Người đưa mẹ đi khám về còn ghé đón con. Tối ấy, lúc ngồi xuống bên bài kiểm tra, người ấy đã hết kiên nhẫn. Hỏi xem ai có thể đón con vào lần khám tới cũng là một cách chăm cho việc học của đứa trẻ.'],
+  ['Một cuộc gọi từ xa', 'Người ở gần bảo “Để tôi lo” vì nếu phải kể từ đầu hồ sơ để ở đâu, giờ nào phải đi, họ còn mất thêm một buổi. Lần đầu người ở xa có thể chỉ ngồi nghe và ghi. Đến lần thứ hai, chính họ gọi báo đã hẹn được giờ.'],
+  ['Sau khi dọn bàn', 'Đêm ấy, sách vở được xếp sang một bên, chiếc bàn lại thành bàn ăn. Còn một bát canh để phần. Nếu mai người vẫn ngồi đợi có việc đi xa, ai sẽ biết lấy chiếc bát nào, và ai sẽ nhớ hỏi hôm nay người ấy có gì muốn kể?'],
+];
+
+function portrait(x, op, who, index) {
+  const topic = tasks[op.p.id][0];
+  const origin = x.seat !== x.p
+    ? x.text + '. Vì mượn sao từ phía đối diện, xin xét thêm lúc phải ' + topic + '.'
+    : op.seat !== op.p
+      ? x.text + '. Phía đối diện, ' + vn(op.p.id) + ' vô chính diệu. Hãy thử nhớ một lần phải ' + topic + '.'
+      : x.text + '. Nhìn sang ' + op.text + ', câu chuyện còn liên quan đến việc ' + topic + '.';
+  const reading = [
+    'Điều ' + who + ' dễ bỏ qua là lúc mình ' + x.cost + '. Có khi chỉ cần ngồi lại đủ lâu để nghe trọn câu trả lời.',
+    'Thử đứng về phía ' + who + '. Biết ' + x.gift + ' cũng có cái khó riêng, nhất là những hôm đã mệt mà vẫn dễ ' + x.cost + '.',
+    'Có một khoảnh khắc đáng nhớ lại. Trước khi ' + who + ' kịp ' + x.gift + ', đã có ai hỏi xem lúc ấy chính người trong cuộc cần gì chưa? Thiếu lời hỏi ấy, ta dễ ' + x.cost + '.',
+    'Khi được tự chọn phần việc của mình, ' + who + ' có dịp ' + x.gift + '. Khi bị giục, thử để ý xem mình có vô tình ' + x.cost + ' hay không.',
+    'Người khác thường nhận ra cái tài ' + x.gift + ' trước khi hiểu vì sao ' + who + ' đôi lúc lại ' + x.cost + '.',
+    'Nếu đã có lần ' + who + ' thấy mình ' + x.cost + ', hãy nhớ thêm một lần mọi việc diễn ra êm thấm. Hôm ấy ai đã giúp mình ' + x.gift + '?',
+  ][index % 6];
+  return join(origin, reading);
+}
+
 export function sharedBook(charts, labels, family, pairs, changes, start) {
   const chapters = family ? household : couple;
   const opening = family
@@ -656,35 +710,15 @@ export function sharedBook(charts, labels, family, pairs, changes, start) {
         : 'Ở buổi đầu, ta hay yêu cái cách người kia đối đãi với cả thế giới. Về sau, cũng tính ấy đi vào từng việc riêng của hai người. Điều làm ta xiêu lòng hôm trước đôi khi lại là điều khiến ta khó mở lời hôm sau.',
     ],
   ];
-  for (const [id, heading, scene, reflection, practice] of chapters) {
+  for (const [k, [id, heading, scene, reflection, practice]] of chapters.entries()) {
+    const [echo, ending] = endings[k + (family ? 6 : 0)];
     const v = weave(charts, labels, id);
     const voices = charts.map((c, i) => {
       const x = lens(c, id),
         op = lens(c, c.palaces[x.p.oppositeBranch].id);
-      const tension =
-        x.seat === x.p && op.seat !== x.p
-          ? 'Đối diện là ' +
-            op.text +
-            '. Khi việc liên quan tới ' +
-            tasks[op.p.id][0] +
-            ', một cách giữ thế cân bằng là ' +
-            tasks[op.p.id][2] +
-            '.'
-          : x.p !== x.seat
-            ? 'Chính tinh vừa kể vẫn ở đối cung. Muốn hiểu chuyện này, hãy nhìn cả lúc cần ' +
-              tasks[op.p.id][0] +
-              '.'
-            : 'Đối cung ' +
-              vn(op.p.id) +
-              ' vô chính diệu. Nên nhìn xem chuyện ' +
-              tasks[op.p.id][0] +
-              ' có đang làm đổi cách ứng xử ở đây hay không.';
       return block(
         labels[i] + ' · ' + title(x.p),
-        join(
-          'Với ' + x.text + ', điều cần để ý là lúc mình vô tình ' + x.cost + '. ' + tension,
-          'Nếu cần một câu để bắt đầu, có thể hỏi “' + x.ask + '”',
-        ),
+        portrait(x, op, labels[i], k + i),
         cite(x, op),
       );
     });
@@ -693,7 +727,7 @@ export function sharedBook(charts, labels, family, pairs, changes, start) {
       [
         block('Đặt các lá số cạnh nhau', join(reflection, v.text), v.basis),
         ...voices,
-        block('Một việc có thể thử', practice),
+        block(echo, join(ending, practice)),
       ],
       scene,
     ]);

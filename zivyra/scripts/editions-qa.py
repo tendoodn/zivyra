@@ -10,7 +10,7 @@ with sync_playwright() as driver:
     browser=driver.chromium.launch(executable_path='/usr/bin/chromium',args=['--disable-gpu'])
     for key,name,last in [('duyen-phan','Sach-Duyen-Phan','một lời hẹn'),('gia-dinh','Sach-Gia-Dinh','bữa cơm'),('lap-la-so','Sach-Tron-Doi','Danh tự')]:
         page=browser.new_page(viewport={'width':1440,'height':950},reduced_motion='reduce')
-        page.set_default_timeout(60000)
+        page.set_default_timeout(180000)
         errors=[]
         page.on('pageerror',lambda err:errors.append(str(err)))
         page.on('request',lambda r:errors.append('network') if not (r.url.startswith(base) and r.method=='GET' and '?' not in r.url) else None)

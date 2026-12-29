@@ -43,6 +43,12 @@ with sync_playwright() as p:
         f('#birth [type=submit]').click()
         expect(f('#normalized')).to_contain_text('Tháng an sao 6')
         f('#reference > summary').click()
+        pair = f('#tai-tho-comparison')
+        pair.locator('summary').press('Enter')
+        expect(pair).to_contain_text('đếm hai chiều')
+        assert pair.locator('td').count()==6
+        capture(pair, 'tai-tho')
+        pair.locator('summary').press('Enter')
         group = f('#quan-phuc-comparison')
         group.locator('summary').press('Enter')
         expect(group).to_contain_text('can Canh')
