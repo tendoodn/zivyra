@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R28
+# ZIVYRA — Checkpoint R03–R29
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R28** [QA và tài nguyên](docs/R28-QA.md) · [Tiếp tục R29](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R29** [QA và tài nguyên](docs/R29-QA.md) · [Tiếp tục R30](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -1048,3 +1048,47 @@ zivyra/web/zhou.mjs
 ```
 
 Bàn giao chỉ cập nhật bốn tệp CHECKPOINT.md, SESSION-RECOVERY.md, README.md và docs/MASTER-PROMPT.md. Trong gói R28, HANDOFF.md và git.log ghi cả hai SHA, tree, parent và kết quả remote. Xem patches/R28.patch, patches/Handoff.patch và patches/complete.patch cùng danh sách tệp tương ứng. PROMPT-R29.md dành cho phiên kế tiếp.
+
+## R29 · Thiên Giải, Địa Giải và ranh ngày giờ Tý
+
+R29 · HEAD f7420e0d17c236762ae711d4af52e4cd5700e23f · Tree 7ddb311ced802211e1224b00b1e426c548ce7036 · Parent 9b4eb2cfa8aebf29a6fd4af5278b63ccb0b81842
+
+Bàn giao R28 · HEAD 9b4eb2cfa8aebf29a6fd4af5278b63ccb0b81842 · Tree 507bbeb0cc9c4aebe33651e5d2a546b88142563b · Parent 6f04c75cbd70bb00a85cba25b805ba1c5b81f098
+
+[QA](docs/R29-QA.md) · [Kiểm thử](evidence/r29/verification.log) · [Giao diện](evidence/r29/ui.log) · [Bản dựng](evidence/r29/dist.log) · [Máy bàn](docs/DESKTOP-01-01.md)
+
+PASS 270/270 ứng dụng, 2/2 hạ tầng mô phỏng, 27 lệnh upstream, 20.448 lượt đối chiếu cặp sao, 164.364 lượt kiểm ranh ngày. FAIL nếu yêu cầu trùng tuyệt đối ở 4.776 vị trí Thiên Giải theo tháng gốc và 929 ngày lịch. WAIT chuyên gia, thiết bị vật lý và máy nhận. Giữ HOLD về quyền và tài nguyên. Ổ Codex Cloud còn 5,01 GB lúc QA, cần thêm 33,57 GB cho một bản nén mới. Không nâng Pages R24, không bật lịch tự chạy. Chưa RC.
+
+Tệp triển khai
+
+```
+zivyra/docs/DESKTOP-01-01.md
+zivyra/docs/R29-QA.md
+zivyra/evidence/r29/base.log
+zivyra/evidence/r29/baseline.log
+zivyra/evidence/r29/calendar-ui.log
+zivyra/evidence/r29/dist.log
+zivyra/evidence/r29/focus.log
+zivyra/evidence/r29/kit.log
+zivyra/evidence/r29/pdf.log
+zivyra/evidence/r29/replay2.log
+zivyra/evidence/r29/storage.log
+zivyra/evidence/r29/ui.log
+zivyra/evidence/r29/upstream.log
+zivyra/evidence/r29/verification.log
+zivyra/evidence/r29/zi.csv
+zivyra/evidence/r29/zi.json
+zivyra/scripts/audit-zi-calendar.mjs
+zivyra/scripts/calendar-report-qa.py
+zivyra/scripts/calendar-report.mjs
+zivyra/scripts/r29-qa.py
+zivyra/scripts/reference-minors.py
+zivyra/src/horoscope-reference.mjs
+zivyra/tests/fixtures/giai.json
+zivyra/tests/giai.test.mjs
+zivyra/tests/zi-calendar.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+```
+
+Mốc bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log, patches/complete.patch, patches/complete.files và PROMPT-R30.md trong gói R29 để lấy cả hai mốc và lệnh khôi phục.

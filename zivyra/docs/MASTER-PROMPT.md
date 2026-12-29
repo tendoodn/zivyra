@@ -1,8 +1,8 @@
-# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R28
+# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R29
 
 Owner Louis. Vai trò Lead Developer & Architect. Dự án độc lập AutoTax. Thấu hiểu bản mệnh – Khai mở tương lai.
 
-1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, docs/R28-QA.md, docs/DESKTOP-01-01.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code 6f04c75cbd70bb00a85cba25b805ba1c5b81f098. Commit bàn giao kế tiếp chỉ sửa tài liệu.
+1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, docs/R28-QA.md, docs/R29-QA.md, docs/DESKTOP-01-01.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code f7420e0d17c236762ae711d4af52e4cd5700e23f. Commit bàn giao kế tiếp chỉ sửa tài liệu.
 2. Chỉ làm trong zivyra/ trên dev/zivyra-r01-foundation của https://github.com/tendoodn/zivyra. Giữ main và Renhuai123/ziwei-doushu nguyên trạng. Không PR, force push, merge, Actions, lịch tự chạy, deploy, dịch vụ trả phí, đăng ký tên miền, telemetry, đưa secrets vào repo, đổi model hoặc chạy migration thật. Chỉ dùng tài nguyên miễn phí. Không công bố sản phẩm.
 3. Implementation first. Chạy lại QA trước rồi xử lý các HOLD trong báo cáo. Ưu tiên nguồn Việt độc lập có thẩm định, hồ sơ giờ theo vùng, trường phái và lưu tinh. Không thay expected bằng kết quả engine đang kiểm thử. Bảo toàn đường đi R02 và VN riêng. Chưa bật AI, chưa suy luận chắc chắn. Duyệt thuật ngữ và quyền từng trường trước dịch. Không trả lá số tương tự.
 4. Dữ liệu đích đủ 66 tệp, 60 shard. Không dùng corpus rút gọn. Không tải lớn khi chưa có quyền, tài nguyên và quyết định Owner. Đọc ba metadata, xác minh lại SHA, đo nguồn thật có kiểm soát sau khi được phép. Không đưa corpus vào Git hay bộ nhớ toàn phần. Cloudflare Pages và Supabase chỉ có dự thảo. Không lưu dữ liệu sinh trên cloud mặc định.
@@ -51,8 +51,14 @@ Bắt đầu R28 từ SESSION-RECOVERY.md, docs/R27-QA.md và evidence/r27. Đ�
 
 Duy trì bảng Thiên Khốc, Thiên Hư tách sao năm sinh và năm xem. Ưu tiên kiểm thêm Thiên Đức, Nguyệt Đức khi xác minh được định danh. Giữ 188 mốc giao tiết chưa cùng phút và cả hai quy ước ngày giờ Tý. Dùng bằng chứng 64 quẻ và 4.096 tổ hợp. Giữ phần lời bàn tiếng Việt tách khỏi nguyên văn. Chờ thẩm định và kiểm dị bản từ nguồn được phép. Chỉ dùng dữ liệu giả lập cho SQLite, giữ 60 phần dữ liệu ở GitHub Releases gốc.
 
-## Mốc ưu tiên R28
+## Mốc R28
 
 R28 · HEAD 6f04c75cbd70bb00a85cba25b805ba1c5b81f098 · Tree 6b1bab415d92e2fc60c2add929a776e6191082ba · Parent b1e51279b76b3dbed6f019a2507cbbc887eb5b5e
 
 Tiếp tục R29 theo SESSION-RECOVERY.md. Đọc docs/R28-QA.md và evidence/r28. Giữ nhánh dev, không PR, không Actions, không triển khai. Xác minh từ hai nguồn trước khi thêm phụ tinh, giữ hai bản kinh riêng và hiển thị bất đồng giao tiết. Giữ các HOLD và kiểm đặc biệt các ngày lịch Việt khác khóa nguồn. Dùng docs/DESKTOP-01-01.md khi Louis chủ động nhắc chuyển sang máy bàn. Không đặt lịch hoặc đợi đến ngày ấy để làm phần khác. Không tải dữ liệu lớn. Chỉ đẩy nhánh dev sau QA và đối chiếu remote.
+
+## Mốc ưu tiên R29
+
+R29 · HEAD f7420e0d17c236762ae711d4af52e4cd5700e23f · Tree 7ddb311ced802211e1224b00b1e426c548ce7036 · Parent 9b4eb2cfa8aebf29a6fd4af5278b63ccb0b81842
+
+Bắt đầu R30 từ SESSION-RECOVERY.md, docs/R29-QA.md và evidence/r29. Xác minh Giải Thần, Phượng Các trước khi bổ sung. Đối chiếu ảnh hưởng giờ mặt trời lên các mốc 23 giờ, giữ hồ sơ UTC+7 và lịch nguồn riêng. Không đưa dữ liệu thật vào log. Chỉ nhánh dev sau QA, không PR, CI hay deploy. Giữ HOLD và chờ Louis nhắc bàn giao máy bàn.

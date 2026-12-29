@@ -1,4 +1,8 @@
-**R28 · Nhánh phát triển** · [QA và tài nguyên](docs/R28-QA.md) · [Tiếp tục R29](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
+**R29 · Nhánh phát triển** · [QA và tài nguyên](docs/R29-QA.md) · [Tiếp tục R30](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
+
+Trong lá số Việt, chọn ngày mẫu 15/07/1990 lúc 08 giờ, chia tháng nhuận từ ngày 16. Mở **Thiên Giải và Địa Giải** để so tháng gốc và tháng dùng trên lá số. Trong gói ngoại tuyến, thử ngày 20/03/1985 ở hai quy ước giờ Tý. Trang công khai giữ R24.
+
+**R28** · [QA và tài nguyên](docs/R28-QA.md) · [Lịch sử R28](CHECKPOINT.md)
 
 Trong lá số Việt, mở phần đối chiếu **Thiên Đức và Nguyệt Đức**. Với Bát Tự, thử 03 giờ 02 phút ngày 4/2/2026 để xem ba mốc Lập Xuân. Ở Kinh Dịch, chọn quẻ Thăng, hào 4 rồi mở **So hai bản**. Phần tra cứu chạy ngoại tuyến. Bản Pages công khai vẫn là R24.
 
