@@ -1,0 +1,8 @@
++ set -x
++ TZ=America/Los_Angeles
++ node scripts/solar-edges.mjs
++ cmp - evidence/r30/solar.json
++ python -B scripts/reference-minors.py /workspace/scratch/vn /workspace/scratch/r09/littleduckcoding --phuong
++ cmp - tests/fixtures/phuong.json
++ echo PASS
+PASS

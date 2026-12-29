@@ -1,0 +1,28 @@
++ cmp Thang-Tinh-360.pdf Thang-Tinh-768.pdf
++ cmp Thang-Tinh-360.pdf Thang-Tinh-1440.pdf
++ sha256sum Thang-Tinh-1440.pdf Thang-Tinh-360.pdf Thang-Tinh-768.pdf
+5f1cec518ead93b917567807f25a63400f9e6059f7bc4d81f8da9fca13fd8019  Thang-Tinh-1440.pdf
+5f1cec518ead93b917567807f25a63400f9e6059f7bc4d81f8da9fca13fd8019  Thang-Tinh-360.pdf
+5f1cec518ead93b917567807f25a63400f9e6059f7bc4d81f8da9fca13fd8019  Thang-Tinh-768.pdf
++ pdfinfo Sach-Tron-Doi.pdf
++ grep -E 'Pages|Page size'
+Pages:           48
+Page size:       420 x 594.96 pts (A5)
++ pdftotext Sach-Tron-Doi.pdf /workspace/scratch/r30/verify-book.txt
++ grep -F 'Bản thử R30' /workspace/scratch/r30/verify-book.txt
++ head -1
+Lời bàn của ZIVYRA · Bản thử R30 · Dùng để chiêm nghiệm, chưa qua thẩm định
++ for n in 1 2 26 48
++ pdftoppm -f 1 -l 1 -singlefile -scale-to 700 -png Sach-Tron-Doi.pdf /workspace/scratch/r30/a5-1
++ test -s /workspace/scratch/r30/a5-1.png
++ for n in 1 2 26 48
++ pdftoppm -f 2 -l 2 -singlefile -scale-to 700 -png Sach-Tron-Doi.pdf /workspace/scratch/r30/a5-2
++ test -s /workspace/scratch/r30/a5-2.png
++ for n in 1 2 26 48
++ pdftoppm -f 26 -l 26 -singlefile -scale-to 700 -png Sach-Tron-Doi.pdf /workspace/scratch/r30/a5-26
++ test -s /workspace/scratch/r30/a5-26.png
++ for n in 1 2 26 48
++ pdftoppm -f 48 -l 48 -singlefile -scale-to 700 -png Sach-Tron-Doi.pdf /workspace/scratch/r30/a5-48
++ test -s /workspace/scratch/r30/a5-48.png
++ echo PASS
+PASS

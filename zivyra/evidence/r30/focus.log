@@ -1,0 +1,15 @@
+✔ Phượng Các and Giải Thần · two names and a documented element disagreement (79.457489ms)
+✔ Phượng Các and Giải Thần · origin-month (6498.545162ms)
+✔ Phượng Các and Giải Thần · prev-month (5187.114588ms)
+✔ Phượng Các and Giải Thần · split (4531.922563ms)
+✔ Phượng Các and Giải Thần · next-month (5402.739849ms)
+✔ Solar midnight before Tết · distinguish local date and date used for placement (216.569256ms)
+✔ Solar guard covers both sides including exactly 120 seconds at 23:00 and midnight (5.231443ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25874.041518

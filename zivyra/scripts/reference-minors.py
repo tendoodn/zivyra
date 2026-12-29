@@ -1,4 +1,4 @@
-"""Offline R18–R21, R25–R28 exporter. See docs/R28-QA.md for input and licenses."""
+"""Offline R18–R21, R25–R30 exporter. See docs/R28-QA.md for input and licenses."""
 import json
 from pathlib import Path
 import subprocess
@@ -15,9 +15,11 @@ profile.add_argument('--thai-tue', action='store_true')
 profile.add_argument('--life', action='store_true')
 profile.add_argument('--year-stars', action='store_true')
 profile.add_argument('--khoc-hu', action='store_true')
+profile.add_argument('--phuong', action='store_true')
 profile.add_argument('--giai', action='store_true')
 profile.add_argument('--duc', action='store_true')
 args = parser.parse_args()
+ungraded_pair = args.duc or args.giai or args.phuong
 vn, other = args.vn.resolve(), args.other.resolve()
 for root, rev in [(vn, 'ace8379a3ea033674e8a9096f5b98a9e2041eace'),
                   (other, '16b26221bd385c970f6dc17b55841da202c69216')]:
@@ -61,9 +63,11 @@ if args.life:
     ids = list(range(39, 51))
     names = 'TruongSinh MocDuc QuanDoi LamQuan DeVuong Suy Benh Tu Mo Tuyet Thai Duong'.split()
     local = {obj.saoID: obj.saoTen for obj in vars(vn_stars).values() if isinstance(obj, vn_stars.Sao)}
-if args.year_stars or args.khoc_hu or (args.duc or args.giai):
+if args.year_stars or args.khoc_hu or ungraded_pair:
     from lasotuvi import Sao as vn_stars
-    if args.giai:
+    if args.phuong:
+        ids, names = [83, 64], ['GiaiThan', 'PhuongCac']
+    elif args.giai:
         ids, names = [81, 82], ['ThienGiai', 'DiaGiai']
     elif args.duc:
         ids, names = [71, 72, 24, 20], ['ThienDuc', 'NguyetDuc', 'PhucDuc', 'TuPhu']
@@ -75,7 +79,7 @@ if args.year_stars or args.khoc_hu or (args.duc or args.giai):
     local = {obj.saoID: obj.saoTen for obj in vars(vn_stars).values() if isinstance(obj, vn_stars.Sao)}
     annual = [(i, getattr(sao, 'SaoLuu' + name)) for i, name in zip(ids, names)
               if hasattr(sao, 'SaoLuu' + name)]
-    if [i for i, _ in annual] != ([] if (args.duc or args.giai) else [69, 70] if args.khoc_hu else [98, 78, 79]):
+    if [i for i, _ in annual] != ([] if ungraded_pair else [69, 70] if args.khoc_hu else [98, 78, 79]):
         raise ValueError('Recheck annual coverage')
 classes = [getattr(sao, 'Sao'+name) for name in names]
 
@@ -89,7 +93,7 @@ def encode(values):
         if sorted(pos) != list(range(12)) or any(grades):
             raise ValueError('Not a full ungraded life cycle')
         return ''.join('0123456789AB'[i] for i in pos)
-    if args.wealth or args.thai_tue or args.year_stars or args.khoc_hu or (args.duc or args.giai):
+    if args.wealth or args.thai_tue or args.year_stars or args.khoc_hu or ungraded_pair:
         if len(values) != len(ids) or any(g and g not in ('Đ','H','M','B','V') for g in grades):
             raise ValueError('Unknown identity or grade')
         return ''.join('0123456789AB'[i] for i in pos) + ''.join(v or '-' for v in grades)
@@ -103,7 +107,7 @@ def first(day, month, year, h, gender):
     stars = {}
     for house in board.thapNhiCung[1:]:
         for star in house.cungSao:
-            if (args.thai_tue or args.life or args.year_stars or args.khoc_hu or (args.duc or args.giai)) and star['saoID'] in ids and star['saoID'] in stars:
+            if (args.thai_tue or args.life or args.year_stars or args.khoc_hu or ungraded_pair) and star['saoID'] in ids and star['saoID'] in stars:
                 raise ValueError('Duplicate star identity')
             stars[star['saoID']] = (house.cungSo-1, star['saoDacTinh'])
             star['saoDacTinh'] = None
@@ -146,7 +150,7 @@ def project(vector):
                   reference=[second((y, m, d), h, gender) for h in range(12)])
     if leap:
         result['next'] = [first(day, month % 12+1, year+int(month == 12), h, gender) for h in range(12)]
-    if args.wealth or args.thai_tue or args.year_stars or args.khoc_hu or (args.duc or args.giai):
+    if args.wealth or args.thai_tue or args.year_stars or args.khoc_hu or ungraded_pair:
         # Lossless only after checking each source across all 12 hours.
         for key in ('origin', 'reference', 'next'):
             if key not in result:
@@ -168,7 +172,7 @@ def project(vector):
             result['annual'].append([target, *samples[0]])
             if second((y,m,d), 0, gender, target) != result['reference']:
                 raise ValueError('Observation year changed a natal placement')
-    if (args.duc or args.giai):
+    if ungraded_pair:
         # No explicit annual classes. Vary the observation year without creating a flow.
         for age in (1, 2, 120):
             for h in range(12):
@@ -205,12 +209,18 @@ inputs = json.loads(Path('tests/fixtures/majors.json').read_text())
 vectors = dict.fromkeys((y, m, d, g) for y, m, d, _, g in (row['input'] for row in inputs))
 # Month 12 is absent from R17. Four solar anchors in published.mjs, with synthetic genders.
 vectors.update(dict.fromkeys([(2026, 1, 19, 1), (2026, 2, 2, -1), (2027, 1, 8, 1), (2027, 1, 22, -1)]))
-if args.malefics or args.wealth or args.thai_tue or args.life or args.year_stars or args.khoc_hu or (args.duc or args.giai):
+if args.malefics or args.wealth or args.thai_tue or args.life or args.year_stars or args.khoc_hu or ungraded_pair:
     # Reuse civil dates only. Both genders for each distinct date.
     dates = dict.fromkeys(key[:3] for key in vectors)
     vectors = [(*date, g) for date in dates for g in (1, -1)]
-if args.year_stars or args.khoc_hu or (args.duc or args.giai):
-    print(json.dumps({'ids': ids, 'local': [local[i] for i in ids],
+if args.year_stars or args.khoc_hu or ungraded_pair:
+    extra = {}
+    if args.phuong:
+        from lasotuvi.AmDuong import nguHanh as element
+        extra['elements'] = [[element(obj.saoNguHanh)['tenHanh'] for obj in
+                              (vn_stars.saoGiaiThan, vn_stars.saoPhuongCac)],
+                             [c.ngu_hanh.name for c in classes]]
+    print(json.dumps({**extra, 'ids': ids, 'local': [local[i] for i in ids],
                       'labels': [c.name for c in classes],
                       'annualIds': [i for i, _ in annual],
                       'annualLabels': [star.name for _, star in annual]},

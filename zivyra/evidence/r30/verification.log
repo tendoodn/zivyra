@@ -1,0 +1,512 @@
++ test qa = qa
++ npm ci --ignore-scripts --no-fund --no-audit --prefer-offline
+
+added 9 packages in 7s
++ cd infra
++ npm ci --ignore-scripts --no-fund --no-audit --prefer-offline
+
+added 1 package in 6s
++ npm audit
+found 0 vulnerabilities
++ cd infra
++ npm test
+
+> test
+> node --test rls.test.mjs
+
+✔ Local PostgreSQL with simulated auth.uid, explicit grants, cross-account isolation and rollback (44376.66182ms)
+✔ adapter denies missing consent and only serializes theme (49.972656ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46176.650488
++ npm audit
+found 0 vulnerabilities
++ bash scripts/local-qa.sh
+
+> zivyra-foundation@0.2.0 test
+> node --test tests/*.test.mjs
+
+✔ valid calendar contract does not generate chart (2.003207ms)
+✔ invalid Gregorian date rejected (2.469295ms)
+✔ unknown hour rejected (0.352781ms)
+✔ timezone must be explicit (0.748716ms)
+✔ clock time does not accept 24 (0.397857ms)
+✔ true solar requires longitude (0.511736ms)
+✔ VN lunar remains gated (2.722397ms)
+✔ lunar day 31 rejected (0.250589ms)
+✔ mandatory leap policy (0.499472ms)
+Solar boundaries incl. both policies {
+  accepted: 14250,
+  held: 900,
+  back: 356,
+  forward: 490,
+  maxError: 39.983360072248615
+}
+✔ 24 month changes and leap 15/16: civil and lunar entry, 6 times, 2 Zi and 4 leap policies (2171.971067ms)
+✔ late and early Zi reproduce frozen Python placements for the same target day (1676.992369ms)
+✔ solar midnight and Zi at 25 boundaries against independent solar hour angle (3253.494321ms)
+✔ solar HOLD at the edges and near midnight, 23h and 01h (46.806765ms)
+✔ Independent calendar {"year":1985,"month":1,"day":21} (588.998974ms)
+✔ Independent calendar {"year":1985,"month":3,"day":21} (1.004022ms)
+✔ Independent calendar {"year":2007,"month":2,"day":17} (209.654893ms)
+✔ Independent calendar {"year":2030,"month":2,"day":2} (99.696291ms)
+✔ Independent calendar {"year":2025,"month":1,"day":29} (92.352358ms)
+✔ Independent calendar {"year":2025,"month":2,"day":28} (0.367825ms)
+✔ Independent calendar {"year":2025,"month":3,"day":29} (2.249846ms)
+✔ Independent calendar {"year":2025,"month":7,"day":25} (0.241841ms)
+✔ Independent calendar {"year":2026,"month":2,"day":17} (87.438555ms)
+✔ Independent calendar {"year":2026,"month":3,"day":19} (2.693781ms)
+✔ Independent calendar {"year":2026,"month":4,"day":17} (0.417125ms)
+✔ VN/CN divergence: 1985 month, 2007 day, 2030 day (129.935859ms)
+✔ all civil days 1976–2050 round-trip internal consistency (3642.708118ms)
+✔ invalid leap month and day 30 explicitly rejected (0.625356ms)
+✔ historical civil date and future unsupported range HOLD (6.495211ms)
+✔ pinned catalog exactly 66 assets, 60 shards, sum (112.427085ms)
+✔ wrong tag rejected (1.036215ms)
+✔ missing asset rejected (0.802885ms)
+✔ duplicate rejected (1.657153ms)
+✔ path traversal rejected (49.218958ms)
+✔ invalid digest rejected (0.432652ms)
+✔ missing asset (409.414485ms)
+✔ valid checksum (122.849373ms)
+✔ size mismatch (26.143443ms)
+✔ hash mismatch (80.010701ms)
+✔ symlink rejected (86.561567ms)
+✔ integrity cannot enable interpretation (81.789521ms)
+✔ All 4,096 casts · hidden lines, changing roles in the original palace and priorities for 0–6 moving lines (2902.111619ms)
+✔ Supplied Cấu → Tụng · hidden wealth under the second line and fire checking metal on line three (0.899852ms)
+✔ Desktop inventory · empty, partial, changed and simulated complete remain unlicensed (99.402988ms)
+✔ Exact target selection across all 518400 potential keys. No fallback or identity in output (6662.173984ms)
+✔ Calendar coverage totals distinguish physical dates from distinct Ouranic keys (3.30783ms)
+✔ Đức · pin both spellings and check the control identities separately against Thái Tuế (10.081625ms)
+✔ Đức · both natal stars, no annual or brightness · origin-month (6306.048733ms)
+✔ Đức · both natal stars, no annual or brightness · prev-month (4483.599023ms)
+✔ Đức · both natal stars, no annual or brightness · split (3913.05361ms)
+✔ Đức · both natal stars, no annual or brightness · next-month (3218.874194ms)
+✔ 188 disputed minutes · boundaries before, inside, after, including 18 spring gates (1527.237301ms)
+✔ Midnight and odd-hour collisions · phase before and exactly at each source second (45.379004ms)
+✔ Zhengyi · 48 lines and both all-changing uses, two witnesses and no normalization of variants (2.497762ms)
+✔ VN lunar tuple used even on a VN/CN different day (626.640207ms)
+✔ clock boundary 22:59 (0.477769ms)
+✔ clock boundary 23:0 (0.173312ms)
+✔ clock boundary 23:59 (0.128298ms)
+✔ clock boundary 0:0 (0.117532ms)
+✔ clock boundary 0:59 (0.09787ms)
+✔ clock boundary 1:0 (0.568813ms)
+✔ current-day policy does not increment (0.242604ms)
+✔ leap split 15 (80.876748ms)
+✔ leap split 16 (0.362316ms)
+✔ leap prev-month 16 (0.1285ms)
+✔ leap next-month 1 (0.102924ms)
+✔ leap origin-month 16 (0.073685ms)
+✔ unsupported mappings, unknown time, offset, true solar fail closed (1.911903ms)
+✔ 24 chart invariant cases, deterministic A-B-A (5297.920373ms)
+✔ CN reference explicit and not mislabeled VN (107.326844ms)
+✔ VN day 30 absent from CN reference rejected, not clamped (72.380791ms)
+✔ Giải · distinguish identities, absence of grades and annual classes in pinned sources (61.364663ms)
+✔ Giải · source vs effective month · origin-month (4809.807015ms)
+✔ Giải · source vs effective month · prev-month (2007.92311ms)
+✔ Giải · source vs effective month · split (3058.211435ms)
+✔ Giải · source vs effective month · next-month (2531.97487ms)
+Differences across 100 inputs (sameBranch counts individual markers) { houses: 1, life: 100, major: 0, branch: 15, host: 16, sameBranch: 1 }
+✔ 100 independent Python charts including every major at every branch (1476.64968ms)
+✔ 17 annual placements over 60 years for a fixed birth and a moving birth (20.787325ms)
+✔ no implicit target year or Chinese comparison (1.77267ms)
+✔ two Python sources on 28 shared cases: preserve known differences (3.66899ms)
+✔ school comparison against frozen placements, including same-branch transformations (88.150582ms)
+✔ 79 changes of solar month within five minutes of an odd hour, including the three near 23:00 (125.239401ms)
+✔ Kinh Trập 2014 · changing Zi day leaves the solar month and time of birth intact (278.893432ms)
+✔ release key is exact and hour is unpadded (23.104247ms)
+✔ bounded synthetic zstd, exact or null, fail closed on duplicate, tamper, truncated input, oversize (584.406909ms)
+SQLite forced interruption at 47, reused 40 verified 100 index bytes 65536
+✔ kill writer mid-batch, deny partial reads, recover 40 rows and reopen all 100 without source (1109.707966ms)
+✔ tampered frame, directory corruption and linked files fail closed (826.38799ms)
+✔ wrong digest cannot publish, uncommitted tail rolled back and changed prefix refused (867.872567ms)
+✔ first batch SIGKILL leaves a private stage with zero reusable rows (1807.79221ms)
+SQLITE_FULL 13, byte limit 32768 progress 36 reused 30 recovered 100
+✔ SQLITE_FULL rolls back only the pending batch and recovers with a larger budget (1396.529275ms)
+SIGKILL before switch COMMIT kept A, after kept B, interrupted rollback kept B
+✔ explicit version switch and rollback, with stale, partial and damaged candidates (6808.149591ms)
+✔ free-space reserve covers retained versions, activation and rollback (1418.258431ms)
+SQLITE_BUSY, pinned 100, B then stale C refused , rollback A
+✔ two processes switch A concurrently, first writer committed (3348.447061ms)
+SQLITE_BUSY, pinned 100, SIGKILL then C , rollback A
+✔ two processes switch A concurrently, first writer killed (3925.541797ms)
+A1 -> B2 -> A3, stale A1 blocked, C4 activated, 100 rows pinned
+✔ A → B → A never revives a stale activation, rollback or reader request (1802.567143ms)
+✔ legacy R17 registry reads generation zero and upgrades only on commit (1128.537324ms)
+Spill bytes 266240 journal bytes 9728 byte-exact recovery, B2 activated
+✔ hot rollback journal after spilled pages, truncated copy refused and intact journal replayed (2659.885284ms)
+✔ registry refuses missing, zero or exhausted generation and snapshots read requests (1187.063115ms)
+Segments 24 bytes 127496 five corrupt journals and short database refused, byte-exact recovery
+✔ multi-segment rollback rejects damaged later segments and missing database pages before recovery (4332.540377ms)
+Verified snapshot B2 → A3 and live C3, rows per version 100
+✔ snapshot pins B2 and A while live channel advances to C3, isolated rollback verifies every row (1399.837662ms)
+✔ snapshot refuses stale, short, incomplete and over-budget copies without publication (1082.894208ms)
+✔ SIGKILL before snapshot publication leaves no discoverable active registry and retry is independent (1129.23137ms)
+Killed previous backup after pages 1 of 17 fresh B2 and rollback A3 rows each 100
+✔ SIGKILL during second version backup isolates partial snapshot and retry rolls back all rows (3195.087495ms)
+✔ directory scope prevents replay across identical snapshot generations (1149.793488ms)
+SQLite snapshot bytes registry, active, previous [ 8192, 69632, 69632 ] limit 147456
+✔ snapshot byte budget covers registry and both versions down to the last byte (1505.608533ms)
+✔ snapshot cleanup retains foreign files, pending marker and published siblings (2658.102149ms)
+✔ published snapshot requires both trusted versions, checks stale pins and verifies an isolated rollback (2744.00585ms)
+✔ published single snapshot accepts explicit null only and cannot invent an earlier version (1432.758071ms)
+✔ published snapshot with a lost registry stays absent after a rollback request (1611.072416ms)
+Published snapshot active missing refused; registry unchanged
+Published snapshot active short refused; registry unchanged
+Published snapshot active substituted refused; registry unchanged
+Published snapshot active page refused; registry unchanged
+Published snapshot active frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · active (4670.405408ms)
+Published snapshot previous missing refused; registry unchanged
+Published snapshot previous short refused; registry unchanged
+Published snapshot previous substituted refused; registry unchanged
+Published snapshot previous page refused; registry unchanged
+Published snapshot previous frame refused; registry unchanged
+✔ published snapshot refuses missing, truncated, substituted, damaged page and altered last record · previous (4783.724397ms)
+✔ same-size file replacement after scanning a slot cannot pass a stable-generation check (3891.391246ms)
+✔ Khốc Hư · pinned Python observations keep both identities and every R26 input (74.568231ms)
+✔ Khốc Hư · natal grades and month-policy independence · origin-month (12241.15901ms)
+✔ Khốc Hư · natal grades and month-policy independence · prev-month (3448.419009ms)
+✔ Khốc Hư · natal grades and month-policy independence · split (7157.479188ms)
+✔ Khốc Hư · natal grades and month-policy independence · next-month (9258.920062ms)
+✔ Tràng Sinh · pinned exports preserve source names, dates, genders and branches (10.830663ms)
+✔ Tràng Sinh · 5,112 hours and all 3 columns · origin-month (7186.521013ms)
+✔ Tràng Sinh · 5,112 hours and all 3 columns · prev-month (6088.712832ms)
+✔ Tràng Sinh · 5,112 hours and all 3 columns · split (7838.819138ms)
+✔ Tràng Sinh · 5,112 hours and all 3 columns · next-month (7177.784451ms)
+✔ six stars cover every R18 date, both genders, 60 lunar years and 28 older frozen boards (254.104706ms)
+✔ six stars, 12 hours and four policies · male Dương (12678.291155ms)
+✔ six stars, 12 hours and four policies · male Âm (4139.795986ms)
+✔ six stars, 12 hours and four policies · female Dương (3900.073543ms)
+✔ six stars, 12 hours and four policies · female Âm (3780.755752ms)
+✔ Vietnamese lookup distinguishes flanking and same-palace pairs (9.334273ms)
+✔ frozen Python vectors cover R17, published month 12, and all 12 hours (72.732034ms)
+✔ 14 minor stars from two Python programs · Tý (4510.740868ms)
+✔ 14 minor stars from two Python programs · Sửu (2365.908828ms)
+✔ 14 minor stars from two Python programs · Dần (1848.702803ms)
+✔ 14 minor stars from two Python programs · Mão (1739.135805ms)
+✔ 14 minor stars from two Python programs · Thìn (3807.457414ms)
+✔ 14 minor stars from two Python programs · Tỵ (1809.080584ms)
+✔ 14 minor stars from two Python programs · Ngọ (2467.473979ms)
+✔ 14 minor stars from two Python programs · Mùi (1906.179952ms)
+✔ 14 minor stars from two Python programs · Thân (917.765534ms)
+✔ 14 minor stars from two Python programs · Dậu (806.00145ms)
+✔ 14 minor stars from two Python programs · Tuất (942.336335ms)
+✔ 14 minor stars from two Python programs · Hợi (904.245949ms)
+✔ seven flanking pairs in the glossary, never two stars on the same side (6.573682ms)
+✔ Canh has two distinct branch pairs, only Đinh Mậu Nhâm swap Khôi and Việt (148.533251ms)
+✔ Phượng Các and Giải Thần · two names and a documented element disagreement (13.626816ms)
+✔ Phượng Các and Giải Thần · origin-month (5664.22817ms)
+✔ Phượng Các and Giải Thần · prev-month (4426.435645ms)
+✔ Phượng Các and Giải Thần · split (6675.950383ms)
+✔ Phượng Các and Giải Thần · next-month (4390.847691ms)
+✔ Tết 2026 starts at midnight in Vietnam independent of browser zone (150.275661ms)
+✔ Owner calendar example, 27 December 2026 (48.835702ms)
+✔ King Wen sequence and moving lines from bottom (1.119309ms)
+✔ SIM formats, patterns and invalid length (8.775718ms)
+✔ Họ tên tự nguyện, giữ dấu và ưu tiên ý người đặt tên (17.922925ms)
+✔ Luận Thiên Cơ miếu vượng ở Quan Lộc chỉ khi đủ điều kiện (1.105391ms)
+✔ Đủ chủ đề cho 12 cung, 14 chính tinh, 24 cặp và 12 vị trí vòng Thái Tuế (0.458341ms)
+✔ Quẻ tĩnh có 64 lời bàn riêng, hào 9 của Càn đổi thành Khôn khi cả sáu cùng động (1.28604ms)
+✔ Nhật chủ Mộc sinh Hỏa, khắc Thổ, bị Kim khắc và được Thủy sinh (0.433077ms)
+✔ Mười lời mở sách trỏ đúng đoạn có căn cứ, giữ nguyên kết quả an sao (402.018899ms)
+✔ Kiểm tra tính toàn vẹn lời văn trên 60 năm, quét 12 giờ chi, hai giới, không làm chuẩn an sao (1899.444982ms)
+✔ Tuần theo sáu tuần Giáp, Triệt theo mười can · bảng 60 năm từ Giáp Tý (122.961586ms)
+✔ Nữ 12/08/1994 10:30 · bảy bước, đại hạn và năm 2026 theo hồ sơ minh họa (38.944335ms)
+✔ Nam 25/07/1990 01:30 · so Tuần Triệt, không gộp hai bảng Tứ Hóa Canh (6.734021ms)
+✔ Bát Tự 31/01/1990 14:20 trước Lập Xuân và 20/06/1995 07:40 sau Mang chủng (1.379968ms)
+✔ Đối chiếu thứ tự tàng can của 12 chi từ thư viện MIT và mười vai với Nhật chủ Nhâm (4.881307ms)
+✔ Tý muộn · Quý Hợi sang Giáp Tý, giữ nguyên thời điểm tiết khí và cùng can giờ (1.221957ms)
+✔ Pages restricts dynamic route, forbids requests containing questions and issues one no-store receipt (464.158443ms)
+✔ Sấp 2, ngửa 3, six groups, reject incomplete and sparse receipts (6.581065ms)
+✔ Tiệm, Tổn, Thái and Chu Hi reading priorities (1.914647ms)
+✔ 4096 states, all 8 palaces × 8 stages, mutual and changed line structure (233.369334ms)
+✔ 14 Sep Truân → Tỷ, hidden Tài under line 3 (157.871047ms)
+✔ 16 Sep Cấu → Tụng, active Hợi and hidden Dần (0.475ms)
+✔ 20 Sep Hằng → Tiểu Quá, preserve multiple matches (0.339644ms)
+✔ 22 Sep Thăng → Tỉnh, transformed role uses Chấn, not Khảm (0.375708ms)
+✔ Mai Hoa, lunar 15/8 year Ngọ hour Thìn (1.271613ms)
+✔ Hàn lộ and lunar month change occur on different days (6.636697ms)
+✔ 1985 and 36 tuổi mụ, Tam Tai and age 66 (3.377766ms)
+✔ Bát Trạch, century change and male/female central palace (0.463516ms)
+✔ 51K-678.39, Hà Đồ and Mai Hoa plate example (1.075007ms)
+✔ Registration part only, leading zeros, series separators, no nút on SIM (0.366496ms)
+✔ All ten supplied transformation rows, as a separate overlay (93.827272ms)
+✔ Different readings use the actual element relation, changing paperwork and hidden role (1.930828ms)
+✔ Chu Dịch · 64 headings, lower/upper, eight palaces, Thế/Ứng and 384 can chi (63.347207ms)
+✔ Tuần Không across sixty days, every line and every flipped line · Lục Thân follows the original palace (1134.959287ms)
+✔ Multiple roles are all shown, even in a still figure (60.161897ms)
+✔ Civil midnight UTC+7 · 50 published dates, including leap six and Tết (454.239062ms)
+✔ Tết and Lập Xuân in either order, alert at both sides only near the change (84.848319ms)
+✔ Kim Lâu digit sum vs independent ages, no annual penalties in day ranking (13.995439ms)
+✔ local reading remains separate, source-labelled and profile-specific (496.748009ms)
+✔ offline glossary covers the 105 actual stars and four distinct markers (40.945143ms)
+✔ 32 same-palace prompts are conditional on both frozen Python positions (530.050032ms)
+✔ every observed pair of majors has one prompt and glossary entry (1.929013ms)
+✔ seven trine rules use the actual frozen branches, never borrowed or opposing stars (99.036791ms)
+✔ Solar midnight before Tết · distinguish local date and date used for placement (186.997513ms)
+✔ Solar guard covers both sides including exactly 120 seconds at 23:00 and midnight (3.851174ms)
+MATRIX Giáp 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Ất 13 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",2,2,0,0,0],["next-month",3,3,1,0,0]]
+MATRIX Bính 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Đinh 21 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Mậu 9 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Kỷ 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+MATRIX Canh 8 [["origin-month",0,0,0,8,8],["prev-month",0,0,0,8,8],["split",2,2,1,8,8],["next-month",2,2,1,8,8]]
+MATRIX Tân 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",2,2,0,0,0],["next-month",2,2,0,0,0]]
+MATRIX Nhâm 8 [["origin-month",0,0,0,7,8],["prev-month",0,0,0,7,8],["split",1,1,1,7,8],["next-month",1,1,1,7,8]]
+MATRIX Quý 9 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",0,0,0,0,0],["next-month",0,0,0,0,0]]
+LEAP Giáp 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,2,0,0],["next-month",12,12,4,0,0]]
+LEAP Ất 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,0,0,0],["next-month",12,12,0,0,0]]
+LEAP Bính 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,4,0,0],["next-month",12,12,8,0,0]]
+LEAP Đinh 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,3,0,0],["next-month",12,12,6,0,0]]
+LEAP Mậu 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",4,4,4,0,0],["next-month",8,8,8,0,0]]
+LEAP Kỷ 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,4,0,0],["next-month",12,12,8,0,0]]
+LEAP Canh 12 [["origin-month",0,0,0,10,12],["prev-month",0,0,0,10,12],["split",6,6,1,10,12],["next-month",12,12,3,10,12]]
+LEAP Tân 8 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",4,4,2,0,0],["next-month",8,8,4,0,0]]
+LEAP Nhâm 12 [["origin-month",0,0,0,11,12],["prev-month",0,0,0,11,12],["split",6,6,5,11,12],["next-month",12,12,10,11,12]]
+LEAP Quý 12 [["origin-month",0,0,0,0,0],["prev-month",0,0,0,0,0],["split",6,6,3,0,0],["next-month",12,12,7,0,0]]
+✔ MATRIX · Two Python references × four leap policies · Giáp (694.048142ms)
+✔ MATRIX · Two Python references × four leap policies · Ất (299.090307ms)
+✔ MATRIX · Two Python references × four leap policies · Bính (285.946255ms)
+✔ MATRIX · Two Python references × four leap policies · Đinh (279.709186ms)
+✔ MATRIX · Two Python references × four leap policies · Mậu (191.632623ms)
+✔ MATRIX · Two Python references × four leap policies · Kỷ (154.77137ms)
+✔ MATRIX · Two Python references × four leap policies · Canh (155.554841ms)
+✔ MATRIX · Two Python references × four leap policies · Tân (202.582759ms)
+✔ MATRIX · Two Python references × four leap policies · Nhâm (133.701569ms)
+✔ MATRIX · Two Python references × four leap policies · Quý (86.682804ms)
+✔ LEAP · Two Python references × four leap policies · Giáp (152.403415ms)
+✔ LEAP · Two Python references × four leap policies · Ất (236.936282ms)
+✔ LEAP · Two Python references × four leap policies · Bính (100.140408ms)
+✔ LEAP · Two Python references × four leap policies · Đinh (127.668364ms)
+✔ LEAP · Two Python references × four leap policies · Mậu (158.277776ms)
+✔ LEAP · Two Python references × four leap policies · Kỷ (177.329052ms)
+✔ LEAP · Two Python references × four leap policies · Canh (314.884441ms)
+✔ LEAP · Two Python references × four leap policies · Tân (114.783212ms)
+✔ LEAP · Two Python references × four leap policies · Nhâm (323.340039ms)
+✔ LEAP · Two Python references × four leap policies · Quý (269.756705ms)
+✔ 100 original input vectors include 8 leap rows and all 10 stems (0.317754ms)
+✔ all 28 leap months have both sides of the split and both ends (0.307782ms)
+✔ R17 fixtures reproduce previous Python boards including the explicit split (7.260891ms)
+✔ hold unresolved Water and Fire discrepancy across all 25 element pairs (7.303499ms)
+✔ 900 solar gates · compare first UTC+7 second and minute with both independent tables (4741.086456ms)
+✔ Lập Xuân 2026 · difference visible to the minute, no change to the primary calculation (6.356697ms)
+✔ Thái Tuế sources preserve twelve identities, Tử Phù spelling and separate Quan Phủ control (96.754316ms)
+✔ Thái Tuế Python vs JS · Dương nam (9854.662029ms)
+✔ Thái Tuế Python vs JS · Âm nam (5800.591263ms)
+✔ Thái Tuế Python vs JS · Dương nữ (4114.858234ms)
+✔ Thái Tuế Python vs JS · Âm nữ (7626.98035ms)
+✔ Thái Tuế glossary separates similarly named stars and records the second spelling (38.440397ms)
+✔ four natal trines use frozen members, no substitution by an annual star or the other Quan (2230.413225ms)
+✔ VN reference Python #0 (1216.125852ms)
+✔ VN reference Python #1 (274.980975ms)
+✔ VN reference Python #2 (211.086542ms)
+✔ VN reference Python #3 (102.216224ms)
+✔ VN reference Python #4 (59.375589ms)
+✔ VN reference Python #5 (183.038343ms)
+✔ VN reference Python #6 (131.880692ms)
+✔ VN reference Python #7 (68.930947ms)
+✔ VN reference Python #8 (58.342507ms)
+✔ VN reference Python #9 (81.958246ms)
+✔ VN reference Python #10 (77.358316ms)
+✔ VN reference Python #11 (89.325246ms)
+✔ VN reference Python #12 (83.836818ms)
+✔ VN reference Python #13 (203.925941ms)
+✔ VN reference Python #14 (54.334865ms)
+✔ VN reference Python #15 (68.644141ms)
+✔ VN reference Python #16 (31.115912ms)
+✔ VN reference Python #17 (51.632343ms)
+✔ VN reference Python #18 (38.94774ms)
+✔ VN reference Python #19 (84.999388ms)
+✔ VN reference Python #20 (68.385189ms)
+✔ VN reference Python #21 (45.712002ms)
+✔ VN reference Python #22 (94.90978ms)
+✔ VN reference Python #23 (65.843366ms)
+✔ VN reference Python #24 (35.438024ms)
+✔ VN reference Python #25 (6.044508ms)
+✔ VN reference Python #26 (246.375138ms)
+✔ VN reference Python #27 (2.607036ms)
+✔ VN year change, early, late Zi and leap policy (17.07171ms)
+✔ NOAA explicit longitude moves across midnight before Zi policy (10.358959ms)
+✔ Published Vietnamese month starts and fifteenths 2025 (51.597544ms)
+✔ Published Vietnamese month starts and fifteenths 2026 (23.793173ms)
+✔ all 60 year pairs, gender and hour directions, complete major and transformation invariants (3781.339311ms)
+✔ solar correction and late Zi cannot escape the civil support window (109.590511ms)
+✔ Lộc Tồn anchor and twelve distinct members, Quan Phù control, same 213 dates as R19 (136.02911ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Dương nam (10742.195145ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Âm nam (7709.83161ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Dương nữ (4676.270509ms)
+✔ Bác Sĩ pinned Python grades, direction and month · Âm nữ (4561.459045ms)
+✔ paired gender reversal leaves the anchor, Bác Sĩ and Phi Liêm fixed (306.884615ms)
+✔ opposing pairs require both natal branches and appear only at the two ends (1420.835366ms)
+✔ offline cycle order and alternate spellings keep the two Quan stars distinct (4.055674ms)
+✔ Six natal identities and exactly three distinct annual identities (50.342778ms)
+✔ Natal and annual year stars · two pinned sources and 5,112 instants · origin-month (10953.441518ms)
+✔ Natal and annual year stars · two pinned sources and 5,112 instants · prev-month (4552.492265ms)
+✔ Natal and annual year stars · two pinned sources and 5,112 instants · split (2876.573048ms)
+✔ Natal and annual year stars · two pinned sources and 5,112 instants · next-month (3404.8338ms)
+✔ Received text · pinned 64 judgments, 64 Great Images, 384 bottom-up lines and two uses (56.063237ms)
+✔ Priority images · example words are preserved without editorial variants (0.320423ms)
+✔ All 4096 casts point at the right primary text, secondary text and figure (350.140236ms)
+✔ Late Zi · all changes of calendar agreement checked against independent civil intervals (39.320006ms)
+ℹ tests 277
+ℹ suites 0
+ℹ pass 277
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 407589.070006
+
+> zivyra-foundation@0.2.0 dataset:check
+> node src/check-dataset.mjs
+
+{
+  "count": 66,
+  "totalBytes": 38577854830,
+  "shards": 60,
+  "mode": "METADATA_ONLY",
+  "interpretationEnabled": false,
+  "licenseStatus": "HOLD"
+}
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  900.8kb
+  .dist-staging/app.js     337.4kb
+
+⚡ Done in 3044ms
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  900.8kb
+  .dist-staging/app.js     337.4kb
+
+⚡ Done in 1537ms
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/_routes.json: OK
+dist/_worker.js: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+_routes.json 55 gzip 69
+_worker.js 1247 gzip 625
+app.js 345540 gzip 102865
+icon.svg 380 gzip 251
+index.html 27656 gzip 8249
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 28575 gzip 7241
+sw.js 1767 gzip 856
+worker.js 922396 gzip 286298
+total bytes 1389958
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
+UTC
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+Asia/Ho_Chi_Minh
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+America/Los_Angeles
+12ee787dde8ea544cf80dd52e5cf305541642a87dd160caa26cae7966eb0b606
+NOAA vs Astronomy Engine solar angle, one local noon per civil day { count: 27394, maxSeconds: 48.397775512047986 }
+iztro not representable: fixture 24
+iztro not representable: fixture 25
+Cross-profile shared features only (12 palaces, body, soul palace, decades and majors) { matched: 26, blocked: 2, different: 0 }
+120 882aafa33ab975f31bba681bca12a34a06ae2630a6ac31e6c45ab763749bec24
+Chromium 156.0.8078.79
+PASS 1440px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 1440px Nguồn & phương pháp light and dark, bundled Vietnamese font
+PASS 1440px separate reference, age bounds and 17 annual stars
+PASS 1440px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 1440px offline glossary without chart, accents, groups and markup
+PASS 1440px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 1440px clear, invalid date and unknown time
+PASS 1440px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 1440px Thái Tuế natal, annual age change, spelling, offline search and leap month
+PASS 1440px Lộc Tồn, Bác Sĩ, directions, missing grades, Quan Phù and Quan Phủ, offline oppositions
+PASS 1440px 14 minor stars, separate leap shifts, grade differences and flanking pairs
+PASS 1440px major positions, missing grade, independent month effects and relation warning
+PASS 1440px six stars, leap invariance and disputed starts
+PASS 1440px offline same-palace different hosts, solar midnight and Zi HOLD
+PASS 1440px stale result and in-flight edit invalidation, pin preserved
+PASS 1440px worker markup rendered as text only
+PASS 768px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 768px Nguồn & phương pháp light and dark, bundled Vietnamese font
+PASS 768px separate reference, age bounds and 17 annual stars
+PASS 768px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 768px offline glossary without chart, accents, groups and markup
+PASS 768px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 768px clear, invalid date and unknown time
+PASS 768px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 768px Thái Tuế natal, annual age change, spelling, offline search and leap month
+PASS 768px Lộc Tồn, Bác Sĩ, directions, missing grades, Quan Phù and Quan Phủ, offline oppositions
+PASS 768px 14 minor stars, separate leap shifts, grade differences and flanking pairs
+PASS 768px major positions, missing grade, independent month effects and relation warning
+PASS 768px six stars, leap invariance and disputed starts
+PASS 768px offline same-palace different hosts, solar midnight and Zi HOLD
+PASS 768px stale result and in-flight edit invalidation, pin preserved
+PASS 768px worker markup rendered as text only
+PASS 360px chart 12 palaces, detail, CSP, no horizontal page overflow, no external requests, no URL PII or storage
+PASS 360px Nguồn & phương pháp light and dark, bundled Vietnamese font
+PASS 360px separate reference, age bounds and 17 annual stars
+PASS 360px dark, age, star, PNG/PDF downloads, opt-in save and 12-house comparison
+PASS 360px offline glossary without chart, accents, groups and markup
+PASS 360px offline service-worker reload, IndexedDB restore, offline chart and delete
+PASS 360px clear, invalid date and unknown time
+PASS 360px VN day 30, iztro HOLD, CN conversion, static-only GET allowlist
+PASS 360px Thái Tuế natal, annual age change, spelling, offline search and leap month
+PASS 360px Lộc Tồn, Bác Sĩ, directions, missing grades, Quan Phù and Quan Phủ, offline oppositions
+PASS 360px 14 minor stars, separate leap shifts, grade differences and flanking pairs
+PASS 360px major positions, missing grade, independent month effects and relation warning
+PASS 360px six stars, leap invariance and disputed starts
+PASS 360px offline same-palace different hosts, solar midnight and Zi HOLD
+PASS 360px stale result and in-flight edit invalidation, pin preserved
+PASS 360px worker markup rendered as text only
++ test qa = base
++ sha256sum dist/NOTICE.txt dist/_headers dist/_routes.json dist/_worker.js dist/app.js dist/icon.svg dist/index.html dist/manifest.webmanifest dist/serif-vi.woff2 dist/styles.css dist/sw.js dist/worker.js
++ timeout 180 python -u scripts/pwa-qa.py
+PASS migrate exact legacy shell and preserve unrelated caches
+PASS failed worker asset 503 leaves active shell intact without broken cache
+PASS pending notice and version A held until both tabs close, A retired on activation
+PASS offline launch of version B after update despite long HTTP max-age, 9 static entries including the font
++ node scripts/reading-sources.mjs
+PASS 1990 Lập Xuân within ±1 min at UTC+7 9 14 first minute on new side listed minute
+PASS 2025 Lập Xuân within ±1 min at UTC+7 21 10 first minute on new side following minute
+PASS 2026 Lập Xuân within ±1 min at UTC+7 3 2 first minute on new side listed minute
+PASS 2027 Lập Xuân within ±1 min at UTC+7 8 46 first minute on new side following minute
+PASS solar month boundary 2026 2 4
+PASS solar month boundary 2026 3 5
+PASS solar month boundary 2026 4 5
+PASS solar month boundary 2026 5 5
+PASS solar month boundary 2026 6 5
+PASS solar month boundary 2026 7 7
+PASS solar month boundary 2026 8 7
+PASS solar month boundary 2026 9 7
+PASS solar month boundary 2026 10 8
+PASS solar month boundary 2026 11 7
+PASS solar month boundary 2026 12 7
+PASS solar month boundary 2027 1 5
+PASS LN.Mệnh walk invariants on 60 years × 2 × 120 ages. Not independent school acceptance.
+HOLD can Canh · Khoa, Kỵ · supplied example [ 'Thái Âm', 'Thiên Đồng' ] lasotuvi [ 'Thiên Đồng', 'Thái Âm' ]
+HOLD Thiên Phủ · supplied example đắc, brightness in Nô Bộc null
++ echo PASS
+PASS

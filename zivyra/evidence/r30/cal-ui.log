@@ -1,0 +1,5 @@
+PASS 360 solar correction, late Zi, stale output cleared and upper limit
+PASS 360 offline, 75 annual totals, 61 intervals, rollover and invalid dates, no outbound requests
+PASS 1440 solar correction, late Zi, stale output cleared and upper limit
+PASS 1440 offline, 75 annual totals, 61 intervals, rollover and invalid dates, no outbound requests
+PASS

@@ -1,0 +1,41 @@
+[
+  {
+    "longitude": 102,
+    "dates": 987,
+    "samples": 11844,
+    "near": 1000,
+    "range": 5,
+    "accepted": 10839,
+    "previous": 2964,
+    "next": 0,
+    "late": 2708,
+    "returned": 1482,
+    "maxErrorSeconds": 46
+  },
+  {
+    "longitude": 105,
+    "dates": 987,
+    "samples": 11844,
+    "near": 1814,
+    "range": 4,
+    "accepted": 10026,
+    "previous": 1306,
+    "next": 492,
+    "late": 2465,
+    "returned": 653,
+    "maxErrorSeconds": 46
+  },
+  {
+    "longitude": 110,
+    "dates": 987,
+    "samples": 11844,
+    "near": 324,
+    "range": 5,
+    "accepted": 11515,
+    "previous": 0,
+    "next": 1810,
+    "late": 2877,
+    "returned": 0,
+    "maxErrorSeconds": 46
+  }
+]

@@ -62,3 +62,9 @@ Mở doi-chieu-lich.html trong gói R29. Chọn ngày 20/03/1985 và lần lư�
 [Danh sách mốc 23 giờ](../evidence/r29/zi.csv) ghi ngày dân sự ban đầu ở cột civilDay. Hai cột kế tiếp cho biết các trường lệch khi giữ ngày và sang ngày tiếp. Có 31 ngày từ trùng sang lệch, 31 ngày từ lệch sang trùng, 30 ngày đổi nhóm trường lệch. Dòng cuối là 31/12/2050, phải dừng khi đổi ngày. Nhãn same nghĩa là trùng ba trường lịch, không xác nhận nội dung bên trong kho. Danh sách khoảng bên dưới bảng tra vẫn tính theo ngày dùng để tra.
 
 Trong mã dự án đầy đủ, chạy node scripts/audit-zi-calendar.mjs "DIR" sau khi cài theo khóa. Đầu ra chuẩn là bảng CSV, luồng lỗi chuẩn chứa thống kê JSON khi chạy thành công. So với [tổng kiểm](../evidence/r29/zi.json). Không chạy trên dữ liệu cá nhân, không nạp kho nội dung. Giữ nguyên phân loại quyền của R04.
+
+## R30 · Phân biệt giờ đồng hồ và ngày an sao
+
+Mở `doi-chieu-lich.html` trực tiếp khi máy ngoại tuyến. Chọn **Thử giờ mặt trời** và nhập 29/01/2025 lúc 00 giờ 05, kinh độ mẫu 105° Đông. Giờ hiệu chỉnh xấp xỉ 23 giờ 52 phút 29 giây ngày 28/01. Giữ ngày sẽ tra 28/01. Chọn sang hôm sau sẽ tra 29/01, tức mùng Một Tết. Thử 00 giờ 13 để thấy bảng dừng khi giờ hiệu chỉnh quá gần nửa đêm.
+
+Các kinh độ dùng để thử, không định vị người xem. Quy ước UTC+7, từ 1976 đến 2050. [Kết quả đối chiếu](../evidence/r30/solar.json) chỉ áp dụng cho mẫu đã thử. Bảng không mở kho lá số. Có thể tái tạo bằng `node scripts/calendar-report.mjs > bang-thu.html` từ thư mục đã giải nén.

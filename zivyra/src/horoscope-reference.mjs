@@ -149,6 +149,8 @@ export function referenceNatal(n) {
     84: wrap(6 + h),
     85: wrap(2 + h),
   };
+  // SaoGiaiThan delegates to SaoPhuongCac in the pinned horoscope source.
+  positions[83] = positions[64];
   // Horoscope puts Thai before Dưỡng. Keep the opposite lasotuvi order intact.
   lifeCycle.forEach((id, i) => {
     positions[id] = wrap(start + dir * i);
@@ -232,6 +234,7 @@ const wealthIds = [27, ...bacSiCycle];
 const yearStarIds = [98, 78, 79, 80, 104, 105];
 const khocHuIds = [69, 70];
 const comparedIds = [
+  83,
   81,
   82,
   71,
@@ -321,6 +324,7 @@ function compareMinors(chart, original, ref) {
     thaiTue,
     life: lifeCycle.map(compare),
     yearStars: yearStarIds.map(compare),
+    phuong: [83, 64].map(compare),
     giai: [81, 82].map(compare),
     duc: [71, 72].map(compare),
     khocHu: khocHuIds.map(compare),

@@ -1,0 +1,24 @@
+[
+  {
+    "lateZi": "current-day",
+    "dates": 991,
+    "samples": 11892,
+    "near": 1032,
+    "same": 679,
+    "different": 10181,
+    "entersGap": 64,
+    "leavesGap": 66,
+    "changedFields": 61
+  },
+  {
+    "lateZi": "next-day",
+    "dates": 991,
+    "samples": 11892,
+    "near": 1032,
+    "same": 681,
+    "different": 10179,
+    "entersGap": 64,
+    "leavesGap": 66,
+    "changedFields": 61
+  }
+]

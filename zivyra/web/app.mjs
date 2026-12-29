@@ -161,6 +161,9 @@ function timeNote(n) {
   const hour = solar?.hour ?? n.clockHour;
   const steps = [];
   if (solar) {
+    const base = new Date(Date.UTC(n.solar.year, n.solar.month - 1, n.solar.day + solar.dayOffset));
+    const local = [base.getUTCDate(), base.getUTCMonth() + 1, base.getUTCFullYear()].join('/');
+    const delta = Math.abs(solar.correctionSeconds);
     const when = ['hôm trước', 'cùng ngày', 'hôm sau'][solar.dayOffset + 1];
     steps.push(
       'Giờ sinh ' +
@@ -169,12 +172,22 @@ function timeNote(n) {
         clock(solar.hour, solar.minute, solar.second) +
         ' ' +
         when +
-        '.',
+        ' (' +
+        local +
+        ').',
+      'Hiệu chỉnh ' +
+        (solar.correctionSeconds < 0 ? 'lùi ' : solar.correctionSeconds > 0 ? 'tiến ' : '') +
+        Math.floor(delta / 60) +
+        ' phút ' +
+        (delta % 60) +
+        ' giây.',
     );
   }
   if (hour === 23)
     steps.push(n.lateZi === 'next-day' ? 'Tý muộn tính sang ngày kế tiếp.' : 'Tý muộn giữ nguyên ngày.');
   if (hour === 0) steps.push('Tý đầu ngày giữ nguyên ngày.');
+  if (solar && (solar.dayOffset || hour === 23 || hour === 0))
+    steps.push('Sau khi xét giờ Tý, ngày an sao là ' + fmt(n.adjustedSolar) + '.');
   if (n.lunar.leapMonth && n.leapPolicy === 'split')
     steps.push(
       n.lunar.day <= 15
@@ -739,6 +752,39 @@ function showLife({ life, ref, majors, rows, shifted }) {
   }
   return group;
 }
+function showPhuong({ phuong, ref }) {
+  const group = node('details');
+  group.id = 'phuong-comparison';
+  const [giai, phuongCac] = phuong;
+  const branch = giai.main.branch;
+  const palace = current.palaces.find((p) => p.branch === branch);
+  const together = ['origin', 'main', 'reference'].every(
+    (side) => giai[side].branch === phuongCac[side].branch,
+  );
+  group.append(
+    node('summary', 'Giải Thần và Phượng Các · năm ' + BRANCH_VN[(ref.year - 4) % 12]),
+    node(
+      'h4',
+      together ? 'Đồng cung tại ' + BRANCH_VN[branch] + ' · cung ' + vn(palace.id) : 'Cần đối chiếu vị trí',
+    ),
+    cycleTable(phuong),
+    node(
+      'p',
+      'Từ Tuất ứng với năm Tý, đếm ngược mỗi năm một cung tới chi năm sinh để an Phượng Các. Giải Thần đi cùng Phượng Các. Đổi tuổi xem hoặc cách tính tháng nhuận không làm hai sao này di chuyển.',
+    ),
+    node('h4', 'Cùng vị trí, khác cách ghi ngũ hành'),
+    node(
+      'p',
+      'Cả hai nguồn ghi Giải Thần thuộc Mộc. Riêng Phượng Các, lasotuvi ghi Thổ, horoscope ghi Mộc. Dấu — trong bảng chỉ độ sáng chưa được ghi.',
+    ),
+    node(
+      'p',
+      'Giải Thần gợi việc tháo gỡ, Phượng Các gợi sự nhã nhặn. Khi hai bên đều có lý, lời nào giúp người kia giữ thể diện mà việc khó vẫn được nói rõ?',
+      'hint',
+    ),
+  );
+  return group;
+}
 function showGiai({ giai, shifted }, { lunar, effective }) {
   const group = node('details');
   group.id = 'giai-comparison';
@@ -1069,6 +1115,7 @@ function showReference(age) {
   const out = $('reference-body');
   const expanded = $('major-comparison')?.open;
   const lifeExpanded = $('life-comparison')?.open;
+  const phuongExpanded = $('phuong-comparison')?.open;
   const giaiExpanded = $('giai-comparison')?.open;
   const ducExpanded = $('duc-comparison')?.open;
   const khocExpanded = $('khoc-hu-comparison')?.open;
@@ -1152,6 +1199,8 @@ function showReference(age) {
   out.append(byRule);
   const year = r.year + age - 1;
   const stars = flowStars(r, year);
+  const phuongGroup = showPhuong(comparison);
+  phuongGroup.open = Boolean(phuongExpanded);
   const giaiGroup = showGiai(comparison, current.normalized);
   giaiGroup.open = Boolean(giaiExpanded);
   const ducGroup = showDuc(comparison);
@@ -1175,6 +1224,7 @@ function showReference(age) {
     khocGroup,
     ducGroup,
     giaiGroup,
+    phuongGroup,
     thaiTue,
     node('h4', 'Theo horoscope · Năm sinh âm ' + r.year),
     node('p', [r.napAm, r.cuc, r.relation].join(' · ')),

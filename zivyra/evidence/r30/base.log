@@ -1,0 +1,17 @@
+d9562e51bd011fa8ae0032956decb3d546c1c3b6 934746c384076351394fc39783c6ee1046d08ff7 f7420e0d17c236762ae711d4af52e4cd5700e23f Handoff: record R29 and resume R30
+f7420e0d17c236762ae711d4af52e4cd5700e23f 7ddb311ced802211e1224b00b1e426c548ce7036 9b4eb2cfa8aebf29a6fd4af5278b63ccb0b81842 R29: compare Thien Giai and Dia Giai and audit late Zi calendar boundaries
+## dev/zivyra-r01-foundation...origin/dev/zivyra-r01-foundation
+?? evidence/r30/
+714 /workspace/scratch/r30/checked
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/_routes.json: OK
+dist/_worker.js: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
