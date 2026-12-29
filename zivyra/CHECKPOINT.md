@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R30
+# ZIVYRA — Checkpoint R03–R31
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R30** [QA và tài nguyên](docs/R30-QA.md) · [Tiếp tục R31](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R31** [QA và tài nguyên](docs/R31-QA.md) · [Tiếp tục R32](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -1138,3 +1138,62 @@ zivyra/web/books.mjs
 ```
 
 Mốc bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log, patches/complete.patch, patches/complete.files và PROMPT-R31.md trong gói R30 để lấy cả hai mốc và lệnh khôi phục.
+
+## R31 · Ba cuốn sách, Thiên Quan, Thiên Phúc và giờ mặt trời lúc giao tiết
+
+R31 · HEAD 63473391fab18b3729c116c7817605f9068c5e16 · Tree 5a471f71833edab205edf10cc06dd8cf7b4bae83 · Parent 7e9f41a48fd655ff6ffad99906b758e24fdf3146
+
+Bàn giao R30 · HEAD 7e9f41a48fd655ff6ffad99906b758e24fdf3146 · Tree db23efd68858aa2a291849d62eebd367d9663a3f · Parent d6d9a0546ee0c07b682bf60bb397f49a515869de
+
+[QA](docs/R31-QA.md) · [Kiểm thử](evidence/r31/verification.log) · [Giao diện](evidence/r31/ui.log) · [Bản dựng](evidence/r31/dist.log) · [Máy bàn](docs/DESKTOP-01-01.md)
+
+PASS 288/288 ứng dụng, 2/2 hạ tầng mô phỏng, 27 lệnh upstream, 20.448 lượt đối chiếu cặp sao, 13.500 lượt kiểm giờ mặt trời quanh 900 mốc tiết. FAIL nếu yêu cầu trùng hành Thiên Phúc hoặc khớp cả 929 ngày lịch. WAIT chuyên gia, thiết bị vật lý và máy nhận. Giữ HOLD về quyền và tài nguyên. Ổ Codex Cloud còn 4,63 GB lúc QA, cần thêm 33,94 GB cho một bản nén mới. Không nâng Pages R24, không bật lịch tự chạy. Chưa RC.
+
+Tệp triển khai
+
+```
+zivyra/docs/DESKTOP-01-01.md
+zivyra/docs/R31-QA.md
+zivyra/evidence/r31/base.log
+zivyra/evidence/r31/baseline.log
+zivyra/evidence/r31/books-ui.log
+zivyra/evidence/r31/cal-ui.log
+zivyra/evidence/r31/dist.log
+zivyra/evidence/r31/edition-tests.log
+zivyra/evidence/r31/extra.log
+zivyra/evidence/r31/focus.log
+zivyra/evidence/r31/gates.csv
+zivyra/evidence/r31/gates.json
+zivyra/evidence/r31/kit.log
+zivyra/evidence/r31/pdf.log
+zivyra/evidence/r31/ready.log
+zivyra/evidence/r31/rebuild.log
+zivyra/evidence/r31/replay.log
+zivyra/evidence/r31/storage.log
+zivyra/evidence/r31/ui.log
+zivyra/evidence/r31/upstream.log
+zivyra/evidence/r31/verification.log
+zivyra/evidence/r31/volumes.log
+zivyra/scripts/audit-solar-gates.mjs
+zivyra/scripts/calendar-report-qa.py
+zivyra/scripts/calendar-report.mjs
+zivyra/scripts/editions-qa.py
+zivyra/scripts/r31-qa.py
+zivyra/scripts/reference-minors.py
+zivyra/src/horoscope-reference.mjs
+zivyra/src/solar-gate.mjs
+zivyra/tests/editions.test.mjs
+zivyra/tests/fixtures/quan-phuc.json
+zivyra/tests/quan-phuc.test.mjs
+zivyra/tests/solar-gate.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/essays.mjs
+zivyra/web/gate-panel.mjs
+zivyra/web/reading.mjs
+zivyra/web/styles.css
+zivyra/web/tools.mjs
+zivyra/web/worker.mjs
+```
+
+Mốc bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log, patches/complete.patch, patches/complete.files và PROMPT-R32.md trong gói R31 để lấy cả hai mốc và lệnh khôi phục.

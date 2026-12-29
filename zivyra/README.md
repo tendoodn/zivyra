@@ -1,4 +1,10 @@
-**R30 · Nhánh phát triển** · [QA và tài nguyên](docs/R30-QA.md) · [Tiếp tục R31](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
+**R31 · Nhánh phát triển** · [QA và tài nguyên](docs/R31-QA.md) · [Tiếp tục R32](SESSION-RECOVERY.md) · [Các mốc Git](CHECKPOINT.md) · [Máy bàn 01/01](docs/DESKTOP-01-01.md)
+
+Đọc ba bản mẫu Trọn Đời, Duyên Phận và Gia Đình trong gói bàn giao. Xem scripts/editions-qa.py để xuất lại.
+
+Thử 15/07/1990 lúc 08 giờ, mở **Thiên Quan và Thiên Phúc**. Trong bảng tra lịch, chọn Kinh Trập năm 2014, chuyển từ phút đầu sang phút kế tiếp. Trang công khai giữ R24.
+
+**R30** · [QA và tài nguyên](docs/R30-QA.md) · [Lịch sử R30](CHECKPOINT.md)
 
 Thử 15/07/1990 lúc 08 giờ, chọn chia tháng nhuận từ ngày 16, mở **Giải Thần và Phượng Các**. Trong bảng tra lịch, thử ngày 29/01/2025 lúc 00 giờ 05 tại 105° Đông và đổi quy ước Tý muộn. Trang công khai giữ R24.
 
