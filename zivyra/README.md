@@ -1,4 +1,8 @@
-**R36 · Nhánh phát triển** · [Báo cáo](docs/R36-QA.md) · [Tiếp tục R37](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+**R37 · Nhánh phát triển** · [Báo cáo](docs/R37-QA.md) · [Tiếp tục R38](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Năm bản sách A5 dùng hồ sơ mẫu. Viết lại mười hai cung, liên kết chuyện nghề, tiền công và tình yêu. Kiểm tra tên trùng trong một gia đình. Chưa triển khai R37.
+
+**R36** · [Báo cáo](docs/R36-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Năm bản sách A5 dùng hồ sơ mẫu. Viết lại tuổi nhỏ, chặng mười năm và lời bàn từng năm của Sách Trọn Đời. Chưa triển khai R36.
 

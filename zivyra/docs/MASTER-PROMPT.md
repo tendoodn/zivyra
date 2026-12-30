@@ -1,8 +1,8 @@
-# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R36
+# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R37
 
 Owner Louis. Vai trò Lead Developer & Architect. Dự án độc lập AutoTax. Thấu hiểu bản mệnh – Khai mở tương lai.
 
-1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, docs/R28-QA.md, docs/R29-QA.md, docs/R30-QA.md, docs/R31-QA.md, docs/R32-QA.md, docs/R33-QA.md, docs/R34-QA.md, docs/R35-QA.md, docs/R36-QA.md, docs/DESKTOP-01-01.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code 13aa8f5a2d81f45d6595f5fbac3d8f834814674a. Commit bàn giao kế tiếp chỉ sửa tài liệu.
+1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, docs/R28-QA.md, docs/R29-QA.md, docs/R30-QA.md, docs/R31-QA.md, docs/R32-QA.md, docs/R33-QA.md, docs/R34-QA.md, docs/R35-QA.md, docs/R36-QA.md, docs/R37-QA.md, docs/DESKTOP-01-01.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code 5303366babb87bf1f273e6340388f6c915662b1e. Commit bàn giao kế tiếp chỉ sửa tài liệu.
 2. Chỉ làm trong zivyra/ trên dev/zivyra-r01-foundation của https://github.com/tendoodn/zivyra. Giữ main và Renhuai123/ziwei-doushu nguyên trạng. Không PR, force push, merge, Actions, lịch tự chạy, deploy, dịch vụ trả phí, đăng ký tên miền, telemetry, đưa secrets vào repo, đổi model hoặc chạy migration thật. Chỉ dùng tài nguyên miễn phí. Không công bố sản phẩm.
 3. Implementation first. Chạy lại QA trước rồi xử lý các HOLD trong báo cáo. Ưu tiên nguồn Việt độc lập có thẩm định, hồ sơ giờ theo vùng, trường phái và lưu tinh. Không thay expected bằng kết quả engine đang kiểm thử. Bảo toàn đường đi R02 và VN riêng. Chưa bật AI, chưa suy luận chắc chắn. Duyệt thuật ngữ và quyền từng trường trước dịch. Không trả lá số tương tự.
 4. Dữ liệu đích đủ 66 tệp, 60 shard. Không dùng corpus rút gọn. Không tải lớn khi chưa có quyền, tài nguyên và quyết định Owner. Đọc ba metadata, xác minh lại SHA, đo nguồn thật có kiểm soát sau khi được phép. Không đưa corpus vào Git hay bộ nhớ toàn phần. Cloudflare Pages và Supabase chỉ có dự thảo. Không lưu dữ liệu sinh trên cloud mặc định.
@@ -99,8 +99,14 @@ R35 · HEAD bd90f9af10c65d39fcb4364d03b9528670f5424a · Tree 75793cc10f0d3dcc6f4
 
 Ưu tiên R36 đọc liền năm sách, sửa lặp mô tả chính tinh giữa các chương Duyên Phận. Thử trường hợp nhiều người cùng tiểu hạn, trùng tên và cùng ngày sinh. Soát thêm quy ước sao phụ và đối chiếu độc lập các tháng lệch phút. Chạy node scripts/audit-month-turn.mjs đối chiếu evidence/r35/months.csv và giữ kiểm thử Lập Xuân R34. Không tải kho lớn, không deploy.
 
-## Mốc ưu tiên R36
+## Mốc R36
 
 R36 · HEAD 13aa8f5a2d81f45d6595f5fbac3d8f834814674a · Tree aed110da7d4dc8be28a0a2c96bac4ca638e155b5 · Parent 761cc7d0779f37e3ca79091cf37b268adf54f4cc
 
 Ưu tiên R37 đọc lại Trọn Đời như một độc giả, so sánh nhiều hồ sơ, xem các đoạn văn có nối được việc làm, tình thân và tiền bạc với lựa chọn thực tế chưa. Giữ lời đời thường, tránh gán sự kiện cho người xem. Tiếp tục sửa lặp giữa các chương Duyên Phận và thử gia đình nhiều người trùng tên. Giữ đối chiếu độc lập các ranh tháng, chưa tải kho lớn, không triển khai.
+
+## Mốc ưu tiên R37
+
+R37 · HEAD 5303366babb87bf1f273e6340388f6c915662b1e · Tree 49e6f541b50451b6416064cb785dbf2d7a3baa3d · Parent c11335906e5b95876e1f64fd8d44bb9c70b2ea70
+
+Ưu tiên R38 kiểm tra trải nghiệm đọc của nhiều lứa tuổi. Viết thêm tình huống riêng cho người đang đi học và đã nghỉ việc ở chương mười hai cung. Rà các câu ghép, phần căn cứ dài trên điện thoại và diễn tiến tình cảm giữa các năm. Kiểm thêm hồ sơ Duyên Phận khi hai người có cùng chính tinh. Không tải kho lớn, không deploy.
