@@ -98,34 +98,42 @@ function lens(c, id) {
 }
 const join = (...lines) => lines.filter(Boolean).join('\n\n');
 const cite = (x, op) => proof(x.p) + " · Đối cung " + proof(op.p);
+// The same dilemma has a different meaning to a child, a working adult and an elder.
+const threads = [
+  null,
+  ['đứng ra gánh vác','Lúc cả nhà còn phân vân, người lên tiếng trước thường được nhẹ lòng vì cuối cùng cũng có một quyết định. Về sau chính người ấy lại dễ thấy cô độc. Ai cũng đợi mình quyết, kể cả những hôm mình chỉ muốn được hỏi xem có mệt không.','trao lại cho người khác cả quyền chọn cách làm'],
+  ['giữ lời','Người coi trọng một lời đã nói thường nhớ rất rõ lúc ai đó làm mình thất vọng. Có một nỗi buồn kín hơn, ấy là lần chính mình đã cố hết sức mà vẫn phải xin người ta cho khất.','xin được sửa một lời hứa khi hoàn cảnh đôi bên đã đổi'],
+  ['giữ hòa khí','Có người nghe tiếng cười trở lại trong nhà mới ăn ngon được. Cũng vì quý bữa cơm yên ấm, họ dễ nuốt xuống một câu tủi thân. Qua nhiều năm, người bên cạnh có thể thật lòng tưởng rằng chuyện ấy chưa bao giờ làm họ đau.','kể điều mình đã buồn khi hai bên còn đủ gần để lắng nghe'],
+  ['tự lo lấy','Đồng tiền đầu tiên tự kiếm được có khi đáng nhớ vì từ hôm ấy, muốn mua một món nhỏ cho mẹ, mình đã có thể tự đi mua. Cái vui được tự lo cũng dễ khiến người ta thấy ngượng khi đến lượt mình cần nhờ ai đó.','đón nhận một sự giúp đỡ mà không vội tính ngày trả'],
+  ['làm chỗ dựa','Được ai đó tìm đến lúc họ cùng đường là một niềm tin lớn. Sau khi việc đã qua, điều có thể làm ta chạnh lòng là lâu lắm rồi chẳng ai ghé chơi chỉ để ngồi uống với mình chén nước.','giữ những tình thân còn có chuyện để kể cả khi chẳng ai cần nhờ vả'],
+  ['liệu trước mọi đường','Nghĩ trước được vài bước giúp ta tránh cho người thân nhiều phen vất vả. Phần ít ai thấy là bao nhiêu đêm mình đã sống thử trong đầu những chuyện có thể chẳng bao giờ xảy đến.','cho phép mình chọn khi vẫn còn một điều chưa biết'],
+  ['gìn giữ cơ nghiệp','Khi trong nhà từng có một thứ phải chắt chiu mới mua nổi, người giữ tiền nhớ cả những lần đã bớt đi một món mình thích. Ngày đủ đầy, đôi khi thói quen dành cho ngày mai vẫn còn nguyên, dù đứa trẻ mong một chuyến đi cùng mình đã sắp lớn.','dùng một phần của dành dụm khi người mình muốn chăm lo còn ở bên'],
+  ['chăm chút cho người thân','Có người chỉ nhìn đôi dép để ngoài hiên đã biết hôm nay ai về muộn. Họ nhớ từng điều nhỏ của người khác, rồi có lúc tủi vì điều mình mong nhất lại phải tự nói ra mới có người hay.','nói thành lời một điều mình cũng muốn được người khác làm cho'],
+  ['đi tìm những trải nghiệm mới','Bước vào một nơi lạ, ta được gặp cả một phần con người mình mà những người quen lâu năm chưa từng biết. Cái khó đến khi những buổi gặp đã thành quen, còn tay nghề thì cần nhiều năm lặng lẽ mới chín.','ở lại qua quãng ngày công việc đã quen mà tay nghề còn non'],
+  ['hỏi cho ra lẽ','Nhiều khi ta nhớ từng chữ trong một cuộc tranh luận mà quên mất người kia đã ngừng nói từ lúc nào. Có điều cần phân cho rõ ngay, cũng có điều phải đợi người trong cuộc yên lòng mới kể được tận gốc.','nghe hết câu chuyện trước khi tìm ra chỗ chưa hợp lý'],
+  ['giữ sự công bằng','Đứng giữa hai người mình quý, ta thường biết bên nào đang chịu thiệt. Khó hơn cả là nhận ra phần thiệt mà chính mình đã âm thầm nhận lấy cho hai bên được yên.','tính cả công sức của mình khi chia phần cho mọi người'],
+  ['che chở người đi sau','Người từng đi qua một quãng đường khổ thường muốn chỉ cho con em lối dễ hơn. Nhưng có một niềm kiêu hãnh rất trẻ mà chính mình ngày xưa cũng từng có, ấy là được về nhà báo tin con đã tự làm được rồi.','đứng đủ gần để người sau có thể quay về hỏi khi cần'],
+  ['tự quyết lúc khó khăn','Trong cơn gấp, người dám quyết thường gác nỗi sợ của mình lại sau cùng. Đến lúc mọi người đã yên, có khi họ mới thấy tay mình run. Nếu chỉ kể phần gan dạ, ta sẽ bỏ sót phần người ấy đã phải chịu một mình.','cho một người mình tin biết mình cũng có lúc sợ'],
+  ['làm lại từ đầu','Khi nhận ra con đường đã đi không còn hợp, điều khó nói với người nhà có lẽ là “con muốn dừng”. Mình nhớ cả khoản tiền cha mẹ đã dành, cả người từng đứng ra xin cho mình một cơ hội. Càng biết ơn, ta càng dễ nấn ná thêm một năm.','phân biệt lòng biết ơn người đã giúp mình với bổn phận phải đi mãi con đường họ từng chọn'],
+];
 function firstPage(c) {
-  const self = lens(c, '命宫'),
-    road = lens(c, '迁移'),
-    work = lens(c, '官禄'),
-    money = lens(c, '财帛');
-  const body = c.palaces.find((p) => p.isThan);
+  const self=lens(c,'命宫'), work=lens(c,'官禄');
+  const [trait,story,growth]=threads[self.lead.ref];
+  const body=c.palaces.find(p=>p.isThan);
   return join(
-    'Một lần nhận lời có thể theo người ta rất lâu. Hôm đầu chỉ là giúp ai đó làm nốt một việc. Đến khi việc ấy thành nghề, thành kế sinh nhai, có khi thành cả chỗ dựa của người thân, ta mới giật mình tự hỏi mình đã chọn con đường này từ bao giờ.',
-    'Muốn lần lại đầu mối ấy, trên lá số này hãy đọc từ ' +
-      self.text +
-      '. Điều đáng quý ở đây là khả năng ' +
-      self.gift +
-      '. Nhưng cái giỏi cũng có cái giá của nó. Khi đã quen được trông cậy, người ta dễ ' +
-      self.cost +
-      '.',
-    self.p === self.seat
-      ? 'Ra ngoài, câu chuyện lại đổi khác. ' +
-          road.text +
-          ' gợi một cách ứng xử nữa, ấy là ' +
-          road.gift +
-          '. Hãy nhớ đến lần mình phải làm việc giữa những người chưa biết mình là ai. Khi ấy, điều gì đã khiến họ chịu giao việc cho mình?'
-      : 'Bởi chính tinh được xét từ Thiên Di, hãy nhớ đến một lần đổi môi trường. Cũng một sở trường ấy, ở nơi quen có thể ít ai nhận ra, sang nơi khác lại thành điều người ta tìm đến nhờ mình. Đó là lý do khi đọc Mệnh ở đây phải kể cả hoàn cảnh.',
-    'Đi hết cuốn sách, xin trở về với lần nhận lời ấy. Đọc đến Quan Lộc, thử xét xem ' +
-      names[work.lead.ref] +
-      ' gợi điều gì về cách làm nghề. Đến Tài Bạch, hãy xem ' +
-      names[money.lead.ref] +
-      ' đặt ra câu hỏi nào về cái giá của công sức.' +
-      (body ? ' Riêng nơi Thân cư ' + vn(body.id) + ', hãy dừng lâu hơn một chút.' : ''),
+    'Có những lần ta nhận lời khi còn rất trẻ. Lúc ấy mình chỉ mong người ngồi đối diện yên lòng. Mãi đến một ngày, khi phải chọn giữa điều đã hứa và cuộc sống mình muốn có, ta mới hiểu lời đáp năm xưa đã theo mình xa đến đâu.',
+    'Từ '+self.text+', tôi muốn cùng bạn lần theo một nét tính tình trong suốt cuốn sách này, ấy là thói quen '+trait+'.',
+    story,
+    self.stars.length>1 ? 'Bên cạnh '+names[self.lead.ref]+' còn có '+names[self.stars[1].ref]+'. Người có cả hai nét ấy đôi khi muốn '+voices[self.lead.ref][0]+', mà trong lòng vẫn muốn '+voices[self.stars[1].ref][0]+'. Có những quyết định phải chờ đến lúc ta hiểu cả hai nỗi niềm ấy mới thấy vì sao mình đã đắn đo lâu đến thế.' : '',
+    majors(self.p).some(s=>s.ref===14) && majors(work.p).some(s=>s.ref===9) && majors(house(c,'财帛')).some(s=>s.ref===13) ? join(
+      'Ở lá số này, Phá Quân ở Mệnh, Tham Lang ở Quan Lộc và Thất Sát ở Tài Bạch cùng tạo thành bộ thường gọi là Sát Phá Tham. Tôi muốn kể về ba ngôi sao ấy qua một buổi chiều trước ngày thôi việc.',
+      'Giả sử bạn vừa được rủ sang làm một nghề khác. Người rủ bạn rất có duyên, việc mới nghe cũng hợp với điều bạn ao ước từ lâu. Cái hứng thú muốn gặp người mới, thử sức ở một nơi rộng hơn là một nét của Tham Lang. Còn Phá Quân hiện ra lúc bạn bất chợt nhận thấy mình đã thôi muốn sống như những người giỏi nhất ở chỗ làm cũ. Hai ý nghĩ ấy dễ đến cùng lúc, nhưng hãy thử tách chúng ra. Nếu sáng mai lời mời kia được rút lại, bạn còn muốn rời đi không?',
+      'Rồi tối ấy bạn ngồi tính tiền. Tiền trọ, tiền gửi về nhà, tiền học lại nghề. Đến đây mới thấy phần của Thất Sát. Khi đã quyết, bạn có thể chấp nhận một quãng chật vật để đổi lấy quyền tự chọn đường đi. Chỉ có một khoản dễ bị bỏ quên. Nếu tháng tới bạn chưa gửi được tiền về, ai sẽ phải đứng ra bù vào?',
+      'Có người đợi để dành đủ tiền mới dám nói chuyện ấy với nhà. Đến khi nói ra mới hay điều mẹ sợ nhất là con gặp khó mà cứ một mình xoay xở. Cũng có nhà thực sự đang cần khoản tiền ấy từng tháng. Muốn biết mình có thể đi xa đến đâu, có lẽ phải bắt đầu ở chính cuộc nói chuyện ta vẫn ngại nhất.'
+    ) :
+    'Khi đi làm, người khác có thể quý bạn vì bạn biết '+work.gift+'. Còn người sống cùng bạn lại hiểu một điều khó nhận ra ở nơi làm việc. Có những ngày bạn đã dành hết sức cho điều mình làm giỏi nhất, đến lúc về nhà chỉ còn đủ sức im lặng.',
+    'Trong cách đọc Tử Vi, cung Mệnh gợi tính nết, còn cung Thân gợi nơi những lựa chọn ấy dần thành nếp sống. Trên lá số này, Thân cư '+vn(body.id)+'. Ta sẽ trở lại chuyện '+tasks[body.id][0]+' ở phần mười hai cung.',
+    'Có lẽ điều phải học lâu nhất là '+growth+'. Hãy đọc những câu chuyện dưới đây như những cảnh đời có thể gặp. Chuyện nào đúng với đời mình, chỉ bạn mới biết.'
   );
 }
 const scenes = {
@@ -192,41 +200,47 @@ const scenes = {
 };
 export function deepenLife(pages, c) {
   pages[0][2] = firstPage(c);
-  pages[1][2] =
-    'Suốt những năm còn nhỏ, ta mượn cách người trong nhà cư xử để dò xem thế nào là đúng. Lớn lên, có điều ta giữ y nguyên, có điều phải mất bao năm mới dám làm khác. Ba đoạn dưới đây xin đọc như những câu hỏi đặt vào ký ức của chính mình.';
-  pages[2][2] =
-    'Qua những năm đầu đời, một nếp tính dần đi vào từng việc. Cùng một người có thể rất quyết đoán khi đi làm, lại đắn đo mãi trước một lời thưa với cha mẹ. Mười hai cung cho phép giữ lại cả hai nét ấy.';
-  const start = house(c, '命宫').branch;
-  const roles = c.palaces.find((p) => p.isThan);
-  pages[3][2] =
-    'Nếu mười hai cung cho ta nhìn quanh một lượt những việc của đời người, thì đại hạn làm ta dừng ở một nơi lâu hơn. Mười năm là khoảng đủ dài để điều từng giúp mình lúc đầu trở thành điều cần học cách buông ở cuối chặng. Những đoạn nói về nghề, nhà và tình thân dưới đây là hình ảnh minh họa cho từng cung, cần đặt lại cho đúng lứa tuổi.';
-  pages[4][2] =
-    'Trước khi đọc lại từng năm, hãy tự nhớ một việc mình đã chọn và một việc ngoài ý muốn. Đọc đến đoạn nào thấy không hợp, xin cứ giữ lấy ký ức thật. Không cần sửa chuyện đã qua cho vừa lời sách.';
-  pages[5][2] =
-    'Ở mỗi năm, hãy bắt đầu từ việc đang dở trong đời mình. Trước hết nhìn tiểu hạn, rồi tìm xem sao nào mang Lộc, Quyền, Khoa hoặc Kỵ đi vào việc ấy. Khi nhiều dấu hiệu cùng trở về một cung, hãy dành thêm thời giờ suy xét, đừng vội đếm thành nhiều lần may rủi.';
-  pages[6][2] =
-    'Mười hai tháng dưới đây là lịch để đọc lại chính mình. Mỗi tháng thử một việc, rồi ghi điều thật sự diễn ra. Tháng Giêng bắt đầu ở Mệnh. Đến tháng Chạp, câu chuyện đã đi một vòng qua những người gần gũi nhất. Chưa dùng phép an lưu nguyệt để đoán việc từng tháng.';
-  const work = lens(c, '官禄'), money = lens(c, '财帛'), self = lens(c, '命宫');
-  pages[2][2] = join(pages[2][2],
-    'Trở lại lần nhận lời ở đầu sách. ' + self.text + ' gợi cái duyên ban đầu, khi ta có dịp ' + self.gift +
-    '. Đến lúc người ta trả công đều đặn cho việc ấy, câu hỏi đã khác. Nếu ngày mai được trả gấp đôi, bạn muốn làm thêm hay muốn có người cùng gánh?');
-  pages[3][2] = join(pages[3][2],
-    'Hãy đặt hai đoạn vừa đọc cạnh nhau. ' + work.text + ' gợi cách bạn làm nghề, còn ' + money.text +
-    ' nhắc đến phần thu về. Có năm tay nghề tiến rất xa mà tiền dành dụm vẫn thế. Thử nhớ xem công sức năm ấy đã đi đâu. Có người nhận dạy một người mới, có người học lại từ đầu một nghề mình từng nghĩ đã thạo.',
-    'Ở Quan Lộc, chỗ đáng giữ là khả năng ' + work.gift + '. Nhưng khi tính phần mình, hãy coi chừng lúc vô tình ' + money.cost +
-    '. Thử chọn một việc từng làm không lấy tiền rồi tự hỏi, nếu người học việc của mình cũng nhận lời như vậy, mình sẽ khuyên họ điều gì?');
-  pages[5][2] = join(pages[5][2],
-    'Còn nhớ người học việc ở chương đại hạn chứ? Khi đọc đến một năm đã qua, hãy thử kể cho người ấy nghe một quyết định mình từng đổi ý. Nhớ cả điều mình chưa biết lúc đó. Như thế ta dễ công bằng hơn với người đã phải chọn ngày ấy, là chính mình.');
-  pages[7][1].at(-1).text +=
-    '\n\nCòn lần nhận lời ở đầu sách, bây giờ nhìn lại, có việc nào bạn vẫn muốn nhận thêm lần nữa? Nếu có, hãy nhớ cả những bàn tay từng đỡ mình khi mới học việc. Biết đâu lúc này, điều nên làm nhất là để một người khác có được lần đầu tiên như mình ngày trước.';
+  const self=lens(c,'命宫'), elders=lens(c,'父母'), rest=lens(c,'福德');
+  const [trait,,growth]=threads[self.lead.ref];
+  pages[1][2]='Trước khi biết mình là người thế nào, một đứa trẻ đã biết chuyện gì có thể kể ngay khi về nhà, chuyện gì phải đợi đến lúc người lớn vui mới dám thưa.';
+  const childhood=pages[1][1];
+  childhood[0].text=join(
+    'Hãy hình dung một đứa trẻ làm mất tiền mẹ đưa đi mua đồ. Trên đường về, nó đi thật chậm. Mất tiền là một chuyện. Chuyện còn lại là nó chưa biết khi bước qua cửa, liệu có ai chịu nghe nó kể từ đầu.',
+    'Với '+elders.text+', cách người lớn bày tỏ tình thương có thể nằm ở việc họ biết '+elders.gift+'. Trong mắt đứa trẻ, tình thương ấy hiện ra rất cụ thể. Sau khi biết mình phạm lỗi, người lớn có còn ngồi xuống bên mình để cùng tìm cách sửa hay không?',
+    'Nếu bạn còn nhớ một lần như thế, thử nhớ cả người đầu tiên đã tin lời mình. Cách người ấy đón một tin chẳng lành đôi khi đi theo ta đến tận ngày có người khác rụt rè đứng trước mặt ta.'
+  );
+  childhood[1].text=join(
+    'Rồi cũng đứa trẻ ấy lớn thêm vài tuổi. Có việc nó tự lo được, người lớn khen đã biết nghĩ. Câu khen nghe ấm lòng đến mức lần sau, dù việc khó hơn nhiều, nó vẫn có thể giấu đi phần mình chưa biết.',
+    'Đại hạn đầu là khoảng mười năm đầu tiên được ghi trên lá số, ở đây từ '+self.p.decade.join(' đến ')+' tuổi mụ. Cung Mệnh gợi lại chuyện '+trait+'. Nếu hồi nhỏ bạn thường được khen mỗi khi làm được điều ấy, có lẽ bạn hiểu niềm vui rất riêng của một đứa trẻ được người lớn tin cậy.',
+    'Cũng từ đó mà có một điều khó phân biệt. Mình thích làm việc ấy đến đâu, và mình thích được nhìn bằng ánh mắt tự hào ấy đến đâu? Câu hỏi này có thể im đi suốt những năm đi học, rồi trở lại rất rõ vào ngày phải chọn nghề.'
+  );
+  childhood[2].text=join(
+    'Có người đi xa rồi mới nhận ra mình vẫn dùng đúng câu cha từng dặn mỗi khi tiễn ai ra cửa. Có người phải đến lần đầu xin lỗi một đứa trẻ mới hiểu mình từng mong nghe câu ấy biết bao.',
+    'Phúc Đức là phần sách dành cho những gì ta mang theo từ nếp nhà. '+rest.text+' gợi một điều có thể giữ lại, ấy là biết '+rest.gift+'. Còn với chuyện từng làm mình buồn, có khi ta chỉ sửa được một việc nhỏ. Đến lượt mình nghe tin mất tiền, mình hỏi trước “con đã đi tìm một mình bao lâu rồi?”.',
+    'Tự lập cũng có phần âm thầm như thế. Ta bắt đầu chọn điều nào của gia đình sẽ đi tiếp cùng mình. Và có thể phải qua nhiều lần thương người theo cách cũ, ta mới học được cách '+growth+'.'
+  );
+  pages[2][2]='Từ chuyện một đứa trẻ trở về nhà, ta đi đến mười hai mặt của đời sống khi trưởng thành. Đọc đến công việc, xin nhớ cả người đợi mình về. Đọc đến tiền bạc, hãy nhớ đã có một thời điều mình muốn mua bằng tháng lương đầu tiên chỉ là một món quà cho người ấy.';
+  const start=house(c,'命宫').branch;
+  const roles=c.palaces.find(p=>p.isThan);
+  pages[3][2]='Mỗi đại hạn là một chặng mười năm theo cách chia tuổi của lá số. Xin hình dung cùng một người, từ thuở còn là người học việc đến ngày có người tìm đến xin học nghề. Giữa hai lần ấy, điều gì trong cách mình đối đãi với người khác đã đổi? Những chặng rất xa chỉ dùng để đọc vòng cung, không dự báo tuổi thọ.';
+  pages[4][2]='Ký ức về một năm thường đổi khi ta biết chuyện gì xảy ra sau đó. Thử trở về đúng lúc mình chưa biết kết quả. Với số tiền lúc ấy, với những người còn cần mình và những điều mình mới chỉ nghe kể, lựa chọn nào thật sự nằm trong tay mình?';
+  pages[5][2]='Hãy nhớ lại người học việc năm xưa. Thuở ấy, ta có thể nhìn một chỗ làm qua số tiền được trả. Vài năm sau, cũng người ấy có khi xin nghỉ một việc lương cao để được ở gần nhà. Khi đọc từng năm, hãy để ý xem điều mình muốn giữ đã đổi từ bao giờ. Tiểu hạn là cung được dùng để gợi một mối quan tâm trong năm. Phần căn cứ bên dưới dành cho người muốn dò lại các sao.';
+  pages[6][2]='Mười hai tháng là một năm để ngẫm lại những chuyện vừa đọc. Mỗi tháng chọn một kỷ niệm có thật để viết xuống. Đây là lịch đọc theo mười hai cung, chưa an vận hạn tháng.';
+
+  pages[7][1].at(-1).text=join(
+    'Còn nhớ đứa trẻ đi tìm số tiền đã đánh mất ở đầu sách chứ? Nhiều năm sau, có lẽ nó chẳng nhớ nổi số tiền ấy mua được gì. Nó vẫn có thể nhớ như in người đã đặt bát cơm xuống, xỏ dép và bảo “đi, mình tìm lại một lượt”.',
+    'Nếu phải kể đời mình cho một người trẻ nghe, hẳn bạn có nhiều điều để kể về những năm đã cố gắng '+trait+'. Tôi mong bạn kể cả lần mình phải học cách '+growth+'. Bởi người đang nghe có thể cũng đang đi thật chậm trên một quãng đường về nhà.',
+    'Một đời người có những việc phải mất rất lâu mới hiểu được mình đã làm nên điều gì. Có khi câu trả lời đến vào một buổi tối bình thường, khi người thân gặp chuyện khó và người đầu tiên họ muốn gọi là bạn.'
+  );
   for (const p of c.palaces) {
     const i = (p.branch - start + 12) % 12;
     const [heading, example, close] = scenes[p.id];
     const v = lens(c, p.id),
       other = lens(c, c.palaces[p.oppositeBranch].id);
     const chapter = pages[2][1][i];
-    chapter.text += join(
-      '\n\n' + example,
+    chapter.title += ' · ' + heading;
+    chapter.text = join(
+      example, chapter.text,
       (p === roles ? 'Thân cũng cư tại đây, nên chuyện này đáng được xét kỹ hơn. ' : '') +
         (v.seat === p
           ? 'Ở thế ' +
@@ -247,7 +261,7 @@ export function deepenLife(pages, c) {
     );
     const month = pages[6][1][i];
     month.text = join(
-      heading + '. ' + month.text,
+      month.text,
       'Dành tuần đầu để ' + tasks[p.id][2] + '. Qua nửa tháng, thử hỏi ' + tasks[p.id][1] + '?',
     );
   }
@@ -316,20 +330,6 @@ const tasks = {
     'kể đủ phần đi lại, liên lạc và chờ đợi trước khi chia tiền',
   ],
 };
-export function turn(c, p, other, age) {
-  const [matter, condition] = tasks[p.id];
-  if (age < 16) return 'Gợi ý để người lớn trò chuyện với trẻ. ' + childQuestions[p.id];
-  return (
-    'Giả như trong năm phải ' +
-    matter +
-    ', câu hỏi đầu tiên là ' +
-    condition +
-    '. ' +
-    (p === other
-      ? 'Hai phép an cùng trở về một cung nên có thể xét cho đến nơi một việc ấy.'
-      : 'Nhìn từ ' + vn(other.id) + ', còn một việc có thể làm trước, ấy là ' + tasks[other.id][2] + '.')
-  );
-}
 function conversation(c, id, who, index) {
   const view = lens(c, id);
   return block(
@@ -878,23 +878,9 @@ export function sharedBook(charts, labels, family, pairs, changes, start) {
   return pages;
 }
 
-const lessons = {
-  命宫: 'Có khi lời khen “chỉ có bạn làm được” khiến ta khó lùi hơn một lời ép buộc. Đáng nhận nhất là việc cho phép mình trưởng thành sau khi làm xong, kể cả lúc người khác chẳng biết mình đã gắng sức đến đâu.',
-  父母: 'Muốn biết một nếp cũ còn hợp hay không, thử nhìn xem người trong nhà có dám báo tin xấu cho nhau sớm không. Nếu mỗi lần gặp khó ai cũng giấu cho đến phút cuối, có lẽ điều nên đổi trước là cách đón nhận lời thú thật.',
-  福德: 'Phúc trong đời thường có khi là biết mình có thể gõ cửa nhà ai khi gặp chuyện. Những ngày bình an, hãy nhớ đến người mình vẫn tìm khi có việc và ghé thăm họ một lần khi chưa cần nhờ vả.',
-  田宅: 'Một chỗ ở có thể tăng giá mà người ở trong lại mất dần buổi tối dành cho nhau. Khi cân nhắc đổi nhà, nên thử đi hết quãng đường từ nơi làm việc trở về vào đúng giờ tan tầm.',
-  官禄: 'Một dấu hiệu của việc đã chín nghề là có thể nói rõ mình không nhận làm điều gì. Để đi tới đó, nên giữ lại một việc làm chưa vừa ý, xem kỹ vì sao lần ấy mình đã nhận quá khả năng.',
-  仆役: 'Một mối giao tình bền thường chịu được một lần từ chối. Trước khi hứa giúp, hãy thử nói rõ phần mình chưa lo được và xem đôi bên có còn đủ tin cậy để tìm thêm người khác không.',
-  迁移: 'Đi xa có thể làm sáng lên một tài vốn không được dùng ở nơi quen. Cũng cần thử xem khi hết sự mới lạ, ta còn thích công việc thật sự ở nơi ấy đến đâu.',
-  疾厄: 'Có một thứ thời gian thường bị bỏ sót khi tính công, ấy là thời giờ để hồi sức. Muốn giữ một nhịp làm việc lâu dài, hãy để ý cả ngày hôm sau mỗi đợt gắng sức.',
-  财帛: 'Khi một nguồn thu bắt đầu đều, người ta dễ lấy tháng khá nhất làm mức chi thường ngày. Hãy nhìn cả những tháng vắng việc để biết khoản nào mình có thể nhận trách nhiệm lâu dài.',
-  子女: 'Điều được trao lại bền nhất nhiều khi là cách tự sửa một sai sót. Hãy kể cho người học một lần chính mình đã làm hỏng việc, nhất là đoạn mình đã phải đi tìm ai để học lại.',
-  夫妻: 'Có những lần người thân cần nghe mình nói rõ sẽ về lúc nào hơn là nghe lời hứa sau này sẽ bù đắp. Nhìn lại những lời hẹn nhỏ được giữ qua nhiều tháng sẽ thấy tình nghĩa có chỗ nương tựa ở đâu.',
-  兄弟: 'Trẻ thì ở gần, lớn lên mỗi người có một nếp sống và sức cáng đáng riêng. Một việc từng chia đều cách đây mười năm nay có khi phải bàn lại từ đầu. Bàn sớm thì dễ còn giữ được tình.',
-};
 const ageStories = [
-  'Có đứa trẻ chỉ dám thử khi biết người lớn sẽ chờ mình làm chậm. Hãy nhớ một lần buộc mãi chưa xong dây giày. Khi ấy, ai cúi xuống làm hộ, ai đứng bên kiên nhẫn chỉ từng nút thắt?',
-  'Có lần đầu tự chọn một con đường, ta lại chỉ mong được nghe người nhà hỏi vì sao mình thích nó. Đến khi kể lại, có thể ta nhớ câu hỏi ấy lâu hơn cả kết quả kỳ thi.',
+  null,
+  'Lần đầu được tự chọn một con đường, ta lại chỉ mong được nghe người nhà hỏi vì sao mình thích nó. Đến khi kể lại, có thể ta nhớ câu hỏi ấy lâu hơn cả kết quả kỳ thi.',
   'Ngày mới đi làm, được gọi tên mỗi khi có việc khó là một niềm vui. Vài năm sau, hãy nhìn lại xem có ai đã chịu ngồi xuống chỉ mình cách làm, hay mình vẫn phải thức khuya để giấu điều chưa biết.',
   'Một buổi chiều, cuộc hẹn do chính mình thu xếp lại là cuộc hẹn mình muốn hủy nhất. Những năm này, thử giữ một khoảng trống trên lịch trước khi người khác kịp nhờ. Điều gì bạn sẽ làm với buổi chiều ấy?',
   'Hãy thử kể lại một quyết định lớn cho người mới vào nghề. Chỗ đáng kể nhất có khi là đoạn bạn suýt nhận lời, rồi trở về sau bữa cơm và xin nghĩ thêm một đêm.',
@@ -904,83 +890,107 @@ const ageStories = [
   'Một người trẻ ghé chơi, muốn học một việc tay mình từng làm rất thạo. Dạy chậm lại một chút, ta có dịp kể tên người đã dạy mình. Thế là trong căn phòng nhỏ có mặt tới ba thế hệ.',
   'Giả sử hôm nay được cùng người thân đi lại con đường cũ. Muốn dừng ở đâu lâu nhất? Một hàng cây, một bậc cửa hay căn nhà có người từng cho mình trú mưa?',
   'Có những món quà đến rất muộn. Một người quay lại nói rằng nhờ câu mình từng dặn, họ đã dám bắt đầu. Có ai bạn cũng muốn gửi một lời như vậy?',
-  'Khép vòng đại hạn, xin đọc lại chuyện nhận lời ở đầu sách. Trong bao lần đưa tay giúp người, lần nào cũng là lúc chính mình được nâng đỡ?',
+  null,
 ];
-export function decadeStory(c, p) {
-  const opposite = c.palaces[p.oppositeBranch];
-  const [a, b] = p.trine.map((i) => c.palaces[i]);
-  return join(
-    lessons[p.id],
-    ageStories[Math.floor(p.decade[0]/10)],
-    lens(c,p.id).text + ' gợi khả năng ' + lens(c,p.id).gift +
-      '. Khi việc ấy đi quá xa, ta dễ ' + lens(c,p.id).cost + '.',
-    'Trong tam hợp, ' +
-      vn(a.id) +
-      ' gợi chuyện ' +
-      tasks[a.id][0] +
-      ', còn ' +
-      vn(b.id) +
-      ' đưa ta tới việc ' +
-      tasks[b.id][0] +
-      '. Nếu cả hai cùng cần đến mình, câu hỏi từ phía ' +
-      vn(opposite.id) +
-      ' sẽ giúp cân nhắc thứ tự. ' +
-      capitalize(tasks[opposite.id][1]) +
-      '?',
-  );
-}
 const capitalize = (s) => s[0].toUpperCase() + s.slice(1);
-export function yearEssay(c, a, age, decade) {
-  const [loc, quyen, khoa, ky] = overlay(c, a.stem);
-  const domain = (x) => c.palaces[x.branch].id;
-  const moves = [loc, quyen, khoa, ky].map((x) => tasks[domain(x)]);
-  const p = c.palaces[a.minor];
-  const star = [loc, quyen, khoa, ky].find((x) => x.branch === p.branch);
-  const lines = [
-    'Lộc gợi một chỗ có thể nhờ cậy. Khi cần ' +
-      moves[0][0] +
-      ', hãy nhớ tới điều mình đã gây dựng trước đó và người từng sẵn lòng cùng làm.',
-    'Quyền đưa câu hỏi về người đứng ra quyết định. Trong việc ' +
-      moves[1][0] +
-      ', điều nên bàn cho rõ là ' +
-      moves[1][1] +
-      '.',
-    'Khoa gợi phần công sức cần được người khác hiểu đúng. Trước khi ' +
-      moves[2][0] +
-      ', có thể ' +
-      moves[2][2] +
-      '.',
-    'Kỵ là chỗ dễ nghĩ mãi chưa yên. Với chuyện ' +
-      moves[3][0] +
-      ', thử đặt lại câu hỏi cho gọn. ' +
-      capitalize(moves[3][1]) +
-      '?',
+const passages = [
+  'Học cách trở về sau một lần làm sai',
+  'Con đường mình chọn, niềm mong đợi của người nhà',
+  'Từ người học việc đến người có nghề',
+  'Cái giá của những lần được tín nhiệm',
+  'Bữa cơm của những người cùng gánh vác',
+  'Khi người khác làm theo cách của họ',
+  'Ngày thôi được gọi bằng chức danh',
+  'Tập nhờ cậy mà vẫn được tự quyết',
+  'Những chuyện nên kể khi còn người nhớ',
+  'Một việc đôi tay còn muốn làm',
+  'Điều người đi sau giữ lại',
+  'Trở lại lời hứa đầu đời',
+];
+// One illustrative family, followed across time. The two directions meet different houses.
+function memory(i,forward){
+  const scenes=[
+    'Trở lại với đứa trẻ đi tìm tiền. Giả sử hôm ấy hai mẹ con đi hết con đường mà chẳng tìm thấy gì. Về đến cửa, mẹ đưa cho nó một chiếc túi có khóa, dặn mai nhớ mang theo. Điều có thể khiến đứa trẻ ngạc nhiên nhất là ngày mai mẹ vẫn để mình đi mua đồ. Có lẽ lòng tin được gây dựng từ những lần được giao lại chính việc mình vừa làm hỏng.',
+    forward
+      ? 'Giả như người nhà đã để dành tiền cho bạn học một nghề họ tin là chắc ăn. Gần đến ngày nhập học, bạn mới dám thú thật mình muốn đi con đường khác. Mẹ nhắc nhà mình chỉ đủ tiền cho một lần học. Nghe kỹ câu ấy, có lẽ bạn sẽ hiểu vì sao hai mẹ con thương nhau mà ngồi mãi vẫn chưa nói được với nhau điều cần nói.'
+      : 'Giả như người bạn ngồi cùng bàn năm trước đã có tháng lương đầu tiên. Về đến nhà, bạn nghe kể bạn ấy vừa mua tặng mẹ một chiếc áo. Người kể chỉ khen chiếc áo đẹp. Riêng bạn, đang học dở một nghề và còn phải xin tiền nhà, lại nghe thành một lời so sánh. Có khi từ tối ấy, mình bắt đầu nghĩ đến chuyện bỏ học đi làm.',
+    forward
+      ? 'Trong đám bạn cùng học nghề, có người sớm mở được cửa hàng. Mình vẫn đứng sau quầy của người khác, nhưng mỗi khi khách đem món hàng hỏng trở lại, chính mình được gọi ra tìm nguyên do. Có một thứ vốn chỉ những người từng sửa đi sửa lại một lỗi mới tích cóp được. Họ biết chỗ nào dễ hỏng trước cả khi bắt tay vào làm.'
+      : 'Giả như bạn nhận được lời mời đi làm xa đúng lúc người thương vừa tìm được một chỗ làm gần nhà. Cả hai đều mừng cho nhau, rồi suốt bữa cơm chỉ nói chuyện giá vé. Người muốn đi sợ mở miệng thành ích kỷ. Người muốn ở sợ nói thật lòng lại thành kẻ cản đường. Đôi khi phải nói được câu “em sợ một mình” rồi mới bàn được chuyện bao lâu về một lần.',
+    forward
+      ? 'Khi mới đi làm, người ta ao ước có một nơi để trở về. Đến khi đủ sức lo chỗ ở, ta lại có thể nhận thêm việc buổi tối để trả tiền căn nhà. Chiếc bàn ăn mua đủ ghế, vậy mà bao nhiêu bữa chỉ có một người ngồi. Câu chuyện về nhà cửa lúc này có lẽ nên bắt đầu bằng việc ngồi xuống ăn với nhau một bữa.'
+      : 'Giả như hôm ấy một đứa trẻ đã nhờ bạn đến xem nó biểu diễn. Đến khi bạn về, nó kể hết cả buổi trong ba phút rồi chạy đi chơi. Bạn mở đoạn phim người nhà gửi, thấy nó bước ra sân khấu, đưa mắt tìm ai đó dưới hàng ghế một lúc rồi mới hát. Có những điều trẻ con thôi nhắc rất nhanh mà người lớn lại nhớ rất lâu.',
+    forward
+      ? 'Một chỗ làm mới hứa trả cao hơn. Người đầu tiên bạn muốn báo tin có lẽ cũng là người sẽ phải về sớm hơn mỗi ngày để lo bữa tối. Phần thu nhập tăng thêm có tên trong hợp đồng. Phần việc người ở nhà nhận thêm thì chẳng có tờ giấy nào ghi lại.'
+      : 'Đến lúc cộng sổ, ta thường tính được ai đã góp bao nhiêu tiền vào nhà. Khó tính hơn là những năm một người nhận việc gần nhà cho người kia yên lòng đi xa. Sau này khi người ở lại muốn học tiếp, cả nhà có sẵn lòng đổi lịch sống thêm một lần, lần này vì họ?',
+    forward
+      ? 'Người làm cùng mình từ thuở cửa hàng còn nhỏ nay xin ra riêng. Thương thì có thương, lòng vẫn nhói khi nghĩ đến những người khách rồi sẽ đi theo họ. Buổi tiễn nhau có lẽ dễ hơn nếu ta nhớ ngày xưa cũng đã có người chịu dạy mình, dù biết sớm muộn gì mình cũng muốn tự đứng tên.'
+      : 'Người đã quen trông nom cả nhà thường nhận ra mình xuống sức rất muộn. Một hôm đã định nghỉ, nghe ngoài bếp có tiếng bát đĩa lại đứng lên. Lần đầu cứ ngồi yên để người khác dọn, có khi phải cố lắm mới không gọi với vào dặn từng thứ để đâu.',
+    'Một hôm đi ngang chỗ làm cũ, qua cửa kính thấy một người khác đang ngồi ở chiếc bàn quen. Chạnh lòng một chút cũng là chuyện thường. Mình đã gửi vào nơi ấy biết bao buổi sáng khỏe khoắn nhất đời. Bây giờ, một buổi sáng trọn vẹn lại thuộc về mình. Có người phải mất cả một mùa mới biết mình muốn dùng nó vào việc gì.',
+    'Có thể bắt đầu từ một việc nhỏ như đi chợ. Người nhà thương nên đặt mua mọi thứ mang về. Chỉ đến khi được hỏi, người lớn tuổi mới kể ở chợ còn có bà bạn bán rau, tuần nào cũng để dành cho nhau một câu chuyện. Bớt được một chuyến đi, có khi mất luôn một dịp gặp người quen.',
+    'Trong những câu chuyện nên kể, có cả lần mình đã xin lỗi quá muộn. Đến đoạn ấy, người nghe có thể nhận ra vì sao trong nhà cứ mỗi lần ai giận bỏ đi, bạn lại để phần cơm riêng. Những thói quen tưởng rất bình thường đôi khi là cách một người sửa mãi một chuyện cũ.',
+    'Chẳng hạn, chỉ cách khâu lại chiếc khóa túi. Mũi chỉ ở góc phải may hai lượt vì chỗ ấy dễ bục. Người trẻ có thể quên ngay đường kim, nhưng còn nhớ bàn tay đã xoay chiếc túi về phía mình để mình nhìn cho rõ.',
+    'Một ngày nào đó, đến lượt người ấy đưa cho con một chiếc túi có khóa. Có lẽ họ cũng chẳng nhớ mình học cách ấy từ ai. Trong gia đình, có những điều tốt lành được truyền đi lặng lẽ đến mức tên người khởi đầu đã khuất sau bao lần người sau làm theo.',
+    'Đứa trẻ ở đầu sách có thể chẳng bao giờ tìm lại được món tiền đã mất. Nhưng nếu sau này, trước lỗi lầm của một người khác, nó còn nhớ cho người ấy cơ hội làm lại, thì buổi chiều hai mẹ con đi tìm hôm ấy đã để lại một điều rất quý.'
   ];
-  const focus =
-    star ||
-    [loc, quyen, khoa, ky].find((x) => x.branch === p.oppositeBranch) ||
-    [loc, quyen, khoa, ky].find((x) => p.trine.includes(x.branch)) ||
-    ky;
-  const idx = [loc, quyen, khoa, ky].indexOf(focus);
-  const position = star ? 'ngay tại cung tiểu hạn' : focus.branch === p.oppositeBranch ? 'ở đối cung của tiểu hạn' : p.trine.includes(focus.branch) ? 'trong tam hợp của tiểu hạn' : 'trên lá số năm';
-  const stage = decade && age - decade.decade[0];
-  const angle = !decade || age < 18 ? '' : [
-    'Bước đầu của chặng mới thường còn vướng một lời hứa cũ. Trước khi nhận thêm, hãy nhớ xem mình đã hẹn gì với ai.',
-    'Qua một năm, điều từng làm vì nể dễ thành phần việc mặc nhiên của mình. Nếu được hỏi lại từ đầu, bạn còn nhận phần ấy chứ?',
-    'Đến lần thứ ba phải thu xếp cùng một việc, thử để người từng đứng ngoài cùng làm một lượt. Có khi họ chỉ thiếu dịp bắt đầu.',
-    'Một cách làm từng rất hợp nay có thể đã chật. Hãy nhớ người gần nhất từng góp ý, kể cả khi lời ấy lúc đầu hơi khó nghe.',
-    'Gần nửa chặng, thử nhìn một ngày bình thường. Việc nào bạn mong nhất từ đầu năm mà đến tối vẫn phải xếp sau cùng?',
-    'Qua nửa chặng, hãy dành một buổi kể lại điều đã học được. Chỗ mình phải ngừng lâu để tìm lời thường là chỗ còn cần nghĩ thêm.',
-    'Người từng đỡ mình thuở đầu có thể đã lui về phía sau. Có điều gì bạn làm được hôm nay nhờ một lần họ đã kiên nhẫn chờ?',
-    'Tới đây, thử bàn giao một việc nhỏ. Khi người khác làm theo cách riêng, điều gì thật sự cần giữ cho đúng?',
-    'Gần cuối chặng, hãy hỏi người cùng đi xem họ nhớ nhất điều gì. Câu chuyện họ kể có thể khác hẳn điều bạn tự hào nhất.',
-    'Khép chặng này, thử gọi tên một việc đã đủ. Đôi khi lời khó nói nhất lại là lời cảm ơn người đã cùng mình làm đến hôm nay.',
-  ][stage];
-  return (
-    focus.text + ' ' + position + '. ' + lines[idx] +
-    (angle ? '\n\n' + angle + ' Trở về chuyện ' + tasks[p.id][0] + ', ' + tasks[p.id][1] + '?' : '') +
-    (loc.branch === ky.branch && loc.branch === focus.branch
-      ? ' Lộc và Kỵ cùng về một cung. Điều đem lại chỗ dựa cũng có thể là điều khiến mình bận lòng nhất, nên xét riêng từng sao mang Hóa.'
-      : '')
-  );
+  return scenes[i];
+}
+export function decadeStory(c,p,i) {
+  const v=lens(c,p.id);
+  const [trait,,growth]=threads[v.lead.ref];
+  const forward=house(c,'父母').decade[0]<house(c,'兄弟').decade[0];
+  const frame=[
+    'Thói quen '+trait+' khiến tôi nghĩ đến những lần đứa trẻ tự nhủ ngày mai mình sẽ làm tốt hơn. Muốn làm được điều đó, trước hết nó cần có một ngày mai để thử.',
+    'Ở tuổi này, người quen '+trait+' có thể gật đầu trước khi kịp hiểu mình đang muốn gì. Sẽ có ích nếu mình được thử một ngày theo người đang làm nghề ấy, xem cả việc họ phải làm đi làm lại mỗi chiều khi khách đã về.',
+    (forward ? 'Trong những năm học nghề, khả năng ' : 'Lời mời đi xa có sức nặng cũng bởi nó đem đến một dịp thử sức. Trong nghề, khả năng ')+v.gift+' có thể đem lại một cơ hội. Người đáng để theo học lâu dài là người chịu chỉ cho bạn thấy vì sao hôm ấy bạn làm đúng. Nhờ thế đến nơi khác, thiếu họ bên cạnh, bạn vẫn biết cách làm.',
+    'Một người biết '+v.gift+' thường được nhờ thêm. Lúc nhận việc, mình chỉ tính số giờ phải làm. Người ở nhà lại tính cả số buổi đã chờ, những lần phải thay mình đưa đón và những chuyện buồn định kể rồi thôi.',
+    'Đến khi đã từng lo cho nhiều người, có lẽ ta hiểu vì sao một người biết '+v.gift+' vẫn có thể làm người bên cạnh thấy tủi. Có những hôm điều họ mong chỉ là được ngồi ăn với mình ngay khi thức ăn còn nóng.',
+    'Nhiều năm quen '+trait+', ta dễ thấy sốt ruột khi nhìn một người trẻ làm chậm. Giá trị của những năm mình đi trước nằm cả ở chỗ biết lúc nào nên để người ấy làm đến cùng, kể cả khi mình đã nhìn thấy một cách nhanh hơn.',
+    'Nếu một ngày thôi đảm đương việc cũ, khả năng '+v.gift+' vẫn còn nguyên. Có lẽ lúc ấy ta mới có dịp lựa xem mình muốn dành nó cho ai, vào những ngày nào, và bao giờ thì muốn nghỉ.',
+    'Với người từng quen '+trait+', để người khác lo cho mình đôi khi là một thay đổi khó khăn. Có việc muốn nhờ con cháu làm hộ, cũng có món đồ muốn tự tay chọn, dù phải đi chậm hơn một chút.',
+    'Trong chuyện kể về người từng biết '+v.gift+', đừng quên kể cả lần người ấy cần được giúp. Con cháu nghe chuyện có thể thôi xấu hổ về một quãng đời chật vật của chính mình.',
+    'Nếu được chọn một việc để chỉ lại cho người khác, có lẽ bạn sẽ nhận ra thói quen '+trait+' đã theo mình qua nhiều nơi, kể cả khi công việc cũ chẳng còn.',
+    'Giả như người tìm về thăm đã học được ở bạn cách '+v.gift+', điều đáng mừng nhất có lẽ là hôm nay họ đã đem điều ấy giúp một người bạn chưa từng gặp.',
+    'Đi đến cuối vòng cung, tôi muốn trở lại một điều khó học trên lá số này, ấy là '+threads[lens(c,'命宫').lead.ref][2]+'. Những mốc cuối chỉ là cách chia thời gian trong sách, không cho biết một người sẽ sống đến bao giờ.',
+  ][i];
+  const reflection=[
+    '', 'Nếu có lúc bạn thấy mình dễ '+v.cost+', hãy thử tự hỏi mình còn muốn đi con đường ấy hay không nếu chẳng có ai cùng tuổi để so bì.',
+    'Lúc ấy, điều khó học hơn cả một ngón nghề có lẽ là '+growth+'.',
+    'Bạn có thể rất giỏi xoay xở mà vẫn có lúc '+v.cost+'. Điều khó là nhận ra điều ấy khi người bên cạnh còn muốn kể cho mình nghe.',
+    'Để cùng nhau đi tiếp, đến lượt mình phải học cách '+growth+'.',
+    'Từng ấy năm làm lụng đã dạy mình nhiều điều. Riêng chuyện '+growth+' có lẽ phải học ngay từ người sắp thay mình.',
+  ];
+  return {heading:passages[i],text:join(ageStories[i], memory(i,forward),frame,reflection[i])};
+}
+const moments={
+  命宫:['Một quyết định mang tên mình','Có những quyết định ta đem hỏi rất nhiều người, trong lòng lại chỉ chờ một người nói đúng điều mình muốn nghe. Nếu gấp tờ giấy ghi ý kiến của họ lại, còn lý do nào khiến bạn muốn đi tiếp?','Điều đáng nhớ sau một lần tự quyết là mình đã đối đãi ra sao với người từng khuyên mình chọn khác. Họ có thể đã nhìn thấy một cái giá mà lúc ấy ta chưa tính đến.'],
+  父母:['Khi nhà mình chưa yên lòng','Trong lời ngăn một đứa con đi xa, có thể có cả ký ức về lần người lớn từng đi mà chẳng có ai đón. Kể cho nhau nghe nỗi lo ấy có khi hữu ích hơn tranh luận nơi nào tốt hơn.','Có ngày chính người từng ngăn bạn đi lại giục bạn lên đường. Biết đâu điều đã đổi là họ được nghe đủ về cuộc sống bạn đang tự lo lấy.'],
+  福德:['Một buổi tối không ai gọi','Đã bao giờ được nghỉ mà mình vẫn cứ mở điện thoại ra xem có ai cần đến mình chưa? Có khi ta nhớ cảm giác được cần đến hơn cả công việc đang làm.','Khi lòng đã yên hơn, hãy nhớ xem điều gì giúp mình ngủ ngon trở lại. Những ngày bận sau này, đó có thể là điều đầu tiên mình cần giữ.'],
+  田宅:['Đường về nhà','Một căn phòng rẻ hơn có thể lấy mất hai giờ đi đường mỗi ngày. Hãy thử nghĩ xem hai giờ ấy trước đây mình dành cho ai, rồi mới tính khoản tiết kiệm ấy đáng bao nhiêu.','Một nơi ở thành nhà từ những thói quen rất nhỏ. Hôm đi xa, mình nhớ tiếng ai mở cửa, hay nhớ một góc chỉ ở đó mình mới được ngồi yên?'],
+  官禄:['Việc mình sẽ còn muốn làm','Lúc chọn việc, ta dễ hình dung buổi đầu được chào đón. Khó hình dung hơn là một sáng thứ hai bình thường, sau khi đã thạo việc và chẳng còn ai khen. Phần nào của ngày ấy vẫn khiến mình muốn dậy sớm?','Đôi khi ta tiếc một chức vụ vì nhớ những người từng làm cùng. Trước khi quay lại việc cũ, có lẽ nên gặp họ một lần, xem điều mình muốn tìm lại là nghề hay tình bạn.'],
+  仆役:['Một lần cùng đứng tên','Hai người làm chung có thể nhớ rất khác nhau về ngày đầu. Một người nhớ số tiền đã bỏ ra, người kia nhớ những tháng mình làm mà chưa nhận lương. Cả hai đều có lý do để thấy phần mình chưa được hiểu.','Có người từng làm chung rồi thôi mà đến lúc cần vẫn gọi nhau được. Thử nhớ buổi chia tay ấy, điều gì đã giúp cả hai giữ được tình bạn?'],
+  迁移:['Đến một nơi chưa ai biết mình','Ở nơi cũ, chỉ cần nói nửa câu đã có người hiểu. Đến nơi mới, việc phải kể lại mình biết làm gì đôi khi khiến ta ngỡ bao năm cố gắng đều mất cả. Tay nghề vẫn còn đó, chỉ có lòng tin của người khác là cần thời gian gây dựng.','Khi đã quen đường, hãy nhớ buổi đầu mình từng đứng ngập ngừng ở cửa. Có ai mới đến đang cần một lời giới thiệu như mình từng cần không?'],
+  疾厄:['Một ngày được phép chậm lại','Có người chỉ chịu nghỉ khi mọi việc đã xong. Vậy mà trong nhà, hết bữa cơm này đã đến bữa cơm khác. Một ngày nghỉ thật sự đôi khi bắt đầu từ việc có người khác tự nhớ hôm nay cần làm gì.','Nếu đã từng được ai đỡ cho một quãng mệt, chắc ta nhớ nhất lúc họ tự tay thu xếp mọi việc rồi mới bảo mình cứ yên tâm nghỉ.'],
+  财帛:['Giá của một giờ làm thêm','Nhận được tiền công đầu tiên, ta thường nhớ mình đã mua gì. Đi làm lâu hơn, có một phép tính khác. Sau khi trừ tiền đi lại, những bữa ăn vội và phần phải thuê người làm thay, mình còn giữ được bao nhiêu của một giờ làm thêm?','Có khoản dành dụm quý nhất ở chỗ nó cho mình thì giờ tìm việc khác. Nhìn lại lần từng cần tiền gấp, bạn muốn để sẵn cho mình bao lâu để khỏi phải nhận lời ngay?'],
+  子女:['Để người sau tự thử','Có lúc vừa thấy một người trẻ sắp làm sai, ta đã đưa tay cầm lấy. Đỡ được một lần hỏng, nhưng cũng có thể mất dịp biết họ đã hiểu đến đâu. Với việc còn sửa được, cứ thử chờ nghe họ giải thích trước.','Lúc người từng cần mình chỉ từng bước bắt đầu có ý riêng, niềm vui có khi đi cùng chút hụt hẫng. Biết đâu hôm ấy mới là ngày công dạy dỗ có kết quả.'],
+  夫妻:['Chuyện chưa kịp kể','Một người về muộn, người kia nói đã ăn rồi. Câu ấy có thể rất thật mà vẫn còn thiếu. Điều họ chờ suốt buổi tối có khi là được kể một chuyện vui ngay lúc niềm vui ấy còn nguyên.','Có khi hai người nhớ rất rõ lý do lần ấy về muộn, lại không nhớ sau đó đã dành cho nhau buổi tối nào. Một cuộc hẹn mới cần có cả ngày giờ và người chịu thu xếp.'],
+  兄弟:['Người ở gần, người ở xa','Khi nhà có việc, người ở xa nhớ khoản tiền mình gửi. Người ở gần nhớ những buổi xin nghỉ, ngồi chờ và chạy đi chạy lại. Nếu hai bên chỉ kể phần dễ đếm nhất, một người sẽ thấy công mình cứ thế biến đi.','Sau những lần gọi nhau chỉ để bàn việc nhà, một cuộc gọi hỏi thăm riêng cuộc sống của nhau có khi lại là điều anh chị em nhớ lâu nhất.']
+};
+export function yearEssay(c,a,age,revisit){
+  const p=c.palaces[a.minor],v=lens(c,p.id);
+  const [heading,first,later]=moments[p.id];
+  const changes=overlay(c,a.stem);
+  const local=changes.find(x=>x.branch===p.branch);
+  const angle=local ? [
+    'Điều thuận có thể đến từ một mối quen từng được mình chăm chút từ trước.',
+    'Hãy để ý xem người đứng ra chịu trách nhiệm có được tự chọn cách làm hay không.',
+    'Có một việc đáng kể lại cho người khác nghe, kể cả phần mình đã phải học lại.',
+    'Chỗ khiến mình ngại nhắc đến thường là chỗ cần được nói cho rõ nhất.'
+  ][changes.findIndex(x=>x.ref===local.ref)] : '';
+  return {heading:age<16?'Câu chuyện của người lớn với trẻ':heading,text:age<16?childQuestions[p.id]:join(
+    revisit?later:first,
+    revisit?'Lần này, nếu vẫn thấy mình dễ '+v.cost+', thử nhớ lại lần trước mình đã cần ai ở bên.':
+      'Ở '+vn(p.id)+', điều bạn có thể làm tốt là '+v.gift+'. Khó hơn là nhận ra lúc mình bắt đầu '+v.cost+'.',
+    angle
+  )};
 }

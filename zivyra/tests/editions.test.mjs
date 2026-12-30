@@ -85,3 +85,28 @@ test('Three generations with canonically identical names remain distinguishable'
   for(const i of [1,3])assert.ok(JSON.stringify(book).includes('Hà (hồ sơ '+i+')'));
   assert.equal(names[0],'Hà');
 });
+test('Life follows the childhood scene to its conclusion and keeps annual evidence separate',()=>{
+  const openings=new Set();
+  for(const c of charts){
+    const b=life(c,chapters(c),36);
+    openings.add(b[0][2]);
+    assert.match(b[1][1][0].text,/làm mất tiền/);
+    assert.match(b[7][1].at(-1).text,/tìm lại một lượt/);
+    const years=[...b[4][1],...b[5][1]];
+    assert.equal(new Set(years.map(x=>x.text)).size,14);
+    for(const row of years){
+      assert.ok(row.note.includes('Tứ Hóa năm '+row.title.slice(0,4)));
+      assert.doesNotMatch(row.text,/LN.Mệnh|Tứ Hóa năm|undefined/);
+    }
+  }
+  assert.ok(openings.size>1);
+});
+test('Only actual natal placements trigger the career vignette and empty decade seats cite their opposite',()=>{
+  for(const c of charts){
+    const book=life(c,chapters(c),36);
+    const present=[['命宫',14],['官禄',9],['财帛',13]].every(([id,ref])=>
+      c.palaces.find(p=>p.id===id).stars.some(s=>s.ref===ref));
+    assert.equal(book[0][2].includes('trước ngày thôi việc'),present);
+    for(const row of book[3][1]) if(row.note.includes('vô chính diệu')) assert.match(row.note,/Đối cung/);
+  }
+});

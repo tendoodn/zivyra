@@ -1,7 +1,7 @@
-import { familyScenes, pairEssay, deepenLife, sharedBook, turn, yearEssay, decadeStory } from './essays.mjs';
+import { familyScenes, pairEssay, deepenLife, sharedBook, yearEssay, decadeStory } from './essays.mjs';
 import { guide, yearLines } from './method.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
-import { domains, principal } from '../src/editorial.mjs';
+import { domains } from '../src/editorial.mjs';
 import { period } from '../src/interpretation.mjs';
 import {
   house,
@@ -9,7 +9,6 @@ import {
   title,
   proof,
   block,
-  core,
   motif,
   marker,
   changeText,
@@ -19,75 +18,23 @@ import {
 } from './reading.mjs';
 export { house, majors, highlights } from './reading.mjs';
 
-const source = 'Lời bàn của ZIVYRA · Bản thử R35 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R36 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
 const yearName = (a) => can[a.stem] + ' ' + chi[a.branch];
-const seat = (p) => (p ? 'cung ' + title(p) : '');
-const questionOf = (p) => domains[p.id].subject;
-function annualPage(c, i, first) {
-  const a = period(c, i),
-    p = c.palaces[a.minor],
-    y = c.palaces[a.branch],
-    d = c.palaces[a.decade];
-  const direction = d
-    ? d === p
-      ? 'Tiểu hạn trùng cung đại hạn, vì thế việc trước mắt cũng chạm đến mối bận tâm của cả chặng mười năm.'
-      : 'Đại hạn ở ' +
-        vn(d.id) +
-        ' đặt trọng tâm vào ' +
-        questionOf(d) +
-        '. Tiểu hạn chuyển lời bàn về ' +
-        questionOf(p) +
-        '.'
-    : 'Tuổi này chưa vào đại hạn đầu. Chỉ đọc tiểu hạn và lưu niên để tham khảo.';
-  const relation =
-    p === y
-      ? 'Lưu Thái Tuế cũng đến ngay cung này. Cùng một chuyện được nhìn từ hai phép an, chớ vì thấy trùng mà đoán sự việc nặng gấp đôi.'
-      : 'Lưu Thái Tuế đến ' +
-        seat(y) +
-        (p.oppositeBranch === y.branch
-          ? ', xung chiếu tiểu hạn'
-          : p.trine.includes(y.branch)
-            ? ', cùng tam hợp với tiểu hạn'
-            : '') +
-        '. Bàn đến ' +
-        questionOf(p) +
-        ', còn nên nghĩ xem việc ấy liên quan thế nào đến ' +
-        questionOf(y) +
-        '.';
-  const stars = majors(p);
-  const advice = stars.length
-    ? 'Ở ' +
-      vn(p.id) +
-      ', ' +
-      stars.map((s) => vn(s.id) + ' nhắc đến việc ' + domains[p.id].motifs[s.ref - 1]).join(', còn ') +
-      '.'
-    : core(c, p);
+function annualPage(c, i, first, seen) {
+  const a=period(c,i), p=c.palaces[a.minor], y=c.palaces[a.branch], d=c.palaces[a.decade];
+  const row=yearEssay(c,a,i,seen.has(p.id));
+  if(i>=16) seen.add(p.id);
   return block(
-    a.year + ' · ' + yearName(a) + ' · ' + i + ' tuổi mụ',
-    direction +
-      ' ' +
-      advice +
-      '\n\n' +
-      relation +
-      ' ' +
-      domains[p.id].practice +
-      '\n\n' +
-      yearEssay(c, a, i, d) +
-      '\n\n' +
-      turn(c, p, y, i) +
-      '\n\n' +
-      yearLines(c, a, first || !d || i === d.decade[0]).join('\n\n'),
-    [
-      d ? 'Đại hạn ' + d.decade.join('–') + ' · ' + title(d) : '',
-      'Tiểu hạn ' + proof(p),
-      !stars.length ? 'Đối cung ' + proof(c.palaces[p.oppositeBranch]) : '',
-      'Lưu Thái Tuế · ' + title(y),
-    ]
-      .filter(Boolean)
-      .join(' · '),
+    a.year+' · '+yearName(a)+' · '+i+' tuổi mụ · '+row.heading,
+    row.text,
+    [d ? 'Đại hạn '+d.decade.join('–')+' · '+title(d) : '',
+      'Tiểu hạn '+proof(p), !majors(p).length ? 'Đối cung '+proof(c.palaces[p.oppositeBranch]) : '',
+      'Lưu Thái Tuế · '+title(y),
+      ...yearLines(c,a,first || !d || i===d.decade[0],true)
+    ].filter(Boolean).join(' · ')
   );
 }
-function decade(c, p, i, rows) {
+function decade(c, p, i) {
   const year = c.normalized.effective.year;
   const order = p.decade.map((a) => year + a - 1);
   const turns = [];
@@ -107,50 +54,9 @@ function decade(c, p, i, rows) {
           '.',
       );
   }
-  const next = rows[i + 1];
-  const lead = i
-    ? 'Từ ' +
-      vn(rows[i - 1].id) +
-      ' sang ' +
-      vn(p.id) +
-      ', mối quan tâm chuyển từ ' +
-      questionOf(rows[i - 1]) +
-      ' sang ' +
-      questionOf(p) +
-      '.'
-    : 'Buổi đầu lấy cung Mệnh làm gốc. Những việc nhỏ đương số tự làm lấy là nơi dễ thấy tính tình hơn cả.';
-  const stars = majors(p);
-  const body = stars.length
-    ? stars
-        .map(
-          (s) =>
-            'Với ' +
-            vn(s.id) +
-            ', nên học cách ' +
-            domains[p.id].motifs[s.ref - 1] +
-            ', dè chừng thói ' +
-            principal[s.ref][1] +
-            '.',
-        )
-        .join(' ')
-    : core(c, p);
-  return block(
-    p.decade.join('–') + ' tuổi · ' + vn(p.id) + ' · ' + order.join('–'),
-    [
-      lead + ' ' + body,
-      decadeStory(c, p),
-      turns.join(' '),
-      next
-        ? 'Đến khi sắp sang hạn ' + vn(next.id) + ', nên thu xếp dần chuyện ' + questionOf(next) + '.'
-        : 'Đây là đại hạn cuối hiển thị trên bàn số, không phải mốc tuổi thọ.',
-    ]
-      .filter(Boolean)
-      .join('\n\n'),
-    proof(p) +
-      ' · Năm âm ' +
-      order.join('–') +
-      ' · Chỉ đánh dấu năm tiểu hạn trùng hoặc đối cung trong giới hạn tuổi mụ 1–120.',
-  );
+  const passage=decadeStory(c,p,i);
+  return block(p.decade.join('–')+' tuổi · '+passage.heading,
+    passage.text, [proof(p),...(!majors(p).length?['Đối cung '+proof(c.palaces[p.oppositeBranch])]:[]),'Năm âm '+order.join('–'),...turns].join(' · '));
 }
 const monthly = [
   'Ghi một điều đáng giữ',
@@ -176,18 +82,18 @@ export function life(c, reading, age) {
   const ordered = Array.from({ length: 12 }, (_, i) => c.palaces[(m.branch + i) % 12]);
   const byAge = [...ordered].sort((a, b) => a.decade[0] - b.decade[0]);
   const page = (p) => block(title(p), palaceText(c, p, reading), evidence(c, p));
+  const seen=new Set();
   const annual = (start, end) => {
     if (!Number.isInteger(age) || age < 1 || age > 120)
       return [block('Chọn tuổi mụ', 'Hãy nhập tuổi từ 1 đến 120 ở mục Nhịp vận.')];
     const list = [];
-    for (let i = Math.max(1, start); i <= Math.min(120, end); i++) list.push(annualPage(c, i, list.length === 0));
+    for (let i = Math.max(1, start); i <= Math.min(120, end); i++) list.push(annualPage(c, i, list.length === 0, seen));
     if (end > 120)
       list.push(
         block('Giới hạn của bàn số', 'Phần lưu niên dừng ở 120 tuổi mụ. Không suy tuổi thọ từ mốc này.'),
       );
     return list.length ? list : [block('Chưa có năm trước', 'Tuổi mụ đầu tiên bắt đầu từ năm sinh âm lịch.')];
   };
-  const firstYear = c.normalized.effective.year + m.decade[0] - 1;
   const barriers = ordered.filter((p) => p.tuan || p.triet);
   return deepenLife(
     [
@@ -195,38 +101,13 @@ export function life(c, reading, age) {
       [
         'Những năm đầu đời',
         [
-          block(
-            'Nếp dạy trong nhà',
-            'Trẻ nhỏ học cách người lớn đối đãi với nhau trước khi hiểu hết những điều được răn dạy. Xem cung Phụ Mẫu ở ' +
-              chi[home.branch] +
-              ', có một điều đáng ngẫm. ' +
-              core(c, home) +
-              '\n\n' +
-              domains[home.id].example,
-            evidence(c, home),
-          ),
-          block(
-            'Lần đầu tự mình lo liệu',
-            'Từ năm âm ' +
-              firstYear +
-              ' đến ' +
-              (firstYear + 9) +
-              ', đại hạn đầu đi qua cung Mệnh. Hãy hình dung lần đầu một đứa trẻ được giao trông nom một việc trong nhà. Cách nó bắt đầu, lúc nó chịu nhờ người lớn và cả cách sửa một lỗi nhỏ đều cho thấy đôi nét về đường lập thân. ' +
-              core(c, m),
-            proof(m) + ' · ' + m.decade.join('–') + ' tuổi mụ',
-          ),
-          block(
-            'Điều còn ở lại',
-            'Đặt cung Phúc Đức bên cạnh Phụ Mẫu, ta xét thêm những điều được truyền lại ngoài lời dạy. ' +
-              core(c, fortune) +
-              '\n\n' +
-              domains[fortune.id].example,
-            proof(home) + ' · ' + proof(fortune),
-          ),
+          block('Nếp dạy trong nhà', '', evidence(c,home)),
+          block('Lần đầu tự mình lo liệu','',proof(m)+' · '+m.decade.join('–')+' tuổi mụ'),
+          block('Điều còn ở lại','',proof(home)+' · '+proof(fortune)),
         ],
       ],
       ['Mười hai cung và các tổ hợp sao', ordered.map(page)],
-      ['Từng đại hạn', byAge.map((p, i) => decade(c, p, i, byAge))],
+      ['Từng đại hạn', byAge.map((p, i) => decade(c, p, i))],
       ['Ba năm trước năm xem', annual(age - 3, age - 1)],
       ['Năm xem và mười năm tiếp theo', annual(age, age + 10)],
       [
@@ -272,16 +153,7 @@ export function life(c, reading, age) {
               )
               .join(' · '),
           ),
-          block(
-            'Hậu vận và phần gửi lại',
-            'Về sau, điều còn đọng lại trong nhà có khi là một nghề được truyền, một việc khó đã được thu xếp hay một mối bất hòa đã kịp cởi. Phúc Đức ở ' +
-              chi[fortune.branch] +
-              ' gợi chuyện ' +
-              motif(fortune) +
-              '. ' +
-              domains[fortune.id].practice,
-            proof(fortune),
-          ),
+          block('Hậu vận và phần gửi lại','',proof(fortune)),
         ],
       ],
       ['Bảy bước tự đọc lá số', guide(c, age)],

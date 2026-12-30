@@ -1,0 +1,31 @@
+✔ Shared reading includes every pair and a bounded yearly walk · 2 (27.302305ms)
+✔ Shared reading includes every pair and a bounded yearly walk · 3 (8.00225ms)
+✔ Shared reading includes every pair and a bounded yearly walk · 5 (14.928515ms)
+✔ A continuous life essay and twelve house stories are specific to the board (39.024381ms)
+✔ Chapter callbacks, named portraits and distinct scenes across synthetic households (85.410612ms)
+✔ Five members have ten distinct situations, with the same pair kept on adding a sibling (13.53088ms)
+✔ Illustrative topics follow named pairs across all permutations (240.262199ms)
+✔ Three generations with canonically identical names remain distinguishable (25.946748ms)
+✔ Life follows the childhood scene to its conclusion and keeps annual evidence separate (15.202763ms)
+✔ Only actual natal placements trigger the career vignette and empty decade seats cite their opposite (18.946142ms)
+✔ Họ tên tự nguyện, giữ dấu và ưu tiên ý người đặt tên (7.774013ms)
+✔ Luận Thiên Cơ miếu vượng ở Quan Lộc chỉ khi đủ điều kiện (2.747674ms)
+✔ Đủ chủ đề cho 12 cung, 14 chính tinh, 24 cặp và 12 vị trí vòng Thái Tuế (0.278294ms)
+✔ Quẻ tĩnh có 64 lời bàn riêng, hào 9 của Càn đổi thành Khôn khi cả sáu cùng động (0.988002ms)
+✔ Nhật chủ Mộc sinh Hỏa, khắc Thổ, bị Kim khắc và được Thủy sinh (1.925634ms)
+✔ Mười lời mở sách trỏ đúng đoạn có căn cứ, giữ nguyên kết quả an sao (115.681516ms)
+✔ Kiểm tra tính toàn vẹn lời văn trên 60 năm, quét 12 giờ chi, hai giới, không làm chuẩn an sao (801.658846ms)
+✔ Tuần theo sáu tuần Giáp, Triệt theo mười can · bảng 60 năm từ Giáp Tý (44.338482ms)
+✔ Nữ 12/08/1994 10:30 · bảy bước, đại hạn và năm 2026 theo hồ sơ minh họa (3.84503ms)
+✔ Nam 25/07/1990 01:30 · so Tuần Triệt, không gộp hai bảng Tứ Hóa Canh (2.461691ms)
+✔ Bát Tự 31/01/1990 14:20 trước Lập Xuân và 20/06/1995 07:40 sau Mang chủng (1.353041ms)
+✔ Đối chiếu thứ tự tàng can của 12 chi từ thư viện MIT và mười vai với Nhật chủ Nhâm (1.368174ms)
+✔ Tý muộn · Quý Hợi sang Giáp Tý, giữ nguyên thời điểm tiết khí và cùng can giờ (2.644432ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2983.039054

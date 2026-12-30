@@ -25,14 +25,14 @@ export function overlay(c, stem, hosts = transformHosts) {
     };
   });
 }
-export function yearLines(c, a, includeDecade = true) {
+export function yearLines(c, a, includeDecade = true, compact = false) {
   const d = c.palaces[a.decade],
     index = yearlySeat(c, a);
   const lines = [];
   if (d) {
     const n = a.age - d.decade[0] + 1;
     lines.push(
-      'Năm thứ ' +
+      compact ? 'Lưu niên đại hạn (đang thử) · Cung Mệnh ở vị trí ' + title(c.palaces[index]) : 'Năm thứ ' +
         n +
         ' trong đại hạn ' +
         d.decade.join('–') +
