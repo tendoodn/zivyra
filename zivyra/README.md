@@ -1,4 +1,8 @@
-**R32 · Nhánh phát triển** · [Báo cáo](docs/R32-QA.md) · [Tiếp tục R33](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+**R33 · Nhánh phát triển** · [Báo cáo](docs/R33-QA.md) · [Tiếp tục R34](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Ba bản sách A5 dùng hồ sơ mẫu. Thử nhóm sao Thai Phụ, Phong Cáo trong phần đối chiếu và 80 mẫu nửa đêm trong bảng tra ngoại tuyến. Chưa triển khai R33.
+
+**R32** · [Báo cáo](docs/R32-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Ba bản sách A5 dùng hồ sơ mẫu. Thử nhóm sao Thiên Tài, Thiên Thọ trong phần đối chiếu và 80 mẫu nửa đêm trong bảng tra ngoại tuyến. Chưa triển khai R32.
 
