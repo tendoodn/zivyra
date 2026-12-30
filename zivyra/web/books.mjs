@@ -13,12 +13,12 @@ import {
   marker,
   changeText,
   opening,
-  palaceText,
+  grade,
   evidence,
 } from './reading.mjs';
 export { house, majors, highlights } from './reading.mjs';
 
-const source = 'Lời bàn của ZIVYRA · Bản thử R36 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R37 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
 const yearName = (a) => can[a.stem] + ' ' + chi[a.branch];
 function annualPage(c, i, first, seen) {
   const a=period(c,i), p=c.palaces[a.minor], y=c.palaces[a.branch], d=c.palaces[a.decade];
@@ -81,7 +81,14 @@ export function life(c, reading, age) {
     work = house(c, '官禄');
   const ordered = Array.from({ length: 12 }, (_, i) => c.palaces[(m.branch + i) % 12]);
   const byAge = [...ordered].sort((a, b) => a.decade[0] - b.decade[0]);
-  const page = (p) => block(title(p), palaceText(c, p, reading), evidence(c, p));
+  const page = (p) => {
+    const groups = reading[p.branch].groups
+      .filter(g => g.members.some(s => s.ref > 26))
+      .map(g => g.kind + ' · ' + g.members.map(s => s.name + ' ở ' + chi[s.branch]).join(', '));
+    const notes = [evidence(c,p), ...groups, grade(p),
+      ...p.stars.filter(s => s.marker).map(s => changeText(p,s))];
+    return block(title(p), '', notes.filter(Boolean).join(' · '));
+  };
   const seen=new Set();
   const annual = (start, end) => {
     if (!Number.isInteger(age) || age < 1 || age > 120)
@@ -164,7 +171,15 @@ export function life(c, reading, age) {
 export function together(charts, labels, family, start) {
   if (charts.some((c) => c.engineVersion !== 'vn-lasotuvi-ace8379-r03')) return null;
   const names = labels.map(x => x.trim().normalize('NFC'));
-  labels = names.map((x,i) => names.indexOf(x) === names.lastIndexOf(x) ? x : x + ' (hồ sơ ' + (i+1) + ')');
+  const reserved = new Set(names);
+  labels = names.map((name,i) => {
+    if (names.indexOf(name) === names.lastIndexOf(name)) return name;
+    let number = i+1;
+    while (reserved.has(name+' (hồ sơ '+number+')')) number++;
+    const label = name+' (hồ sơ '+number+')';
+    reserved.add(label);
+    return label;
+  });
   // Rank only the illustrative scenes. Preserve the reader's order and chart identity.
   const keys = charts.map((c,i) => JSON.stringify([names[i], c.normalized.solar, c.normalized.branch, c.normalized.genderForChart]));
   const order = keys.map((_,i)=>i).sort((i,j)=>keys[i]<keys[j]?-1:keys[i]>keys[j]?1:0);

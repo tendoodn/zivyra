@@ -198,6 +198,81 @@ const scenes = {
     'Có việc nào năm nào cũng mặc nhiên giao cho một người chỉ vì từ trước đến giờ họ vẫn làm tốt?',
   ],
 };
+// Follow one household through the twelve houses. The scenes are illustrative.
+function lifeScene(c, v) {
+  const own = lens(c, '命宫'), work = lens(c, '官禄'), bond = lens(c, '夫妻');
+
+  const [trait,,growth] = threads[v.lead.ref];
+  const echo = work.seat === bond.seat;
+  const story = {
+    命宫: [
+      'Thử hình dung bạn đang cầm bút trước một tờ giấy nhận việc. Có một người từng nâng đỡ bạn đứng đợi bên ngoài. Nếu đặt bút xuống, bạn sẽ nhẹ lòng vì từ nay có thể tự nuôi mình. Nếu xin thêm một ngày để nghĩ, có khi cả đêm ấy bạn chỉ lo người đứng ngoài tưởng mình phụ lòng họ.',
+      'Tôi muốn dừng ở chuyện '+trait+'. Người khác thường biết bạn qua những lần bạn đã làm được một việc khó. Chỉ mình bạn nhớ trước khi nhận lời, mình đã sợ mất điều gì. Có khi chính nỗi sợ ấy, chứ đâu phải lòng ham thành đạt, đã khiến ta đi rất xa.',
+      'Về sau, khi đã có thể tự lựa chọn, điều khó hơn cả ký tên lần đầu là '+growth+'.',
+    ],
+    父母: [
+      'Nhớ lại người đứng đợi ngoài cửa. Giả sử đó là cha bạn. Hai mươi năm trước ông đưa con đi xin việc. Hai mươi năm sau, cũng hai cha con ngồi chờ tới lượt làm giấy tờ, lần này ông đưa kính cho con đọc hộ.',
+      'Trong nhà, một cách để tỏ lòng thương là '+v.gift+'. Nhưng từ chỗ đọc hộ đến chỗ quyết hộ chỉ cách nhau một câu nói. “Cha cứ ký đi, con xem hết rồi” có thể giúp ông đỡ mỏi mắt, cũng có thể làm ông ngại hỏi điều mình còn băn khoăn.',
+      'Có những lúc báo đáp được công cha mẹ chỉ là ngồi lâu hơn một chút, đọc lại điều vừa đọc, rồi chờ nghe một ý kiến khác hẳn ý mình.',
+    ],
+    福德: [
+      'Cái bận cho ta một câu trả lời rất nhanh mỗi khi tự hỏi mình có ích gì. Đến ngày chẳng ai cần nhờ, câu hỏi vẫn còn đó. Có người vì vậy mà thấy một chiều chủ nhật dài hơn cả tuần làm việc.',
+      'Ở bạn, thói quen '+trait+' có thể đã được người nhà quý từ lâu. Thử nhớ một người vẫn thích ngồi với bạn ngay cả những hôm bạn chẳng giúp họ được việc gì. Ở cạnh người ấy, mình được phép vụng về đến đâu?',
+      'Đó cũng là một cách hiểu chữ phúc. Sau một lần làm hỏng việc, vẫn có nơi để trở về mà không phải kể ngay mình định sửa sai thế nào.',
+    ],
+    田宅: [
+      'Nếu chỉ nhìn diện tích, khoảng trống ấy đủ đặt một chiếc giường. Người muốn kê bàn học lại nhớ hồi nhỏ mình phải ngồi viết bài bên mâm cơm, đến bữa ai cũng đợi mình dọn sách. Mỗi người đang thu xếp cho một người thân, đồng thời cũng đang sửa một điều từng thiếu trong căn nhà cũ.',
+      'Khả năng '+v.gift+' sẽ có ích nếu bạn chịu nghe cả hai câu chuyện. Chỗ khó là khi mình đã nghĩ ra một cách rất chu đáo mà người được lo cho lại mong một điều giản dị hơn.',
+      'Biết đâu ông bà chỉ muốn ở lại vài đêm mỗi tháng. Câu trả lời có thể thay đổi cả căn phòng, nếu người được hỏi còn thấy mình có quyền từ chối.',
+    ],
+    官禄: [
+      'Có một ngày đáng nhớ trong đời người làm nghề. Một người trẻ đem đến cho bạn món hàng bị khách trả lại. Bạn nhìn qua đã biết sai ở đâu. Tự sửa mất mười phút. Để người ấy tìm ra lỗi có khi mất cả buổi. Chiều nay bạn lại đã hẹn về sớm.',
+      'Trong công việc, bạn có thể được tin vì biết '+v.gift+'. Cái giá ít ai thấy là mỗi lần bạn làm thay cho kịp, lần sau người ta càng có lý do đợi bạn. Lâu dần, chính người làm giỏi nhất lại là người khó xin nghỉ nhất.',
+      echo ? 'Cung nghề nghiệp và cung tình duyên ở đây cùng được đọc từ một phía. Bởi vậy, hãy nhìn cả người ở nhà. Bao nhiêu lần họ đã thu xếp lại buổi tối để bạn có thể giữ chữ tín với khách?' :
+        'Ở nhà, cách bạn vun đắp tình cảm lại có phần riêng. Bạn biết '+bond.gift+'. Người thương có thể rất quý điều đó mà vẫn buồn vì đã lâu hai người chưa có một tối thảnh thơi.',
+      'Trước khi nhận chức mới, thử hỏi người giao việc có dành cho bạn buổi chiều để dạy nghề hay chỉ tính số hàng làm xong. Câu trả lời ấy cho biết nhiều về những năm sắp tới của bạn ở đây.',
+    ],
+    仆役: [
+      'Sau cuộc gọi xin lỗi khách, có người ở lại đến khuya để sửa hàng. Có người về đúng giờ, sáng hôm sau mang đến một cuốn sổ ghi những lần cả nhóm đã gặp lỗi ấy. Ta thường cảm động trước người ở lại. Phải qua vài tháng mới biết giá trị của cuốn sổ.',
+      'Nếu quen '+trait+', có lẽ bạn có tiêu chuẩn riêng về thế nào là một người đáng tin. Tiêu chuẩn ấy đã từng giúp bạn chọn đúng người. Nó cũng có thể khiến bạn nhìn thiếu phần đóng góp của một người làm khác mình.',
+      'Ngày chia tiền công là dịp thử lại tình bạn. Người tránh được cho cả nhóm mười lần thức khuya có được nhớ đến như người đã thức cùng mình một đêm?',
+    ],
+    迁移: [
+      'Ngày đầu ở nơi lạ, có thể bạn nhớ nhất một chuyện rất nhỏ. Ở chỗ cũ, gặp một đơn hàng khó, bạn biết ngay nên kéo ghế ngồi cạnh ai. Sang đây, đến việc nhờ chỉ chỗ để đồ cũng phải ngập ngừng.',
+      own.seat===v.seat ? 'Mệnh và Thiên Di cùng được soi từ một nhóm sao. Nét quen thuộc là '+trait+'. Khi những người vốn hiểu ý mình đều vắng mặt, ta mới thấy rõ nét ấy đã giúp mình tự đứng vững thế nào.' :
+        'Trong lòng bạn vốn coi trọng chuyện '+threads[own.lead.ref][0]+'. Người mới gặp lại có thể nhớ bạn trước tiên vì bạn biết '+v.gift+'. Có khi mất nhiều năm ở bên nhau, họ mới hiểu phía sau điều họ trông thấy buổi đầu.',
+      'Về sau, lúc thấy một người mới lúng túng ngoài cửa, bạn có thể kéo ghế mời họ ngồi. Một nơi xa lạ thành chỗ quen đôi khi bắt đầu từ cử chỉ nhỏ ấy.',
+    ],
+    疾厄: [
+      'Một buổi tối đem việc về, mình còn nhớ đó là ngoại lệ. Đến khi trong nhà ai cũng tự động hạ nhỏ tiếng mỗi lần mình mở máy, cả nhà đã đổi nếp sống từ lúc nào.',
+      'Người quen '+trait+' có thể thấy khó chịu khi để việc dang dở. Vậy mà có những việc càng mệt càng phải làm đi làm lại. Nhớ lại một ngày bạn còn đủ sức để ngồi nghe trọn câu chuyện của người thân. Hôm ấy có ai chia bớt việc, hay bạn đã tự cho phép mình dừng sớm?',
+      'Phần này chỉ bàn về nếp sinh hoạt. Khi có dấu hiệu sức khỏe khiến bạn lo, hãy kể với người có chuyên môn những gì mình thực sự đang trải qua.',
+    ],
+    财帛: [
+      'Còn nhớ món hàng bị trả lại ở phần nghề nghiệp? Giả sử khách đã nhận hàng sửa xong nhưng xin khất tiền. Người dạy bạn vào nghề cũng là người đặt đơn ấy. Bây giờ chỉ một cuộc gọi đòi tiền lại khó hơn cả buổi ngồi sửa hàng.',
+      'Một bên là tình nghĩa, một bên là tiền công của người đã thức khuya cùng mình. Trong cách lo liệu tiền bạc, bạn có thể '+v.gift+'. Điều cần giữ chừng mực là đừng để người khác phải ứng tiền cho sự nể nang của mình.',
+      'Đôi khi cách giữ được cả hai mối quan hệ là nói thật với khách rằng cuối tuần mình phải trả công, xin họ thanh toán trước đúng phần ấy. Người ta còn có thể giúp nhau khi biết rõ nhau đang khó ở đâu.',
+    ],
+    子女: [
+      'Người học trò ngày trước giờ có thể chỉ ra một lỗi mà chính thầy đã bỏ sót. Có một thoáng rất ngắn trước khi người thầy cất tiếng. Trong thoáng ấy, ông có thể vừa hãnh diện vì đã dạy được người giỏi, vừa sợ từ nay người ta sẽ thôi cần mình.',
+      'Nếu bạn thường được quý vì biết '+v.gift+', cảm giác mất đi chỗ đứng quen thuộc ấy càng đáng được nhìn nhận. Với con cái cũng vậy, những năm mình chăm chút nhất rốt cuộc lại đưa con đến ngày nó có thể đi xa.',
+      'Được người sau tìm về chỉ để kể rằng hôm nay họ đã tự làm xong, đó cũng là một niềm vui phải học mới quen.',
+    ],
+    夫妻: [
+      'Thử trở lại buổi chiều có món hàng bị trả. Người ở lại làm thêm có thể nghĩ “ráng xong đợt này, tháng tới hai đứa đỡ lo tiền”. Người ở nhà cũng đã tính đến tháng tới. Họ vừa định kể mình được nhận vào một lớp học buổi tối, và cần có người về sớm hai hôm mỗi tuần.',
+      'Khi thương ai, bạn có thể muốn '+v.gift+'. Nhưng nếu cứ phải đoán lòng nhau, có lúc bạn sẽ '+v.cost+'. Người kia thôi nhắc đến lớp học, bạn tưởng chuyện đã qua. Nhiều năm sau, nhìn bạn cùng khóa của họ đổi nghề, cả hai mới hiểu buổi tối ấy đã quyết định điều gì.',
+      echo ? 'Cũng một nét tính giúp bạn giữ được việc lại có thể khiến người thương đắn đo khi muốn nhờ bạn bớt việc. Họ biết quá rõ một lời hẹn với khách có nghĩa gì với bạn.' :
+        'Ở chỗ làm, người ta cần bạn biết '+work.gift+'. Ở nhà hôm ấy, có lẽ người thương chỉ cần bạn lấy lịch ra xem cùng họ.',
+      'Nếu được trở lại bữa cơm ấy, có một câu rất đáng nói. “Lớp học vào những tối nào để mình thu xếp về sớm?” Người nghe câu ấy có thể chưa biết mình sẽ học được bao lâu. Điều họ biết là tương lai của mình cũng có chỗ trong những dự định chung.',
+    ],
+    兄弟: [
+      'Lúc dọn mâm, một người nhắc chuyện ngày xưa hai đứa thay nhau giữ chiếc chìa khóa nhà. Người kể nhớ mình hay phải chạy về mở cửa. Người nghe lại nhớ những buổi ngồi chờ ngoài hiên. Hai ký ức có thể cùng đúng.',
+      'Từ nhỏ đến lớn, nếu vẫn quen '+trait+', ta dễ nghĩ anh chị em đương nhiên hiểu phần mình đã lo. Đôi khi chính vì quá thân, ta chưa từng kể với nhau một lần cho đủ.',
+      'Đến đây ta lại gặp đứa trẻ ở đầu sách. Ngày ấy người lớn có thể đã hỏi ai làm mất tiền. Bây giờ, khi đã lớn, anh chị em còn có thể hỏi nhau một câu khác. “Hôm ấy, lúc em đi tìm, có ai đi cùng em không?”',
+    ],
+  }[v.p.id];
+  return join(...story);
+}
 export function deepenLife(pages, c) {
   pages[0][2] = firstPage(c);
   const self=lens(c,'命宫'), elders=lens(c,'父母'), rest=lens(c,'福德');
@@ -235,28 +310,12 @@ export function deepenLife(pages, c) {
   for (const p of c.palaces) {
     const i = (p.branch - start + 12) % 12;
     const [heading, example, close] = scenes[p.id];
-    const v = lens(c, p.id),
-      other = lens(c, c.palaces[p.oppositeBranch].id);
+    const v = lens(c, p.id);
     const chapter = pages[2][1][i];
     chapter.title += ' · ' + heading;
     chapter.text = join(
-      example, chapter.text,
-      (p === roles ? 'Thân cũng cư tại đây, nên chuyện này đáng được xét kỹ hơn. ' : '') +
-        (v.seat === p
-          ? 'Ở thế ' +
-            v.text +
-            ', có thể trông vào khả năng ' +
-            v.gift +
-            '. Khi quá tay, cũng dễ ' +
-            v.cost +
-            '.'
-          : 'Vì ' +
-            v.text +
-            ', chuyện vừa kể cần được nhìn từ cả phía ' +
-            vn(other.p.id) +
-            '. Điều có thể học từ phía ấy là ' +
-            v.gift +
-            '.'),
+      example, lifeScene(c,v),
+      p === roles ? 'Cung Thân cũng ở đây. Khi nhìn lại một bước ngoặt, thử nhớ lúc ấy bạn đã phải học cách '+threads[v.lead.ref][2]+'.' : '',
       close,
     );
     const month = pages[6][1][i];
@@ -372,7 +431,10 @@ function weave(charts, labels, id) {
         子女: 'Lúc một đứa trẻ đem chuyện khó ra kể, nó có thể nhận được những cách giúp rất khác nhau.',
         兄弟: 'Khi chia nhau việc nhà, thử để mỗi người nhận phần mình làm thuận tay nhất.',
       }[id];
-  const line = views.map((v, i) => labels[i] + ' có thể ' + v.gift).join('. ') + '.';
+  const line = views.map((v,i) => v.seat === v.p
+    ? labels[i] + ' có thể ' + v.gift + '.'
+    : labels[i] + ' có thể mở lời thế này. “' + v.ask + '”'
+  ).join(' ');
   return { text: intro + ' ' + line, basis: views.map((v, i) => labels[i] + ' · ' + v.basis).join(' / ') };
 }
 const couple = [

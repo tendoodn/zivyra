@@ -110,3 +110,20 @@ test('Only actual natal placements trigger the career vignette and empty decade 
     for(const row of book[3][1]) if(row.note.includes('vô chính diệu')) assert.match(row.note,/Đối cung/);
   }
 });
+test('Work, money and partnership follow one decision with separate evidence',()=>{
+  const books=charts.map(c=>life(c,chapters(c),36)[2][1]);
+  for(const pages of books){
+    for(const i of [4,8,10]){
+      assert.ok(pages[i].text.includes('hàng'));
+      assert.match(pages[i].note,/Đối cung.*Tam hợp/);
+      assert.doesNotMatch(pages[i].text,/Tam hợp|vô chính diệu/);
+    }
+    assert.match(pages[10].text,/lớp học/);
+  }
+  for(const i of [0,4,8,10]) assert.ok(new Set(books.map(b=>b[i].text)).size>1);
+});
+test('Five identical charts keep ten distinct pairs despite reserved labels',()=>{
+  const names=['An','An','An (hồ sơ 1)','An','An'];
+  const pairs=together(Array(5).fill(charts[0]),names,true,2026)[0][1];
+  assert.equal(new Set(pairs.map(p=>p.title)).size,10);
+});
