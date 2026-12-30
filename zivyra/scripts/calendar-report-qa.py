@@ -101,6 +101,18 @@ with sync_playwright() as p:
         }''') and not errors,errors
         page.locator('#term').screenshot(path=str(Path(sys.argv[2])/f'midnight-{w}.png'))
         print('PASS',w,'80 midnight cases')
+        assert page.evaluate('''() => {
+          const year=document.querySelector('#tyear'), month=document.querySelector('#tmonth'), offset=document.querySelector('#toffset');
+          month.value='2';
+          for(let y=1976;y<=2050;y++)for(let i=-2;i<=2;i++){
+            year.value=y;offset.value=i;offset.dispatchEvent(new Event('change'));
+            if(!document.querySelector('#tresult').textContent.includes('Năm theo Lập Xuân '+(i<0?y-1:y)))return false;
+          }
+          year.value=2026;offset.value=0;offset.dispatchEvent(new Event('change'));
+          return document.documentElement.scrollWidth<=innerWidth;
+        }''') and not errors,errors
+        page.locator('#term').screenshot(path=str(Path(sys.argv[2])/f'spring-{w}.png'))
+        print('PASS',w,'375 spring minutes')
         page.close()
     browser.close()
 server.shutdown()

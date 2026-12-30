@@ -661,6 +661,11 @@ function showMinors({ minors: other, stem, shifted, malefics, ref, khoiViet }, s
     const at = id => BRANCH_VN[minors.find(s => s.id === id).main.branch];
     group.append(node('h4', 'Thai Phụ và Phong Cáo'), node('p', 'Từ Văn Khúc tại ' + at(58) + ', tiến hai cung gặp Thai Phụ tại ' + at(84) + ', lùi hai cung gặp Phong Cáo tại ' + at(85) + '. Cả ba cùng dịch khi đổi chi giờ sinh. Đây là cách kiểm vị trí, chưa đủ để kết luận về công danh.'));
   }
+  if (!six) {
+    const at = id => BRANCH_VN[minors.find(s => s.id === id).main.branch];
+    group.append(node('h4','Tam Thai và Bát Tọa'), node('p', 'Ngày mùng một lấy Tả Phù tại ' + at(61) + ' làm điểm đầu của Tam Thai, Hữu Bật tại ' + at(62) + ' làm điểm đầu của Bát Tọa. Mỗi ngày sau đếm thuận một cung cho Tam Thai, nghịch một cung cho Bát Tọa. Trên lá số đang xem, Tam Thai ở ' + at(65) + ', Bát Tọa ở ' + at(66) + '. Khi đổi tháng an sao, hãy tra lại cả hai điểm đầu.'));
+    group.append(node('p','Hai nguồn khác nhau về ngũ hành. Theo thứ tự Tam Thai và Bát Tọa, lasotuvi ghi Mộc và Thủy, horoscope ghi Thủy và Mộc. Phần đối chiếu chỉ xét vị trí.', 'hint'));
+  }
   if (!six && khoiViet !== 'same') {
     group.append(
       node(

@@ -200,3 +200,11 @@ test('Thai Phụ and Phong Cáo flank Văn Khúc at distance two for each hour',
       assert.equal(parseInt(s[13],12),(2+h)%12);
     });
 });
+test('Tam Thai and Bát Tọa count from Tả and Hữu using lunar day across leap policies',()=>{
+  for(const r of rows)for(const series of [r.origin,r.reference,r.next].filter(Boolean))
+    for(const s of series){
+      const n=i=>parseInt(s[i],12);
+      assert.equal(n(8),(n(0)+r.lunar[2]-1)%12);
+      assert.equal(n(9),(n(1)+37-r.lunar[2])%12);
+    }
+});

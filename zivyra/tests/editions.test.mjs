@@ -65,3 +65,13 @@ test('Five members have ten distinct situations, with the same pair kept on addi
   assert.equal(new Set(five.map(row=>row.text.split('\n\n')[1])).size,10);
   for(const row of read(4))assert.deepEqual(five.find(x=>x.title===row.title),row);
 });
+test('Illustrative topics follow named pairs across all permutations',()=>{
+  const read=order=>together(order.map(i=>charts[i]),order.map(i=>'Bạn '+i),true,null)[0][1]
+    .map(r=>r.title.split(' và ').sort().join('/')+r.text.split('\n\n')[1]).sort();
+  const expected=read([0,1,2,3,4]);
+  function visit(prefix,rest){
+    if(!rest.length)assert.deepEqual(read(prefix),expected);
+    for(const i of rest)visit([...prefix,i],rest.filter(j=>j!==i));
+  }
+  visit([], [0,1,2,3,4]);
+});

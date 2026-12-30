@@ -11,6 +11,8 @@ const rows = (name) =>
     .map((row) => row.split(','));
 const changes = readFileSync(new URL('../evidence/r32/midnight.csv',import.meta.url),'utf8').trim().split('\n').slice(1).map(line=>line.split(','));
 assert.equal(changes.length,80);
+const spring = readFileSync(new URL('../evidence/r34/spring.csv',import.meta.url),'utf8').trim().split('\n').slice(1).map(line=>line.split(','));
+assert.equal(spring.length,375);
 const spans = rows('gaps');
 const years = rows('calendar').filter(([p, m, y]) => p === 'VN' && m === 'split' && y !== 'TOTAL');
 const audit = new Map();
@@ -57,7 +59,7 @@ const gates = readFileSync(new URL('../evidence/r31/gates.csv',import.meta.url),
 assert.equal(gates.length,900);
 const payload = JSON.stringify({ spans, data, gates }).replaceAll('<', '\\u003c');
 console.log(`<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R33</title>
+<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R34</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
 <style>
@@ -76,7 +78,7 @@ footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
 @media(max-width:780px){#grid{grid-template-columns:repeat(8,1fr)}section{grid-template-columns:1fr}}
 @media(max-width:520px){#grid{grid-template-columns:repeat(5,1fr)}table{font-size:13px}th,td{padding:9px 1px}header{letter-spacing:.07em}}
 </style></head>
-<body><main><header><span>✦ ZIVYRA</span><span>R33 · KIỂM TRA LỊCH</span></header>
+<body><main><header><span>✦ ZIVYRA</span><span>R34 · KIỂM TRA LỊCH</span></header>
 <h1>Khi nào hai lịch khác nhau?</h1>
 <p>Trong 27.394 ngày từ 1976 đến 2050, có <b>929 ngày</b> mà năm can chi, tháng hoặc ngày âm của lịch Việt khác chỉ mục Ouranic. Cả hai bên đều chuyển sang tháng kế tiếp từ ngày 16 của tháng nhuận.</p>
 <section><div><label for="date">Chọn ngày dương lịch<input type="date" id="date" autocomplete="off" min="${start}" max="${end}" value="1985-01-21"></label>
@@ -182,6 +184,7 @@ data.forEach((n,i)=>{
  b.onclick=()=>show(y===active?0:y);byId('grid').append(b)
 });
 byId('reset').onclick=()=>show(0);show(0);
+const springRows=${JSON.stringify(spring)};
 const yearBox=byId('tyear'),monthBox=byId('tmonth'),offsetBox=byId('toffset');
 for(let y=1976;y<=2050;y++)yearBox.add(new Option(y,y));
 for(const [,m,name] of gates.slice(0,12))monthBox.add(new Option(name,m));
@@ -193,6 +196,10 @@ function showTerm(){
  const stamp=t=>Math.floor(t/86400)+1+'/'+month+' · '+time(t);
  const result=byId('tresult');
  result.replaceChildren(make('strong',name+' · '+stamp(clock)+' UTC+7'));
+ if(month===2){
+   const [,tet,,,lunarYear,solarYear]=springRows.find(([y,,s])=>+y===year && +s===clock);
+   result.append(make('p','Tết '+tet+'/'+year+' · Năm âm lịch '+lunarYear+' · Năm theo Lập Xuân '+solarYear+'. '+(lunarYear===solarYear?'Hai mốc đang cho cùng năm.':'Hai năm khác nhau vì Tết đổi lúc 0 giờ, còn trụ năm đổi lúc giao tiết.')));
+ }
  [a,b,c].forEach((t,i)=>result.append(make('div',['ZIVYRA','Lunar JS','ERFA'][i]+' · '+stamp(t)+(t<=clock?' · đã qua':' · chưa qua'))));
  result.append(make('p',(split?'Khác phút đầu. ':'Cùng phút đầu. ')+(near?'Có mốc cách ranh giờ chi không quá 5 phút.':'')),make('strong','Giờ mặt trời xấp xỉ'));
  for(const r of solarGate({year,month},clock)){

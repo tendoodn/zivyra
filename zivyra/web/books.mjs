@@ -19,11 +19,11 @@ import {
 } from './reading.mjs';
 export { house, majors, highlights } from './reading.mjs';
 
-const source = 'Lời bàn của ZIVYRA · Bản thử R33 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R34 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
 const yearName = (a) => can[a.stem] + ' ' + chi[a.branch];
 const seat = (p) => (p ? 'cung ' + title(p) : '');
 const questionOf = (p) => domains[p.id].subject;
-function annualPage(c, i) {
+function annualPage(c, i, first) {
   const a = period(c, i),
     p = c.palaces[a.minor],
     y = c.palaces[a.branch],
@@ -76,7 +76,7 @@ function annualPage(c, i) {
       '\n\n' +
       turn(c, p, y, i) +
       '\n\n' +
-      yearLines(c, a).join('\n\n'),
+      yearLines(c, a, first || !d || i === d.decade[0]).join('\n\n'),
     [
       d ? 'Đại hạn ' + d.decade.join('–') + ' · ' + title(d) : '',
       'Tiểu hạn ' + proof(p),
@@ -180,7 +180,7 @@ export function life(c, reading, age) {
     if (!Number.isInteger(age) || age < 1 || age > 120)
       return [block('Chọn tuổi mụ', 'Hãy nhập tuổi từ 1 đến 120 ở mục Nhịp vận.')];
     const list = [];
-    for (let i = Math.max(1, start); i <= Math.min(120, end); i++) list.push(annualPage(c, i));
+    for (let i = Math.max(1, start); i <= Math.min(120, end); i++) list.push(annualPage(c, i, list.length === 0));
     if (end > 120)
       list.push(
         block('Giới hạn của bàn số', 'Phần lưu niên dừng ở 120 tuổi mụ. Không suy tuổi thọ từ mốc này.'),
@@ -291,6 +291,9 @@ export function life(c, reading, age) {
 }
 export function together(charts, labels, family, start) {
   if (charts.some((c) => c.engineVersion !== 'vn-lasotuvi-ace8379-r03')) return null;
+  // Rank only the illustrative scenes. Preserve the reader's order and chart identity.
+  const keys = charts.map((c,i) => JSON.stringify([labels[i].normalize('NFC'), c.normalized.solar, c.normalized.branch, c.normalized.genderForChart]));
+  const order = keys.map((_,i)=>i).sort((i,j)=>keys[i]<keys[j]?-1:keys[i]>keys[j]?1:0);
   const pairs = [];
   for (let i = 0; i < charts.length; i++)
     for (let j = i + 1; j < charts.length; j++) {
@@ -300,7 +303,8 @@ export function together(charts, labels, family, start) {
         mb = house(b, '命宫');
       const ab = b.palaces[ma.branch],
         ba = a.palaces[mb.branch];
-      const topic = familyScenes[i * (9 - i) / 2 + j - i - 1],
+      const [lo,hi]=[order.indexOf(i),order.indexOf(j)].sort((x,y)=>x-y);
+      const topic = familyScenes[lo * (9 - lo) / 2 + hi - lo - 1],
         one = family ? topic[0] : '夫妻',
         first = house(a, one),
         second = house(b, one);

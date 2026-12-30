@@ -25,7 +25,7 @@ export function overlay(c, stem, hosts = transformHosts) {
     };
   });
 }
-export function yearLines(c, a) {
+export function yearLines(c, a, includeDecade = true) {
   const d = c.palaces[a.decade],
     index = yearlySeat(c, a);
   const lines = [];
@@ -42,7 +42,7 @@ export function yearLines(c, a) {
         chi[a.minor] +
         '.',
     );
-    lines.push(
+    if (includeDecade) lines.push(
       'Tứ Hóa đại hạn · Can ' +
         can[d.stem] +
         ' của cung ' +

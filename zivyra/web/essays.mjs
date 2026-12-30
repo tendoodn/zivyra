@@ -608,6 +608,7 @@ function sharedYears(charts, labels, family, start) {
   for (const [i, [heading, scene]] of yearStories.slice(0, family ? 12 : 10).entries()) {
     const year = start + i;
     const notes = [];
+    const concerns = new Map();
     const readings = charts.map((c, j) => {
       const age = year - c.normalized.effective.year + 1;
       if (age < 1 || age > 120) return null;
@@ -628,9 +629,11 @@ function sharedYears(charts, labels, family, start) {
       );
       const focus = tasks[p.id];
       const theme = local.length ? 'Cùng về cung này có ' + local.map((x) => x.text).join(', ') + '. ' : '';
-      const yearNote = local.length
-        ? ''
-        : h[3].text + '. Khi ấy, nên dành thêm thời giờ để ' + tasks[c.palaces[h[3].branch].id][2] + '.';
+      if (!local.length && age >= 16) {
+        const key = c.palaces[h[3].branch].id;
+        if (!concerns.has(key)) concerns.set(key, []);
+        concerns.get(key).push(labels[j]);
+      }
       const changed = d && age === d.decade[0];
       const horizon =
         d && (i === 0 || changed)
@@ -651,12 +654,8 @@ function sharedYears(charts, labels, family, start) {
           : horizon +
             theme +
             (d === p ? 'Tiểu hạn đi vào chính cung đại hạn. ' : '') +
-            'Nếu cần ' +
-            focus[0] +
-            ', hãy thử hỏi một điều. ' +
-            capitalize(focus[1]) +
-            '? ' +
-            yearNote;
+            capitalize(focus[1]) + '? ' +
+            (local.length ? capitalize(focus[2]) + '.' : h[3].text + '.');
       return { key: p.id, age, text: labels[j] + ' · Tiểu hạn ở ' + title(p) + '. ' + words };
     });
     if (readings.some((r) => !r)) continue;
@@ -668,12 +667,13 @@ function sharedYears(charts, labels, family, start) {
           .join(' và ') +
         ' cùng gặp tiểu hạn ở ' +
         vn(common.key) +
-        '. Cùng một cung vẫn có thể là hai nhu cầu khác nhau. Hãy để mỗi người tự kể phần mình cần trước khi bàn cách giúp nhau.'
+        '. ' + yearEnd[i]
       : yearEnd[i];
     list.push(
       block(
         year + ' · ' + STEM_VN[(year - 4) % 10] + ' ' + BRANCH_VN[(year - 4) % 12] + ' · ' + heading,
-        join(scene, ...readings.map((r) => r.text), close),
+        join(scene, ...readings.map((r) => r.text),
+          ...Array.from(concerns, ([key, who]) => who.join(' và ') + ' · ' + vn(key) + ' có lưu Kỵ. ' + capitalize(tasks[key][2]) + '.'), close),
         notes.join(' / '),
       ),
     );
@@ -720,7 +720,7 @@ export function sharedBook(charts, labels, family, pairs, changes, start) {
     ? 'Nhà mình có một thứ lịch ít ai ghi ra giấy. Ai nhớ ngày hẹn của ông bà, ai biết lúc nào con sắp thi, ai nghe tiếng mở cửa đã đoán được người về có chuyện buồn. Muốn hiểu những người cùng sống dưới một mái nhà, xin thử đọc từ những việc được nhớ hộ nhau như thế.'
     : 'Có người nhớ rất rõ lần đầu gặp nhau, lại chẳng nhớ từ bao giờ mình bắt đầu tính cả phần của người kia trong một việc nhỏ. Mua thêm một chiếc bánh, đi chậm lại một quãng, để dành một câu chuyện đến tối mới kể. Duyên đi vào đời sống từ những điều lặng lẽ như thế.';
   const pages = [
-    [family ? 'Những người cùng một mái nhà' : 'Hai lá số gặp nhau', pairs, opening],
+    [family ? 'Những người cùng một mái nhà' : 'Hai lá số gặp nhau', pairs, family ? join(opening, 'Chuyện kể dưới đây là ví dụ để cả nhà cùng bàn. Các chủ đề được chia theo thứ tự tên gọi đã sắp xếp để một cặp vẫn gặp chuyện cũ khi đổi chỗ nhập. Đổi tên hay thêm người có thể đổi ví dụ. Phần căn cứ ghi riêng vị trí sao trên từng lá số.') : opening],
     [
       'Khi mỗi người thương một cách',
       charts.map((c, i) => conversation(c, '命宫', labels[i])),
@@ -826,9 +826,18 @@ export function sharedBook(charts, labels, family, pairs, changes, start) {
         'Mỗi năm mở bằng một tình huống giả định để cùng bàn trước. Phần tiểu hạn bên dưới lấy riêng theo tuổi mụ của từng người. Chỉ ghi những năm tất cả cùng nằm trong phạm vi 1–120 tuổi mụ. Không dùng những câu chuyện này để đoán sự việc chắc chắn xảy ra.',
       ]);
   }
+  const closing = charts.map((chart,i)=>{
+    const v = lens(chart, family ? '福德' : '夫妻');
+    return labels[i] + ' · “' + v.ask + '”';
+  });
   pages.push([
     family ? 'Khi bữa cơm đã dọn xong' : 'Sau cùng, vẫn là một lời hẹn',
     [
+      block('Một vòng lắng nghe', join(
+        family ? 'Hãy chọn một bữa cơm bình thường. Mỗi người đọc câu của mình, rồi mời một người khác kể lại điều vừa nghe bằng lời của họ. Ai cũng có quyền xin để câu trả lời sang hôm sau.' : 'Nếu hai người cùng có một tối rảnh, thử đổi vai. Đọc câu của người kia, đoán điều họ muốn nói, rồi dừng lại để chính họ sửa những chỗ mình đã hiểu nhầm.',
+        ...new Set(closing),
+        'Hãy ghi lại đúng một điều khiến mình ngạc nhiên. Ít lâu nữa, khi mở lại trang này, thử xem điều vừa biết đã thay đổi cách mình đối đãi với người ấy ra sao.'),
+        charts.map((c,i)=>labels[i]+' · '+lens(c,family?'福德':'夫妻').basis).join(' / ')),
       block(
         family ? 'Phần việc không cần ai nhắc' : 'Một câu trả lời muộn',
         family
