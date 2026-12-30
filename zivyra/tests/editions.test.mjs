@@ -59,3 +59,9 @@ test('Chapter callbacks, named portraits and distinct scenes across synthetic ho
     assert.ok(book[3][2].includes('người học việc') && book[5][2].includes('người học việc'));
   }
 });
+test('Five members have ten distinct situations, with the same pair kept on adding a sibling',()=>{
+  const read=n=>together(charts.slice(0,n),charts.slice(0,n).map((_,i)=>'Bạn '+i),true,2026)[0][1];
+  const five=read(5);
+  assert.equal(new Set(five.map(row=>row.text.split('\n\n')[1])).size,10);
+  for(const row of read(4))assert.deepEqual(five.find(x=>x.title===row.title),row);
+});

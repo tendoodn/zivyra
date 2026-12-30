@@ -192,3 +192,11 @@ test('Canh has two distinct branch pairs, only Đinh Mậu Nhâm swap Khôi and 
   }
   assert.deepEqual(counts, { same: 1500, swapped: 840, different: 240 });
 });
+test('Thai Phụ and Phong Cáo flank Văn Khúc at distance two for each hour',()=>{
+  for(const r of rows)for(const series of [r.origin,r.reference,r.next].filter(Boolean))
+    series.forEach((s,h)=>{
+      assert.equal(parseInt(s[3],12),(4+h)%12);
+      assert.equal(parseInt(s[12],12),(6+h)%12);
+      assert.equal(parseInt(s[13],12),(2+h)%12);
+    });
+});

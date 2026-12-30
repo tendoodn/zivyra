@@ -1,4 +1,4 @@
-import { pairEssay, deepenLife, sharedBook, turn, yearEssay, decadeStory } from './essays.mjs';
+import { familyScenes, pairEssay, deepenLife, sharedBook, turn, yearEssay, decadeStory } from './essays.mjs';
 import { guide, yearLines } from './method.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
 import { domains, principal } from '../src/editorial.mjs';
@@ -19,7 +19,7 @@ import {
 } from './reading.mjs';
 export { house, majors, highlights } from './reading.mjs';
 
-const source = 'Lời bàn của ZIVYRA · Bản thử R32 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R33 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
 const yearName = (a) => can[a.stem] + ' ' + chi[a.branch];
 const seat = (p) => (p ? 'cung ' + title(p) : '');
 const questionOf = (p) => domains[p.id].subject;
@@ -72,7 +72,7 @@ function annualPage(c, i) {
       ' ' +
       domains[p.id].practice +
       '\n\n' +
-      yearEssay(c, a) +
+      yearEssay(c, a, i, d) +
       '\n\n' +
       turn(c, p, y, i) +
       '\n\n' +
@@ -300,7 +300,8 @@ export function together(charts, labels, family, start) {
         mb = house(b, '命宫');
       const ab = b.palaces[ma.branch],
         ba = a.palaces[mb.branch];
-      const one = family ? '福德' : '夫妻',
+      const topic = familyScenes[i * (9 - i) / 2 + j - i - 1],
+        one = family ? topic[0] : '夫妻',
         first = house(a, one),
         second = house(b, one);
       pairs.push(
@@ -327,7 +328,7 @@ export function together(charts, labels, family, start) {
                 labels[i] +
                 '.') +
             '\n\n' +
-            pairEssay(a, b, labels[i], labels[j], one, ab, ba, family),
+            pairEssay(a, b, labels[i], labels[j], one, ab, ba, family, topic),
           labels[i] +
             ' · ' +
             proof(ma) +

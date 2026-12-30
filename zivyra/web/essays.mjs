@@ -532,11 +532,34 @@ const childQuestions = {
   夫妻: 'Khi chơi cùng một bạn thân, hai đứa chia lượt thế nào để cả hai đều vui? Với trẻ chỉ bàn việc giữ lời và tôn trọng nhau.',
   兄弟: 'Khi được nhờ nhường phần cho em hoặc bạn, có lúc nào con muốn người lớn hỏi ý mình trước?',
 };
-export function pairEssay(a, b, left, right, id, ab, ba, family) {
+// One scene per unordered pair in a household of at most five.
+// The topic is an editorial choice, never a computed kinship or prediction.
+export const familyScenes = [
+  ['福德','Nồi cơm đã bật mà hai người đều chưa về. Một người nhắn “Cứ ăn trước”, người kia lại nghe ra một lời trách.','Tối nay mình muốn được đợi hay muốn về mà khỏi áy náy?'],
+  ['田宅','Chiếc bàn cạnh cửa sổ được dọn rất gọn. Người dùng nó mỗi tối lại tìm mãi chẳng thấy tờ giấy có mấy dòng viết dở.','Trong nhà mình, góc nào cần hỏi trước khi dọn hộ?'],
+  ['迁移','Lần đầu đi một quãng đường lạ, một người muốn được đưa tới tận cửa. Lần sau vẫn có người đi theo, họ bỗng thấy mình còn bé quá.','Lần tới mình đi cùng đến đoạn nào thì vừa?'],
+  ['兄弟','Hai người cùng được nhờ một việc. Người làm nhanh quen tay nhận luôn phần khó. Ít lâu sau, cả nhà ngạc nhiên sao người kia chẳng biết làm.','Có phần nào mình muốn tự thử, dù lần đầu hơi lâu?'],
+  ['财帛','Một người bỏ tiền mua chiếc quạt mới. Một người lặng lẽ đọc hướng dẫn, lắp chân đế rồi mang quạt cũ đi sửa. Đến lúc kể lại, cả nhà chỉ nhớ tên người mua.','Có phần đóng góp nào chưa từng được nhắc tới?'],
+  ['父母','Trong bữa cơm, một lời dặn của người lớn được nhắc lại. Người nhớ từng chữ và người nhớ vẻ mặt hôm ấy kể thành hai chuyện khác nhau.','Điều gì trong lời dặn ấy mình còn muốn giữ?'],
+  ['仆役','Có người đem chuyện trong nhà kể với bạn thân để tìm cách giúp. Người được giúp chỉ biết chuyện khi có người lạ gọi đến hỏi thăm.','Chuyện nào mình được nhờ người khác, chuyện nào xin giữ giữa hai người?'],
+  ['命宫','Trong tấm ảnh chụp cả nhà, ai cũng cười. Đằng sau tấm ảnh là một cuộc tranh luận xem ai phải mặc chiếc áo mình không thích.','Lần tới có điều gì nhỏ thôi mà mình được tự chọn?'],
+  ['官禄','Một người ghi tên cả hai vào danh sách phụ việc ngày giỗ. Người kia vốn định đến sớm, vậy mà thấy tên mình trên giấy lại chạnh lòng.','Mình đã hỏi nhau trước khi nhận lời thay chưa?'],
+  ['疾厄','Một người thức khuya chờ người kia về, sáng hôm sau mệt đến mức chẳng muốn trò chuyện. Ý tốt tối qua hóa thành một bữa sáng lặng im.','Có cách báo tin nào để người ở nhà yên tâm đi ngủ?'],
+];
+
+export function pairEssay(a, b, left, right, id, ab, ba, family, topic) {
   const x = lens(a, id),
     y = lens(b, id);
   const same = x.stars.some((s) => y.stars.some((t) => t.ref === s.ref));
-  const scene = family ? scenes[ab.id] : scenes.夫妻;
+  if (family) {
+    const [, moment, question] = topic;
+    return join('Thử hình dung một cảnh nhỏ. ' + moment,
+      'Thử đọc chuyện ấy qua cung ' + vn(id) + ' của từng người. Với ' + left + ', ' + x.text +
+      ' gợi khả năng ' + x.gift + '. Với ' + right + ', ' + y.text + ' gợi cách ' + y.gift + '.',
+      same ? 'Hai phía có nét tương đồng. Nếu cả hai cùng ' + x.cost + ', ai sẽ nhận ra trước để dừng lại?'
+        : 'Điều ' + left + ' cần để ý là lúc vô tình ' + x.cost + '. Về phía ' + right + ', chỗ dễ vấp lại là ' + y.cost + '.',
+      '“' + question + '”');
+  }
   return join(
     'Đọc từ phía ' +
       left +
@@ -562,12 +585,8 @@ export function pairEssay(a, b, left, right, id, ab, ba, family) {
           ' có thể ' +
           y.cost +
           '. Nếu cả hai cùng cho rằng mình đã nhường đủ, hãy thử nghe lại xem người bên cạnh đang đợi điều gì.',
-    family
-      ? scene[1]
-      : 'Điều ấy thấy rõ nhất vào những hôm cả hai cùng mệt. Người im lặng mong được ngồi cạnh, người kia lại nghĩ nên để họ một mình. Muốn hiểu đoạn này của lá số, có lẽ phải hỏi nhau về một buổi tối như thế.',
-    family
-      ? 'Nhìn ngược lại từ cung ' + vn(ba.id) + ', còn một câu đáng hỏi. ' + scenes[ba.id][2]
-      : 'Một người có thể mở lời “' + x.ask + '” Rồi để người kia chọn điều họ muốn kể trước.',
+    'Điều ấy thấy rõ nhất vào những hôm cả hai cùng mệt. Người im lặng mong được ngồi cạnh, người kia lại nghĩ nên để họ một mình. Muốn hiểu đoạn này của lá số, có lẽ phải hỏi nhau về một buổi tối như thế.',
+    'Một người có thể mở lời “' + x.ask + '” Rồi để người kia chọn điều họ muốn kể trước.',
   );
 }
 const yearEnd = [
@@ -841,12 +860,29 @@ const lessons = {
   夫妻: 'Có những lần người thân cần nghe mình nói rõ sẽ về lúc nào hơn là nghe lời hứa sau này sẽ bù đắp. Nhìn lại những lời hẹn nhỏ được giữ qua nhiều tháng sẽ thấy tình nghĩa có chỗ nương tựa ở đâu.',
   兄弟: 'Trẻ thì ở gần, lớn lên mỗi người có một nếp sống và sức cáng đáng riêng. Một việc từng chia đều cách đây mười năm nay có khi phải bàn lại từ đầu. Bàn sớm thì dễ còn giữ được tình.',
 };
+const ageStories = [
+  'Có đứa trẻ chỉ dám thử khi biết người lớn sẽ chờ mình làm chậm. Hãy nhớ một lần buộc mãi chưa xong dây giày. Khi ấy, ai cúi xuống làm hộ, ai đứng bên kiên nhẫn chỉ từng nút thắt?',
+  'Có lần đầu tự chọn một con đường, ta lại chỉ mong được nghe người nhà hỏi vì sao mình thích nó. Đến khi kể lại, có thể ta nhớ câu hỏi ấy lâu hơn cả kết quả kỳ thi.',
+  'Ngày mới đi làm, được gọi tên mỗi khi có việc khó là một niềm vui. Vài năm sau, hãy nhìn lại xem có ai đã chịu ngồi xuống chỉ mình cách làm, hay mình vẫn phải thức khuya để giấu điều chưa biết.',
+  'Một buổi chiều, cuộc hẹn do chính mình thu xếp lại là cuộc hẹn mình muốn hủy nhất. Những năm này, thử giữ một khoảng trống trên lịch trước khi người khác kịp nhờ. Điều gì bạn sẽ làm với buổi chiều ấy?',
+  'Hãy thử kể lại một quyết định lớn cho người mới vào nghề. Chỗ đáng kể nhất có khi là đoạn bạn suýt nhận lời, rồi trở về sau bữa cơm và xin nghĩ thêm một đêm.',
+  'Có việc ta giao đi rồi vẫn đứng ở cửa nhìn người khác làm. Nếu họ chọn một cách lạ mà vẫn giữ được lời hẹn với mọi người, liệu mình có thể yên lòng ra về sớm một hôm?',
+  'Sau nhiều năm người khác quen hỏi ý, có khi khó nhất là được ngồi nghe một câu chuyện đến cuối. Thử một lần chờ người kể hỏi rồi mới góp lời. Biết đâu họ đã có cách của mình.',
+  'Trong ngăn kéo có thể còn một cuốn sổ ghi những việc từng phải nhớ cho cả nhà. Nếu được giữ lại một trang để kể cho người sau, bạn sẽ chọn trang nào, vì sao?',
+  'Một người trẻ ghé chơi, muốn học một việc tay mình từng làm rất thạo. Dạy chậm lại một chút, ta có dịp kể tên người đã dạy mình. Thế là trong căn phòng nhỏ có mặt tới ba thế hệ.',
+  'Giả sử hôm nay được cùng người thân đi lại con đường cũ. Muốn dừng ở đâu lâu nhất? Một hàng cây, một bậc cửa hay căn nhà có người từng cho mình trú mưa?',
+  'Có những món quà đến rất muộn. Một người quay lại nói rằng nhờ câu mình từng dặn, họ đã dám bắt đầu. Có ai bạn cũng muốn gửi một lời như vậy?',
+  'Khép vòng đại hạn, xin đọc lại chuyện nhận lời ở đầu sách. Trong bao lần đưa tay giúp người, lần nào cũng là lúc chính mình được nâng đỡ?',
+];
 export function decadeStory(c, p) {
   const opposite = c.palaces[p.oppositeBranch];
   const [a, b] = p.trine.map((i) => c.palaces[i]);
   return join(
     lessons[p.id],
-    'Muốn xét xa hơn, hãy nhìn hai cung tam hợp. ' +
+    ageStories[Math.floor(p.decade[0]/10)],
+    lens(c,p.id).text + ' gợi khả năng ' + lens(c,p.id).gift +
+      '. Khi việc ấy đi quá xa, ta dễ ' + lens(c,p.id).cost + '.',
+    'Trong tam hợp, ' +
       vn(a.id) +
       ' gợi chuyện ' +
       tasks[a.id][0] +
@@ -862,7 +898,7 @@ export function decadeStory(c, p) {
   );
 }
 const capitalize = (s) => s[0].toUpperCase() + s.slice(1);
-export function yearEssay(c, a) {
+export function yearEssay(c, a, age, decade) {
   const [loc, quyen, khoa, ky] = overlay(c, a.stem);
   const domain = (x) => c.palaces[x.branch].id;
   const moves = [loc, quyen, khoa, ky].map((x) => tasks[domain(x)]);
@@ -894,13 +930,23 @@ export function yearEssay(c, a) {
     [loc, quyen, khoa, ky].find((x) => p.trine.includes(x.branch)) ||
     ky;
   const idx = [loc, quyen, khoa, ky].indexOf(focus);
-  const opening = star
-    ? 'Đáng dừng lại ở ' + focus.text + ' vì đây cũng là nơi tiểu hạn đi tới. '
-    : 'Từ tiểu hạn nhìn sang một điểm khác trong năm, ta gặp ' + focus.text + '. ';
-
+  const position = star ? 'ngay tại cung tiểu hạn' : focus.branch === p.oppositeBranch ? 'ở đối cung của tiểu hạn' : p.trine.includes(focus.branch) ? 'trong tam hợp của tiểu hạn' : 'trên lá số năm';
+  const stage = decade && age - decade.decade[0];
+  const angle = !decade || age < 18 ? '' : [
+    'Bước đầu của chặng mới thường còn vướng một lời hứa cũ. Trước khi nhận thêm, hãy nhớ xem mình đã hẹn gì với ai.',
+    'Qua một năm, điều từng làm vì nể dễ thành phần việc mặc nhiên của mình. Nếu được hỏi lại từ đầu, bạn còn nhận phần ấy chứ?',
+    'Đến lần thứ ba phải thu xếp cùng một việc, thử để người từng đứng ngoài cùng làm một lượt. Có khi họ chỉ thiếu dịp bắt đầu.',
+    'Một cách làm từng rất hợp nay có thể đã chật. Hãy nhớ người gần nhất từng góp ý, kể cả khi lời ấy lúc đầu hơi khó nghe.',
+    'Gần nửa chặng, thử nhìn một ngày bình thường. Việc nào bạn mong nhất từ đầu năm mà đến tối vẫn phải xếp sau cùng?',
+    'Qua nửa chặng, hãy dành một buổi kể lại điều đã học được. Chỗ mình phải ngừng lâu để tìm lời thường là chỗ còn cần nghĩ thêm.',
+    'Người từng đỡ mình thuở đầu có thể đã lui về phía sau. Có điều gì bạn làm được hôm nay nhờ một lần họ đã kiên nhẫn chờ?',
+    'Tới đây, thử bàn giao một việc nhỏ. Khi người khác làm theo cách riêng, điều gì thật sự cần giữ cho đúng?',
+    'Gần cuối chặng, hãy hỏi người cùng đi xem họ nhớ nhất điều gì. Câu chuyện họ kể có thể khác hẳn điều bạn tự hào nhất.',
+    'Khép chặng này, thử gọi tên một việc đã đủ. Đôi khi lời khó nói nhất lại là lời cảm ơn người đã cùng mình làm đến hôm nay.',
+  ][stage];
   return (
-    opening +
-    lines[idx] +
+    focus.text + ' ' + position + '. ' + lines[idx] +
+    (angle ? '\n\n' + angle + ' Trở về chuyện ' + tasks[p.id][0] + ', ' + tasks[p.id][1] + '?' : '') +
     (loc.branch === ky.branch && loc.branch === focus.branch
       ? ' Lộc và Kỵ cùng về một cung. Điều đem lại chỗ dựa cũng có thể là điều khiến mình bận lòng nhất, nên xét riêng từng sao mang Hóa.'
       : '')
