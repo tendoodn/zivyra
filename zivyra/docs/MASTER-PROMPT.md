@@ -1,8 +1,8 @@
-# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R33
+# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R34
 
 Owner Louis. Vai trò Lead Developer & Architect. Dự án độc lập AutoTax. Thấu hiểu bản mệnh – Khai mở tương lai.
 
-1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, docs/R28-QA.md, docs/R29-QA.md, docs/R30-QA.md, docs/R31-QA.md, docs/R32-QA.md, docs/R33-QA.md, docs/DESKTOP-01-01.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code 7e9dc713d2ef9cef435cb997ab245744e8edb28a. Commit bàn giao kế tiếp chỉ sửa tài liệu.
+1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, docs/R28-QA.md, docs/R29-QA.md, docs/R30-QA.md, docs/R31-QA.md, docs/R32-QA.md, docs/R33-QA.md, docs/R34-QA.md, docs/DESKTOP-01-01.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code a78f89689e009e9ef846a7b787c6c84b8a3a1953. Commit bàn giao kế tiếp chỉ sửa tài liệu.
 2. Chỉ làm trong zivyra/ trên dev/zivyra-r01-foundation của https://github.com/tendoodn/zivyra. Giữ main và Renhuai123/ziwei-doushu nguyên trạng. Không PR, force push, merge, Actions, lịch tự chạy, deploy, dịch vụ trả phí, đăng ký tên miền, telemetry, đưa secrets vào repo, đổi model hoặc chạy migration thật. Chỉ dùng tài nguyên miễn phí. Không công bố sản phẩm.
 3. Implementation first. Chạy lại QA trước rồi xử lý các HOLD trong báo cáo. Ưu tiên nguồn Việt độc lập có thẩm định, hồ sơ giờ theo vùng, trường phái và lưu tinh. Không thay expected bằng kết quả engine đang kiểm thử. Bảo toàn đường đi R02 và VN riêng. Chưa bật AI, chưa suy luận chắc chắn. Duyệt thuật ngữ và quyền từng trường trước dịch. Không trả lá số tương tự.
 4. Dữ liệu đích đủ 66 tệp, 60 shard. Không dùng corpus rút gọn. Không tải lớn khi chưa có quyền, tài nguyên và quyết định Owner. Đọc ba metadata, xác minh lại SHA, đo nguồn thật có kiểm soát sau khi được phép. Không đưa corpus vào Git hay bộ nhớ toàn phần. Cloudflare Pages và Supabase chỉ có dự thảo. Không lưu dữ liệu sinh trên cloud mặc định.
@@ -81,8 +81,14 @@ R32 · HEAD e60f0fb18ffb341d183ee5d70b989fd041c42eb5 · Tree 5544d3b1dfda8e81853
 
 Ưu tiên R33 đọc ba bản A5 bằng nhiều hồ sơ khác nhau. Soát câu thường lặp trong các năm, đối chiếu từng cặp trong nhà 4–5 người và nối mạch lời kết với chuyện mở đầu. Đừng gán tiểu sử thật. Giữ giá. Chạy scripts/editions-qa.py với máy chủ cục bộ cùng QA_DIR mới và kiểm tra trang ngắn. Tái tạo tests/fixtures/tai-tho.json bằng scripts/reference-minors.py VN HR --tai-tho. Giữ HOLD chiều an Thiên Tài, kiểm thêm nguồn chuyên môn độc lập nếu có quyền. Xác minh định danh và cách an Thai Phụ, Phong Cáo theo giờ trước khi làm phần giải thích. Dùng node scripts/solar-zi-gates.mjs so stdout và stderr với evidence/r32/midnight.csv và midnight.json. Mở rộng kiểm tra ranh qua ngày đầu tháng âm, Tết và Lập Xuân. Chỉ nhánh dev sau QA, giữ FREE ONLY, không PR, CI hay deploy.
 
-## Mốc ưu tiên R33
+## Mốc R33
 
 R33 · HEAD 7e9dc713d2ef9cef435cb997ab245744e8edb28a · Tree 4f5960c07761205d792fc8ed326cdb727d6c0bcd · Parent cdce688e4cc821a28d29a296a20182c8f7d998ab
 
 Ưu tiên R34 kiểm thử đọc liền 5 sách mẫu, sửa các câu dẫn còn trùng trong phần năm và tổng kết. Đối chiếu chủ đề gia đình theo thứ tự nhập thành viên, tách rõ minh họa khỏi phép an sao. Mở rộng phép thử đổi ngày ở Lập Xuân sau khi tái tạo scripts/solar-month-starts.mjs. Đối chiếu Tam Thai và Bát Tọa theo hai nguồn và kiểm tháng nhuận. Giữ HOLD cũ, FREE ONLY, nhánh dev, không tự deploy.
+
+## Mốc ưu tiên R34
+
+R34 · HEAD a78f89689e009e9ef846a7b787c6c84b8a3a1953 · Tree 4a452d9c5f9803a69ef2c7cad98d2b62bc38e59e · Parent c4ebf9ab1d640ef83eb824871c48284d4353345a
+
+Ưu tiên R35 đọc liền năm bản A5 và kiểm câu lặp còn lại, nhất là câu thực hành và chuyển chặng. Thử thêm tên trùng, năm sinh khác và nhóm nhiều thế hệ. Soát An Quang, Thiên Quý theo hai nguồn, tiếp tục ranh đổi tháng tiết khí. Tái tạo scripts/audit-spring.mjs, đối chiếu stdout và stderr với evidence/r34/spring.csv và spring.json. Giữ HOLD cũ, FREE ONLY, dev, không deploy.

@@ -1,4 +1,8 @@
-**R33 · Nhánh phát triển** · [Báo cáo](docs/R33-QA.md) · [Tiếp tục R34](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+**R34 · Nhánh phát triển** · [Báo cáo](docs/R34-QA.md) · [Tiếp tục R35](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Năm bản sách A5 dùng hồ sơ mẫu. Thử nhóm sao Tam Thai, Bát Tọa trong phần đối chiếu và 375 phút Lập Xuân trong bảng tra ngoại tuyến. Chưa triển khai R34.
+
+**R33** · [Báo cáo](docs/R33-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Ba bản sách A5 dùng hồ sơ mẫu. Thử nhóm sao Thai Phụ, Phong Cáo trong phần đối chiếu và 80 mẫu nửa đêm trong bảng tra ngoại tuyến. Chưa triển khai R33.
 

@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R33
+# ZIVYRA — Checkpoint R03–R34
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R33** [QA và tài nguyên](docs/R33-QA.md) · [Tiếp tục R34](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R34** [QA và tài nguyên](docs/R34-QA.md) · [Tiếp tục R35](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -1280,6 +1280,50 @@ zivyra/tests/minors.test.mjs
 zivyra/web/app.mjs
 zivyra/web/books.mjs
 zivyra/web/essays.mjs
+```
+
+Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
+
+## R34 · Ba cuốn sách, Tam Thai và Bát Tọa
+
+R34 · HEAD a78f89689e009e9ef846a7b787c6c84b8a3a1953 · Tree 4a452d9c5f9803a69ef2c7cad98d2b62bc38e59e · Parent c4ebf9ab1d640ef83eb824871c48284d4353345a
+
+Bàn giao R33 · HEAD c4ebf9ab1d640ef83eb824871c48284d4353345a · Tree 00cc208563ba5ab232d8d950867e286bafc45965 · Parent 7e9dc713d2ef9cef435cb997ab245744e8edb28a
+
+[QA](docs/R34-QA.md) · [Bản dựng](evidence/r34/dist.log) · [Xuất A5](evidence/r34/last.log)
+
+298/298 ứng dụng, 2/2 mô phỏng, 27 lệnh upstream. 75 mốc Lập Xuân, 120 hoán vị thành viên. Cloud còn 3,65 GB, thiếu 34,93 GB để chứa thêm một bản nén mới. Giữ các HOLD, chờ chuyên gia và máy bàn. Public R24.
+
+```
+zivyra/docs/R34-QA.md
+zivyra/evidence/r34/cal.log
+zivyra/evidence/r34/dist.log
+zivyra/evidence/r34/family.log
+zivyra/evidence/r34/focus.log
+zivyra/evidence/r34/kit.log
+zivyra/evidence/r34/last.log
+zivyra/evidence/r34/lastvol.log
+zivyra/evidence/r34/older.log
+zivyra/evidence/r34/pdf.log
+zivyra/evidence/r34/prose.csv
+zivyra/evidence/r34/replay.log
+zivyra/evidence/r34/spring.csv
+zivyra/evidence/r34/spring.json
+zivyra/evidence/r34/storage.log
+zivyra/evidence/r34/ui.log
+zivyra/evidence/r34/up.log
+zivyra/evidence/r34/verification.log
+zivyra/scripts/audit-spring.mjs
+zivyra/scripts/book-repetition.py
+zivyra/scripts/calendar-report-qa.py
+zivyra/scripts/calendar-report.mjs
+zivyra/scripts/r31-qa.py
+zivyra/tests/editions.test.mjs
+zivyra/tests/minors.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/essays.mjs
+zivyra/web/method.mjs
 ```
 
 Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
