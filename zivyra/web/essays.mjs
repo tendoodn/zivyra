@@ -330,7 +330,7 @@ export function turn(c, p, other, age) {
       : 'Nhìn từ ' + vn(other.id) + ', còn một việc có thể làm trước, ấy là ' + tasks[other.id][2] + '.')
   );
 }
-function conversation(c, id, who) {
+function conversation(c, id, who, index) {
   const view = lens(c, id);
   return block(
     who + ' · ' + title(view.p),
@@ -344,7 +344,7 @@ function conversation(c, id, who) {
         ' cũng có thể ' +
         view.cost +
         '.',
-      'Nếu thấy giống một chuyện từng xảy ra, có thể thử mở lời như thế này. “' + view.ask + '”',
+      ['Nếu nhận ra mình trong đó, hãy thử hỏi. “','Ở phía người nghe, có thể bắt đầu bằng một lời thăm dò. “','Khi câu chuyện đã lắng xuống, thử hỏi thêm. “','Có một điều đáng hỏi trước khi nhận lời. “','Để khép lại, xin dành chỗ cho câu hỏi này. “'][index] + view.ask + '”',
     ),
     view.basis,
   );
@@ -603,7 +603,28 @@ const yearEnd = [
   'Giữ cho người trao lại việc một chỗ ngồi trong những dịp họ muốn có mặt, kể cả khi chẳng còn việc nào cần họ đứng ra lo.',
   'Nhắc lại một lời hẹn cũ vẫn còn ý nghĩa, rồi chọn ngày thực hiện. Những việc còn lại có thể cùng nhau cho phép khép lại.',
 ];
+// A returning house can invite a follow-up without assuming an earlier event occurred.
+const returnVisits = {
+  命宫: ['Có lựa chọn nào mình đã gật đầu vì ngại làm người khác thất vọng?', 'Thử nói riêng điều mình muốn giữ, rồi mới đem hai lời đáp đặt cạnh nhau.', 'Cho nhau một đêm để nghĩ lại trước khi báo tin ra ngoài.'],
+  父母: ['Trong lời căn dặn của người lớn, điều gì đến từ một lần họ từng chịu thiệt?', 'Nếu còn ngần ngại, hãy kể với người nhà cả đường lui mình đã tính.', 'Đôi khi người nhà chỉ muốn biết sau lần dọn đi, bữa cơm nào vẫn còn đông đủ.'],
+  福德: ['Được nghỉ một buổi rồi, lòng còn vướng việc gì?', 'Thử giao cả việc nhớ giờ và nhắc hẹn cho người nhận thay.', 'Một buổi thảnh thơi có thể bắt đầu từ quyền được tắt chuông điện thoại.'],
+  田宅: ['Nếu về muộn giữa trời mưa, đường từ chỗ làm đến nhà sẽ ra sao?', 'Thử trở lại căn nhà vào giờ người trong ngõ bắt đầu đi làm.', 'Khi chưa thể dọn đi, một góc riêng trong nhà có thể giúp ai dễ thở hơn?'],
+  官禄: ['Nếu nhận thêm việc, buổi tối nào của hai người sẽ ngắn đi?', 'Khi phải ở lại làm nốt, hãy báo cả việc ở nhà cần người đỡ tay.', 'Đến cuối tháng, nhìn lại xem việc tạm nhận thay có thành bổn phận thường ngày.'],
+  仆役: ['Nếu một người muốn rút lui, ai còn giữ được lời đã hứa với khách?', 'Thử để người ít lên tiếng nhất kể công việc theo thứ tự họ đã làm.', 'Hãy hẹn trước ngày cả nhóm có thể bàn lại phần đóng góp.'],
+  迁移: ['Ở chỗ mới, có ai mình dám hỏi cả những điều tưởng chừng rất nhỏ?', 'Hãy thử tự đi đường về vào đúng giờ tan ca.', 'Một địa chỉ quen ở nơi xa đôi khi quý hơn cả một danh sách dài những nơi nên đến.'],
+  疾厄: ['Khi ai cũng mỏi, việc nào có thể thôi làm hẳn?', 'Thử dành một khoảng nghỉ ngay sau chuyến đi, trước cuộc hẹn kế tiếp.', 'Nếu vẫn phải thức khuya để lo việc chung, hãy bàn lại từ giờ bắt đầu.'],
+  财帛: ['Nếu tiền về chậm một tháng, ai sẽ phải ứng trước?', 'Hai người thử chọn một khoản mà mỗi bên được tự quyết, dù nhỏ.', 'Nhìn lại lần gần nhất một người phải ngại ngần khi hỏi đến tiền chung.'],
+  子女: ['Nếu để người mới tự thử, sai sót nào còn sửa được?', 'Hỏi người học muốn được chỉ ngay hay chờ đến khi làm xong.', 'Thử lùi lại một bước ở đúng chỗ lần trước mình định làm thay.'],
+  夫妻: ['Nếu cuộc hẹn phải dời, người chờ muốn được lựa chọn điều gì?', 'Lời nhắn “cứ ăn trước đi” có thể đến khi cơm đã nguội. Lần tới, thử hẹn một giờ mà qua đó ai cũng được tự do đổi kế hoạch.', 'Có khi điều đáng tiếc nhất là một buổi tối đã để trống. Người lỡ hẹn có thể tự thu xếp buổi gặp sau, từ lúc chọn ngày đến lúc lên đường.'],
+  兄弟: ['Nếu một người ở xa, việc gì họ vẫn có thể lo trọn từ đầu đến cuối?', 'Thử tính cả buổi phải xin nghỉ để đưa người nhà đi làm giấy tờ.', 'Người vẫn quen đứng ra gọi điện cho cả nhà cũng có lúc muốn được nghe một câu “để lần này tôi lo”.'],
+};
 function sharedYears(charts, labels, family, start) {
+  const asked = new Set(), visits = new Map();
+  function practice(key) {
+    const n = visits.get(key) || 0;
+    visits.set(key,n+1);
+    return [capitalize(tasks[key][2])+'.', ...returnVisits[key].slice(1)][n] || '';
+  }
   const list = [];
   for (const [i, [heading, scene]] of yearStories.slice(0, family ? 12 : 10).entries()) {
     const year = start + i;
@@ -648,14 +669,16 @@ function sharedYears(charts, labels, family, start) {
             tasks[d.id][0] +
             '. '
           : '';
+      const question = asked.has(p.id) ? returnVisits[p.id][0] : capitalize(focus[1]) + '?';
+      if (age >= 16) asked.add(p.id);
       const words =
         age < 16
           ? childQuestions[p.id]
           : horizon +
             theme +
             (d === p ? 'Tiểu hạn đi vào chính cung đại hạn. ' : '') +
-            capitalize(focus[1]) + '? ' +
-            (local.length ? capitalize(focus[2]) + '.' : h[3].text + '.');
+            question + ' ' +
+            (local.length ? practice(p.id) : h[3].text + '.');
       return { key: p.id, age, text: labels[j] + ' · Tiểu hạn ở ' + title(p) + '. ' + words };
     });
     if (readings.some((r) => !r)) continue;
@@ -673,7 +696,7 @@ function sharedYears(charts, labels, family, start) {
       block(
         year + ' · ' + STEM_VN[(year - 4) % 10] + ' ' + BRANCH_VN[(year - 4) % 12] + ' · ' + heading,
         join(scene, ...readings.map((r) => r.text),
-          ...Array.from(concerns, ([key, who]) => who.join(' và ') + ' · ' + vn(key) + ' có lưu Kỵ. ' + capitalize(tasks[key][2]) + '.'), close),
+          ...Array.from(concerns, ([key, who]) => who.join(' và ') + ' · ' + vn(key) + ' có lưu Kỵ. ' + practice(key)), close),
         notes.join(' / '),
       ),
     );
@@ -723,7 +746,7 @@ export function sharedBook(charts, labels, family, pairs, changes, start) {
     [family ? 'Những người cùng một mái nhà' : 'Hai lá số gặp nhau', pairs, family ? join(opening, 'Chuyện kể dưới đây là ví dụ để cả nhà cùng bàn. Các chủ đề được chia theo thứ tự tên gọi đã sắp xếp để một cặp vẫn gặp chuyện cũ khi đổi chỗ nhập. Đổi tên hay thêm người có thể đổi ví dụ. Phần căn cứ ghi riêng vị trí sao trên từng lá số.') : opening],
     [
       'Khi mỗi người thương một cách',
-      charts.map((c, i) => conversation(c, '命宫', labels[i])),
+      charts.map((c, i) => conversation(c, '命宫', labels[i], i)),
       family
         ? 'Có người lo cho nhà bằng cách bước ra ngoài nhận việc. Có người giữ cho trong nhà có một nơi để trở về. Cùng đọc cung Mệnh của từng người, ta sẽ thử gọi tên cả điều họ muốn trao lẫn điều có thể khiến họ mỏi mệt.'
         : 'Ở buổi đầu, ta hay yêu cái cách người kia đối đãi với cả thế giới. Về sau, cũng tính ấy đi vào từng việc riêng của hai người. Điều làm ta xiêu lòng hôm trước đôi khi lại là điều khiến ta khó mở lời hôm sau.',

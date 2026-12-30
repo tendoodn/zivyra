@@ -19,7 +19,7 @@ import {
 } from './reading.mjs';
 export { house, majors, highlights } from './reading.mjs';
 
-const source = 'Lời bàn của ZIVYRA · Bản thử R34 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R35 · Dùng để chiêm nghiệm, chưa qua thẩm định trường phái';
 const yearName = (a) => can[a.stem] + ' ' + chi[a.branch];
 const seat = (p) => (p ? 'cung ' + title(p) : '');
 const questionOf = (p) => domains[p.id].subject;
@@ -291,8 +291,10 @@ export function life(c, reading, age) {
 }
 export function together(charts, labels, family, start) {
   if (charts.some((c) => c.engineVersion !== 'vn-lasotuvi-ace8379-r03')) return null;
+  const names = labels.map(x => x.trim().normalize('NFC'));
+  labels = names.map((x,i) => names.indexOf(x) === names.lastIndexOf(x) ? x : x + ' (hồ sơ ' + (i+1) + ')');
   // Rank only the illustrative scenes. Preserve the reader's order and chart identity.
-  const keys = charts.map((c,i) => JSON.stringify([labels[i].normalize('NFC'), c.normalized.solar, c.normalized.branch, c.normalized.genderForChart]));
+  const keys = charts.map((c,i) => JSON.stringify([names[i], c.normalized.solar, c.normalized.branch, c.normalized.genderForChart]));
   const order = keys.map((_,i)=>i).sort((i,j)=>keys[i]<keys[j]?-1:keys[i]>keys[j]?1:0);
   const pairs = [];
   for (let i = 0; i < charts.length; i++)

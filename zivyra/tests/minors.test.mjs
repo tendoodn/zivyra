@@ -208,3 +208,12 @@ test('Tam Thai and Bát Tọa count from Tả and Hữu using lunar day across l
       assert.equal(n(9),(n(1)+37-r.lunar[2])%12);
     }
 });
+test('Ân Quang and Thiên Quý mirror across Sửu and Mùi, including lunar day one',()=>{
+  for(const r of rows)for(const series of [r.origin,r.reference,r.next].filter(Boolean))
+    for(const s of series){
+      const n=i=>parseInt(s[i],12), delta=r.lunar[2]-2;
+      assert.equal(n(10),(n(2)+delta+12)%12);
+      assert.equal(n(11),(n(3)-delta+36)%12);
+      assert.equal((n(10)+n(11))%12,2);
+    }
+});

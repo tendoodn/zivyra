@@ -665,6 +665,7 @@ function showMinors({ minors: other, stem, shifted, malefics, ref, khoiViet }, s
     const at = id => BRANCH_VN[minors.find(s => s.id === id).main.branch];
     group.append(node('h4','Tam Thai và Bát Tọa'), node('p', 'Ngày mùng một lấy Tả Phù tại ' + at(61) + ' làm điểm đầu của Tam Thai, Hữu Bật tại ' + at(62) + ' làm điểm đầu của Bát Tọa. Mỗi ngày sau đếm thuận một cung cho Tam Thai, nghịch một cung cho Bát Tọa. Trên lá số đang xem, Tam Thai ở ' + at(65) + ', Bát Tọa ở ' + at(66) + '. Khi đổi tháng an sao, hãy tra lại cả hai điểm đầu.'));
     group.append(node('p','Hai nguồn khác nhau về ngũ hành. Theo thứ tự Tam Thai và Bát Tọa, lasotuvi ghi Mộc và Thủy, horoscope ghi Thủy và Mộc. Phần đối chiếu chỉ xét vị trí.', 'hint'));
+    group.append(node('h4','Ân Quang và Thiên Quý'), node('p','Lấy ngày mùng hai làm mốc. Ân Quang khởi ở Văn Xương tại ' + at(57) + ', Thiên Quý khởi ở Văn Khúc tại ' + at(58) + '. Mỗi ngày sau, một sao tiến thuận, một sao đi nghịch. Với ngày mùng một, lùi Ân Quang và tiến Thiên Quý một cung. Kết quả ở đây là Ân Quang tại ' + at(67) + ', Thiên Quý tại ' + at(68) + '.'),node('p','lasotuvi lấy Thiên Quý đối xứng với Ân Quang qua trục Sửu – Mùi. horoscope đếm từ Văn Khúc. Hai phép cho cùng vị trí vì Văn Xương và Văn Khúc vốn đối xứng qua trục ấy.', 'hint'));
   }
   if (!six && khoiViet !== 'same') {
     group.append(

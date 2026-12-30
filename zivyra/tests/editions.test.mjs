@@ -75,3 +75,13 @@ test('Illustrative topics follow named pairs across all permutations',()=>{
   }
   visit([], [0,1,2,3,4]);
 });
+test('Three generations with canonically identical names remain distinguishable',()=>{
+  const group=[1976,1998,2020].map(year=>generateChart({...charts[0].normalized.solar,
+    year,month:2,day:17,profile:'vn',calendar:'solar',clockHour:12,clockMinute:0,unknownTime:false,
+    genderForChart:'female',utcOffsetMinutes:420,trueSolar:false,lateZi:'next-day',leapPolicy:'split'}));
+  const names=['Hà','Mai','Hà'.normalize('NFD')];
+  const book=together(group,names,true,2026);
+  assert.equal(new Set(book[0][1].map(x=>x.title)).size,3);
+  for(const i of [1,3])assert.ok(JSON.stringify(book).includes('Hà (hồ sơ '+i+')'));
+  assert.equal(names[0],'Hà');
+});

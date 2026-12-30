@@ -48,6 +48,8 @@ with sync_playwright() as p:
         expect(thai).to_contain_text('lasotuvi ghi Mộc và Thủy')
         expect(thai).to_contain_text('horoscope ghi Thủy và Mộc')
         capture(thai,'tam-thai')
+        expect(thai).to_contain_text('Lấy ngày mùng hai làm mốc')
+        capture(thai,'an-quang')
         thai.locator('summary').press('Enter')
         pair = f('#tai-tho-comparison')
         pair.locator('summary').press('Enter')
