@@ -1,7 +1,8 @@
-import { yearLines, schools } from './method.mjs';
+import { yearLines, overlay, yearlySeat, schools } from './method.mjs';
 import { cleanName, nameReading } from './names.mjs';
-import { palaceText } from './reading.mjs';
-import { principal } from '../src/editorial.mjs';
+import { proof as proofOf } from './reading.mjs';
+import { basic, bond, category, money, heading, valid, palace } from './essays.mjs';
+let lunarMonths, baseYear;
 import { sky, linkMap } from './cosmos.mjs';
 import { life, reader, highlights, majors } from './books.mjs';
 import { setupTools } from './tools.mjs';
@@ -130,24 +131,84 @@ function showDetail(p) {
       item.className = tone(s);
       if (s.type === 'major' && chapter) {
         const card = node('div', undefined, 'major-card');
-        card.append(node('strong', text, tone(s)), node('p', principal[s.ref][2]));
+        card.append(node('strong', text, tone(s)), node('p', meaning(s.ref)));
         list.append(card);
       } else list.append(item);
     }
   };
-  addGroup('Chính tinh', majors(p));
-  addGroup(
-    'Phụ tinh',
-    p.stars.filter((s) => s.type !== 'major'),
-  );
-  if (chapter)
+  if (chapter) {
     detail.append(
-      node('h4', 'Lời bàn', 'rubric'),
-      ...palaceText(current, p, reading)
+      node('h4', 'Kết luận', 'rubric'),
+      ...palace(current, p)
         .split('\n\n')
         .map((x) => node('p', x)),
     );
-
+    for (const label of [
+      'Chính tinh',
+      'Cát tinh',
+      'Sát tinh · Hung tinh',
+      'Phụ tinh khác',
+      'Vòng Tràng Sinh',
+    ]) {
+      const stars = p.stars.filter((s) => category(s) === label);
+      if (label === 'Chính tinh' && !stars.length)
+        list.append(node('h4', 'Chính tinh · Vô chính diệu', 'rubric'));
+      addGroup(label, stars);
+    }
+    const age = $('age').valueAsNumber;
+    if (valid(age)) {
+      const a = period(current, age),
+        changes = overlay(current, a.stem).filter((x) => x.branch === p.branch);
+      list.append(node('h4', 'Sao lưu năm ' + pillar(a) + ' (' + a.year + ')', 'rubric'));
+      const senses = {
+        Lộc: 'Cơ hội có thêm nguồn lực',
+        Quyền: 'Quyền chủ động và trách nhiệm tăng',
+        Khoa: 'Uy tín và sự ghi nhận được coi trọng',
+        Kỵ: 'Dễ bận tâm vì việc còn vướng',
+      };
+      for (const x of changes)
+        list.append(
+          node('b', 'L. Hóa ' + x.label, 'amber'),
+          node('p', x.text + '. ' + senses[x.label] + '.'),
+        );
+      if (!changes.length) list.append(node('p', 'Không có Tứ Hóa lưu niên tại cung này.'));
+      list.append(
+        node(
+          'small',
+          'Chỉ hiện Tứ Hóa năm theo bảng đang an. Các lớp đối chiếu khác xem ở phần Đại hạn.',
+          'hint',
+        ),
+      );
+      list.append(node('h4', 'Tam phương tứ chính', 'rubric'));
+      for (const i of [...p.trine, p.oppositeBranch])
+        list.append(
+          node(
+            'p',
+            (i === p.oppositeBranch ? 'Xung chiếu' : 'Tam hợp') + ' · ' + proofOf(current.palaces[i]),
+          ),
+        );
+      const ln = yearlySeat(current, a);
+      list.append(
+        node(
+          'small',
+          [
+            a.decade === null ? 'Ngoài đại vận đã an' : 'Đại vận · ' + proofOf(current.palaces[a.decade]),
+            ln === null ? '' : 'Lưu niên đại hạn (thử) · ' + vn(current.palaces[ln].id),
+            'Tiểu hạn các năm ' + BRANCH_VN[p.minorYearBranch],
+          ]
+            .filter(Boolean)
+            .join(' · '),
+          'hint',
+        ),
+      );
+    }
+  } else {
+    addGroup('Chính tinh', majors(p));
+    addGroup(
+      'Phụ tinh',
+      p.stars.filter((s) => s.type !== 'major'),
+    );
+  }
   detail.append(list);
   if (p.borrowedStars.length)
     detail.append(node('p', 'Mượn đối cung: ' + p.borrowedStars.map(vn).join(', ')));
@@ -213,6 +274,65 @@ function renderPersonal() {
     el.append(node('small', 'Đọc theo âm gọi và lời gia đình. Tên không dùng để an sao.', 'hint'));
   }
 }
+function drawBasic(c, age) {
+  const host = $('basic');
+  host.replaceChildren(
+    node('p', 'Luận giải cơ bản', 'eyebrow'),
+    node('h2', 'Những gì lá số cho thấy'),
+    node(
+      'p',
+      'Mỗi mặt đời một kết luận, xét cả điểm mạnh và điều cần giữ trên lá số. Từng năm và từng chặng tuổi được luận riêng trong Sách Trọn Đời.',
+    ),
+  );
+  const panel = node('div', undefined, 'verdict');
+  const hold = money(c, age);
+  const links = [
+    [
+      'Năm cần giữ tiền',
+      hold
+        ? heading(hold.a) + ' · ' + hold.k.text
+        : valid(age)
+          ? 'Chưa thấy lưu Kỵ ở Tài Bạch hay Điền Trạch trong các năm xét'
+          : 'Cần chọn năm xem',
+      5,
+      hold ? hold.a.age - age : undefined,
+    ],
+    [
+      'Khung tuổi dễ thành hôn',
+      bond(c)
+        .map((a) => a.age + ' tuổi mụ (' + a.year + ')')
+        .join(', '),
+      2,
+      10,
+    ],
+  ];
+  for (const [label, value, ch, at] of links) {
+    const row = node('p'),
+      link = node('button', 'Chương ' + ch, 'ref-link');
+    link.type = 'button';
+    link.onclick = () => $('book').openPart(ch, true, at);
+    row.append(node('b', label + ' · '), node('span', value + ' '), link);
+    panel.append(row);
+  }
+  panel.append(
+    node(
+      'small',
+      'Mốc tham khảo theo lưu Hóa Kỵ và những lần tiểu hạn vào Phu Thê từ 20 đến 50 tuổi mụ. Không khẳng định mất tiền hay năm cưới.',
+      'hint',
+    ),
+  );
+  host.append(panel);
+  for (const [label, sub, conclusions] of basic(c)) {
+    const box = node('div', undefined, 'verdict');
+    host.append(node('h3', label), node('p', sub, 'hint'), box);
+    box.append(node('strong', 'Kết luận', 'rubric'));
+    for (const item of conclusions) {
+      const row = node('p');
+      row.append(node('b', item.title + ' · '), document.createTextNode(item.text));
+      box.append(row, node('p', item.note, 'advice'));
+    }
+  }
+}
 function drawBook() {
   const c = current,
     n = c.normalized;
@@ -230,7 +350,8 @@ function drawBook() {
   if (c.yearStem === 8) meta.push('Can Nhâm theo lasotuvi · Thiên Phủ hóa Khoa');
   if (n.lunar.leapMonth) meta.push('An sao theo tháng ' + n.effective.month);
   const { name, place, parts } = personal();
-  const pages = life(c, reading, age);
+  const pages = life(c, reading, age, n.effective.year + age - 1 === baseYear ? lunarMonths : null);
+  drawBasic(c, age);
   if (parts.length) pages.push(['Danh tự · ' + name, parts]);
   if (place) meta.unshift(place);
   if (name) meta.unshift(name);
@@ -279,7 +400,9 @@ function select(p) {
   if (reading) $('board').querySelector('.center').prepend(linkMap(p));
   showDetail(p);
 }
-function render(c, input, year) {
+function render(c, input, year, months) {
+  baseYear = year;
+  lunarMonths = months;
   current = c;
   sourceInput = { ...input, precision: fields.precision.value };
   if (fields.precision.value === 'branch') {
@@ -434,6 +557,8 @@ function clearResult() {
   for (const id of ['cards', 'book', 'year-now', 'view-year']) $(id).replaceChildren();
   $('view-year').value = '';
   delete $('book').dataset.chapter;
+  delete $('book').openPart;
+  $('basic').replaceChildren();
   for (const id of ['life-link', 'tron-doi']) $(id).href = '#lap-la-so';
   $('result').hidden = true;
   $('clear').hidden = false;
@@ -541,7 +666,7 @@ form.addEventListener('submit', (e) => {
     worker.onmessage = ({ data: response }) => {
       if (active !== worker) return;
       stop();
-      if (response.ok) render(response.chart, data, response.year);
+      if (response.ok) render(response.chart, data, response.year, response.months);
       else fail(response.message);
     };
     worker.onerror = () => active === worker && fail('Engine không hoạt động. Hãy thử lại.');
@@ -658,14 +783,65 @@ function showMinors({ minors: other, stem, shifted, malefics, ref, khoiViet }, s
     ),
   );
   if (!six) {
-    const at = id => BRANCH_VN[minors.find(s => s.id === id).main.branch];
-    group.append(node('h4', 'Thai Phụ và Phong Cáo'), node('p', 'Từ Văn Khúc tại ' + at(58) + ', tiến hai cung gặp Thai Phụ tại ' + at(84) + ', lùi hai cung gặp Phong Cáo tại ' + at(85) + '. Cả ba cùng dịch khi đổi chi giờ sinh. Đây là cách kiểm vị trí, chưa đủ để kết luận về công danh.'));
+    const at = (id) => BRANCH_VN[minors.find((s) => s.id === id).main.branch];
+    group.append(
+      node('h4', 'Thai Phụ và Phong Cáo'),
+      node(
+        'p',
+        'Từ Văn Khúc tại ' +
+          at(58) +
+          ', tiến hai cung gặp Thai Phụ tại ' +
+          at(84) +
+          ', lùi hai cung gặp Phong Cáo tại ' +
+          at(85) +
+          '. Cả ba cùng dịch khi đổi chi giờ sinh. Đây là cách kiểm vị trí, chưa đủ để kết luận về công danh.',
+      ),
+    );
   }
   if (!six) {
-    const at = id => BRANCH_VN[minors.find(s => s.id === id).main.branch];
-    group.append(node('h4','Tam Thai và Bát Tọa'), node('p', 'Ngày mùng một lấy Tả Phù tại ' + at(61) + ' làm điểm đầu của Tam Thai, Hữu Bật tại ' + at(62) + ' làm điểm đầu của Bát Tọa. Mỗi ngày sau đếm thuận một cung cho Tam Thai, nghịch một cung cho Bát Tọa. Trên lá số đang xem, Tam Thai ở ' + at(65) + ', Bát Tọa ở ' + at(66) + '. Khi đổi tháng an sao, hãy tra lại cả hai điểm đầu.'));
-    group.append(node('p','Hai nguồn khác nhau về ngũ hành. Theo thứ tự Tam Thai và Bát Tọa, lasotuvi ghi Mộc và Thủy, horoscope ghi Thủy và Mộc. Phần đối chiếu chỉ xét vị trí.', 'hint'));
-    group.append(node('h4','Ân Quang và Thiên Quý'), node('p','Lấy ngày mùng hai làm mốc. Ân Quang khởi ở Văn Xương tại ' + at(57) + ', Thiên Quý khởi ở Văn Khúc tại ' + at(58) + '. Mỗi ngày sau, một sao tiến thuận, một sao đi nghịch. Với ngày mùng một, lùi Ân Quang và tiến Thiên Quý một cung. Kết quả ở đây là Ân Quang tại ' + at(67) + ', Thiên Quý tại ' + at(68) + '.'),node('p','lasotuvi lấy Thiên Quý đối xứng với Ân Quang qua trục Sửu – Mùi. horoscope đếm từ Văn Khúc. Hai phép cho cùng vị trí vì Văn Xương và Văn Khúc vốn đối xứng qua trục ấy.', 'hint'));
+    const at = (id) => BRANCH_VN[minors.find((s) => s.id === id).main.branch];
+    group.append(
+      node('h4', 'Tam Thai và Bát Tọa'),
+      node(
+        'p',
+        'Ngày mùng một lấy Tả Phù tại ' +
+          at(61) +
+          ' làm điểm đầu của Tam Thai, Hữu Bật tại ' +
+          at(62) +
+          ' làm điểm đầu của Bát Tọa. Mỗi ngày sau đếm thuận một cung cho Tam Thai, nghịch một cung cho Bát Tọa. Trên lá số đang xem, Tam Thai ở ' +
+          at(65) +
+          ', Bát Tọa ở ' +
+          at(66) +
+          '. Khi đổi tháng an sao, hãy tra lại cả hai điểm đầu.',
+      ),
+    );
+    group.append(
+      node(
+        'p',
+        'Hai nguồn khác nhau về ngũ hành. Theo thứ tự Tam Thai và Bát Tọa, lasotuvi ghi Mộc và Thủy, horoscope ghi Thủy và Mộc. Phần đối chiếu chỉ xét vị trí.',
+        'hint',
+      ),
+    );
+    group.append(
+      node('h4', 'Ân Quang và Thiên Quý'),
+      node(
+        'p',
+        'Lấy ngày mùng hai làm mốc. Ân Quang khởi ở Văn Xương tại ' +
+          at(57) +
+          ', Thiên Quý khởi ở Văn Khúc tại ' +
+          at(58) +
+          '. Mỗi ngày sau, một sao tiến thuận, một sao đi nghịch. Với ngày mùng một, lùi Ân Quang và tiến Thiên Quý một cung. Kết quả ở đây là Ân Quang tại ' +
+          at(67) +
+          ', Thiên Quý tại ' +
+          at(68) +
+          '.',
+      ),
+      node(
+        'p',
+        'lasotuvi lấy Thiên Quý đối xứng với Ân Quang qua trục Sửu – Mùi. horoscope đếm từ Văn Khúc. Hai phép cho cùng vị trí vì Văn Xương và Văn Khúc vốn đối xứng qua trục ấy.',
+        'hint',
+      ),
+    );
   }
   if (!six && khoiViet !== 'same') {
     group.append(
@@ -766,17 +942,35 @@ function showTaiTho({ taiTho }) {
   const group = node('details');
   group.id = 'tai-tho-comparison';
   const [talent, endurance] = taiTho;
-  const place = (s) => BRANCH_VN[s.main.branch] + ' · ' + vn(current.palaces.find(p => p.branch === s.main.branch).id);
+  const place = (s) =>
+    BRANCH_VN[s.main.branch] + ' · ' + vn(current.palaces.find((p) => p.branch === s.main.branch).id);
   group.append(
     node('summary', 'Thiên Tài và Thiên Thọ · từ Mệnh và Thân'),
     node('h4', 'Thiên Tài tại ' + place(talent)),
     node('h4', 'Thiên Thọ tại ' + place(endurance)),
-    node('p', 'Bảng dưới giữ tháng gốc ở cả hai nguồn. Lấy Tý làm bước đầu, đếm đến chi năm sinh. Với Thiên Tài, lasotuvi đi thuận từ Mệnh, horoscope đi nghịch. Với Thiên Thọ, cả hai đi thuận từ Thân.'),
+    node(
+      'p',
+      'Bảng dưới giữ tháng gốc ở cả hai nguồn. Lấy Tý làm bước đầu, đếm đến chi năm sinh. Với Thiên Tài, lasotuvi đi thuận từ Mệnh, horoscope đi nghịch. Với Thiên Thọ, cả hai đi thuận từ Thân.',
+    ),
     cycleTable(taiTho),
-    node('p', talent.schoolMoved ? 'Hai cách an Thiên Tài cho hai vị trí khác nhau. Lá số chính giữ cách đi thuận.' : 'Ở năm Tý và Ngọ, đếm hai chiều cùng về một cung dù quy tắc khác nhau.'),
-    node('p', 'Hai nguồn cùng ghi hành Thổ. Dấu — chỉ độ sáng chưa ghi. Thiên Thọ không cho biết tuổi thọ của một người.'),
+    node(
+      'p',
+      talent.schoolMoved
+        ? 'Hai cách an Thiên Tài cho hai vị trí khác nhau. Lá số chính giữ cách đi thuận.'
+        : 'Ở năm Tý và Ngọ, đếm hai chiều cùng về một cung dù quy tắc khác nhau.',
+    ),
+    node(
+      'p',
+      'Hai nguồn cùng ghi hành Thổ. Dấu — chỉ độ sáng chưa ghi. Thiên Thọ không cho biết tuổi thọ của một người.',
+    ),
   );
-  if (talent.monthMoved) group.append(node('p','Lá số đang chuyển tháng nhuận sang tháng kế. Mệnh, Thân và cả hai sao cùng dịch một cung so với cột lasotuvi.'));
+  if (talent.monthMoved)
+    group.append(
+      node(
+        'p',
+        'Lá số đang chuyển tháng nhuận sang tháng kế. Mệnh, Thân và cả hai sao cùng dịch một cung so với cột lasotuvi.',
+      ),
+    );
   return group;
 }
 function showQuanPhuc({ quanPhuc, stem }) {
@@ -1312,6 +1506,8 @@ function updatePeriod() {
     if (document.activeElement !== $('view-year'))
       $('view-year').value = Number.isInteger(age) ? current.normalized.effective.year + age - 1 : '';
     drawBook();
+    const active = $('board').querySelector('button[aria-pressed=true]');
+    if (active) showDetail(current.palaces[Number(active.dataset.branch)]);
     if ($('center-year')) $('center-year').textContent = 'Chọn tuổi mụ';
   }
   if (!current || !Number.isInteger(age) || age < 1 || age > 120) {

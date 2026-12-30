@@ -1676,3 +1676,14 @@ legend {
   border-top: 1px solid #a682453d;
   padding-top: 1.2em;
 }
+#basic { margin-block:1.5rem 3rem; overflow-wrap:anywhere; }
+#basic h3 { margin:2rem 0 .35rem; font-size:1.32rem; }
+#basic .verdict { margin-top:1rem; background:linear-gradient(115deg,#241e13,#15130f 72%); border:1px solid #80662e; border-radius:.65rem; padding:clamp(1rem,2vw,1.6rem); color:#f4ede1; }
+#basic .rubric,#basic b,.ref-link { color:#edce86; }
+#basic p { max-width:86ch; line-height:1.7; margin:.45rem 0; }
+#basic .advice { color:#d7cebf; }
+#basic .advice + p { border-top:1px solid #403628; margin-top:1rem; padding-top:1rem; }
+#basic .ref-link { border:none; background:none; text-decoration:underline; font:inherit; padding:.2rem .3rem; }
+.appendix button { color:inherit; display:flex; flex-wrap:wrap; align-items:center; text-align:left; background:none; width:100%; gap:1rem; padding:1rem; border:1px solid #705e40; }
+.appendix button[aria-current=true] { color:#edce86; }
+.book:empty {display:none}

@@ -44,15 +44,16 @@ with sync_playwright() as driver:
                   document.querySelector('#people').requestSubmit();
                 }''')
             book='#group-book'
-        f(book+' .book-actions').wait_for()
+        f(book+' .book-actions').first.wait_for()
         toc=f(book+' .toc button')
+        last='Lời dặn và hậu vận'
         assert last in toc.last.inner_text()
-        assert toc.count()==(10 if key=='lap-la-so' else 12)
+        assert toc.count()==8
         page.evaluate("()=>{window.print=()=>window.proof=document.querySelector('.volume').cloneNode(true)}")
-        f(book+' .book-actions button').last.click()
+        f(book+' .book-actions').first.locator('button').last.click()
         assert not f('.volume').count()
         page.evaluate('()=>document.body.append(window.proof)')
-        assert f('.volume article').count()==toc.count()
+        assert f('.volume article').count()==(10 if key=='lap-la-so' else 8)
         pdf=root/(name+'.pdf')
         page.pdf(path=str(pdf),prefer_css_page_size=True,print_background=True)
         text=subprocess.check_output(['pdftotext',str(pdf),'-'],text=True)

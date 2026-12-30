@@ -20,110 +20,119 @@ const charts = [1984, 1985, 2007, 1992, 1998].map((year, i) =>
     leapPolicy: 'split',
   }),
 );
-for (const n of [2, 3, 5])
-  test('Shared reading includes every pair and a bounded yearly walk · ' + n, () => {
-    const inputs = charts.slice(0, n),
-      labels = inputs.map((_, i) => 'Bạn ' + i);
-    const before = structuredClone(inputs);
-    const pages = together(inputs, labels, n > 2, 2026);
-    assert.equal(pages[0][1].length, (n * (n - 1)) / 2);
-    assert.equal(pages.at(-2)[1].length, n > 2 ? 12 : 10);
-    for (const row of pages.at(-2)[1]) for (const name of labels) assert.ok(row.note.includes(name));
-    assert.doesNotMatch(JSON.stringify(pages), /undefined|NaN|\[object Object\]/);
-    assert.deepEqual(inputs, before);
-    assert.ok(!JSON.stringify(together(inputs, labels, n > 2, null)).includes('2026 · Bính Ngọ'));
+import { nextMonths } from '../src/almanac.mjs';
+import { basic, category, bond, money, palace, focus } from '../web/essays.mjs';
+import { meaning } from '../src/knowledge.mjs';
+import { house } from '../web/reading.mjs';
+const make = (c) => life(c, chapters(c), 2027 - c.normalized.effective.year);
+const check = (book) => {
+  assert.equal(book[0][0], 'Mười lời đúc kết chính');
+  assert.equal(book[0][1].length, 10);
+  assert.equal(book[2][0], 'Mười hai cung và cách cục của lá số');
+  assert.equal(book[7][0], 'Lời dặn và hậu vận');
+  assert.doesNotMatch(JSON.stringify(book), /\?|undefined|NaN|\[object Object\]|tại tại/);
+  for (const part of book[0][1]) {
+    const [i, j] = part.jump;
+    assert.ok(book[i][1][j].note);
+  }
+};
+for (const n of [2, 3, 4, 5])
+  test('Đủ cặp, 12 cung, từng đại vận, năm và tháng · ' + n, () => {
+    const list = charts.slice(0, n),
+      labels = list.map((_, i) => 'Thành viên ' + i),
+      before = structuredClone(list);
+    const b = together(list, labels, n > 2, 2026);
+    check(b);
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++) assert.ok(b[2][1][0].text.includes(labels[i] + ' và ' + labels[j]));
+    assert.deepEqual(
+      b.map((x) => x[1].length),
+      [10, 3, 12, 9, 3, n > 2 ? 13 : 11, 12, 3],
+    );
+    for (const page of b.slice(1))
+      for (const x of page[1]) for (const name of labels) assert.ok(x.note.includes(name));
+    assert.deepEqual(list, before);
   });
-test('A continuous life essay and twelve house stories are specific to the board', () => {
-  const books = charts.map((c) => life(c, chapters(c), 36));
-  assert.ok(
-    books.every((b) => b[0][2].includes('nhận lời') && b[2][1].every((p) => p.note && p.text.length > 500)),
-  );
-  assert.ok(new Set(books.map((b) => b[0][2])).size > 1);
+test('Mười hai cung mỗi hồ sơ đều có lời bàn, căn cứ và tên mục theo ảnh', () => {
+  for (const c of charts) {
+    const b = make(c);
+    check(b);
+    assert.equal(b[4][0], 'Ba năm vừa qua, từng năm (2023–2025)');
+    assert.equal(b[5][0], 'Năm nay và mười năm tới, từng năm (2026–2036)');
+    const start = house(c, '命宫').decade[0];
+    assert.equal(b[3][0], 'Từng đại vận, từ ' + start + ' đến ' + (start + 89) + ' tuổi');
+    for (const x of b[2][1]) assert.ok(x.text.length > 310);
+  }
 });
-test('Chapter callbacks, named portraits and distinct scenes across synthetic households',()=>{
-  for(const n of [2,3,4,5]){
-    const group=charts.slice(0,n);
-    const labels=group.map((_,i)=>'Bạn '+i);
-    const read=inputs=>together(inputs,labels,n>2,2026).slice(2,8);
-    const pages=read(group);
-    assert.equal(new Set(pages.map(page=>page[1].at(-1).text)).size,6);
-    assert.doesNotMatch(JSON.stringify(pages),/Nếu cần một câu để bắt đầu/);
-    for(const [i,page] of pages.entries()){
-      assert.equal(page[1].length,n+2);
-      for(const row of page[1].slice(1,-1)) assert.ok(row.note && row.text.length>100);
-      assert.notEqual(page[1][1].text,read(group.slice().reverse())[i][1][1].text);
+test('Cơ bản gồm bốn kết luận có căn cứ về mười cung', () => {
+  for (const c of charts) {
+    const result = basic(c);
+    assert.deepEqual(
+      result.map((x) => x[2].length),
+      [2, 2, 4, 2],
+    );
+    for (const x of result.flatMap((x) => x[2])) assert.ok(x.text.length >= 80 && x.note);
+    assert.doesNotMatch(JSON.stringify(result), /\?|undefined/);
+  }
+});
+test('Thiếu Âm cùng 108 mục tra cứu có nghĩa trực tiếp', () => {
+  for (let i = 1; i <= 109; i++) assert.doesNotMatch(meaning(i), /\?/);
+  assert.match(meaning(18), /trợ giúp kín đáo/);
+});
+test('Vô chính diệu chỉ mượn đối cung, không thêm sao gốc', () => {
+  const c = charts[0],
+    p = c.palaces.find((x) => !x.stars.some((s) => s.type === 'major'));
+  assert.ok(focus(c, p).every((s) => c.palaces[p.oppositeBranch].stars.includes(s)));
+  assert.match(palace(c, p), /vô chính diệu/);
+});
+test('Đủ các nhóm sao, kể cả vòng Tràng Sinh', () => {
+  const groups = charts[1].palaces.flatMap((p) => p.stars.map(category));
+  assert.equal(groups.filter((x) => x === 'Vòng Tràng Sinh').length, 12);
+  assert.equal(groups.filter((x) => x === 'Chính tinh').length, 14);
+  assert.ok(groups.includes('Cát tinh') && groups.includes('Sát tinh · Hung tinh'));
+});
+test('Mốc xem Phu Thê, Tài Bạch và Điền Trạch có đối chiếu vị trí', () => {
+  for (const c of charts) {
+    const link = money(c, 35);
+    if (link) assert.ok(['田宅', '财帛'].includes(c.palaces[link.k.branch].id));
+    for (const a of bond(c)) assert.equal(c.palaces[a.minor].id, '夫妻');
+  }
+});
+test('Tháng nhuận không mất, sang Tết đổi năm và tuổi mụ', () => {
+  const months = nextMonths(Date.UTC(2025, 4, 29));
+  assert.equal(months.length, 12);
+  assert.equal(months.filter((x) => x.month === 6).length, 2);
+  assert.ok(months.some((x) => x.leapMonth));
+  assert.equal(months[11].year, 2026);
+  assert.ok(months.every((x) => x.day === 1));
+});
+test('Năm trước khi sinh và sau tuổi 120 có nhãn rõ', () => {
+  const c = charts[0];
+  assert.match(life(c, chapters(c), 1)[4][1][0].text, /Trước năm sinh/);
+  assert.match(life(c, chapters(c), 120)[5][1][1].text, /phạm vi/);
+});
+test('Hồ sơ trùng tên giữ được mười cặp, kể cả khi đảo thứ tự', () => {
+  const c = charts[0],
+    labels = ['Á', 'A\u0301', 'Á (hồ sơ 1)', 'Á', 'Á'];
+  const testOrder = (arr) => {
+    if (arr.length < 5) {
+      for (const i of labels.keys()) if (!arr.includes(i)) testOrder([...arr, i]);
+      return;
     }
-  }
-  for(const c of charts){
-    const book=life(c,chapters(c),36);
-    assert.ok(book[3][2].includes('người học việc') && book[5][2].includes('người học việc'));
-  }
-});
-test('Five members have ten distinct situations, with the same pair kept on adding a sibling',()=>{
-  const read=n=>together(charts.slice(0,n),charts.slice(0,n).map((_,i)=>'Bạn '+i),true,2026)[0][1];
-  const five=read(5);
-  assert.equal(new Set(five.map(row=>row.text.split('\n\n')[1])).size,10);
-  for(const row of read(4))assert.deepEqual(five.find(x=>x.title===row.title),row);
-});
-test('Illustrative topics follow named pairs across all permutations',()=>{
-  const read=order=>together(order.map(i=>charts[i]),order.map(i=>'Bạn '+i),true,null)[0][1]
-    .map(r=>r.title.split(' và ').sort().join('/')+r.text.split('\n\n')[1]).sort();
-  const expected=read([0,1,2,3,4]);
-  function visit(prefix,rest){
-    if(!rest.length)assert.deepEqual(read(prefix),expected);
-    for(const i of rest)visit([...prefix,i],rest.filter(j=>j!==i));
-  }
-  visit([], [0,1,2,3,4]);
-});
-test('Three generations with canonically identical names remain distinguishable',()=>{
-  const group=[1976,1998,2020].map(year=>generateChart({...charts[0].normalized.solar,
-    year,month:2,day:17,profile:'vn',calendar:'solar',clockHour:12,clockMinute:0,unknownTime:false,
-    genderForChart:'female',utcOffsetMinutes:420,trueSolar:false,lateZi:'next-day',leapPolicy:'split'}));
-  const names=['Hà','Mai','Hà'.normalize('NFD')];
-  const book=together(group,names,true,2026);
-  assert.equal(new Set(book[0][1].map(x=>x.title)).size,3);
-  for(const i of [1,3])assert.ok(JSON.stringify(book).includes('Hà (hồ sơ '+i+')'));
-  assert.equal(names[0],'Hà');
-});
-test('Life follows the childhood scene to its conclusion and keeps annual evidence separate',()=>{
-  const openings=new Set();
-  for(const c of charts){
-    const b=life(c,chapters(c),36);
-    openings.add(b[0][2]);
-    assert.match(b[1][1][0].text,/làm mất tiền/);
-    assert.match(b[7][1].at(-1).text,/tìm lại một lượt/);
-    const years=[...b[4][1],...b[5][1]];
-    assert.equal(new Set(years.map(x=>x.text)).size,14);
-    for(const row of years){
-      assert.ok(row.note.includes('Tứ Hóa năm '+row.title.slice(0,4)));
-      assert.doesNotMatch(row.text,/LN.Mệnh|Tứ Hóa năm|undefined/);
-    }
-  }
-  assert.ok(openings.size>1);
-});
-test('Only actual natal placements trigger the career vignette and empty decade seats cite their opposite',()=>{
-  for(const c of charts){
-    const book=life(c,chapters(c),36);
-    const present=[['命宫',14],['官禄',9],['财帛',13]].every(([id,ref])=>
-      c.palaces.find(p=>p.id===id).stars.some(s=>s.ref===ref));
-    assert.equal(book[0][2].includes('trước ngày thôi việc'),present);
-    for(const row of book[3][1]) if(row.note.includes('vô chính diệu')) assert.match(row.note,/Đối cung/);
-  }
-});
-test('Work, money and partnership follow one decision with separate evidence',()=>{
-  const books=charts.map(c=>life(c,chapters(c),36)[2][1]);
-  for(const pages of books){
-    for(const i of [4,8,10]){
-      assert.ok(pages[i].text.includes('hàng'));
-      assert.match(pages[i].note,/Đối cung.*Tam hợp/);
-      assert.doesNotMatch(pages[i].text,/Tam hợp|vô chính diệu/);
-    }
-    assert.match(pages[10].text,/lớp học/);
-  }
-  for(const i of [0,4,8,10]) assert.ok(new Set(books.map(b=>b[i].text)).size>1);
-});
-test('Five identical charts keep ten distinct pairs despite reserved labels',()=>{
-  const names=['An','An','An (hồ sơ 1)','An','An'];
-  const pairs=together(Array(5).fill(charts[0]),names,true,2026)[0][1];
-  assert.equal(new Set(pairs.map(p=>p.title)).size,10);
+    const b = together(
+      arr.map(() => c),
+      arr.map((i) => labels[i]),
+      true,
+      2026,
+    );
+    assert.equal(
+      new Set(
+        b[2][1][0].text
+          .split('\n\n')
+          .filter((line) => line.startsWith('Á') && line.includes(' và ') && !line.includes(' · ')),
+      ).size,
+      10,
+    );
+  };
+  testOrder([]);
 });

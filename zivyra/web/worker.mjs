@@ -1,5 +1,5 @@
 import { generateChart } from '../src/engine.mjs';
-import { calendarDay, monthDays, viewYear } from '../src/almanac.mjs';
+import { calendarDay, monthDays, nextMonths, viewYear } from '../src/almanac.mjs';
 import { termCheck } from '../src/term-check.mjs';
 self.onmessage = ({ data }) => {
   try {
@@ -16,8 +16,8 @@ self.onmessage = ({ data }) => {
         days: data.single ? [] : monthDays(data.date),
       });
     } else if (data.people)
-      self.postMessage({ ok: true, charts: data.people.map(generateChart), year: viewYear(data.at) });
-    else self.postMessage({ ok: true, chart: generateChart(data.birth), year: viewYear(data.at) });
+      self.postMessage({ ok: true, charts: data.people.map(generateChart), year: viewYear(data.at), months: nextMonths(data.at) });
+    else self.postMessage({ ok: true, chart: generateChart(data.birth), year: viewYear(data.at), months: nextMonths(data.at) });
   } catch (e) {
     self.postMessage({
       ok: false,

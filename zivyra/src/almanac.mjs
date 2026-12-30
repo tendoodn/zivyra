@@ -1,4 +1,4 @@
-import { solarToVn } from './calendar-vn.mjs';
+import { solarToVn, shiftDay } from './calendar-vn.mjs';
 import { SunPosition } from 'astronomy-engine';
 export function vietnamTime(ms) {
   const d = new Date(ms + 7 * 3600000);
@@ -108,4 +108,19 @@ function folkSlot(parent, branch) {
     name:
       { 'Thiên Đức': 'Kim Đường', 'Huyền Vũ': 'Nguyên Vũ', 'Câu Trần': 'Câu Trận' }[item.name] || item.name,
   };
+}
+
+// Month starts after the lunar month containing the reading instant, UTC+7.
+export function nextMonths(ms) {
+  if (viewYear(ms) === null) return [];
+  let d = vietnamTime(ms);
+  const result = [];
+  for (let i = 0; i < 12; i++) {
+    const next = shiftDay(d, 30 - solarToVn(d).day);
+    if (next.year > 2050) break;
+    d = solarToVn(next).day === 1 ? next : shiftDay(next, 1);
+    if (d.year > 2050) break;
+    result.push(solarToVn(d));
+  }
+  return result;
 }

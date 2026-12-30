@@ -181,7 +181,7 @@ export function nameReading(full, story = '') {
       text:
         'Thử đọc tên như lời chúc người nhà đã gửi theo mình. Nghĩ đến ' +
         (idea || other) +
-        ', hãy nhớ một lần mình từng nhận điều ấy từ người khác. Đến lượt mình, ta có thể trao lại bằng việc gì, cho ai?',
+        ', hãy nhớ một lần mình từng nhận điều ấy từ người khác. Khi có người cần đến, một lần tận tình chỉ dẫn cũng là cách giữ gìn ý nghĩa ấy.',
       note: 'Lời chiêm nghiệm của ZIVYRA, không suy tính tình hay vận hạn từ họ tên.',
     });
   return parts;

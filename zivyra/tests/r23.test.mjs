@@ -81,7 +81,7 @@ test('Mười lời mở sách trỏ đúng đoạn có căn cứ, giữ nguyên
   const pages = life(chart, reading, 20);
   assert.deepEqual(
     pages.map((x) => x[1].length),
-    [10, 3, 12, 12, 3, 11, 12, 3, 7],
+    [10, 3, 12, 9, 3, 11, 12, 3, 7],
   );
   for (const {
     jump: [i, j],

@@ -5,7 +5,8 @@ import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
 import { divination } from './divination.mjs';
 import { folkText } from './folk.mjs';
 import { rankDay } from '../src/day-rank.mjs';
-import { reader, together } from './books.mjs';
+import { chapters } from '../src/interpretation.mjs';
+import { reader, together, life } from './books.mjs';
 
 const $ = (id) => document.getElementById(id);
 const pair = (p) => can[p.stem] + ' ' + chi[p.branch];
@@ -128,6 +129,7 @@ export function setupTools(node) {
   const clear = () => {
     work.cancel();
     group.replaceChildren();
+    delete group.openPart;
     $('pair-error').textContent = '';
   };
   function add(i) {
@@ -218,7 +220,7 @@ export function setupTools(node) {
         leapPolicy: 'split',
       };
     });
-    work.run({ people: list, at: Date.now() }, $('pair-error'), ({ charts, year }) => {
+    work.run({ people: list, at: Date.now() }, $('pair-error'), ({ charts, year, months }) => {
       const meta = charts.map(
         (c, i) => labels[i] + ' · ' + pair(c.canChi.year) + ' · Mệnh ' + c.natalElement,
       );
@@ -226,7 +228,7 @@ export function setupTools(node) {
         group,
         family ? 'Sách Gia Đình' : 'Sách Duyên Phận',
         meta.join('   /   '),
-        together(charts, labels, family, year),
+        together(charts, labels, family, year, months),
         node,
       );
       const diagram = node('div', undefined, 'diagram');
@@ -240,6 +242,27 @@ export function setupTools(node) {
         diagram.append(point);
       }
       group.firstChild.append(diagram);
+      if (family) {
+        const members = node('div', undefined, 'book-actions'),
+          single = node('section', undefined, 'book');
+        for (const [i, c] of charts.entries()) {
+          const open = node('button', 'Trọn Đời · ' + labels[i], 'secondary');
+          open.type = 'button';
+          open.onclick = () => {
+            reader(
+              single,
+              'Sách Trọn Đời',
+              meta[i],
+              life(c, chapters(c), year - c.normalized.effective.year + 1, months),
+              node,
+            );
+            single.scrollIntoView();
+          };
+          members.append(open);
+        }
+        group.firstChild.append(node('p', 'Sách riêng của từng thành viên', 'rubric'), members);
+        group.append(single);
+      }
       group.scrollIntoView();
     });
   };

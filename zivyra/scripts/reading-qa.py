@@ -44,7 +44,17 @@ with sync_playwright() as engine:
         assert 'Mong con sống an hòa.' in find('#name-note').inner_text()
         find('#name-note').evaluate('el=>el.scrollIntoView()')
         snap('name')
-        assert find('#book .toc button').count() == 10
+        assert find('#basic h3').all_text_contents()==['Công việc, công danh','Tiền bạc, nhà đất','Tình duyên, gia đạo','Sức khỏe, phúc đức']
+        assert find('#basic .verdict .rubric').count()==4
+        assert '?' not in find('#basic').inner_text()
+        find('#quick').evaluate('el=>el.scrollIntoView()')
+        snap('basic')
+        for i,chapter in enumerate([5,2]):
+            find('#basic .ref-link').nth(i).click()
+            assert find('#book').get_attribute('data-chapter')==str(chapter)
+        assert 'Khung tuổi dễ thành hôn' in find('#book article').inner_text()
+        find('#book .toc button').first.click()
+        assert find('#book .toc button').count() == 8
         assert find('#book article .crossref').count() == 10
         find('#book article .crossref').nth(3).click()
         assert find('#book article h4').count() == 12
@@ -52,7 +62,7 @@ with sync_playwright() as engine:
         find('#book .book-actions button').nth(1).click()
         assert find('#book article h4').count() == 7
         assert 'Tứ Hóa năm' in find('#book article').inner_text()
-        find('#book .toc button').last.click()
+        find('#book .appendix button').last.click()
         assert 'Hai tiếng Minh An' in find('#book article').inner_text()
         print('PASS', width, 'form, zodiac hour, name, 12 houses, 10 links, name chapter')
         if width == 1440:
@@ -81,7 +91,7 @@ with sync_playwright() as engine:
         assert find('[name=precision]').input_value() == 'branch'
         assert all(not find(f'[name={k}]').input_value() for k in ['fullName','place','story','clockMinute','clockHour'])
         assert find('#name-note').is_hidden()
-        assert find('#book .toc button').count() == 9
+        assert find('#book .toc button').count() == 8
         page.get_by_text('Xóa bản 1', exact=True).click()
         page.get_by_text('Chưa có bản lưu.', exact=True).wait_for()
         print('PASS',width,'restore branch, no name, story, place or artificial time in restored form')

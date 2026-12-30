@@ -1,0 +1,39 @@
+✔ Đủ cặp, 12 cung, từng đại vận, năm và tháng · 2 (148.773124ms)
+✔ Đủ cặp, 12 cung, từng đại vận, năm và tháng · 3 (41.420994ms)
+✔ Đủ cặp, 12 cung, từng đại vận, năm và tháng · 4 (47.006302ms)
+✔ Đủ cặp, 12 cung, từng đại vận, năm và tháng · 5 (62.921465ms)
+✔ Mười hai cung mỗi hồ sơ đều có lời bàn, căn cứ và tên mục theo ảnh (101.837101ms)
+✔ Cơ bản gồm bốn kết luận có căn cứ về mười cung (7.472952ms)
+✔ Thiếu Âm cùng 108 mục tra cứu có nghĩa trực tiếp (0.303882ms)
+✔ Vô chính diệu chỉ mượn đối cung, không thêm sao gốc (0.443701ms)
+✔ Đủ các nhóm sao, kể cả vòng Tràng Sinh (6.169537ms)
+✔ Mốc xem Phu Thê, Tài Bạch và Điền Trạch có đối chiếu vị trí (0.489258ms)
+✔ Tháng nhuận không mất, sang Tết đổi năm và tuổi mụ (68.792629ms)
+✔ Năm trước khi sinh và sau tuổi 120 có nhãn rõ (31.39103ms)
+✔ Hồ sơ trùng tên giữ được mười cặp, kể cả khi đảo thứ tự (2791.826643ms)
+✔ Họ tên tự nguyện, giữ dấu và ưu tiên ý người đặt tên (53.607106ms)
+✔ Luận Thiên Cơ miếu vượng ở Quan Lộc chỉ khi đủ điều kiện (0.707164ms)
+✔ Đủ chủ đề cho 12 cung, 14 chính tinh, 24 cặp và 12 vị trí vòng Thái Tuế (0.223082ms)
+✔ Quẻ tĩnh có 64 lời bàn riêng, hào 9 của Càn đổi thành Khôn khi cả sáu cùng động (5.761039ms)
+✔ Nhật chủ Mộc sinh Hỏa, khắc Thổ, bị Kim khắc và được Thủy sinh (0.706826ms)
+✔ Mười lời mở sách trỏ đúng đoạn có căn cứ, giữ nguyên kết quả an sao (411.104808ms)
+✔ Kiểm tra tính toàn vẹn lời văn trên 60 năm, quét 12 giờ chi, hai giới, không làm chuẩn an sao (3692.657422ms)
+✔ Tuần theo sáu tuần Giáp, Triệt theo mười can · bảng 60 năm từ Giáp Tý (196.7192ms)
+✔ Nữ 12/08/1994 10:30 · bảy bước, đại hạn và năm 2026 theo hồ sơ minh họa (6.430782ms)
+✔ Nam 25/07/1990 01:30 · so Tuần Triệt, không gộp hai bảng Tứ Hóa Canh (3.12174ms)
+✔ Bát Tự 31/01/1990 14:20 trước Lập Xuân và 20/06/1995 07:40 sau Mang chủng (6.359315ms)
+✔ Đối chiếu thứ tự tàng can của 12 chi từ thư viện MIT và mười vai với Nhật chủ Nhâm (6.797855ms)
+✔ Tý muộn · Quý Hợi sang Giáp Tý, giữ nguyên thời điểm tiết khí và cùng can giờ (2.912604ms)
+✔ local reading remains separate, source-labelled and profile-specific (1765.978423ms)
+✔ offline glossary covers the 105 actual stars and four distinct markers (64.765444ms)
+✔ 32 same-palace prompts are conditional on both frozen Python positions (3132.840475ms)
+✔ every observed pair of majors has one prompt and glossary entry (56.681368ms)
+✔ seven trine rules use the actual frozen branches, never borrowed or opposing stars (431.443726ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20201.457442

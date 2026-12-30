@@ -31,7 +31,7 @@ with sync_playwright() as engine:
             if key in ['duyen-phan','gia-dinh']:
                 page.locator('#pair-demo').click()
                 page.locator('#group-book .toc').wait_for(timeout=12000)
-                assert page.locator('#group-book article h4').count()==(1 if key=='duyen-phan' else 3)
+                assert page.locator('#group-book article h4').count()==10
                 snap(key)
                 page.locator('#reset-people').click()
                 assert not page.locator('#group-book').inner_text()
