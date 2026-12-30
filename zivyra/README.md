@@ -1,4 +1,8 @@
-**R37 · Nhánh phát triển** · [Báo cáo](docs/R37-QA.md) · [Tiếp tục R38](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+**R38 · Nhánh phát triển** · [Báo cáo](docs/R38-QA.md) · [Tiếp tục R39](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Năm bản sách A5 dùng hồ sơ mẫu. Bốn nhóm kết luận, mười hai cung và mục lục tám mục cho ba sách. Chưa triển khai R38.
+
+**R37** · [Báo cáo](docs/R37-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Năm bản sách A5 dùng hồ sơ mẫu. Viết lại mười hai cung, liên kết chuyện nghề, tiền công và tình yêu. Kiểm tra tên trùng trong một gia đình. Chưa triển khai R37.
 
