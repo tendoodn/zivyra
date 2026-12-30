@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R34
+# ZIVYRA — Checkpoint R03–R35
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R34** [QA và tài nguyên](docs/R34-QA.md) · [Tiếp tục R35](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R35** [QA và tài nguyên](docs/R35-QA.md) · [Tiếp tục R36](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -1324,6 +1324,47 @@ zivyra/web/app.mjs
 zivyra/web/books.mjs
 zivyra/web/essays.mjs
 zivyra/web/method.mjs
+```
+
+Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
+
+## R35 · Ba cuốn sách, Ân Quang và Thiên Quý
+
+R35 · HEAD bd90f9af10c65d39fcb4364d03b9528670f5424a · Tree 75793cc10f0d3dcc6f4c297f0d9b91afc7f77470 · Parent 84652d7b5cc71324207d110a028db3bfee83e44d
+
+Bàn giao R34 · HEAD 84652d7b5cc71324207d110a028db3bfee83e44d · Tree c25d87b426f095a38924d87b2668585b6ec51ee3 · Parent a78f89689e009e9ef846a7b787c6c84b8a3a1953
+
+[QA](docs/R35-QA.md) · [Bản dựng](evidence/r35/dist.log) · [Xuất A5](evidence/r35/last.log)
+
+300/300 ứng dụng, 2/2 mô phỏng, 27 lệnh upstream. 900 ranh tháng tiết khí, 120 hoán vị thành viên. Cloud còn 3,50 GB, thiếu 35,08 GB để chứa thêm một bản nén mới. Giữ các HOLD, chờ chuyên gia và máy bàn. Public R24.
+
+```
+zivyra/docs/R35-QA.md
+zivyra/evidence/r35/cal.log
+zivyra/evidence/r35/dist.log
+zivyra/evidence/r35/family.log
+zivyra/evidence/r35/focus.log
+zivyra/evidence/r35/kit.log
+zivyra/evidence/r35/last.log
+zivyra/evidence/r35/lastvol.log
+zivyra/evidence/r35/months.csv
+zivyra/evidence/r35/older.log
+zivyra/evidence/r35/pair.log
+zivyra/evidence/r35/pdf.log
+zivyra/evidence/r35/prose.csv
+zivyra/evidence/r35/replay.log
+zivyra/evidence/r35/storage.log
+zivyra/evidence/r35/ui.log
+zivyra/evidence/r35/up.log
+zivyra/evidence/r35/verification.log
+zivyra/scripts/audit-month-turn.mjs
+zivyra/scripts/calendar-report.mjs
+zivyra/scripts/r31-qa.py
+zivyra/tests/editions.test.mjs
+zivyra/tests/minors.test.mjs
+zivyra/web/app.mjs
+zivyra/web/books.mjs
+zivyra/web/essays.mjs
 ```
 
 Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
