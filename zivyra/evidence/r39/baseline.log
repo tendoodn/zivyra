@@ -1,0 +1,14 @@
++ test qa = qa
++ sha256sum -c evidence/r38/dist.log
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/_routes.json: OK
+dist/_worker.js: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK

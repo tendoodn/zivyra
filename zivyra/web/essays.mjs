@@ -1,8 +1,8 @@
+import { jointReading, axisReading, natalSupport } from './synthesis.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
 import { house, majors, title, proof, block, starName } from './reading.mjs';
 import { domains, principal } from '../src/editorial.mjs';
 import { names } from '../src/vn-tables.mjs';
-import { meaning } from '../src/knowledge.mjs';
 import { period } from '../src/interpretation.mjs';
 import { overlay } from './method.mjs';
 
@@ -58,7 +58,7 @@ const careers = [
   'kinh doanh, phát triển thị trường',
   'tư vấn, đàm phán',
   'nhân sự, điều phối',
-  'giáo dục, hướng dẫn nghề',
+  'giáo dục, cố vấn chuyên môn',
   'quản lý hiện trường, xử lý sự cố',
   'tái cơ cấu, phát triển sản phẩm mới',
 ];
@@ -130,7 +130,7 @@ export function mainPoint(c, p) {
     refs = stars.map((s) => s.ref - 1);
   if (p.id === '官禄')
     return (
-      'Nghề hợp sở trường thiên về ' +
+      'Sở trường phù hợp với các công việc như ' +
       refs.map((i) => careers[i]).join(' hoặc ') +
       '. Con đường tiến thân nằm ở khả năng ' +
       action(c, p) +
@@ -169,80 +169,67 @@ export function mainPoint(c, p) {
   return stems[ids.indexOf(p.id)] + ' ' + action(c, p) + '.';
 }
 const first = (p, refs) => refs.map((r) => p.stars.find((s) => s.ref === r)).find(Boolean);
+// Each description names the star actually present. Do not score a house by counting stars.
+const aides = new Map([
+  [[59, 60, 100, 101], 'sự chỉ dẫn hoặc giới thiệu của người đi trước'],
+  [[61, 62, 84, 85], 'người cùng làm biết nhận phần việc mình còn thiếu'],
+  [[57, 58, 106], 'khả năng trình bày rõ điều khó nói, nhất là qua chữ viết'],
+  [[27], 'thói quen dành lại một phần cho lúc cần'],
+  [[18, 22, 24, 67, 68, 71, 72], 'sự giúp đỡ kín đáo của người hiểu hoàn cảnh'],
+  [[63, 64, 65, 66, 76, 77], 'uy tín đã gây dựng qua những lần giữ đúng lời'],
+  [[75, 81, 82, 83, 87, 109], 'sự cẩn thận và khả năng tìm người tháo gỡ khi có trục trặc'],
+  [[29, 34, 79, 80, 103], 'những dịp gặp gỡ giúp đôi bên dễ gần nhau hơn'],
+]);
+const frictions = new Map([
+  [[51, 52, 55, 56, 21, 23], 'dễ xung đột khi một bên muốn quyết ngay, bên kia chưa thuận'],
+  [[53, 54, 36, 30, 108, 99, 104], 'cần chừa phần dự phòng cho chi phí hoặc công sức phát sinh'],
+  [[37, 38, 19, 73, 90, 91], 'dễ vướng ở điều hai bên chưa nói rõ khi giao hẹn'],
+  [[35, 88, 89], 'dễ bị quá sức nếu việc gì cũng nhận về mình'],
+  [[96, 97, 69, 70, 17], 'có khuynh hướng tự lo một mình, khó mở lời nhờ người khác'],
+]);
+const effect = (table, s) => [...table].find(([refs]) => refs.includes(s.ref))?.[1];
 export function weighing(c, p, compact = false) {
-  const good = first(p, help),
+  const local = majors(p),
+    good = first(p, help),
     bad = first(p, obstacles);
-  const mods = p.stars
-    .filter((s) => s.marker)
-    .map(
-      (s) =>
-        names[s.ref] +
-        ' hóa ' +
-        vn(s.transformation) +
-        ', ' +
-        {
-          94: 'mở thêm cơ hội',
-          93: 'tăng phần chủ động',
-          92: 'giúp gây dựng uy tín',
-          95: 'khiến việc này dễ thành nỗi bận tâm',
-        }[s.marker] +
-        '.',
-    );
-  const stars = majors(p),
-    absent = !stars.length,
-    weak = stars.filter((s) => s.brightness === '陷'),
-    bright = stars.filter((s) => ['庙', '旺', '得'].includes(s.brightness));
-  const base = absent
-    ? 'Cung ' +
+  const lead = local.length
+    ? 'Cung ' + title(p) + ' có ' + local.map(starName).join(' và ') + '.'
+    : 'Cung ' +
       vn(p.id) +
-      ' vô chính diệu, nên xét ' +
+      ' vô chính diệu, xét ' +
       focus(c, p).map(starName).join(' và ') +
       ' chiếu từ ' +
       title(c.palaces[p.oppositeBranch]) +
+      '.';
+  const aim = action(c, p);
+  const assist = good ? starName(good) + ' ở cung ' + title(p) + ' chỉ ' + effect(aides, good) + '.' : '';
+  const difficulty = bad
+    ? (good
+        ? 'Song có ' + starName(bad) + ' cùng cung, khi ' + aim + ' thì '
+        : 'Gặp ' + starName(bad) + ' ở cung ' + title(p) + ' thì ') +
+      effect(frictions, bad) +
       '.'
-    : proof(p) + '.';
-  const balance = [
-    bright.length
-      ? bright.map(starName).join(' và ') +
-        ' thuận cho việc ' +
-        bright.map((s) => domains[p.id].motifs[s.ref - 1]).join(' và ') +
-        '.'
-      : '',
-    weak.length
-      ? weak.map(starName).join(' và ') +
-        ' cần dè chừng khuynh hướng ' +
+    : '';
+  const limit = [p.tuan ? 'Tuần' : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' và ');
+  const gate = limit
+    ? limit +
+      ' án tại ' +
+      vn(p.id) +
+      ', ' +
+      (p.triet
+        ? 'cần tính tới khả năng đổi cách làm ngay từ đầu.'
+        : 'thuận lợi thường chậm rõ, trở ngại cũng có thể dịu đi.')
+    : '';
+  const weak = local.filter((s) => s.brightness === '陷');
+  const caution =
+    weak.length && !compact
+      ? 'Mặt khó của ' +
+        weak.map((s) => names[s.ref]).join(' và ') +
+        ' khi hãm địa là dễ ' +
         weak.map((s) => principal[s.ref][1]).join(' hoặc ') +
         '.'
-      : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-  if (compact) {
-    const group = [
-      good ? 'được ' + starName(good) + ' trợ lực' : '',
-      bad ? 'gặp ' + starName(bad) + ' gây trở ngại' : '',
-      p.tuan ? 'có Tuần' : '',
-      p.triet ? 'có Triệt' : '',
-    ].filter(Boolean);
-    return [base, ...mods, group.length ? 'Cung ' + vn(p.id) + ' ' + group.join(', ') + '.' : '']
-      .filter(Boolean)
-      .join(' ');
-  }
-  return [
-    base,
-    balance,
-    ...mods,
-    good ? meaning(good.ref) : '',
-    bad ? meaning(bad.ref) : '',
-    p.tuan
-      ? 'Tuần tại ' + vn(p.id) + ', thuận lợi thường cần thời gian mới rõ, trở lực cũng có thể dịu bớt.'
-      : '',
-    p.triet
-      ? 'Triệt tại ' + vn(p.id) + ' chặn ngay bước đầu, nên tính đến khả năng phải đổi cách tiến hành.'
-      : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
+      : '';
+  return [lead, assist, difficulty, caution, gate].filter(Boolean).join(' ');
 }
 const configurations = [
   [
@@ -280,66 +267,6 @@ export function patterns(c, p) {
     result.push('Tam kỳ gia hội. Lộc, Quyền và Khoa cùng hội, có cả cơ hội, quyền đảm đương và tiếng tốt.');
   return result.join(' ');
 }
-// Weigh only directly placed stars here. The trine and opposite are discussed separately.
-const outcomes = [
-  [
-    'Có sức tự quyết, dễ được giao việc có quyền hạn rõ.',
-    'Dễ tự gây áp lực vì muốn tự mình phân xử mọi việc.',
-  ],
-  [
-    'Kinh nghiệm hoặc sự nâng đỡ của người lớn có ích khi chọn đường đi.',
-    'Dễ có lúc khó thưa chuyện vì hai thế hệ coi trọng những điều khác nhau.',
-  ],
-  [
-    'Dễ tìm được chỗ dựa tinh thần trong tình thân và nếp sống quen.',
-    'Dễ mang nỗi lo của người thân về phần mình, nghỉ mà lòng vẫn bận.',
-  ],
-  [
-    'Việc gây dựng nơi ở thuận hơn khi biết nhờ người có kinh nghiệm cùng xem xét.',
-    'Chỗ khó nằm ở việc giữ ổn định chỗ ở, nhất là khi phải góp chung hoặc sửa sang.',
-  ],
-  [
-    'Đường nghề có cơ sở tiến lên nhờ năng lực được người cùng làm ghi nhận.',
-    'Đường nghề dễ có quãng chững lại khi công sức và quyền hạn không đi đôi với nhau.',
-  ],
-  [
-    'Có thể nhờ người giỏi chuyên môn cùng gỡ việc khó.',
-    'Dễ gặp trở ngại vì người cùng làm giữ lại thông tin hoặc mỗi bên hiểu lời hẹn một cách.',
-  ],
-  [
-    'Ra ngoài dễ gặp người biết dùng sở trường của mình.',
-    'Đổi môi trường cần thời gian gây dựng lại chữ tín và mối quen.',
-  ],
-  [
-    'Sức bền được nâng đỡ bởi nếp sinh hoạt đều và người biết chia việc.',
-    'Điều cần giữ là giờ nghỉ, nhất là khi việc nhà và việc làm cùng dồn lại.',
-  ],
-  [
-    'Có cơ hội để dành nhờ biết giữ nguồn thu ổn định.',
-    'Kiếm được tiền vẫn cần dè chừng khoản phải ứng trước hoặc chi thay người khác.',
-  ],
-  [
-    'Việc dạy dỗ thuận hơn khi có người cùng hướng dẫn và làm gương.',
-    'Dễ bất đồng với người trẻ vào lúc chúng muốn chọn đường riêng.',
-  ],
-  [
-    'Tình cảm có chỗ bền ở sự tương trợ trong những việc thường ngày.',
-    'Điều dễ gây xa cách là để một người phải đoán điều bên kia đang nghĩ.',
-  ],
-  [
-    'Anh chị em có thể đỡ đần nhau ở những việc cần người thân tín.',
-    'Tình thân dễ sứt mẻ khi công sức chăm lo gia đình được nhìn nhận không đều.',
-  ],
-];
-export function verdict(p) {
-  const good = first(p, help),
-    bad = first(p, obstacles);
-  const plus =
-    good || p.stars.some((s) => [92, 93, 94].includes(s.marker) || ['庙', '旺', '得'].includes(s.brightness));
-  const minus = bad || p.tuan || p.triet || p.stars.some((s) => s.marker === 95 || s.brightness === '陷');
-  const [a, b] = outcomes[ids.indexOf(p.id)];
-  return [plus ? a : '', minus ? b : ''].filter(Boolean).join(' ');
-}
 const connections = [
   'Tính cách biểu lộ rõ qua đường làm ăn. Quan Lộc cho thấy cách nhận việc, Tài Bạch cho thấy cách định giá công sức và Thiên Di cho thấy người ngoài nhìn nhận mình ra sao.',
   'Cách được cha mẹ dạy thường theo sang cả lúc chọn bạn và dạy con. Khi chăm nom người lớn cần tính đến sức khỏe và nhịp sống của chính mình.',
@@ -356,13 +283,15 @@ const connections = [
 ];
 export function palace(c, p) {
   const stars = focus(c, p);
-  const nuance = stars.map((s) => names[s.ref] + ' · ' + trade[s.ref - 1]).join(' ');
+  const nuance =
+    jointReading(c, p) ||
+    (majors(p).length ? stars.map((s) => names[s.ref] + ' · ' + trade[s.ref - 1]).join(' ') : '');
   const cross = connections[ids.indexOf(p.id)];
   return expand(
-    verdict(p),
     mainPoint(c, p),
     weighing(c, p),
     nuance,
+    natalSupport(c, p),
     p.isThan
       ? 'Thân cư ' +
           vn(p.id) +
@@ -372,6 +301,7 @@ export function palace(c, p) {
       : '',
     counsel(p),
     'Xét tam phương tứ chính. ' + cross,
+    axisReading(c, p),
     p.id === '命宫' ? patterns(c, p) : '',
   );
 }
@@ -402,7 +332,7 @@ export function basic(c) {
       const p = house(c, k);
       return block(
         subjects[ids.indexOf(k)],
-        [verdict(p), mainPoint(c, p), weighing(c, p)].filter(Boolean).join(' '),
+        [mainPoint(c, p), weighing(c, p), natalSupport(c, p)].filter(Boolean).join(' '),
         counsel(p),
       );
     }),

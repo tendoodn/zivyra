@@ -1,0 +1,237 @@
+// Keep the twelve lunar seats separate from the civil clock, natal stars and solar terms.
+import { period } from '../src/interpretation.mjs';
+import { overlay } from './method.mjs';
+import { names } from '../src/vn-tables.mjs';
+import { principal } from '../src/editorial.mjs';
+import { BRANCH_VN as chi, vn } from './labels.mjs';
+import { proof, block } from './reading.mjs';
+import { valid, action, focus, expand } from './essays.mjs';
+
+export function monthsAt(year, actual) {
+  if (!Number.isInteger(year) || year < 1976 || year > 2050) return [];
+  // Empty is a known end of coverage. Only a deliberately selected year lacks a live sequence.
+  if (Array.isArray(actual)) return actual.filter((d) => d.year >= 1976 && d.year <= 2050).slice(0, 12);
+  return Array.from({ length: year === 2050 ? 11 : 12 }, (_, i) => ({
+    year,
+    month: i + 1,
+    leapMonth: false,
+  }));
+}
+export function monthIntro(year, months) {
+  const n = monthsAt(year, months).length;
+  if (!year) return 'Cần chọn năm xem hợp lệ để luận tháng.';
+  if (!n)
+    return 'Không còn tháng nào trong phạm vi lịch Việt đã kiểm tra (1976–2050). Không suy diễn tháng ngoài lịch.';
+  return (
+    (Array.isArray(months)
+      ? 'Bắt đầu từ tháng âm lịch kế tiếp ngày lập sách. Tháng nhuận xét cùng cung với tháng chính cùng số.'
+      : 'Năm chọn riêng tính từ tháng Giêng, chỉ xét tháng chính.') +
+    (n < 12 ? ' Chỉ hiển thị ' + n + ' tháng còn trong phạm vi lịch đến hết năm dương lịch 2050.' : '') +
+    ' Phép đếm đang thử lấy cung tiểu hạn làm tháng Giêng, lùi theo tháng sinh rồi tiến theo giờ sinh và tháng xem. Tháng Giêng và giờ Tý đều tính ngay tại cung khởi đầu.'
+  );
+}
+export function monthlyPosition(c, date) {
+  const age = date.year - c.normalized.effective.year + 1;
+  if (
+    !valid(age) ||
+    date.year < 1976 ||
+    date.year > 2050 ||
+    !Number.isInteger(date.month) ||
+    date.month < 1 ||
+    date.month > 12
+  )
+    return null;
+  const a = period(c, age);
+  const first = (a.minor - (c.normalized.effective.month - 1) + c.normalized.branch + 12) % 12;
+  const seat = (first + date.month - 1) % 12;
+  return { a, first, p: c.palaces[seat], marks: overlay(c, a.stem).filter((x) => x.branch === seat) };
+}
+const practical = {
+  命宫: [
+    'tự chọn việc vừa sức',
+    'Trước khi nhận thêm trách nhiệm, nên dành một buổi làm thử phần khó nhất. Thời gian thực bỏ ra sẽ cho biết mình có thể giữ lời đến đâu.',
+  ],
+  父母: [
+    'chăm nom cha mẹ',
+    'Nếu cần sắp xếp một chuyến đi hoặc một buổi thăm nom, nên hỏi ý người lớn trước khi chia nhau thu xếp. Được tự chọn cũng là một phần của sự chăm sóc.',
+  ],
+  福德: [
+    'giữ lòng thảnh thơi',
+    'Một việc trong họ có thể khiến ai cũng muốn góp mặt. Định trước phần mình lo sẽ giúp lúc gặp nhau còn đủ thảnh thơi để chuyện trò.',
+  ],
+  田宅: [
+    'sắp đặt chỗ ở',
+    'Hãy đi một vòng căn nhà vào lúc mọi người cùng bận. Thứ đáng sửa trước thường là chỗ khiến cả nhà ngày nào cũng phải chờ nhau.',
+  ],
+  官禄: [
+    'phân định trách nhiệm',
+    'Nếu nhận bàn giao, nên xem một việc còn dang dở. Khi biết ai có quyền duyệt và ai chịu phí phát sinh, mới có thể hẹn ngày hoàn tất.',
+  ],
+  仆役: [
+    'chọn người cộng tác',
+    'Đừng chỉ nhìn người có mặt buổi đầu. Người nhớ báo trước khi trễ hẹn thường đáng để cùng nhận một việc dài hơi.',
+  ],
+  迁移: [
+    'đi lại và giao tiếp',
+    'Một chuyến đi chỉ có ích khi người cần gặp cũng đã sẵn sàng. Xác nhận lịch trước để tránh lỡ cả việc ở nhà lẫn việc ngoài.',
+  ],
+  疾厄: [
+    'sắp giờ nghỉ',
+    'Nếu lịch sinh hoạt đang bị đảo lộn, nên thu xếp lại một giờ ngủ đều trước khi nhận thêm việc buổi tối. Việc khám chữa cần theo hướng dẫn chuyên môn.',
+  ],
+  财帛: [
+    'giữ tiền trong tay',
+    'Đem ngày phải thanh toán đặt cạnh ngày thực nhận tiền. Khoảng cách giữa hai ngày ấy mới cho thấy cần giữ lại bao nhiêu để khỏi vay gấp.',
+  ],
+  子女: [
+    'đồng hành với người trẻ',
+    'Khi người trẻ nhận một việc mới, hãy làm mẫu một lượt rồi để họ tự thu xếp. Chỉ nên can thiệp ngay nếu có nguy cơ mất an toàn.',
+  ],
+  夫妻: [
+    'dành thời gian cho nhau',
+    'Một buổi tối hẹn trước dễ bị đẩy lùi bởi những việc tưởng chỉ mất ít phút. Nếu phải lỡ hẹn, chính người bận nên chủ động thu xếp buổi khác.',
+  ],
+  兄弟: [
+    'chia việc trong nhà',
+    'Lần này người ở gần có thể đứng ra giải quyết trực tiếp. Người ở xa vẫn có thể gọi hỏi, chuẩn bị giấy tờ và theo dõi đến khi xong.',
+  ],
+};
+const turns = {
+  命宫: 'Có lúc người ta phải chọn giữa việc mình làm giỏi và việc mình muốn theo thêm mười năm nữa. Chỉ nên nhận một vai trò lâu dài khi đã hiểu cả những ngày bình thường của nghề ấy.',
+  父母: 'Đến khi có thể tự quyết, điều khó thường là tìm cách thưa với cha mẹ về một lựa chọn khác với mong đợi của họ. Nói rõ mình đã tính được phần nào sẽ giúp hai thế hệ bớt lo cho nhau.',
+  福德: 'Nếp nhà đáng giữ nhất là điều người sau còn tự nguyện làm khi chẳng ai nhắc. Nếu một lệ cũ làm cả nhà nặng lòng, nên giữ ý nghĩa của nó và bàn lại cách làm.',
+  田宅: 'Chỗ ở thích hợp cho lúc mới lập nghiệp chưa chắc còn hợp khi nhà có người già hoặc trẻ nhỏ. Trước khi tính chuyện chuyển đi, cần nhìn xem điều bất tiện đến từ căn nhà hay cách mọi người chia việc.',
+  官禄: 'Dấu hiệu trưởng thành trong nghề là có người tin giao cho mình một việc mà kết quả phải lâu mới thấy. Đừng nhận phần chịu trách nhiệm nếu mọi quyết định quan trọng vẫn do người khác giữ.',
+  仆役: 'Từ bạn bè thành cộng sự là một lần đổi vai. Khi công sức được trả bằng tiền, cả những điều từng có thể bỏ qua vì thân tình cũng cần một thỏa thuận rõ.',
+  迁移: 'Cơ hội ở xa đáng cân nhắc nhất khi nơi mới cho mình học được một nghề hoặc gặp một người có thể nâng đỡ lâu dài. Tiền công cao hơn đôi chút khó bù hết một nếp sống bị xáo trộn.',
+  疾厄: 'Việc dưỡng sức ở chặng này bắt đầu từ chỗ có người thay mình khi cần nghỉ. Một công việc chỉ chạy được khi mình có mặt mỗi ngày thường lấy dần cả những khoảng nghỉ nhỏ.',
+  财帛: 'Lúc thu nhập tăng, phần dễ trôi đi nhất là những khoản chi mới rồi thành lệ hằng tháng. Khoản để dành đều qua cả mùa ít việc mới cho thấy khả năng giữ của.',
+  子女: 'Có một lúc việc giúp người trẻ đổi từ làm thay sang đứng bên cạnh. Người được trao quyền chọn cũng cần được biết mình phải chịu phần hậu quả nào nếu lựa chọn ấy chưa phù hợp.',
+  夫妻: 'Cùng chung sống lâu ngày, một người có thể vẫn nghĩ mình đã chia đôi việc nhà trong khi người kia luôn là người phải nhớ, nhắc và thu xếp. Chia cả phần phải nghĩ mới thực sự san được gánh.',
+  兄弟: 'Tình anh em dễ bị thử thách khi có việc chung kéo dài. Người ứng tiền có thể được hoàn lại, còn người bỏ công đi lại cần có người thay phiên từ trước khi thấy mệt.',
+};
+export function decadeTheme(c, p) {
+  return (
+    turns[p.id] +
+    ' Xét riêng ' +
+    vn(p.id) +
+    ', điểm tựa nằm ở khả năng ' +
+    principal[focus(c, p)[0].ref][0] +
+    '.'
+  );
+}
+function monthData(c, date) {
+  const pos = monthlyPosition(c, date);
+  if (!pos) return { note: 'Ngoài tuổi mụ hoặc phạm vi lịch', text: 'Chưa đủ dữ liệu để luận tháng này.' };
+  const { a, p, first, marks } = pos;
+  const note = [
+    proof(p),
+    'Tiểu hạn ' + chi[a.minor],
+    'Tháng sinh dùng để an sao ' + c.normalized.effective.month,
+    'Giờ ' + chi[c.normalized.branch],
+    'Khởi tháng Giêng tại ' + chi[first],
+    ...marks.map((x) => x.text),
+  ].join(' · ');
+  return { ...pos, note };
+}
+const describeMark = {
+  Lộc: 'có cơ hội',
+  Quyền: 'cần tự đứng ra quyết',
+  Khoa: 'có lợi khi dựa vào chuyên môn',
+  Kỵ: 'cần tháo gỡ điều còn vướng',
+};
+const title = (d) => 'Tháng ' + d.month + (d.leapMonth ? ' nhuận' : '') + ' âm lịch năm ' + d.year;
+function monthLine(c, r, repeat) {
+  const { a, p, marks } = r;
+  if (!p) return r.text;
+  if (a.age < 16)
+    return (
+      'Người lớn có thể giúp trẻ rèn khả năng ' +
+      principal[focus(c, p)[0].ref][0] +
+      ' trong một việc vừa sức.'
+    );
+  if (repeat)
+    return (
+      'Cung tháng trở lại ' +
+      vn(p.id) +
+      '. Trước khi nhận việc mới, nên xem lại lần trước đã ' +
+      action(c, p) +
+      ' được đến đâu.'
+    );
+  const caution = marks.find((x) => x.label === 'Kỵ');
+  if (caution)
+    return (
+      names[caution.ref] +
+      ' hóa Kỵ ở ' +
+      vn(p.id) +
+      '. Khi cần ' +
+      action(c, p) +
+      ', dễ vướng ở chỗ ' +
+      principal[focus(c, p)[0].ref][1] +
+      '.'
+    );
+  return (marks.length ? marks.map((x) => x.text).join(', ') + '. ' : '') + 'Nên ' + action(c, p) + '.';
+}
+export function monthlyPages(charts, labels, year, dates) {
+  const seen = charts.map(() => new Set());
+  return monthsAt(year, dates).map((date) => {
+    const rows = charts.map((c, i) => {
+      const r = monthData(c, date),
+        repeat = r.p && (date.leapMonth || seen[i].has(r.p.branch));
+      if (r.p) seen[i].add(r.p.branch);
+      return { ...r, repeat, line: monthLine(c, r, repeat) };
+    });
+    if (charts.length === 1) {
+      const r = rows[0];
+      if (!r.p) return block(title(date), r.line, r.note);
+      const link =
+        r.a.minor === r.p.branch
+          ? 'Cung tháng trùng tiểu hạn năm, nên ưu tiên việc ' + practical[r.p.id][0] + '.'
+          : r.a.decade === r.p.branch
+            ? 'Tháng này đi qua chính cung đại vận. Việc ' +
+              practical[r.p.id][0] +
+              ' có thể ảnh hưởng tới dự định dài hơn.'
+            : '';
+      return block(
+        title(date) + ' · ' + vn(r.p.id),
+        expand(r.line, link, !r.repeat && r.a.age >= 16 ? practical[r.p.id][1] : ''),
+        r.note,
+      );
+    }
+    const groups = new Map();
+    rows.forEach((r, i) => {
+      if (!r.p) return;
+      if (!groups.has(r.p.id)) groups.set(r.p.id, []);
+      groups.get(r.p.id).push(i);
+    });
+    const joint = [...groups.entries()]
+      .filter(([, g]) => g.length > 1)
+      .map(([id, g]) => {
+        const people = g.map((i) => labels[i]).join(' và ');
+        return (
+          people + ' cùng vào cung ' + vn(id) + '. Việc có thể cùng thu xếp là ' + practical[id][0] + '.'
+        );
+      });
+    const lines = rows.map((r, i) => {
+      if (!r.p || r.repeat || r.a.age < 16) return labels[i] + ' · ' + r.line;
+      const state = r.marks
+        .map((x) => names[x.ref] + ' hóa ' + x.label + ', ' + describeMark[x.label])
+        .join('. ');
+      return (
+        labels[i] +
+        ' · ' +
+        vn(r.p.id) +
+        ' · ' +
+        (state ? state + '. ' : '') +
+        'Nên ' +
+        action(charts[i], r.p) +
+        '.'
+      );
+    });
+    return block(
+      title(date),
+      expand(...joint, ...lines),
+      rows.map((r, i) => labels[i] + ' · ' + r.note).join(' / '),
+    );
+  });
+}

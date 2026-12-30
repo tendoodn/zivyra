@@ -1,0 +1,16 @@
++ cmp - evidence/r35/months.csv
++ TZ=America/New_York
++ node scripts/audit-month-turn.mjs
++ for f in minors tai-tho
++ opt=
++ test minors = tai-tho
++ cmp - tests/fixtures/minors.json
++ python -B scripts/reference-minors.py /workspace/scratch/vn /workspace/scratch/r09/littleduckcoding
++ for f in minors tai-tho
++ opt=
++ test tai-tho = tai-tho
++ opt=--tai-tho
++ cmp - tests/fixtures/tai-tho.json
++ python -B scripts/reference-minors.py /workspace/scratch/vn /workspace/scratch/r09/littleduckcoding --tai-tho
++ echo PASS
+PASS
