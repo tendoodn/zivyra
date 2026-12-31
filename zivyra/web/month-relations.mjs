@@ -43,7 +43,18 @@ export function relation(p, annual, age, year) {
   const opposite = p.oppositeBranch === annual.branch;
   if (!opposite && !p.trine.includes(annual.branch)) return '';
   const side = (p.branch - annual.branch + 12) % 12 === 4 ? 0 : 1;
-  const scene = opposite ? opposites[i % 6][stage] : trines[i % 4][stage][side];
+  const example = opposite ? opposites[i % 6][stage] : trines[i % 4][stage][side];
+  const young = {
+    子女: opposite
+      ? 'Nếu đang phụ kèm em nhỏ, hãy cùng chọn nơi học mà cả hai có thể tập trung, rồi trả lại chỗ sinh hoạt chung khi học xong.'
+      : annual.id === '父母'
+        ? 'Khi gặp một bài khó từng được cha mẹ chỉ, thử giải thích lại theo cách của mình sẽ giúp người nhỏ tuổi bớt ngại hỏi.'
+        : 'Khi chỉ việc cho người mới trong nhóm, hãy để họ làm thử trước mặt mình rồi cùng sửa ngay chỗ còn lúng túng.',
+    父母: annual.id === '子女'
+      ? 'Một lời cha mẹ từng dặn có thể hữu ích cho người em đang chọn nghề, nếu kể thêm cả hoàn cảnh ngày trước để em tự cân nhắc.'
+      : 'Nếu được người nhà giới thiệu một nơi làm việc, hãy tự trao đổi với người phụ trách về giờ làm và thời gian thử việc.',
+  };
+  const scene = stage === 1 && !(opposite && p.id === '父母') ? young[p.id] || example : example;
   const delta = (ids.indexOf(annual.id) - i + 12) % 12;
   const direction = directions[i][[4, 8, 6].indexOf(delta)];
   return vn(p.id) + ' của tháng ' + (opposite ? 'xung chiếu' : 'tam hợp') + ' với ' +

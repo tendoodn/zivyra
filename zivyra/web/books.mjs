@@ -1,3 +1,4 @@
+import { gateStars } from './gate-stars.mjs';
 import { gateReading } from './gates.mjs';
 import { linkYears, pairYears } from './year-links.mjs';
 import { passage, sameYear, legacy, pairWindow, personalChoice } from './turning-points.mjs';
@@ -19,6 +20,7 @@ import {
   focus,
   action,
   mainPoint,
+  supportLine,
   weighing,
   palace,
   expand,
@@ -28,7 +30,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R48 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R49 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -637,10 +639,11 @@ export function together(charts, labels, family, start, months) {
   const ds = charts.map(stages);
   // Revisit only the changes when a ten-year stem returns. Keep the full source positions in the notes.
   const covered = new Set();
-  function gatesFor(id) {
+  const gateHistory = new Map();
+  function groupedLines(id, read) {
     const groups = new Map();
     charts.forEach((c, i) => {
-      const line = gateReading(house(c, id));
+      const line = read(house(c, id), c);
       if (!line) return;
       if (!groups.has(line)) groups.set(line, []);
       groups.get(line).push(labels[i]);
@@ -853,12 +856,13 @@ export function together(charts, labels, family, start, months) {
               const p = house(c, id);
               return expand(
                 mainPoint(c, p),
-                weighing(c, p, true),
                 natalSupport(c, p),
-
               );
             }),
-            gatesFor(id),
+            groupedLines(id, (p,c) => weighing(c, p, true)),
+            groupedLines(id, supportLine),
+            groupedLines(id, gateReading),
+            groupedLines(id, (p,c) => gateStars(p, c.palaces[p.oppositeBranch], gateHistory)),
             k === 0 ? Array.from(grouped, ([line, people]) => people.join(' và ') + ' · ' + line).join('\n\n') : '',
             family
               ? ''
@@ -875,13 +879,7 @@ export function together(charts, labels, family, start, months) {
                 : shared[k],
             sharedCase(charts, labels, id),
             starNotes(charts, labels, id, explained),
-            charts
-              .map((c, n) => {
-                const value = season(c, house(c, id), start);
-                return value ? labels[n] + ' · ' + value : '';
-              })
-              .filter(Boolean)
-              .join('\n'),
+            groupedLines(id, (p,c) => season(c, p, start)),
           ),
           note((c) => evidence(c, house(c, id))),
         ),

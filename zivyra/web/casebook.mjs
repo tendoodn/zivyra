@@ -5,7 +5,7 @@ import { house, starName, title } from './reading.mjs';
 import { meaning } from '../src/knowledge.mjs';
 import { principal } from '../src/editorial.mjs';
 import { names } from '../src/vn-tables.mjs';
-import { monthlyPosition } from './period-reading.mjs';
+import { monthlyPosition, monthsAt } from './period-reading.mjs';
 import { overlay } from './method.mjs';
 import { period } from '../src/interpretation.mjs';
 const cases = [
@@ -151,18 +151,12 @@ export function starNotes(charts, labels, id, seen = new Map()) {
 }
 export function season(c, p, year) {
   if (!year || year < 1976 || year > 2050) return '';
-  const months = Array.from({ length: year === 2050 ? 11 : 12 }, (_, n) => n + 1).filter(
-    (month) => monthlyPosition(c, { year, month })?.p.branch === p.branch,
-  );
-  return months.length
-    ? 'Nguyệt hạn thử · Tháng ' +
-        months[0] +
-        ' âm lịch năm ' +
-        year +
-        ' đi qua ' +
-        vn(p.id) +
-        '. Tháng nhuận nếu có xét cùng số tháng.'
-    : '';
+  const months = monthsAt(year).filter(d => monthlyPosition(c, d)?.p.branch === p.branch);
+  if (!months.length) return '';
+  const number = months[0].month;
+  const label = months.length === 2 ? number + ' chính và tháng ' + number + ' nhuận cùng' : number;
+  return 'Nguyệt hạn thử · Tháng ' + label + ' đi qua ' + vn(p.id) + ' trong năm âm lịch ' + year + '.';
+
 }
 // The opposite house changes which relationship the advice applies to.
 const contexts = [

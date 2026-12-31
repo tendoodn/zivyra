@@ -33,7 +33,7 @@ small,summary,nav,aside{font:15px/1.6 system-ui,sans-serif}small,a,summary{color
 details{border-top:1px solid #534635;padding:1rem 0}summary{cursor:pointer;font-weight:bold}
 aside{color:#c8bead}p.shared{color:#b8afa5}p:not(.shared){border-left:2px solid #e4b66a;padding-left:1em}
 @media print{body,p.shared,aside,small,summary,a{color:black;background:white}nav{display:none}}
-</style><main id="top"><small>ZIVYRA　✦　SÁCH TRỌN ĐỜI　·　R48</small>
+</style><main id="top"><small>ZIVYRA　✦　SÁCH TRỌN ĐỜI　·　R49</small>
 <h1>Bốn mặt đời, năm lá số</h1>
 <aside>Năm hồ sơ giả định cùng sinh ngày 17 tháng 2 dương lịch lúc 12 giờ tại Việt Nam. Mở từng mục để so sánh. Vạch vàng đánh dấu đoạn có câu chữ khác nhau giữa các mẫu. Một phần trong đoạn vẫn có thể dùng chung.</aside>
 <nav>${topics.map(([i,name])=>'<a href="#s'+i+'">'+name+'</a>').join('')}</nav>`);

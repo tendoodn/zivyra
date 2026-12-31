@@ -320,7 +320,7 @@ export function connectMonths(pages, charts, labels, start, dates) {
     if (!active.length) return;
     month.jump = [5, offset];
     const tag = 'Tháng ' + d.month + (d.leapMonth ? ' nhuận' : '');
-    const hits = [];
+    const matches = new Map();
     const scenes = new Map();
     for (const { pos, name, c } of active) {
       const { p, a, marks } = pos;
@@ -342,12 +342,21 @@ export function connectMonths(pages, charts, labels, start, dates) {
       }
       if (a.decade === p.branch) reasons.push('đại vận');
       reasons.push(...marks.map((x) => 'Hóa ' + x.label));
-      if (reasons.length) hits.push((name ? name + ' · ' : '') + vn(p.id) + ' (' + reasons.join(', ') + ')');
+      if (reasons.length) {
+        const key = vn(p.id) + ' (' + reasons.join(', ') + ')';
+        if (!matches.has(key)) matches.set(key, []);
+        if (name) matches.get(key).push(name);
+      }
     }
     for (const [text, people] of scenes)
       month.text = expand(month.text, (people.length ? people.join(' và ') + ' · ' : '') + text);
     if (!index.has(offset)) index.set(offset, []);
-    index.get(offset).push({ tag, hits });
+    const hits = Array.from(matches, ([line,people]) =>
+      (people.length ? people.join(' và ') + ' · ' : '') + line);
+    const last = index.get(offset).at(-1);
+    if (d.leapMonth && last?.tag === 'Tháng ' + d.month && last.hits.join('/') === hits.join('/'))
+      last.tag += ' chính và ' + tag.toLowerCase();
+    else index.get(offset).push({ tag, hits });
     if (d.leapMonth)
       month.text = expand(
         month.text,

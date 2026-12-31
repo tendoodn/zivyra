@@ -1,0 +1,21 @@
+{
+  "bytes": {
+    "volume": 8417406976,
+    "available": 432295936,
+    "compressedRelease": 38577854830,
+    "additionalSpaceForCompleteCopy": 38145558894,
+    "largestAsset": 655085949
+  },
+  "unpacked": {
+    "manifestSha256": "sha256:ee6b26647853886431531c3ef3b80e824b1e7cebf3ce298fa34fcd12b6d3e7dd",
+    "bytes": {
+      "smallestRawShard": 39257724859,
+      "largestRawShard": 39499511611,
+      "additionalSpaceForSmallestRawShardOnly": 38825428923,
+      "rawRelease": 2362348330494
+    }
+  },
+  "shards": 60,
+  "downloaded": 0,
+  "scope": "Separate storage scenarios. Excludes index, work files and reserve. Field rights on HOLD."
+}

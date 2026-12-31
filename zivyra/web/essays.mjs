@@ -1,3 +1,4 @@
+import { gateStars } from './gate-stars.mjs';
 import { gateReading } from './gates.mjs';
 import { jointReading, axisReading, natalSupport } from './synthesis.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
@@ -189,6 +190,10 @@ const frictions = new Map([
   [[96, 97, 69, 70, 17], 'có khuynh hướng tự lo một mình, khó mở lời nhờ người khác'],
 ]);
 const effect = (table, s) => [...table].find(([refs]) => refs.includes(s.ref))?.[1];
+export function supportLine(p) {
+  const good = first(p, help);
+  return good ? starName(good) + ' ở cung ' + title(p) + ' chỉ ' + effect(aides, good) + '.' : '';
+}
 export function weighing(c, p, compact = false) {
   const local = majors(p),
     good = first(p, help),
@@ -203,15 +208,15 @@ export function weighing(c, p, compact = false) {
       title(c.palaces[p.oppositeBranch]) +
       '.';
   const aim = action(c, p);
-  const assist = good ? starName(good) + ' ở cung ' + title(p) + ' chỉ ' + effect(aides, good) + '.' : '';
+  const assist = compact ? '' : supportLine(p);
   const difficulty = bad
-    ? (good
+    ? (good && !compact
         ? 'Song có ' + starName(bad) + ' cùng cung, khi ' + aim + ' thì '
         : 'Gặp ' + starName(bad) + ' ở cung ' + title(p) + ' thì ') +
       effect(frictions, bad) +
       '.'
     : '';
-  const gate = compact ? '' : gateReading(p);
+  const gate = compact ? '' : expand(gateReading(p), gateStars(p, c.palaces[p.oppositeBranch]));
   const weak = local.filter((s) => s.brightness === '陷');
   const caution =
     weak.length && !compact

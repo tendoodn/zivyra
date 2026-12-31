@@ -1,3 +1,4 @@
+import { gateStars } from './gate-stars.mjs';
 import { gateReading } from './gates.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
 import { domains, principal, pairReadings, cycleLines } from '../src/editorial.mjs';
@@ -134,7 +135,7 @@ export function core(c, p) {
         '.';
   return special(p) || (pair || stars.map((s) => principal[s.ref][2]).join(' ')) + ' ' + contrast;
 }
-export function grade(p) {
+export function grade(p, opposite) {
   const stars = majors(p),
     difficult = stars.filter((s) => s.brightness === '陷'),
     bright = stars.filter((s) => ['庙', '旺', '得'].includes(s.brightness));
@@ -158,7 +159,7 @@ export function grade(p) {
     lines.push('Ở thế bình, nên xét thêm các sao hội chiếu trước khi bàn mạnh yếu.');
   for (const s of stars.filter((s) => !s.brightness))
     lines.push('Bàn số thiếu bậc sáng của ' + names[s.ref] + ', nên phần này chỉ xét vị trí.');
-  if (p.tuan || p.triet) lines.push(gateReading(p));
+  if (p.tuan || p.triet) lines.push(gateReading(p), gateStars(p, opposite));
   return lines.join(' ');
 }
 
@@ -220,7 +221,7 @@ export function palaceText(c, p, reading) {
   return [
     d.lesson,
     core(c, p),
-    grade(p),
+    grade(p, c.palaces[p.oppositeBranch]),
     ...p.stars.filter((s) => s.marker).map((s) => changeText(p, s)),
     sky,
     ...links,
@@ -251,7 +252,7 @@ export function highlights(c) {
       p: m,
       refs: majors(m),
       title: 'Mệnh an tại ' + chi[m.branch] + ' · ' + describe(m),
-      text: core(c, m) + ' ' + grade(m),
+      text: core(c, m) + ' ' + grade(m, c.palaces[m.oppositeBranch]),
     },
     {
       p: m,
@@ -285,7 +286,7 @@ export function opening(c, reading) {
   return [
     block(
       'Mệnh an tại ' + chi[m.branch] + ' · ' + describe(m),
-      core(c, m) + ' ' + grade(m),
+      core(c, m) + ' ' + grade(m, c.palaces[m.oppositeBranch]),
       proof(m),
       jump(m),
     ),

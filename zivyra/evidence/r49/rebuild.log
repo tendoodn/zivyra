@@ -1,0 +1,24 @@
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/app.js     919.0kb
+  .dist-staging/worker.js  901.0kb
+
+⚡ Done in 472ms
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+_routes.json 55 gzip 69
+_worker.js 1247 gzip 625
+app.js 941081 gzip 281388
+icon.svg 380 gzip 251
+index.html 27693 gzip 8261
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 30138 gzip 7707
+sw.js 1767 gzip 857
+worker.js 922631 gzip 286404
+total bytes 1987334
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
+PASS
