@@ -1,8 +1,8 @@
-# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R39
+# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R40
 
 Owner Louis. Vai trò Lead Developer & Architect. Dự án độc lập AutoTax. Thấu hiểu bản mệnh – Khai mở tương lai.
 
-1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, docs/R28-QA.md, docs/R29-QA.md, docs/R30-QA.md, docs/R31-QA.md, docs/R32-QA.md, docs/R33-QA.md, docs/R34-QA.md, docs/R35-QA.md, docs/R36-QA.md, docs/R37-QA.md, docs/R38-QA.md, docs/R39-QA.md, docs/DESKTOP-01-01.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code 02faf4e3d825828ac1b1d96562a7f8fae74fac3e. Commit bàn giao kế tiếp chỉ sửa tài liệu.
+1. Đọc zivyra/SESSION-RECOVERY.md, CHECKPOINT.md, AGENTS.md, README.md, docs/NEXT.md, docs/R02-*.md, docs/R03.md, docs/R04.md, docs/R08-QA.md, docs/R09-QA.md, docs/R10-QA.md, docs/R11-QA.md, docs/R12-QA.md, docs/R13-QA.md, docs/R14-QA.md, docs/R15-QA.md, docs/R16-QA.md, docs/R17-QA.md, docs/R18-QA.md, docs/R19-QA.md, docs/R20-QA.md, docs/R21-QA.md, docs/R22-QA.md, docs/R23-QA.md, docs/R24-QA.md, docs/R25-QA.md, docs/R26-QA.md, docs/R27-QA.md, docs/R28-QA.md, docs/R29-QA.md, docs/R30-QA.md, docs/R31-QA.md, docs/R32-QA.md, docs/R33-QA.md, docs/R34-QA.md, docs/R35-QA.md, docs/R36-QA.md, docs/R37-QA.md, docs/R38-QA.md, docs/R39-QA.md, docs/R40-QA.md, docs/DESKTOP-01-01.md, evidence, toàn bộ pages, src, web, scripts, tests, infra, manifest và lock. Xác minh SHA/tree/parent, nhánh và diff trước khi sửa. Bảo toàn R00/R01 nếu tìm được. Đối chiếu upstream algorithm, bảng trường phái, LICENSE, DATASET-LICENSE và release final-edition. Mốc code 59a0f52c110c2b2b2460266ad3f1754da971af54. Commit bàn giao kế tiếp chỉ sửa tài liệu.
 2. Chỉ làm trong zivyra/ trên dev/zivyra-r01-foundation của https://github.com/tendoodn/zivyra. Giữ main và Renhuai123/ziwei-doushu nguyên trạng. Không PR, force push, merge, Actions, lịch tự chạy, deploy, dịch vụ trả phí, đăng ký tên miền, telemetry, đưa secrets vào repo, đổi model hoặc chạy migration thật. Chỉ dùng tài nguyên miễn phí. Không công bố sản phẩm.
 3. Implementation first. Chạy lại QA trước rồi xử lý các HOLD trong báo cáo. Ưu tiên nguồn Việt độc lập có thẩm định, hồ sơ giờ theo vùng, trường phái và lưu tinh. Không thay expected bằng kết quả engine đang kiểm thử. Bảo toàn đường đi R02 và VN riêng. Chưa bật AI, chưa suy luận chắc chắn. Duyệt thuật ngữ và quyền từng trường trước dịch. Không trả lá số tương tự.
 4. Dữ liệu đích đủ 66 tệp, 60 shard. Không dùng corpus rút gọn. Không tải lớn khi chưa có quyền, tài nguyên và quyết định Owner. Đọc ba metadata, xác minh lại SHA, đo nguồn thật có kiểm soát sau khi được phép. Không đưa corpus vào Git hay bộ nhớ toàn phần. Cloudflare Pages và Supabase chỉ có dự thảo. Không lưu dữ liệu sinh trên cloud mặc định.
@@ -117,8 +117,14 @@ R38 · HEAD a4d2a8a81fc3d4d87c64e2ac07b3e84f1d4496dc · Tree c3aa5fd11d7f34a31d5
 
 Ưu tiên R39 thẩm định kỹ lời kết luận theo phối hợp sao, giảm trùng ý giữa năm và tháng của các thành viên. Giữ nguyên đúng đề mục trong ảnh Louis và bốn nhóm Luận giải cơ bản, không thay lời luận bằng câu hỏi. Kiểm tra phạm vi lịch, cách đếm nguyệt hạn và khác biệt giữa các bảng Tứ Hóa. Chưa có duyệt triển khai, không tải kho lớn.
 
-## Mốc ưu tiên R39
+## Mốc R39
 
 R39 · HEAD 02faf4e3d825828ac1b1d96562a7f8fae74fac3e · Tree 382935d0adcccf855531560672df608bf2bc51ad · Parent cf33970db1ac7296c03f6be41935ef73916a8bbc
 
 Ưu tiên R40 biên tập từng đại vận theo lứa tuổi, nhất là trẻ nhỏ và người đã nghỉ việc. Lấy đối chiếu trước sau bằng cùng năm mẫu A5, rà cả lặp ý ngoài số câu giống hệt. Kiểm giao diện đọc dài trên điện thoại, giữ đúng tám mục chính, bốn kết luận cơ bản và phần tra từng cung. Không hỏi ngược người xem. Kiểm thêm các thí dụ độc lập cho nguyệt hạn nếu có nguồn. Chưa được phép triển khai hay tải kho lớn.
+
+## Mốc ưu tiên R40
+
+R40 · HEAD 59a0f52c110c2b2b2460266ad3f1754da971af54 · Tree 72dfbce9b7a6ed3fbea50f9830ac6116d3d299d1 · Parent 320a3c23151454280143d1f22b321d0d35f87fa4
+
+Ưu tiên R41 viết sâu những bước ngoặt ở giữa hai đại vận, tách rõ phần học hành, gia đạo và việc chăm nom theo hoàn cảnh. Đối chiếu năm mẫu, giữ tám đề mục và bốn kết luận, hạn chế lặp ý dù khác chữ, không hỏi ngược. Chạy lại scripts/editions-qa.py với COMPANION_SAMPLE=1 cho bản giờ Hợi đi cùng scripts/companion-sample.mjs và scripts/print-companion.py. Bản giờ Ngọ để so với R39. Dùng FAMILY_MEMBER=1 đến 4 cho từng thành viên, scripts/reading-room.py cho ba sách mẫu. Tìm mẫu độc lập cho nguyệt hạn khi có tài liệu. Không triển khai hay tải kho lớn.

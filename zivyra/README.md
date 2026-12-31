@@ -1,4 +1,8 @@
-**R39 · Nhánh phát triển** · [Báo cáo](docs/R39-QA.md) · [Tiếp tục R40](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+**R40 · Nhánh phát triển** · [Báo cáo](docs/R40-QA.md) · [Tiếp tục R41](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Năm bản sách A5 dùng hồ sơ mẫu. Đối chiếu chín chặng đời trên mỗi bản in bằng scripts/compare-ages.py. Chưa triển khai R40.
+
+**R39** · [Báo cáo](docs/R39-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Năm bản sách A5 dùng hồ sơ mẫu. Đọc riêng 24 cặp chính tinh, phân biệt các lớp hạn và đối chiếu hai chiều cho đôi lứa. Chưa triển khai R39.
 
