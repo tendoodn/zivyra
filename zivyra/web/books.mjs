@@ -1,3 +1,5 @@
+import { caseReading, sharedCase, season, starNotes, chronicle } from './casebook.mjs';
+import { byAge, scene, thread, task, transition } from './life-stages.mjs';
 import { monthIntro, monthlyPages, decadeTheme } from './period-reading.mjs';
 import { takeaway, schoolNote, natalSupport } from './synthesis.mjs';
 import { guide, overlay } from './method.mjs';
@@ -23,7 +25,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R39 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R40 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -101,7 +103,7 @@ function annualPage(c, a, firstYear) {
       ' và Kỵ tại ' +
       vn(k.id) +
       ', nhưng việc cần ưu tiên lần này là ' +
-      action(c, p) +
+      byAge(p, a.age, action(c, p)) +
       '.'
     : '';
   const again = a.year >= firstYear + 12 ? period(c, a.age - 12) : null;
@@ -133,7 +135,7 @@ function annualPage(c, a, firstYear) {
           ' là lúc tiểu hạn đi qua ' +
           vn(p.id) +
           ', vì thế nên dành sức cho việc ' +
-          action(c, p) +
+          byAge(p, a.age, action(c, p)) +
           '.')
     : '';
 
@@ -169,7 +171,7 @@ function annualPage(c, a, firstYear) {
         'Kết quả dễ được nhìn nhận qua việc học và uy tín.',
         'Điều còn vướng cần giải quyết trước khi nhận thêm việc mới.',
       ][f.indexOf(hit)]
-    : 'Tiểu hạn ở ' + title(p) + '. Việc cụ thể nằm ở chỗ ' + action(c, p) + '.';
+    : 'Tiểu hạn ở ' + title(p) + '. Việc cụ thể nằm ở chỗ ' + byAge(p, a.age, action(c, p)) + '.';
   const child = a.age < 16;
   return block(
     heading(a) + ' · ' + subjects[ids.indexOf(p.id)],
@@ -186,11 +188,11 @@ function annualPage(c, a, firstYear) {
         : same ||
             f[0].text +
               ', thuận cho việc ' +
-              action(c, l) +
+              byAge(l, a.age, action(c, l)) +
               '. ' +
               f[3].text +
               ', vì thế ' +
-              caution(k) +
+              (a.age < 21 || a.age >= 60 ? 'cần chú ý ' + byAge(k, a.age) : caution(k)) +
               '.',
       schoolNote(c, a.stem) && !prior ? schoolNote(c, a.stem) : '',
       l === k
@@ -211,33 +213,8 @@ function annualSpan(charts, y, n, fn) {
     return fn(year, ages);
   });
 }
-const themeAges = [
-  'Nền tính tình hình thành qua cách người lớn khen, phạt và giao việc.',
-  'Lúc rời nếp học quen thuộc, việc chọn người dẫn dắt có ảnh hưởng dài hơn một lần thi cử.',
-  'Bước tự lập đòi hỏi cân đối giữa đường nghề và những ràng buộc mới trong đời sống riêng.',
-  'Một sở trường đã thành nghề cũng có thể thành gánh nặng khi ai cũng trông vào mình.',
-  'Đây là chặng phải tính cùng lúc việc mưu sinh, trách nhiệm với cha mẹ và phần dành cho mình.',
-  'Kinh nghiệm tích lũy có giá trị nhất ở chỗ giúp người khác tự đứng được.',
-  'Nếp sống bền phụ thuộc nhiều vào việc giữ được quyền tự quyết trong những việc thường ngày.',
-  'Điều để lại cho con cháu gồm cả cách gia đình phân xử khi có bất đồng.',
-  'Về cuối các chặng được xét, sự gần gũi với người thân đáng quý hơn việc phải lo thay mọi người.',
-];
-const childhood = [
-  'tự chọn một việc nhỏ và làm cho đến nơi',
-  'thưa với cha mẹ điều mình cần trước khi tủi thân',
-  'giữ một khoảng yên tĩnh sau buổi học',
-  'tự thu xếp góc học tập và đồ dùng',
-  'tập làm một bài khó theo từng bước',
-  'biết chia lượt và giữ lời với bạn',
-  'làm quen với lớp mới mà vẫn dám nhờ người lớn giúp',
-  'nhận ra khi nào cần nghỉ và báo cho người chăm sóc',
-  'để dành tiền tiêu vặt cho món đồ mình muốn mua',
-  'kiên nhẫn chỉ lại một trò chơi cho em nhỏ',
-  'tôn trọng ý bạn kể cả khi hai bên bất đồng',
-  'tự chia phần công bằng với anh chị em',
-];
 function early(c, f) {
-  const at = (x) => childhood[ids.indexOf(c.palaces[x.branch].id)];
+  const at = (x) => byAge(c.palaces[x.branch], 8);
   return (
     'Với trẻ, ' +
     f[0].text +
@@ -260,13 +237,22 @@ function decade(c, p, i) {
   return block(
     range(c, p) + ' · ' + vn(p.id),
     expand(
-      themeAges[i],
-      'Đại vận đi qua ' +
-        title(p) +
-        '. ' +
-        (i === 0
-          ? 'Mầm sở trường là khả năng ' + how(c, p) + '. Khi bị ép quá sức, trẻ dễ ' + risk(c, p) + '.'
-          : decadeTheme(c, p)),
+      scene(i),
+      i === 1 || i >= 5
+        ? 'Vận ' + vn(stages(c)[i - 1].id) + ' khép lại ở tuổi mụ ' + (p.decade[0] - 1) + '.'
+        : transition(stages(c)[i - 1], p, i),
+      i === 0
+        ? 'Mầm sở trường là khả năng ' + how(c, p) + '. Khi bị ép quá sức, trẻ dễ ' + risk(c, p) + '.'
+        : i === 1 || i >= 5
+          ? 'Cung ' +
+            title(p) +
+            ' đặt ra việc ' +
+            task(p, i) +
+            '. Để làm được điều ấy, có thể dựa vào khả năng ' +
+            how(c, p) +
+            '.'
+          : decadeTheme(c, p),
+      i > 0 ? thread(c, i) : '',
       i === 0
         ? early(c, f)
         : 'Theo can ' +
@@ -274,11 +260,11 @@ function decade(c, p, i) {
             ' của đại vận, ' +
             f[0].text +
             '. Thuận nhất là biết ' +
-            action(c, l) +
+            task(l, i, action(c, l)) +
             '. ' +
             f[3].text +
             ', bởi vậy ' +
-            caution(k) +
+            (i === 1 || i >= 5 ? 'việc cần kiên nhẫn hơn là ' + task(k, i) : caution(k)) +
             '.',
       turns
         .map(
@@ -348,14 +334,14 @@ function closing(c, shared = false) {
     ),
     block(
       'Hậu vận',
-      'Thân cư ' +
+      'Từ chỗ tự lập đến lúc có thể lui lại, con người vẫn mang theo cái nết thuở ban đầu. Thân cư ' +
         vn(s.id) +
         '. Càng về sau, việc ' +
-        action(c, s) +
+        task(s, 8) +
         ' càng đáng để tâm. ' +
-        'Điều bồi đắp Phúc Đức là biết ' +
-        action(c, f) +
-        '.' +
+        (f === s
+          ? 'Khi Thân và Phúc Đức cùng một cung, sự yên ổn trong lòng càng gắn với nếp sống mỗi ngày.'
+          : 'Điều bồi đắp Phúc Đức là biết ' + task(f, 8) + '.') +
         ' Khi lui khỏi phần việc từng gắn bó, nên tránh khuynh hướng ' +
         risk(c, s) +
         '. Phần có thể truyền lại cho người sau chính là kinh nghiệm ' +
@@ -377,9 +363,10 @@ export function life(c, reading, age, months) {
       [
         block(
           'Tâm tính thuở nhỏ',
-          'Từ nhỏ, nét dễ nhận ra là khả năng ' +
+          thread(c, 0) +
+            ' Với đứa trẻ biết ' +
             how(c, m) +
-            '. Khi bị ép làm theo ý người khác, tính ấy có thể chuyển thành khuynh hướng ' +
+            ', nếu bị ép làm theo ý người khác thì dễ ' +
             risk(c, m) +
             '. ' +
             'Căn tính này được xét từ ' +
@@ -409,7 +396,7 @@ export function life(c, reading, age, months) {
             '. Sang vận ' +
             title(ds[1]) +
             ', điều cần tập là ' +
-            action(c, ds[1]) +
+            task(ds[1], 1) +
             '.',
           proof(f) + ' · ' + proof(ds[1]),
         ),
@@ -419,10 +406,9 @@ export function life(c, reading, age, months) {
           title(p),
           expand(
             palace(c, p),
-            ...['Cát tinh', 'Sát tinh · Hung tinh', 'Phụ tinh khác', 'Vòng Tràng Sinh'].map((label) => {
-              const group = p.stars.filter((s) => category(s) === label);
-              return group.length ? label + ' · ' + group.map(starName).join(', ') + '.' : '';
-            }),
+            caseReading(c, p),
+            starNotes([c], [''], p.id),
+            season(c, p, y),
             ...(y
               ? overlay(c, period(c, age).stem)
                   .filter((x) => x.branch === p.branch)
@@ -464,6 +450,11 @@ export function life(c, reading, age, months) {
     y,
     'từ ' + ds[0].decade[0] + ' đến ' + ds.at(-1).decade[1] + ' tuổi',
   );
+  pages[3][2] =
+    'Dưới mỗi chặng là mười năm tính theo tuổi mụ. Sau tên cung tiểu hạn là sao hóa trùng cung ấy hoặc vị trí Lộc và Kỵ của năm. Mốc cuối không dùng để suy tuổi thọ.';
+  pages[3][1].forEach((row, i) => {
+    row.text += expand('\n\nĐối chiếu từng năm trong vận', chronicle(c, ds[i]));
+  });
   pages[2][2] = schoolNote(c, c.yearStem);
   const hold = money(c, age);
   pages[5][2] = hold
@@ -684,9 +675,20 @@ export function together(charts, labels, family, start, months) {
           '.';
       else if (p === k)
         text =
-          f[3].text + ' đúng cung tiểu hạn. Trước khi tính chuyện ' + action(c, l) + ', ' + caution(k) + '.';
+          f[3].text +
+          ' đúng cung tiểu hạn. Trước khi tính chuyện ' +
+          byAge(l, a.age, action(c, l)) +
+          ', ' +
+          (a.age < 21 || a.age >= 60 ? 'cần chú ý ' + byAge(k, a.age) : caution(k)) +
+          '.';
       else if (p === l)
-        text = f[0].text + ' trùng tiểu hạn. Có thể chủ động ' + action(c, p) + ', song ' + caution(k) + '.';
+        text =
+          f[0].text +
+          ' trùng tiểu hạn. Có thể chủ động ' +
+          byAge(p, a.age, action(c, p)) +
+          ', song ' +
+          (a.age < 21 || a.age >= 60 ? 'cần chú ý ' + byAge(k, a.age) : caution(k)) +
+          '.';
       else if (y >= start + 7 && a.age > 10)
         text =
           'Cùng can với năm ' +
@@ -700,7 +702,7 @@ export function together(charts, labels, family, start, months) {
           ' chuyển sang ' +
           vn(p.id) +
           '. Lần này nên ' +
-          action(c, p) +
+          byAge(p, a.age, action(c, p)) +
           '.';
       else
         text =
@@ -708,15 +710,15 @@ export function together(charts, labels, family, start, months) {
           ' hóa Lộc ở ' +
           vn(l.id) +
           ' giúp ' +
-          action(c, l) +
+          byAge(l, a.age, action(c, l)) +
           '. ' +
           names[f[3].ref] +
           ' hóa Kỵ tại ' +
           vn(k.id) +
           ' nhắc rằng trong lúc ' +
-          action(c, p) +
+          byAge(p, a.age, action(c, p)) +
           ', ' +
-          caution(k) +
+          (a.age < 21 || a.age >= 60 ? 'cần chú ý ' + byAge(k, a.age) : caution(k)) +
           '.';
       if (change) text = change + text[0].toLowerCase() + text.slice(1);
       return { text: lead + text, note: annualNote(c, a), l, k, p };
@@ -747,7 +749,7 @@ export function together(charts, labels, family, start, months) {
         ' để ' +
         labels[j] +
         ' dành sức cho việc ' +
-        action(charts[j], rows[j].p) +
+        byAge(rows[j].p, ages[j], action(charts[j], rows[j].p)) +
         '.';
     } else if (overlap) {
       const [i, j] = overlap;
@@ -783,11 +785,11 @@ export function together(charts, labels, family, start, months) {
             '. Trong khi ' +
             labels[i] +
             ' phải lo việc ' +
-            action(charts[i], rows[i].p) +
+            byAge(rows[i].p, ages[i], action(charts[i], rows[i].p)) +
             ', ' +
             labels[j] +
             ' có thể giúp bằng cách ' +
-            action(charts[j], house(charts[j], key)) +
+            byAge(house(charts[j], key), ages[j], action(charts[j], house(charts[j], key))) +
             '.';
       }
     }
@@ -797,6 +799,7 @@ export function together(charts, labels, family, start, months) {
       note((_, i) => rows[i].note),
     );
   }
+  const explained = new Map();
   const count = family ? 12 : 10;
   const pages = contents(
     [
@@ -814,7 +817,8 @@ export function together(charts, labels, family, start, months) {
           named((c) => {
             const p = house(c, ids[k]);
             return [
-              'Sở trường sớm bộc lộ là ' +
+              thread(c, 0) +
+                ' Sở trường sớm bộc lộ là ' +
                 how(c, p) +
                 '. Khi thiếu người hướng dẫn, có thể ' +
                 risk(c, p) +
@@ -856,6 +860,15 @@ export function together(charts, labels, family, start, months) {
                   action(charts[1], house(charts[1], '官禄')) +
                   '. Hãy hẹn rõ việc nào có thể thay nhau và lúc nào cả hai cùng có mặt.'
                 : shared[k],
+            sharedCase(charts, labels, id),
+            starNotes(charts, labels, id, explained),
+            charts
+              .map((c, n) => {
+                const value = season(c, house(c, id), start);
+                return value ? labels[n] + ' · ' + value : '';
+              })
+              .filter(Boolean)
+              .join('\n'),
           ),
           note((c) => evidence(c, house(c, id))),
         ),
@@ -864,7 +877,10 @@ export function together(charts, labels, family, start, months) {
         block(
           'Đại vận thứ ' + (i + 1),
           expand(
-            themeAges[i],
+            scene(i),
+            i === 0
+              ? 'Các chặng dưới đây xếp theo tuổi mụ của mỗi người. Hai người cùng ở vận thứ nhất có thể cách nhau nhiều năm sinh.'
+              : '',
             named((c, j) => {
               const p = ds[j][i],
                 f = overlay(c, p.stem);
@@ -883,28 +899,37 @@ export function together(charts, labels, family, start, months) {
                   ' (' +
                   time.age +
                   ' tuổi mụ), tiểu hạn đi qua cung có Lộc của vận, thuận để ' +
-                  action(c, l) +
+                  task(l, i, action(c, l)) +
                   '. '
-                : 'Khi cần ' + action(c, p) + ', điều có thể trông cậy là khả năng ' + how(c, l) + '. ';
+                : 'Lộc ở ' + vn(l.id) + ' thuận cho việc ' + task(l, i, action(c, l)) + '. ';
+              const warning = (h) =>
+                i === 1 || i >= 5 ? 'nên dành thêm thời gian để ' + task(h, i) : caution(h);
               const why =
                 p === l
                   ? 'Lộc vào chính cung đại vận. Có thể phát huy sở trường ' +
                     how(c, p) +
                     ', song ' +
-                    caution(k)
+                    warning(k)
                   : p === k
-                    ? 'Kỵ ở ngay cung đại vận. Trước khi tính chuyện ' + action(c, l) + ', ' + caution(p)
+                    ? 'Kỵ ở ngay cung đại vận. Trước khi tính chuyện ' +
+                      task(l, i, action(c, l)) +
+                      ', ' +
+                      warning(p)
                     : link +
                       (limit
                         ? 'Tiểu hạn gặp Kỵ của vận năm ' + limit.year + ' (' + limit.age + ' tuổi mụ), '
                         : 'Về ' + priority(k) + ', ') +
-                      caution(k);
+                      warning(k);
               return (
                 range(c, p) +
                 ' · ' +
                 title(p) +
-                '. Chặng này cần ' +
-                action(c, p) +
+                '. Từ vận ' +
+                vn(ds[j][i - 1].id) +
+                ' bước sang vận ' +
+                vn(p.id) +
+                ', điều đáng để tâm là ' +
+                task(p, i, action(c, p)) +
                 '. ' +
                 'Theo can ' +
                 can[p.stem] +
@@ -916,7 +941,8 @@ export function together(charts, labels, family, start, months) {
                 f[3].text +
                 '. ' +
                 why +
-                '.'
+                '.' +
+                (i === 2 || i === 3 || i === 6 ? ' ' + thread(c, i) : '')
               );
             }),
           ),
@@ -953,7 +979,13 @@ export function together(charts, labels, family, start, months) {
   if (family)
     pages[0][2] =
       'Các nhóm dưới đây xét chính tinh tọa thủ hoặc chiếu từ đối cung nếu cung đang đọc vô chính diệu. Căn cứ riêng của từng thành viên ghi sau mỗi mục.';
-  pages[3][2] = 'Mỗi người khởi vận ở tuổi riêng. Cùng thứ tự đại vận có thể thuộc các năm khác nhau.';
+  pages[3][1].forEach((row, i) => {
+    row.text +=
+      '\n\n' +
+      expand(...charts.map((c, j) => 'Tiểu hạn từng năm · ' + labels[j] + '\n' + chronicle(c, ds[j][i])));
+  });
+  pages[3][2] =
+    'Sau tên cung tiểu hạn là sao hóa trùng cung ấy hoặc vị trí Lộc và Kỵ của năm. Mốc cuối không dùng để suy tuổi thọ. Mỗi người khởi vận ở tuổi riêng. Cùng thứ tự đại vận có thể thuộc các năm khác nhau.';
   pages[6][2] = monthIntro(start, months);
   return pages;
 }

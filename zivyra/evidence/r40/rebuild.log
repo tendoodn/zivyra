@@ -1,0 +1,67 @@
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  901.0kb
+  .dist-staging/app.js     456.1kb
+
+⚡ Done in 587ms
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/_routes.json: OK
+dist/_worker.js: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/worker.js  901.0kb
+  .dist-staging/app.js     456.1kb
+
+⚡ Done in 490ms
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+_routes.json 55 gzip 69
+_worker.js 1247 gzip 625
+app.js 467083 gzip 134428
+icon.svg 380 gzip 251
+index.html 27693 gzip 8261
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 30008 gzip 7677
+sw.js 1767 gzip 857
+worker.js 922631 gzip 286404
+total bytes 1513206
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
+PASS 1990 Lập Xuân within ±1 min at UTC+7 9 14 first minute on new side listed minute
+PASS 2025 Lập Xuân within ±1 min at UTC+7 21 10 first minute on new side following minute
+PASS 2026 Lập Xuân within ±1 min at UTC+7 3 2 first minute on new side listed minute
+PASS 2027 Lập Xuân within ±1 min at UTC+7 8 46 first minute on new side following minute
+PASS solar month boundary 2026 2 4
+PASS solar month boundary 2026 3 5
+PASS solar month boundary 2026 4 5
+PASS solar month boundary 2026 5 5
+PASS solar month boundary 2026 6 5
+PASS solar month boundary 2026 7 7
+PASS solar month boundary 2026 8 7
+PASS solar month boundary 2026 9 7
+PASS solar month boundary 2026 10 8
+PASS solar month boundary 2026 11 7
+PASS solar month boundary 2026 12 7
+PASS solar month boundary 2027 1 5
+PASS LN.Mệnh walk invariants on 60 years × 2 × 120 ages. Not independent school acceptance.
+HOLD can Canh · Khoa, Kỵ · supplied example [ 'Thái Âm', 'Thiên Đồng' ] lasotuvi [ 'Thiên Đồng', 'Thái Âm' ]
+HOLD Thiên Phủ · supplied example đắc, brightness in Nô Bộc null
+PASS migrate exact legacy shell and preserve unrelated caches
+PASS failed worker asset 503 leaves active shell intact without broken cache
+PASS pending notice and version A held until both tabs close, A retired on activation
+PASS offline launch of version B after update despite long HTTP max-age, 9 static entries including the font
+PASS

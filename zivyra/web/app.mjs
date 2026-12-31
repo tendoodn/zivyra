@@ -1,3 +1,4 @@
+import { caseReading, season } from './casebook.mjs';
 import { yearLines, overlay, yearlySeat, schools } from './method.mjs';
 import { cleanName, nameReading } from './names.mjs';
 import { proof as proofOf } from './reading.mjs';
@@ -143,6 +144,10 @@ function showDetail(p) {
         .split('\n\n')
         .map((x) => node('p', x)),
     );
+    const readingCase = node('details');
+    const [caseTitle, ...lines] = caseReading(current, p).split('\n\n');
+    readingCase.append(node('summary', caseTitle), ...lines.map((line) => node('p', line)));
+    detail.append(readingCase);
     for (const label of [
       'Chính tinh',
       'Cát tinh',
@@ -179,6 +184,20 @@ function showDetail(p) {
           'hint',
         ),
       );
+      const month = season(current, p, a.year);
+      if (month) list.append(node('p', month));
+      const other = compareNatal(current)?.ref;
+      if (other && a.year >= other.year && a.year < other.year + 120) {
+        const cross = flowStars(other, a.year).filter((s) => s.branch === p.branch && s.ref < 92);
+        if (cross.length) {
+          list.append(
+            node('h4', 'Lưu tinh đối chiếu · horoscope', 'rubric'),
+            node('small', 'Cùng địa chi, tra riêng theo nguồn horoscope. Không nhập vào sao gốc.', 'hint'),
+          );
+          for (const s of cross)
+            list.append(node('b', 'L. ' + s.name), node('p', meaning(s.ref) ?? 'Chưa có lời giải riêng.'));
+        }
+      }
       list.append(node('h4', 'Tam phương tứ chính', 'rubric'));
       for (const i of [...p.trine, p.oppositeBranch])
         list.append(

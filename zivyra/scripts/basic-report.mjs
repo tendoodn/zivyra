@@ -132,5 +132,5 @@ emit(
     '</aside></article></section>',
 );
 emit(
-  '<footer><span>ZIVYRA · R39 · Bản thử tham khảo văn hóa, chưa thẩm định.</span><a href="#dau">Về đầu trang ↑</a></footer></main></html>',
+  '<footer><span>ZIVYRA · R40 · Bản thử tham khảo văn hóa, chưa thẩm định.</span><a href="#dau">Về đầu trang ↑</a></footer></main></html>',
 );

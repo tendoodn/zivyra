@@ -1687,3 +1687,9 @@ legend {
 .appendix button { color:inherit; display:flex; flex-wrap:wrap; align-items:center; text-align:left; background:none; width:100%; gap:1rem; padding:1rem; border:1px solid #705e40; }
 .appendix button[aria-current=true] { color:#edce86; }
 .book:empty {display:none}
+
+/* Preserve individual star entries and annual rows in both editions. */
+.passage p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

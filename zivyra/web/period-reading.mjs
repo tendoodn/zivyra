@@ -1,3 +1,4 @@
+import { byAge } from './life-stages.mjs';
 // Keep the twelve lunar seats separate from the civil clock, natal stars and solar terms.
 import { period } from '../src/interpretation.mjs';
 import { overlay } from './method.mjs';
@@ -155,7 +156,7 @@ function monthLine(c, r, repeat) {
       'Cung tháng trở lại ' +
       vn(p.id) +
       '. Trước khi nhận việc mới, nên xem lại lần trước đã ' +
-      action(c, p) +
+      byAge(p, a.age, action(c, p)) +
       ' được đến đâu.'
     );
   const caution = marks.find((x) => x.label === 'Kỵ');
@@ -165,12 +166,17 @@ function monthLine(c, r, repeat) {
       ' hóa Kỵ ở ' +
       vn(p.id) +
       '. Khi cần ' +
-      action(c, p) +
+      byAge(p, a.age, action(c, p)) +
       ', dễ vướng ở chỗ ' +
       principal[focus(c, p)[0].ref][1] +
       '.'
     );
-  return (marks.length ? marks.map((x) => x.text).join(', ') + '. ' : '') + 'Nên ' + action(c, p) + '.';
+  return (
+    (marks.length ? marks.map((x) => x.text).join(', ') + '. ' : '') +
+    'Nên ' +
+    byAge(p, a.age, action(c, p)) +
+    '.'
+  );
 }
 export function monthlyPages(charts, labels, year, dates) {
   const seen = charts.map(() => new Set());
@@ -224,7 +230,7 @@ export function monthlyPages(charts, labels, year, dates) {
         ' · ' +
         (state ? state + '. ' : '') +
         'Nên ' +
-        action(charts[i], r.p) +
+        byAge(r.p, r.a.age, action(charts[i], r.p)) +
         '.'
       );
     });
