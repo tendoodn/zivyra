@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R47
+# ZIVYRA — Checkpoint R03–R48
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R47** [QA và tài nguyên](docs/R47-QA.md) · [Tiếp tục R48](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R48** [QA và tài nguyên](docs/R48-QA.md) · [Tiếp tục R49](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -1994,6 +1994,73 @@ zivyra/web/books.mjs
 zivyra/web/month-relations.mjs
 zivyra/web/period-reading.mjs
 zivyra/web/turning-points.mjs
+```
+
+Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
+
+## R48 · Tuần Triệt và chiều tác động giữa tháng với năm
+
+R48 · HEAD 27bb7470b0ba91c7cdc8921512622143e39a82e2 · Tree 525c751c60ff88b046abc4219622dfb7336874bc · Parent 0cfc86ae49eeb746be494375d0f757fb611aa150
+
+Bàn giao R47 · HEAD 0cfc86ae49eeb746be494375d0f757fb611aa150 · Tree 62e08db52bfff3da349f349e67a5c4a5791eff86 · Parent 5a93c590f990506a11d88d398da8b764375c22e8
+
+[QA](docs/R48-QA.md) · [Bản dựng](evidence/r48/dist.log) · [Xuất A5](evidence/r48/newlast.log)
+
+344/344 ứng dụng, 2/2 mô phỏng, 27 lệnh upstream. 900 ranh tháng tiết khí, 120 hoán vị thành viên. Cloud còn 0,70 GB, thiếu 37,88 GB để chứa thêm một bản nén mới. Giữ các HOLD, chờ chuyên gia và máy bàn. Public R24.
+
+```
+zivyra/docs/R48-QA.md
+zivyra/evidence/r48/ages.log
+zivyra/evidence/r48/baseline.log
+zivyra/evidence/r48/boundaries.log
+zivyra/evidence/r48/cal.log
+zivyra/evidence/r48/companion.log
+zivyra/evidence/r48/comparison.log
+zivyra/evidence/r48/dist.log
+zivyra/evidence/r48/extra.log
+zivyra/evidence/r48/family.log
+zivyra/evidence/r48/final-tests.log
+zivyra/evidence/r48/focus.log
+zivyra/evidence/r48/gates.log
+zivyra/evidence/r48/kit.log
+zivyra/evidence/r48/leap-birth.log
+zivyra/evidence/r48/members.log
+zivyra/evidence/r48/month.log
+zivyra/evidence/r48/months.log
+zivyra/evidence/r48/newlast.log
+zivyra/evidence/r48/newvol.log
+zivyra/evidence/r48/older.log
+zivyra/evidence/r48/pair.log
+zivyra/evidence/r48/pdf.log
+zivyra/evidence/r48/periods.csv
+zivyra/evidence/r48/prose.csv
+zivyra/evidence/r48/reader.log
+zivyra/evidence/r48/relations.log
+zivyra/evidence/r48/replay.log
+zivyra/evidence/r48/seats.log
+zivyra/evidence/r48/stages.log
+zivyra/evidence/r48/storage.log
+zivyra/evidence/r48/ui.log
+zivyra/evidence/r48/up.log
+zivyra/evidence/r48/verification.log
+zivyra/scripts/basic-report.mjs
+zivyra/scripts/book-comparison.mjs
+zivyra/scripts/calendar-report.mjs
+zivyra/scripts/companion-sample.mjs
+zivyra/scripts/compare-ages.py
+zivyra/scripts/gates-proof.mjs
+zivyra/scripts/month-proof.mjs
+zivyra/scripts/month-stages-proof.mjs
+zivyra/scripts/paired-stars.mjs
+zivyra/scripts/reading-room.py
+zivyra/scripts/relations-proof.mjs
+zivyra/tests/r48.test.mjs
+zivyra/web/books.mjs
+zivyra/web/essays.mjs
+zivyra/web/gates.mjs
+zivyra/web/month-relations.mjs
+zivyra/web/reading.mjs
+zivyra/web/year-links.mjs
 ```
 
 Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
