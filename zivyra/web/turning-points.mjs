@@ -94,7 +94,7 @@ export function passage(c, prev, p, i, shared = false, showScene = !shared) {
         ' sang ' +
         names[now[3].ref] +
         '.'
-      : 'Cuối vận trước, ' +
+      : 'Cuối vận ' + vn(prev.id) + ' năm ' + (y - 1) + ', ' +
         old[3].text +
         ' đặt trọng tâm vào ' +
         issue(a) +
@@ -107,7 +107,11 @@ export function passage(c, prev, p, i, shared = false, showScene = !shared) {
         ' đáng lưu tâm hơn.';
   const carry =
     old[3].branch === now[0].branch
-      ? 'Từ năm ' + y + ', cung ' + vn(a.id) + ' từng mang Kỵ nay đón Lộc. Với việc ' + issue(a) + ', kinh nghiệm từ lần vướng trước giúp mình nhận ra lúc nào nên thử lại.'
+      ? 'Từ năm ' + y + ', ' + names[old[3].ref] + ' hóa Kỵ của vận trước nhường chỗ cho ' +
+        names[now[0].ref] + ' hóa Lộc ở cùng cung ' + vn(a.id) + '. ' +
+        (i <= 2 ? 'Về ' + issue(a) + ', điều từng phải nhờ người lớn nay có thể thử tự đảm đương.'
+          : i <= 5 ? 'Kinh nghiệm về ' + issue(a) + ' có ích nhất khi phải cân nhắc một đề nghị giống lần trước. Nên xem điều kiện nào đã thực sự thay đổi.'
+          : 'Với ' + issue(a) + ', điều đáng giữ là quyền chọn phần mình còn muốn tự lo và phần có thể giao lại.')
       : old[0].branch === now[3].branch
         ? 'Nơi từng đón Lộc nay gặp Kỵ. Riêng về ' +
           issue(b) +

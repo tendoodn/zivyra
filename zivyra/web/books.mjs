@@ -27,7 +27,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R46 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R47 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -248,7 +248,7 @@ function decade(c, p, i) {
             title(p) +
             ' đặt ra việc ' +
             task(p, i) +
-            '. Để làm được điều ấy, có thể dựa vào khả năng ' +
+            '. Ở ' + vn(p.id) + ', điều giúp ích là khả năng ' +
             how(c, p) +
             '.'
           : decadeTheme(c, p),
@@ -257,13 +257,13 @@ function decade(c, p, i) {
         ? early(c, f)
         : 'Theo can ' +
             can[p.stem] +
-            ' của đại vận, ' +
+            ' của đại vận ' + vn(p.id) + ', ' +
             f[0].text +
-            '. Thuận nhất là biết ' +
+            '. Ở tuổi mụ ' + p.decade[0] + ', điều có thể làm ngay là ' +
             task(l, i, action(c, l)) +
             '. ' +
             f[3].text +
-            ', bởi vậy ' +
+            '. Khi xét ' + vn(k.id) + ' trong vận ' + vn(p.id) + ', ' +
             (i === 1 || i >= 5 ? 'việc cần kiên nhẫn hơn là ' + task(k, i) : caution(k)) +
             '.',
       turns
@@ -928,12 +928,12 @@ export function together(charts, labels, family, start, months) {
                 title(p) +
                 '. ' +
                 passage(c, ds[j][i - 1], p, i, true, ds.findIndex((row) => row[1].id === ds[j][1].id) === j) +
-                ' Ở tuổi mụ ' +
+                ' Năm ' + (birth(c) + p.decade[0] - 1) + ', ở tuổi mụ ' +
                 p.decade[0] +
                 ', điều đáng để tâm là ' +
                 task(p, i, action(c, p)) +
                 '. ' +
-                'Theo can ' +
+                'Với ' + labels[j] + ', theo can ' +
                 can[p.stem] +
                 ' của vận ' +
                 vn(p.id) +

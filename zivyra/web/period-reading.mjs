@@ -1,3 +1,4 @@
+import { relation } from './month-relations.mjs';
 import { meeting } from './month-stages.mjs';
 import { lunarMonthsOfYear } from '../src/calendar-vn.mjs';
 import { byAge } from './life-stages.mjs';
@@ -332,6 +333,13 @@ export function connectMonths(pages, charts, labels, start, dates) {
           if (name) scenes.get(text).push(name);
         }
       }
+      if (!d.leapMonth) {
+        const link = relation(p, c.palaces[a.minor], a.age, d.year);
+        if (link) {
+          if (!scenes.has(link)) scenes.set(link, []);
+          if (name) scenes.get(link).push(name);
+        }
+      }
       if (a.decade === p.branch) reasons.push('đại vận');
       reasons.push(...marks.map((x) => 'Hóa ' + x.label));
       if (reasons.length) hits.push((name ? name + ' · ' : '') + vn(p.id) + ' (' + reasons.join(', ') + ')');
@@ -366,43 +374,6 @@ export function connectMonths(pages, charts, labels, start, dates) {
             .join(' / ') +
           '.',
       );
-    }
-    if (charts.length === 1 && !d.leapMonth && active[0].pos.p.branch !== active[0].pos.a.minor) {
-      const { a, p } = active[0].pos;
-      const annualSeat = charts[0].palaces[a.minor];
-      if (a.age < 21 || a.age >= 60) return;
-      if (p.oppositeBranch === a.minor)
-        month.text = expand(
-          month.text,
-          'Cung ' +
-            vn(p.id) +
-            ' của tháng đối diện ' +
-            vn(annualSeat.id) +
-            ' của năm ' +
-            d.year +
-            '. Khi tính chuyện ' +
-            practical[p.id][0] +
-            ', nên giữ lại thời gian cho việc ' +
-            practical[annualSeat.id][0] +
-            '.',
-        );
-      else if (p.trine.includes(a.minor))
-        month.text = expand(
-          month.text,
-          'Tháng ' +
-            d.month +
-            ', ' +
-            vn(p.id) +
-            ' nằm trong tam hợp với ' +
-            vn(annualSeat.id) +
-            ', nơi tiểu hạn năm ' +
-            d.year +
-            ' đi qua. Việc ' +
-            practical[p.id][0] +
-            ' có thể hỗ trợ dự định ' +
-            practical[annualSeat.id][0] +
-            '.',
-        );
     }
   });
   for (const [offset, items] of index) {
