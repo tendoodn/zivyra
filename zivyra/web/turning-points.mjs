@@ -245,7 +245,7 @@ export function legacy(c, s, f) {
 }
 
 // Only dates for which both printed timelines have an actual seat.
-export function pairWindow(a, b, first, second, start, seen = new Set()) {
+export function pairWindow(a, b, first, second, start, seen = new Set(), links = []) {
   const rows = [a, b].map((c) => [...c.palaces].sort((x, y) => x.decade[0] - y.decade[0]).slice(0, 9));
   const dates = [...new Set(rows.flatMap((row, j) => row.slice(1).map((p) => year([a, b][j], p))))].sort(
     (x, y) => x - y,
@@ -294,6 +294,7 @@ export function pairWindow(a, b, first, second, start, seen = new Set()) {
     };
   });
   const [young, old] = [...people].sort((x, z) => x.age - z.age);
+  links.push({ y, people });
   const partner =
     young.age < 18
       ? 'Nếu hai người ở xa nhau, một cuộc gọi đều đặn để ' +

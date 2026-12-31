@@ -1,3 +1,4 @@
+import { linkYears, pairYears } from './year-links.mjs';
 import { passage, sameYear, legacy, pairWindow, personalChoice } from './turning-points.mjs';
 import { caseReading, sharedCase, season, starNotes, chronicle } from './casebook.mjs';
 import { byAge, scene, thread, task } from './life-stages.mjs';
@@ -26,7 +27,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R42 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R43 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -439,6 +440,7 @@ export function life(c, reading, age, months) {
   pages[3][1].forEach((row, i) => {
     row.text += expand('\n\nĐối chiếu từng năm trong vận', chronicle(c, ds[i]));
   });
+  linkYears(pages, c, y);
   pages[2][2] = schoolNote(c, c.yearStem);
   const hold = money(c, age);
   pages[5][2] = hold
@@ -592,6 +594,7 @@ export function together(charts, labels, family, start, months) {
       .join(' ');
   }
   const seenPairDetails = new Set();
+  const windows = [];
   const pairNotes = pairs.map(([i, j]) => {
     const a = charts[i],
       b = charts[j],
@@ -621,7 +624,7 @@ export function together(charts, labels, family, start, months) {
         read(i, j, ab, b),
         read(j, i, ba, a),
         relation(a, b),
-        pairWindow(a, b, labels[i], labels[j], start, seenPairDetails),
+        pairWindow(a, b, labels[i], labels[j], start, seenPairDetails, windows),
         family ? '' : crossing(i, j),
         family ? '' : crossing(j, i),
       ),
@@ -956,6 +959,7 @@ export function together(charts, labels, family, start, months) {
     'theo tuổi mụ của từng người',
     count,
   );
+  pairYears(pages, windows, start);
   pages[2][1][0].text += '\n\n' + pairNotes.map((x) => x.title + '\n\n' + x.text).join('\n\n');
   pages[2][2] = family
     ? 'Tương hợp, xung khắc giữa các thành viên. Chi năm sinh chỉ là một lớp tham khảo.'

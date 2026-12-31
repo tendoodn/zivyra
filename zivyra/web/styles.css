@@ -1493,6 +1493,8 @@ legend {
   .volume article {
     break-before: page;
   }
+  .volume article > .rubric { display: block; break-after: avoid; }
+  .volume article > h3:has(+ .passage) { break-after: auto; }
   .volume h3 {
     font: 17pt/1.32 var(--serif);
     margin: 2mm 0 6mm;
