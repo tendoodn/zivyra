@@ -1,4 +1,4 @@
-import { passage, sameYear, legacy } from './turning-points.mjs';
+import { passage, sameYear, legacy, pairWindow, personalChoice } from './turning-points.mjs';
 import { caseReading, sharedCase, season, starNotes, chronicle } from './casebook.mjs';
 import { byAge, scene, thread, task } from './life-stages.mjs';
 import { monthIntro, monthlyPages, decadeTheme } from './period-reading.mjs';
@@ -26,7 +26,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R41 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R42 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -390,6 +390,7 @@ export function life(c, reading, age, months) {
           expand(
             palace(c, p),
             caseReading(c, p),
+            personalChoice(c, p, ds),
             starNotes([c], [''], p.id),
             season(c, p, y),
             ...(y
@@ -559,7 +560,7 @@ export function together(charts, labels, family, start, months) {
         '.'
       );
     });
-    return expand(...lines, shared[k]);
+    return expand(...lines, family ? shared[k] : '');
   }
   // Overlay the two branch rings without ever transferring a transformation to the other person's chart.
   function crossing(i, j) {
@@ -590,6 +591,7 @@ export function together(charts, labels, family, start, months) {
       })
       .join(' ');
   }
+  const seenPairDetails = new Set();
   const pairNotes = pairs.map(([i, j]) => {
     const a = charts[i],
       b = charts[j],
@@ -619,6 +621,7 @@ export function together(charts, labels, family, start, months) {
         read(i, j, ab, b),
         read(j, i, ba, a),
         relation(a, b),
+        pairWindow(a, b, labels[i], labels[j], start, seenPairDetails),
         family ? '' : crossing(i, j),
         family ? '' : crossing(j, i),
       ),
@@ -754,7 +757,9 @@ export function together(charts, labels, family, start, months) {
             priority(rows[j].k) +
             '.') +
         ' ' +
-        shared[ids.indexOf(common.id)];
+        (covered.has('scene' + common.id)
+          ? ''
+          : (covered.add('scene' + common.id), shared[ids.indexOf(common.id)]));
     } else {
       const key = rows.map((x) => x.k?.id).find((id) => id && !covered.has(id));
       if (key) {
@@ -959,7 +964,11 @@ export function together(charts, labels, family, start, months) {
     const text = schoolNote(c, c.yearStem);
     return text ? labels[i] + ' · ' + text : '';
   });
-  pages[2][2] = expand(pages[2][2], ...schools);
+  pages[2][2] = expand(
+    pages[2][2],
+    ...schools,
+    'Trong phần đối chiếu từng cặp, lời giải của cùng một người về cùng đại vận hay cùng năm được ghi đầy đủ ở lần đầu.',
+  );
   if (family)
     pages[0][2] =
       'Các nhóm dưới đây xét chính tinh tọa thủ hoặc chiếu từ đối cung nếu cung đang đọc vô chính diệu. Căn cứ riêng của từng thành viên ghi sau mỗi mục.';

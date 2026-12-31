@@ -243,3 +243,144 @@ export function legacy(c, s, f) {
     '.'
   );
 }
+
+// Only dates for which both printed timelines have an actual seat.
+export function pairWindow(a, b, first, second, start, seen = new Set()) {
+  const rows = [a, b].map((c) => [...c.palaces].sort((x, y) => x.decade[0] - y.decade[0]).slice(0, 9));
+  const dates = [...new Set(rows.flatMap((row, j) => row.slice(1).map((p) => year([a, b][j], p))))].sort(
+    (x, y) => x - y,
+  );
+  const windows = dates
+    .map((y) => ({
+      y,
+      at: rows.map((row, j) => row.find((p) => year([a, b][j], p) <= y && y < year([a, b][j], p) + 10)),
+    }))
+    .filter((w) => w.at.every(Boolean));
+  const w = windows.find((w) => w.y >= start) ?? windows.at(-1);
+  if (!w) return 'Hai dãy đại vận đã in không có mốc chuyển vận chung để đối chiếu.';
+  const { y, at } = w;
+  const once = (key, text) => {
+    if (seen.has(key)) return '';
+    seen.add(key);
+    return ' ' + text;
+  };
+  const people = [a, b].map((c, j) => {
+    const p = at[j],
+      age = y - c.normalized.effective.year + 1;
+    const k = overlay(c, p.stem)[3],
+      annual = overlay(c, (((y - 4) % 10) + 10) % 10);
+    const hit = annual.find((x) => x.branch === p.branch);
+    return {
+      age,
+      p,
+      label: [first, second][j],
+      text:
+        [first, second][j] +
+        ' ở tuổi mụ ' +
+        age +
+        (year(c, p) === y ? ' bước vào vận ' : ' tiếp tục vận ') +
+        vn(p.id) +
+        '.' +
+        once(
+          JSON.stringify([[first, second][j], p.id]),
+          k.text + ' theo can đại vận, nên để ý đến ' + issue(c.palaces[k.branch]) + '.',
+        ) +
+        once(
+          JSON.stringify([[first, second][j], y]),
+          hit
+            ? 'Ngay cung đại vận, năm ' + y + ' có ' + hit.text + '.'
+            : 'Trong năm ' + y + ', ' + annual[0].text + '.',
+        ),
+    };
+  });
+  const [young, old] = [...people].sort((x, z) => x.age - z.age);
+  const partner =
+    young.age < 18
+      ? 'Nếu hai người ở xa nhau, một cuộc gọi đều đặn để ' +
+        young.label +
+        ' tự kể việc ở trường sẽ hữu ích hơn việc chỉ liên lạc khi có điểm thi. ' +
+        old.label +
+        ' có thể cùng xem một bài còn dở rồi để người học tự sửa.'
+      : old.age >= 60
+        ? 'Nếu sống khác nơi, ' +
+          young.label +
+          ' có thể thu xếp phần liên lạc từ xa, còn ' +
+          old.label +
+          ' chọn lúc cần người đến tận nơi. Khi bàn về ' +
+          issue(old.p) +
+          ', nên dành thời gian để người được giúp tự quyết phần mình muốn giữ.'
+        : at.some((p) => ['官禄', '迁移'].includes(p.id))
+          ? 'Nếu một người nhận việc xa, hãy tính từ ngày phải đi đến buổi đầu tiên có thể về. Với ' +
+            first +
+            ', phần cần thu xếp là ' +
+            issue(at[0]) +
+            '. Với ' +
+            second +
+            ', điều dễ bị bỏ quên trong lịch mới là ' +
+            issue(at[1]) +
+            '.'
+          : at.some((p) => ['财帛', '田宅'].includes(p.id))
+            ? 'Khi cùng lo một khoản lớn, ' +
+              first +
+              ' và ' +
+              second +
+              ' nên tách phần tiền có thể góp ngay khỏi những khoản phải chờ. Nếu ở riêng, mỗi người còn cần giữ đủ chi phí cho nơi mình sống.'
+            : 'Nếu hai người ở riêng, nên nói rõ phần nào cần cùng có mặt. Có thể bắt đầu bằng việc bàn về ' +
+              issue(young.p) +
+              ' của ' +
+              young.label +
+              ' trước khi nhận lời thay ' +
+              old.label +
+              ' trong chuyện ' +
+              issue(old.p) +
+              '.';
+  return expand(
+    'Đối chiếu năm ' + y + ' · ' + first + ' và ' + second,
+    ...people.map((r) => r.text),
+    ...partner
+      .split(/(?<=\.) (?=Với |Nếu ở riêng|Có thể bắt đầu)/)
+      .map((line) => once('advice:' + line, line).trim()),
+  );
+}
+
+const choices = {
+  官禄: [
+    'lúc được mời nhận một vị trí mới',
+    'Chỗ đáng cân nhắc là quyền chọn người cùng làm. Khi được giao sửa một việc tồn đọng mà mọi quyết định vẫn phải qua người cũ, nên thỏa thuận trước một việc mình được tự quyết và một ngày cùng xem lại kết quả.',
+  ],
+  夫妻: [
+    'khi hai người tính một việc lâu dài',
+    'Trong một cuộc bàn bạc, người đã nghĩ nhiều ngày thường muốn nghe câu trả lời ngay. Người vừa nghe lần đầu lại cần qua một đêm để nghĩ. Hẹn rõ lúc trở lại câu chuyện giúp cả hai phân biệt sự dè dặt với ý khước từ.',
+  ],
+  田宅: [
+    'lúc định an cư',
+    'Hãy thử hình dung một ngày bình thường sau khi chuyển nhà. Buổi sáng ai phải đi sớm hơn, buổi tối ai có thể ghé thăm cha mẹ, đều là phần giá phải trả bằng thời gian. Một căn nhà hợp với mình còn phải giữ được những cuộc gặp ấy.',
+  ],
+  福德: [
+    'khi đã qua quãng bận rộn nhất',
+    'Có người chỉ thấy yên khi mọi việc của người thân đã thu xếp xong. Về sau, nên giữ một thú vui có người cùng chia sẻ. Người từng quen được nhờ vả cũng cần một nơi mình được đón đợi dù chẳng mang việc gì đến.',
+  ],
+};
+export function personalChoice(c, p, stages) {
+  const item = choices[p.id];
+  if (!item) return '';
+  const d = stages.find((v) => v.id === p.id);
+  const stars = focus(c, p);
+  const skill = stars.map((s) => principal[s.ref][0]).join(' và ');
+  const caution = principal[stars[0].ref][1];
+  return expand(
+    'Riêng ' +
+      item[0] +
+      ', ' +
+      seat(c, p) +
+      ' cho thấy sở trường ' +
+      skill +
+      '. Nếu quá dựa vào sở trường ấy, người có ' +
+      names[stars[0].ref] +
+      ' dễ ' +
+      caution +
+      '.',
+    item[1],
+    d ? 'Trong phần 3, xem lại vận ' + vn(p.id) + ' từ ' + year(c, d) + ' đến ' + (year(c, d) + 9) + '.' : '',
+  );
+}
