@@ -1,3 +1,4 @@
+import { meeting } from './month-stages.mjs';
 import { lunarMonthsOfYear } from '../src/calendar-vn.mjs';
 import { byAge } from './life-stages.mjs';
 // Keep the twelve lunar seats separate from the civil clock, natal stars and solar terms.
@@ -155,7 +156,7 @@ function monthLine(c, r, repeat) {
     );
   if (repeat) {
     const review = {
-      命: 'Một lời hứa vừa sức thường vẫn giữ được vào tuần bận nhất. Hãy lấy tuần ấy làm chuẩn khi nhận thêm việc.',
+      命宫: 'Một lời hứa vừa sức thường vẫn giữ được vào tuần bận nhất. Hãy lấy tuần ấy làm chuẩn khi nhận thêm việc.',
       父母: 'Nếu việc thăm nom đã đều mà người lớn vẫn ngại nhờ, thử đổi giờ ghé sang lúc họ cần người đi cùng.',
       福德: 'Một buổi nghỉ chỉ có ích khi lòng thôi thấp thỏm vì việc bỏ dở. Trước lúc nghỉ, ghi lại chỗ sẽ làm tiếp.',
       田宅: 'Sau một thời gian ở, những bất tiện lặp lại mỗi ngày đáng sửa trước món đồ chỉ thiếu khi có khách.',
@@ -204,7 +205,7 @@ export function monthlyPages(charts, labels, year, dates) {
       if (!r.p) return block(title(date), r.line, r.note);
       const link =
         r.a.minor === r.p.branch
-          ? 'Cung tháng trùng tiểu hạn năm, nên ưu tiên việc ' + practical[r.p.id][0] + '.'
+          ? ''
           : r.a.decade === r.p.branch
             ? 'Tháng này đi qua chính cung đại vận. Việc ' +
               practical[r.p.id][0] +
@@ -319,14 +320,24 @@ export function connectMonths(pages, charts, labels, start, dates) {
     month.jump = [5, offset];
     const tag = 'Tháng ' + d.month + (d.leapMonth ? ' nhuận' : '');
     const hits = [];
+    const scenes = new Map();
     for (const { pos, name, c } of active) {
       const { p, a, marks } = pos;
       const reasons = [];
-      if (a.minor === p.branch) reasons.push('tiểu hạn');
+      if (a.minor === p.branch) {
+        reasons.push('tiểu hạn');
+        if (!d.leapMonth) {
+          const text = meeting(p.id, a.age, d.year);
+          if (!scenes.has(text)) scenes.set(text, []);
+          if (name) scenes.get(text).push(name);
+        }
+      }
       if (a.decade === p.branch) reasons.push('đại vận');
       reasons.push(...marks.map((x) => 'Hóa ' + x.label));
       if (reasons.length) hits.push((name ? name + ' · ' : '') + vn(p.id) + ' (' + reasons.join(', ') + ')');
     }
+    for (const [text, people] of scenes)
+      month.text = expand(month.text, (people.length ? people.join(' và ') + ' · ' : '') + text);
     if (!index.has(offset)) index.set(offset, []);
     index.get(offset).push({ tag, hits });
     if (d.leapMonth)

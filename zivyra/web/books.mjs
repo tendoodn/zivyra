@@ -27,7 +27,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R45 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R46 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -270,7 +270,7 @@ function decade(c, p, i) {
         .map(
           (a) =>
             heading(a) +
-            '. Tiểu hạn trở về ' +
+            ' khi tiểu hạn trở về ' +
             vn(c.palaces[a.minor].id) +
             ', ' +
             (a.minor === k.branch
@@ -636,6 +636,13 @@ export function together(charts, labels, family, start, months) {
   const ds = charts.map(stages);
   // Revisit only the changes when a ten-year stem returns. Keep the full source positions in the notes.
   const covered = new Set();
+  const grouped = new Map();
+  charts.forEach((c, i) => {
+    for (const line of patterns(c, house(c, ids[0]), true)) {
+      if (!grouped.has(line)) grouped.set(line, []);
+      grouped.get(line).push(labels[i]);
+    }
+  });
   function groupYear(y, ages) {
     const rows = charts.map((c, i) => {
       if (!valid(ages[i]))
@@ -762,7 +769,7 @@ export function together(charts, labels, family, start, months) {
             priority(rows[j].k) +
             '.') +
         ' ' +
-        (covered.has('scene' + common.id)
+        (family || covered.has('scene' + common.id)
           ? ''
           : (covered.add('scene' + common.id), shared[ids.indexOf(common.id)]));
     } else {
@@ -837,9 +844,10 @@ export function together(charts, labels, family, start, months) {
                 mainPoint(c, p),
                 weighing(c, p, true),
                 natalSupport(c, p),
-                k === 0 ? patterns(c, p) : '',
+
               );
             }),
+            k === 0 ? Array.from(grouped, ([line, people]) => people.join(' và ') + ' · ' + line).join('\n\n') : '',
             family
               ? ''
               : k === 10 && !family

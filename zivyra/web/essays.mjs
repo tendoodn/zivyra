@@ -252,7 +252,7 @@ const configurations = [
   [[57, 58], 'Xương Khúc hội chiếu', 'Học hành và diễn đạt là phương tiện gây dựng uy tín.'],
   [[59, 60], 'Khôi Việt hội chiếu', 'Gặp người đi trước chỉ đường là một lợi thế trong việc học nghề.'],
 ];
-export function patterns(c, p) {
+export function patterns(c, p, separate = false) {
   const area = [p.branch, ...p.trine, p.oppositeBranch].flatMap((i) => c.palaces[i].stars);
   const result = configurations
     .filter(([refs]) => refs.every((ref) => area.some((s) => s.ref === ref)))
@@ -265,7 +265,7 @@ export function patterns(c, p) {
     result.unshift('Tử Phủ đồng cung. Tính tự chủ đi cùng thói quen giữ gìn cơ nghiệp.');
   if ([92, 93, 94].every((ref) => area.some((s) => s.marker === ref)))
     result.push('Tam kỳ gia hội. Lộc, Quyền và Khoa cùng hội, có cả cơ hội, quyền đảm đương và tiếng tốt.');
-  return result.join(' ');
+  return separate ? result : result.join(' ');
 }
 const connections = [
   'Tính cách biểu lộ rõ qua đường làm ăn. Quan Lộc cho thấy cách nhận việc, Tài Bạch cho thấy cách định giá công sức và Thiên Di cho thấy người ngoài nhìn nhận mình ra sao.',

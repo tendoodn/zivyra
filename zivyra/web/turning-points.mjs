@@ -107,7 +107,7 @@ export function passage(c, prev, p, i, shared = false, showScene = !shared) {
         ' đáng lưu tâm hơn.';
   const carry =
     old[3].branch === now[0].branch
-      ? 'Chính cung từng mang Kỵ nay đón Lộc. Kinh nghiệm xử lý việc cũ có thể trở thành chỗ dựa khi hoàn cảnh đổi khác.'
+      ? 'Từ năm ' + y + ', cung ' + vn(a.id) + ' từng mang Kỵ nay đón Lộc. Với việc ' + issue(a) + ', kinh nghiệm từ lần vướng trước giúp mình nhận ra lúc nào nên thử lại.'
       : old[0].branch === now[3].branch
         ? 'Nơi từng đón Lộc nay gặp Kỵ. Riêng về ' +
           issue(b) +
