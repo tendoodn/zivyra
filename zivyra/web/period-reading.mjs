@@ -1,3 +1,4 @@
+import { lunarMonthsOfYear } from '../src/calendar-vn.mjs';
 import { byAge } from './life-stages.mjs';
 // Keep the twelve lunar seats separate from the civil clock, natal stars and solar terms.
 import { period } from '../src/interpretation.mjs';
@@ -12,11 +13,7 @@ export function monthsAt(year, actual) {
   if (!Number.isInteger(year) || year < 1976 || year > 2050) return [];
   // Empty is a known end of coverage. Only a deliberately selected year lacks a live sequence.
   if (Array.isArray(actual)) return actual.filter((d) => d.year >= 1976 && d.year <= 2050).slice(0, 12);
-  return Array.from({ length: year === 2050 ? 11 : 12 }, (_, i) => ({
-    year,
-    month: i + 1,
-    leapMonth: false,
-  }));
+  return lunarMonthsOfYear(year);
 }
 export function monthIntro(year, months) {
   const n = monthsAt(year, months).length;
@@ -26,8 +23,11 @@ export function monthIntro(year, months) {
   return (
     (Array.isArray(months)
       ? 'Bắt đầu từ tháng âm lịch kế tiếp ngày lập sách. Tháng nhuận xét cùng cung với tháng chính cùng số.'
-      : 'Năm chọn riêng tính từ tháng Giêng, chỉ xét tháng chính.') +
-    (n < 12 ? ' Chỉ hiển thị ' + n + ' tháng còn trong phạm vi lịch đến hết năm dương lịch 2050.' : '') +
+      : 'Năm chọn riêng tính từ tháng Giêng.' +
+        (n === 13
+          ? ' Có 13 tháng. Tháng nhuận cùng cung với tháng chính, dùng để xét lại việc đã làm.'
+          : '')) +
+    (n < 12 || (year === 2050 && !months) ? ' Chỉ hiển thị ' + n + ' tháng còn trong phạm vi lịch đến hết năm dương lịch 2050.' : '') +
     ' Phép đếm đang thử lấy cung tiểu hạn làm tháng Giêng, lùi theo tháng sinh rồi tiến theo giờ sinh và tháng xem. Tháng Giêng và giờ Tý đều tính ngay tại cung khởi đầu.'
   );
 }
@@ -153,14 +153,23 @@ function monthLine(c, r, repeat) {
       principal[focus(c, p)[0].ref][0] +
       ' trong một việc vừa sức.'
     );
-  if (repeat)
-    return (
-      'Cung tháng trở lại ' +
-      vn(p.id) +
-      '. Trước khi nhận việc mới, nên xem lại lần trước đã ' +
-      byAge(p, a.age, action(c, p)) +
-      ' được đến đâu.'
-    );
+  if (repeat) {
+    const review = {
+      命: 'Một lời hứa vừa sức thường vẫn giữ được vào tuần bận nhất. Hãy lấy tuần ấy làm chuẩn khi nhận thêm việc.',
+      父母: 'Nếu việc thăm nom đã đều mà người lớn vẫn ngại nhờ, thử đổi giờ ghé sang lúc họ cần người đi cùng.',
+      福德: 'Một buổi nghỉ chỉ có ích khi lòng thôi thấp thỏm vì việc bỏ dở. Trước lúc nghỉ, ghi lại chỗ sẽ làm tiếp.',
+      田宅: 'Sau một thời gian ở, những bất tiện lặp lại mỗi ngày đáng sửa trước món đồ chỉ thiếu khi có khách.',
+      官禄: 'Khi việc cũ được giao lại, hãy đối chiếu phần trách nhiệm đã tăng với quyền quyết định thực sự được trao.',
+      仆役: 'Trong lần cộng tác thứ hai, điều đáng tin là cách mỗi bên xử lý phần còn thiếu sau lần hẹn trước.',
+      迁移: 'Tính cả giờ đi về và thời gian hồi sức sau chuyến đi mới thấy lịch ấy có thể duy trì bao lâu.',
+      疾厄: 'Hãy nhìn lại những hôm ngủ đủ và những hôm phải thức bù việc. Việc hay lấn vào giờ nghỉ nhất cần được xếp lại trước.',
+      财帛: 'Đối chiếu tiền đã về với số còn phải đợi. Khoản thu ghi trên giấy chưa thể gánh một khoản chi đến hạn.',
+      子女: 'Khi người nhỏ tuổi đã quen việc, hãy lùi lại một bước để họ tự chọn cách làm và tự sửa chỗ sai.',
+      夫妻: 'Sau lần bàn bạc trước, người vẫn phải nhớ và nhắc mọi việc thường còn gánh phần nặng nhất. Nên chia cả việc theo dõi đến cùng.',
+      兄弟: 'Khi anh em chia việc nhà, người ở xa có thể nhận trọn phần giấy tờ để người ở gần bớt phải chạy đi chạy lại.',
+    };
+    return 'Cung tháng trở lại ' + vn(p.id) + '. ' + (review[p.id] || practical[p.id][1]);
+  }
   const caution = marks.find((x) => x.label === 'Kỵ');
   if (caution)
     return (
@@ -254,14 +263,12 @@ export function monthlyPages(charts, labels, year, dates) {
           people + ' cùng vào cung ' + vn(id) + '. Việc có thể cùng thu xếp là ' + practical[id][0] + '.'
         );
       });
-    const lines = rows.map((r, i) => {
-      if (!r.p || r.repeat || r.a.age < 16) return labels[i] + ' · ' + r.line;
+    const readings = rows.map((r, i) => {
+      if (!r.p || r.repeat || r.a.age < 16) return r.line;
       const state = r.marks
         .map((x) => names[x.ref] + ' hóa ' + x.label + ', ' + describeMark[x.label])
         .join('. ');
       return (
-        labels[i] +
-        ' · ' +
         vn(r.p.id) +
         ' · ' +
         (state ? state + '. ' : '') +
@@ -269,6 +276,24 @@ export function monthlyPages(charts, labels, year, dates) {
         byAge(r.p, r.a.age, action(charts[i], r.p)) +
         '.'
       );
+    });
+    const shared = new Map();
+    readings.forEach((line, i) => {
+      if (!shared.has(line)) shared.set(line, []);
+      shared.get(line).push(labels[i]);
+    });
+    const lines = Array.from(shared, ([line, people]) => {
+      const key = 'review:' + line;
+      const i = readings.indexOf(line);
+      const { p, a, repeat } = rows[i];
+      let text = line;
+      if (p && repeat && a.age >= 16 && told.has(key)) {
+        text = vn(p.id) + ' · ' + (p.id === '子女'
+          ? 'Nếu người trẻ đã tự bắt tay vào việc, nên hẹn một buổi để họ kể chỗ đã tự xoay xở được và chỗ còn cần giúp. Góp ý vào lúc ấy sẽ đỡ làm họ mất hứng giữa chừng.'
+          : practical[p.id][1]);
+      }
+      told.add(key);
+      return people.join(' và ') + ' · ' + text;
     });
     return block(
       title(date),

@@ -116,7 +116,7 @@ test('Không quay về tháng Giêng khi hết lịch Việt, kể cả sách ch
   assert.deepEqual(empty, []);
   assert.deepEqual(monthsAt(2050, empty), []);
   assert.deepEqual(monthsAt(2051), []);
-  assert.equal(monthsAt(2050).length, solarToVn({ year: 2050, month: 12, day: 31 }).month);
+  assert.equal(monthsAt(2050).at(-1).month, solarToVn({ year: 2050, month: 12, day: 31 }).month);
   const partial = nextMonths(Date.UTC(2050, 7, 1));
   assert.ok(partial.length > 0 && partial.length < 12);
   assert.match(monthIntro(2050, partial), /Chỉ hiển thị/);

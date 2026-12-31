@@ -59,7 +59,7 @@ const gates = readFileSync(new URL('../evidence/r31/gates.csv',import.meta.url),
 assert.equal(gates.length,900);
 const payload = JSON.stringify({ spans, data, gates }).replaceAll('<', '\\u003c');
 console.log(`<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R44</title>
+<html lang="vi"><head><meta charset="utf-8"><title>Đối chiếu lịch Việt · ZIVYRA R45</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
 <style>
@@ -78,7 +78,7 @@ footer{font-size:14px;margin:30px 0 60px}label{color:#e0c893}
 @media(max-width:780px){#grid{grid-template-columns:repeat(8,1fr)}section{grid-template-columns:1fr}}
 @media(max-width:520px){#grid{grid-template-columns:repeat(5,1fr)}table{font-size:13px}th,td{padding:9px 1px}header{letter-spacing:.07em}}
 </style></head>
-<body><main><header><span>✦ ZIVYRA</span><span>R44 · KIỂM TRA LỊCH</span></header>
+<body><main><header><span>✦ ZIVYRA</span><span>R45 · KIỂM TRA LỊCH</span></header>
 <h1>Khi nào hai lịch khác nhau?</h1>
 <p>Trong 27.394 ngày từ 1976 đến 2050, có <b>929 ngày</b> mà năm can chi, tháng hoặc ngày âm của lịch Việt khác chỉ mục Ouranic. Cả hai bên đều chuyển sang tháng kế tiếp từ ngày 16 của tháng nhuận.</p>
 <section><div><label for="date">Chọn ngày dương lịch<input type="date" id="date" autocomplete="off" min="${start}" max="${end}" value="1985-01-21"></label>

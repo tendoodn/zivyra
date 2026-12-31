@@ -27,7 +27,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R44 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R45 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -453,6 +453,7 @@ export function life(c, reading, age, months) {
       ? 'Trong phạm vi đang xem chưa thấy lưu Kỵ vào Tài Bạch hoặc Điền Trạch.'
       : '';
   connectMonths(pages, [c], [''], y, months);
+  if (pages[6][1].length === 13) pages[6][0] = "Mười ba tháng âm lịch, từng tháng";
   pages[6][2] = y ? monthIntro(y, months) : 'Chọn tuổi mụ hợp lệ để xem tháng.';
   pages.push(['Bảy bước tự đọc lá số', guide(c, age)]);
   return pages;
@@ -985,6 +986,7 @@ export function together(charts, labels, family, start, months) {
   pages[3][2] =
     'Sau tên cung tiểu hạn là sao hóa trùng cung ấy hoặc vị trí Lộc và Kỵ của năm. Mốc cuối không dùng để suy tuổi thọ. Mỗi người khởi vận ở tuổi riêng. Cùng thứ tự đại vận có thể thuộc các năm khác nhau.';
   connectMonths(pages, charts, labels, start, months);
+  if (pages[6][1].length === 13) pages[6][0] = "Mười ba tháng âm lịch, từng tháng";
   pages[6][2] = monthIntro(start, months);
   return pages;
 }

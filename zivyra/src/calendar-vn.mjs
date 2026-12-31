@@ -70,3 +70,10 @@ export function cnToSolar(d){
   if(JSON.stringify(solarToCn(result))!==JSON.stringify({year:d.year,month:d.month,day:d.day,leapMonth:d.leapMonth}))throw new Error('Ngày âm tham chiếu không tồn tại');
   return result;
 }
+
+export function lunarMonthsOfYear(year){
+  requireRange(year);
+  return [...cycle(year-1),...cycle(year)]
+    .filter(m=>m.year===year&&m.start<=serial(RANGE[1],12,31))
+    .map(({month,leapMonth})=>({year,month,leapMonth}));
+}
