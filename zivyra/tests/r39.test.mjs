@@ -169,7 +169,15 @@ test('Đại vận đầu đọc theo tuổi trẻ, mốc tiểu hạn từng ng
   let hits = 0;
   for (const [i, section] of others.entries()) {
     for (const [j, c] of pair.entries()) {
-      const row = section.text.split('\n\n')[j + 1];
+      // The joint timeline precedes the two readings, each of which may span paragraphs.
+      const names = ['An', 'Bình'];
+      const paragraphs = section.text.split('\n\n');
+      const at = paragraphs.findIndex(t => t.startsWith(names[j] + ' · '));
+      assert.ok(at >= 0);
+      const stop = paragraphs.findIndex((t, n) => n > at &&
+        (t.startsWith('Bình · ') || t.startsWith('Tiểu hạn từng năm')));
+      const row = paragraphs.slice(at, stop < 0 ? undefined : stop).join(' ');
+      assert.match(row, /Giao vận /);
       const p = [...c.palaces].sort((a, b) => a.decade[0] - b.decade[0])[i + 1];
       const f = overlay(c, p.stem);
       for (const m of row.matchAll(/(\d{4}) \((\d+) tuổi mụ\)/g)) {

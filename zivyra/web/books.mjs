@@ -1,5 +1,6 @@
+import { passage, sameYear, legacy } from './turning-points.mjs';
 import { caseReading, sharedCase, season, starNotes, chronicle } from './casebook.mjs';
-import { byAge, scene, thread, task, transition } from './life-stages.mjs';
+import { byAge, scene, thread, task } from './life-stages.mjs';
 import { monthIntro, monthlyPages, decadeTheme } from './period-reading.mjs';
 import { takeaway, schoolNote, natalSupport } from './synthesis.mjs';
 import { guide, overlay } from './method.mjs';
@@ -25,7 +26,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R40 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R41 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -238,9 +239,7 @@ function decade(c, p, i) {
     range(c, p) + ' · ' + vn(p.id),
     expand(
       scene(i),
-      i === 1 || i >= 5
-        ? 'Vận ' + vn(stages(c)[i - 1].id) + ' khép lại ở tuổi mụ ' + (p.decade[0] - 1) + '.'
-        : transition(stages(c)[i - 1], p, i),
+      i ? passage(c, stages(c)[i - 1], p, i) : 'Đại vận đầu khởi tại ' + vn(p.id) + '.',
       i === 0
         ? 'Mầm sở trường là khả năng ' + how(c, p) + '. Khi bị ép quá sức, trẻ dễ ' + risk(c, p) + '.'
         : i === 1 || i >= 5
@@ -332,23 +331,7 @@ function closing(c, shared = false) {
         (shared ? '' : ' ' + convention),
       'Chi năm sinh ' + chi[age] + ' · Nạp âm ' + c.natalElement,
     ),
-    block(
-      'Hậu vận',
-      'Từ chỗ tự lập đến lúc có thể lui lại, con người vẫn mang theo cái nết thuở ban đầu. Thân cư ' +
-        vn(s.id) +
-        '. Càng về sau, việc ' +
-        task(s, 8) +
-        ' càng đáng để tâm. ' +
-        (f === s
-          ? 'Khi Thân và Phúc Đức cùng một cung, sự yên ổn trong lòng càng gắn với nếp sống mỗi ngày.'
-          : 'Điều bồi đắp Phúc Đức là biết ' + task(f, 8) + '.') +
-        ' Khi lui khỏi phần việc từng gắn bó, nên tránh khuynh hướng ' +
-        risk(c, s) +
-        '. Phần có thể truyền lại cho người sau chính là kinh nghiệm ' +
-        how(c, f) +
-        '.',
-      proof(s) + ' · ' + proof(f),
-    ),
+    block('Hậu vận', legacy(c, s, f), proof(s) + ' · ' + proof(f)),
   ];
 }
 export function life(c, reading, age, months) {
@@ -878,6 +861,7 @@ export function together(charts, labels, family, start, months) {
           'Đại vận thứ ' + (i + 1),
           expand(
             scene(i),
+            sameYear(charts, labels, ds, i),
             i === 0
               ? 'Các chặng dưới đây xếp theo tuổi mụ của mỗi người. Hai người cùng ở vận thứ nhất có thể cách nhau nhiều năm sinh.'
               : '',
@@ -924,10 +908,10 @@ export function together(charts, labels, family, start, months) {
                 range(c, p) +
                 ' · ' +
                 title(p) +
-                '. Từ vận ' +
-                vn(ds[j][i - 1].id) +
-                ' bước sang vận ' +
-                vn(p.id) +
+                '. ' +
+                passage(c, ds[j][i - 1], p, i, true, ds.findIndex((row) => row[1].id === ds[j][1].id) === j) +
+                ' Ở tuổi mụ ' +
+                p.decade[0] +
                 ', điều đáng để tâm là ' +
                 task(p, i, action(c, p)) +
                 '. ' +

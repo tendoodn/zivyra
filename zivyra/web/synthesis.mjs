@@ -116,6 +116,22 @@ export function jointReading(c, p) {
   }
   return lead + conjunctions[pair];
 }
+// Each trine is seen from three seats. Explain the decision at the focal seat once.
+const trineContext = {
+  命宫: 'Muốn hiểu tính tự chủ, hãy nhìn lúc một người được trả công cao hơn để làm điều trái sở trường. Cách chọn nghề và cách tiêu đồng tiền đầu tiên thường nói rõ giới hạn người ấy tự đặt cho mình.',
+  父母: 'Cách mình nhận sự giúp đỡ của bề trên dễ trở thành cách mình đối đãi với người đi sau. Một lời giới thiệu quý nhất khi người được giới thiệu còn có dịp tự chứng tỏ khả năng.',
+  福德: 'Nếu một cuộc gặp ở quê khiến cả hai phải bỏ dở công việc, nên bàn từ đầu chuyến nào cần đi cùng và chuyến nào có thể thay mặt nhau. Giữ nghĩa với họ hàng cũng cần giữ sự thuận lòng ở nhà.',
+  田宅: 'Khi nhiều anh chị em cùng chăm một người thân, chỗ ở thuận tiện có khi quý hơn một căn nhà rộng. Hãy tính cả quãng đường người đến thay ca phải đi vào buổi tối.',
+  官禄: 'Một chức danh chỉ thực sự có ích khi người nhận đủ quyền làm việc và đủ nguồn lực để chịu trách nhiệm. Cần biết rõ khoản nào được tự quyết trước khi đứng tên nhận một việc lớn.',
+  仆役: 'Ở giữa người có kinh nghiệm và người mới học, bạn bè dễ thành người đứng ra bảo chứng. Nên nói rõ mình biết tận mắt phần việc nào của người được giới thiệu.',
+  迁移: 'Đi xa có thể giúp một người được làm đúng nghề, nhưng cũng đổi hẳn nếp sống của hai người. Một lần về nhà đều đặn có ý nghĩa hơn lời hẹn sẽ bù đắp khi hết bận.',
+  疾厄: 'Trong một nhà, người ở gần thường là người được gọi đầu tiên lúc có việc. Chia trước lượt trực và chỗ nghỉ giúp việc chăm nom kéo dài mà người ở gần vẫn có buổi dành cho mình.',
+  财帛: 'Khi tính công một việc làm thêm, nên cộng cả giờ tìm khách, sửa việc và đòi tiền. Biết nghề nào nuôi được mình lâu dài phải nhìn cả phần công ít ai thấy ấy.',
+  子女: 'Khi con muốn theo một nghề lạ với gia đình, người quen đang làm nghề ấy có thể giúp bằng một buổi cho con theo việc. Để con tự kể lại phần khó thường có ích hơn một lời khuyên chọn nghề.',
+  夫妻: 'Hai người có thể quý gia đình như nhau mà một người muốn về quê mỗi tuần, người kia lại mong có ngày nghỉ ở nhà. Thỏa thuận một lịch đi về thử trong một tháng giúp nhận ra bên nào đang phải nhường nhiều hơn.',
+  兄弟: 'Chia đều tiền sửa nhà chưa hẳn đã chia đều phần lo. Người ở gần còn phải gặp thợ, trông nom và thu dọn. Nên kể phần công ấy vào lúc anh chị em cùng tính toán.',
+};
+
 // Read the three actual seats that illuminate a palace. A star in the opposite seat stays there.
 export function axisReading(c, p) {
   const op = c.palaces[p.oppositeBranch],
@@ -146,8 +162,8 @@ export function axisReading(c, p) {
         vn(q.id) +
         ' cho thấy ' +
         markSense[s.marker] +
-        ' trong chuyện ' +
-        domains[q.id].subject +
+        ' khi xét ' +
+        vn(p.id) +
         '.',
     )
     .join(' ');
@@ -161,7 +177,7 @@ export function axisReading(c, p) {
           strong.map((s) => domains[q.id].motifs[s.ref - 1]).join(' và ')
       : vn(q.id) + ' vô chính diệu, cần xét thêm ' + vn(c.palaces[q.oppositeBranch].id);
   });
-  return [angle + opposed, clue.join('. ') + '.', detail].filter(Boolean).join(' ');
+  return [angle + opposed, 'Hai cung tam hợp của ' + vn(p.id) + ' cùng góp phần giải thích việc này. ' + clue.join(', còn ') + '.', trineContext[p.id], detail].filter(Boolean).join(' ');
 }
 
 // Use the alternative host table only to disclose differences, never to assign another star.

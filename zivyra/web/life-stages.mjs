@@ -1,7 +1,6 @@
 // Original examples for the nine displayed decades. These are editorial choices, never chart inputs.
 import { ids, focus } from './essays.mjs';
 import { house, majors } from './reading.mjs';
-import { vn } from './labels.mjs';
 import { names } from '../src/vn-tables.mjs';
 
 // A recurring trait of Mệnh, first at home, then in work, intimacy and retirement.
@@ -158,38 +157,6 @@ export function thread(c, i) {
 export const scene = (i) => moments[i];
 export const task = (p, i, adult) =>
   (i === 1 ? learning : i >= 5 ? later : null)?.[ids.indexOf(p.id)] ?? adult;
-export function transition(prev, p, i) {
-  const name = vn(p.id);
-  if (!prev) return 'Đại vận đầu khởi tại ' + name + '.';
-  const old = vn(prev.id);
-  return (
-    'Từ ' +
-    old +
-    ' sang ' +
-    name +
-    ', trọng tâm chuyển từ ' +
-    task(prev, i - 1, i === 1 ? 'việc hình thành tính nết' : topic(prev)) +
-    ' sang ' +
-    task(p, i, topic(p)) +
-    '.'
-  );
-}
-const topic = (p) =>
-  [
-    'việc tự quyết',
-    'sự nâng đỡ của cha mẹ',
-    'nếp sống tinh thần',
-    'chỗ ở',
-    'đường nghề',
-    'người cùng làm',
-    'cuộc sống bên ngoài',
-    'việc dưỡng sức',
-    'nguồn thu',
-    'việc dìu dắt lớp sau',
-    'tình cảm đôi lứa',
-    'tình anh em',
-  ][ids.indexOf(p.id)];
-
 const childhood = [
   'tự chọn một việc nhỏ và làm cho đến nơi',
   'thưa với cha mẹ điều mình cần trước khi tủi thân',
