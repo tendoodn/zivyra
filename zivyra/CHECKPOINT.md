@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R41
+# ZIVYRA — Checkpoint R03–R42
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R41** [QA và tài nguyên](docs/R41-QA.md) · [Tiếp tục R42](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R42** [QA và tài nguyên](docs/R42-QA.md) · [Tiếp tục R43](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -1650,6 +1650,58 @@ zivyra/tests/r41.test.mjs
 zivyra/web/books.mjs
 zivyra/web/life-stages.mjs
 zivyra/web/synthesis.mjs
+zivyra/web/turning-points.mjs
+```
+
+Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
+
+## R42 · Đọc từng cặp trong năm giao vận
+
+R42 · HEAD 766609e75365501dc4122357a070ad0034cad15c · Tree ced64d80a01b21e969d85588ec6260c1e6415bbc · Parent 063b7813ce87738e47d614adf7d53a2e4f341c6e
+
+Bàn giao R41 · HEAD 063b7813ce87738e47d614adf7d53a2e4f341c6e · Tree feb85c3a7db1d09522d3d53334ff029adfe86900 · Parent bc88bfd162044e75a9a6a2ff0de5c91823a4adf3
+
+[QA](docs/R42-QA.md) · [Bản dựng](evidence/r42/dist.log) · [Xuất A5](evidence/r42/newlast.log)
+
+328/328 ứng dụng, 2/2 mô phỏng, 27 lệnh upstream. 900 ranh tháng tiết khí, 120 hoán vị thành viên. Cloud còn 2,06 GB, thiếu 36,52 GB để chứa thêm một bản nén mới. Giữ các HOLD, chờ chuyên gia và máy bàn. Public R24.
+
+```
+zivyra/docs/R42-QA.md
+zivyra/evidence/r42/ages.log
+zivyra/evidence/r42/baseline.log
+zivyra/evidence/r42/boundaries.log
+zivyra/evidence/r42/cal.log
+zivyra/evidence/r42/companion.log
+zivyra/evidence/r42/comparison.log
+zivyra/evidence/r42/dist.log
+zivyra/evidence/r42/draft.csv
+zivyra/evidence/r42/extra.log
+zivyra/evidence/r42/family.log
+zivyra/evidence/r42/focus.log
+zivyra/evidence/r42/kit.log
+zivyra/evidence/r42/members.log
+zivyra/evidence/r42/newlast.log
+zivyra/evidence/r42/newvol.log
+zivyra/evidence/r42/older.log
+zivyra/evidence/r42/pair.log
+zivyra/evidence/r42/pdf.log
+zivyra/evidence/r42/periods.csv
+zivyra/evidence/r42/prose.csv
+zivyra/evidence/r42/reader.log
+zivyra/evidence/r42/replay.log
+zivyra/evidence/r42/storage.log
+zivyra/evidence/r42/ui.log
+zivyra/evidence/r42/up.log
+zivyra/evidence/r42/verification.log
+zivyra/scripts/basic-report.mjs
+zivyra/scripts/book-comparison.mjs
+zivyra/scripts/calendar-report.mjs
+zivyra/scripts/companion-sample.mjs
+zivyra/scripts/compare-ages.py
+zivyra/scripts/paired-stars.mjs
+zivyra/scripts/reading-room.py
+zivyra/tests/r42.test.mjs
+zivyra/web/books.mjs
 zivyra/web/turning-points.mjs
 ```
 
