@@ -1,0 +1,48 @@
+✔ Đủ cặp, 12 cung, từng đại vận, năm và tháng · 2 (405.558058ms)
+✔ Đủ cặp, 12 cung, từng đại vận, năm và tháng · 3 (79.007325ms)
+✔ Đủ cặp, 12 cung, từng đại vận, năm và tháng · 4 (80.290929ms)
+✔ Đủ cặp, 12 cung, từng đại vận, năm và tháng · 5 (102.145716ms)
+✔ Mười hai cung mỗi hồ sơ đều có lời bàn, căn cứ và tên mục theo ảnh (129.31029ms)
+✔ Cơ bản gồm bốn kết luận có căn cứ về mười cung (9.088995ms)
+✔ Thiếu Âm cùng 108 mục tra cứu có nghĩa trực tiếp (3.004509ms)
+✔ Vô chính diệu chỉ mượn đối cung, không thêm sao gốc (0.481474ms)
+✔ Đủ các nhóm sao, kể cả vòng Tràng Sinh (1.730407ms)
+✔ Mốc xem Phu Thê, Tài Bạch và Điền Trạch có đối chiếu vị trí (2.308912ms)
+✔ Tháng nhuận không mất, sang Tết đổi năm và tuổi mụ (49.643976ms)
+✔ Năm trước khi sinh và sau tuổi 120 có nhãn rõ (14.22336ms)
+✔ Hồ sơ trùng tên giữ được mười cặp, kể cả khi đảo thứ tự (4122.819661ms)
+✔ Đủ 24 bộ chính tinh thực, thứ tự sao không làm thay lời luận (18.0761ms)
+✔ Phân biệt đồng cung, tam hợp, đối cung và không đủ bộ trợ tinh (46.275441ms)
+✔ Ba cung chiếu giữ nguyên mọi vị trí sao, không ghép cấu hình khác (103.712601ms)
+✔ Bảng Toàn Thư từ tài liệu Louis, đủ 10 can, tách hai can khác bảng đang an (8.355616ms)
+✔ Ví dụ Giáp Tuất có tiểu hạn Thân, tháng sinh 7, giờ Tỵ. Kiểm phép đếm thử, không xác nhận trường phái (0.999247ms)
+✔ Không quay về tháng Giêng khi hết lịch Việt, kể cả sách chung (811.770708ms)
+✔ Tháng sáu nhuận 2025 cùng cung tháng chính và bước sang tháng bảy đúng một cung (75.126271ms)
+✔ Mười lời mở sách gia đình đều có đủ thành viên, ngay cả khi trùng lá số (19.5183ms)
+✔ Duyên Phận đối chiếu Lộc và Kỵ hai chiều, không đổi sao giữa hai người (21.331952ms)
+✔ Sách phân biệt lặp can sau mười năm và tiểu hạn sau mười hai năm (10.877598ms)
+✔ Đại vận đầu đọc theo tuổi trẻ, mốc tiểu hạn từng người nằm đúng trong vận (65.178818ms)
+✔ Cùng cung Quan Lộc, ví dụ đổi theo lứa tuổi và giữ nguyên sao (14.654947ms)
+✔ Mười hai cung có ví dụ cho người mới tự lập và người lớn tuổi (0.520165ms)
+✔ Chín chặng nối về Mệnh, đủ lời cho năm hồ sơ, giữ năm và tuổi khởi hạn (678.985126ms)
+✔ Sách chung giữ riêng tiếng nói của từng người cùng vận khác năm (783.003592ms)
+✔ Chín vận có đúng 90 mốc và đúng cung tiểu hạn trên từng dòng (24.373455ms)
+✔ Tra đủ 12 cung, ghi đúng tháng thử và chỉ dẫn nguồn sao ở sách chung (28.272614ms)
+✔ Each boundary uses actual first year on both paths (16.080807ms)
+✔ Every joint row contains only contemporary members within nine periods (4.441588ms)
+✔ Identical births share the timeline once with distinct labels (89.06948ms)
+✔ Eight bridges per life and no invented earlier period (191.190705ms)
+✔ Pair timeline matches both lunar ages and both reading orders (45.32701ms)
+✔ Ten pairs in family, four individual choices (254.591108ms)
+✔ Annual links point to actual minor seats in both directions (671.498683ms)
+✔ Only paired years in part two return to that section (372.837074ms)
+✔ Lunar crosslinks keep the leap month and follow Tet (304.344703ms)
+✔ No crosslinks outside calendar and empty coverage (28.016889ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29546.934694

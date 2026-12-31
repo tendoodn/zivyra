@@ -2,7 +2,7 @@ import { linkYears, pairYears } from './year-links.mjs';
 import { passage, sameYear, legacy, pairWindow, personalChoice } from './turning-points.mjs';
 import { caseReading, sharedCase, season, starNotes, chronicle } from './casebook.mjs';
 import { byAge, scene, thread, task } from './life-stages.mjs';
-import { monthIntro, monthlyPages, decadeTheme } from './period-reading.mjs';
+import { connectMonths, monthIntro, monthlyPages, decadeTheme } from './period-reading.mjs';
 import { takeaway, schoolNote, natalSupport } from './synthesis.mjs';
 import { guide, overlay } from './method.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
@@ -27,7 +27,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R43 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R44 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -452,6 +452,7 @@ export function life(c, reading, age, months) {
     : y
       ? 'Trong phạm vi đang xem chưa thấy lưu Kỵ vào Tài Bạch hoặc Điền Trạch.'
       : '';
+  connectMonths(pages, [c], [''], y, months);
   pages[6][2] = y ? monthIntro(y, months) : 'Chọn tuổi mụ hợp lệ để xem tháng.';
   pages.push(['Bảy bước tự đọc lá số', guide(c, age)]);
   return pages;
@@ -983,6 +984,7 @@ export function together(charts, labels, family, start, months) {
   });
   pages[3][2] =
     'Sau tên cung tiểu hạn là sao hóa trùng cung ấy hoặc vị trí Lộc và Kỵ của năm. Mốc cuối không dùng để suy tuổi thọ. Mỗi người khởi vận ở tuổi riêng. Cùng thứ tự đại vận có thể thuộc các năm khác nhau.';
+  connectMonths(pages, charts, labels, start, months);
   pages[6][2] = monthIntro(start, months);
   return pages;
 }

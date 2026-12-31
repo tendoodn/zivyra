@@ -1,0 +1,87 @@
++ server=54599
++ trap 'kill -TERM "$server" || true' EXIT
++ sleep 1
++ node scripts/serve-pages.mjs 3001
+Pages loopback 3001
++ kill -0 54599
++ for check in r30-qa r29-qa r28-qa r27-qa zhou-offline-qa r26-qa r25-qa r24-qa
++ python -u /workspace/scratch/r44/ported/r30-qa.py
+PASS 1440 shared branch, element difference, keyboard and age change
+PASS 1440 solar previous date, both late Zi policies, near-boundary reset
+PASS 360 shared branch, element difference, keyboard and age change
+PASS 360 solar previous date, both late Zi policies, near-boundary reset
+PASS 768 shared branch, element difference, keyboard and age change
+PASS 768 solar previous date, both late Zi policies, near-boundary reset
++ for check in r30-qa r29-qa r28-qa r27-qa zhou-offline-qa r26-qa r25-qa r24-qa
++ python -u /workspace/scratch/r44/ported/r29-qa.py
+PASS 1440 origin, reference, leap split, keyboard, age 120 and 17 flows
+PASS 360 origin, reference, leap split, keyboard, age 120 and 17 flows
+PASS 768 origin, reference, leap split, keyboard, age 120 and 17 flows
++ for check in r30-qa r29-qa r28-qa r27-qa zhou-offline-qa r26-qa r25-qa r24-qa
++ python -u /workspace/scratch/r44/ported/r28-qa.py
+PASS 1440 both ungraded, two companion names and 17 flows at age 120
+PASS 1440 disputed minute before 01:00, then agreement, both spring pillars
+PASS 1440 keyboard, alternate edition, Thăng 4 and both exceptional uses
+PASS 360 both ungraded, two companion names and 17 flows at age 120
+PASS 360 disputed minute before 01:00, then agreement, both spring pillars
+PASS 360 keyboard, alternate edition, Thăng 4 and both exceptional uses
+PASS 768 both ungraded, two companion names and 17 flows at age 120
+PASS 768 disputed minute before 01:00, then agreement, both spring pillars
+PASS 768 keyboard, alternate edition, Thăng 4 and both exceptional uses
++ for check in r30-qa r29-qa r28-qa r27-qa zhou-offline-qa r26-qa r25-qa r24-qa
++ python -u /workspace/scratch/r44/ported/r27-qa.py
+PASS 1440 two natal grade differences, two annual stars together then apart, 17 annual stars
+PASS 1440 Kinh Trập near Tý, only day pillar changes with rollover
+PASS 1440 Thăng 5 by keyboard, Càn and Khôn uses, Cấu 3, local GET only
+PASS 360 two natal grade differences, two annual stars together then apart, 17 annual stars
+PASS 360 Kinh Trập near Tý, only day pillar changes with rollover
+PASS 360 Thăng 5 by keyboard, Càn and Khôn uses, Cấu 3, local GET only
+PASS 768 two natal grade differences, two annual stars together then apart, 17 annual stars
+PASS 768 Kinh Trập near Tý, only day pillar changes with rollover
+PASS 768 Thăng 5 by keyboard, Càn and Khôn uses, Cấu 3, local GET only
++ for check in r30-qa r29-qa r28-qa r27-qa zhou-offline-qa r26-qa r25-qa r24-qa
++ python -u /workspace/scratch/r44/ported/zhou-offline-qa.py
+PASS offline shell at 360px, all 64 sources, 450 selections, 514 Chinese passages and 50 parallel texts, no outbound requests
++ for check in r30-qa r29-qa r28-qa r27-qa zhou-offline-qa r26-qa r25-qa r24-qa
++ python -u /workspace/scratch/r44/ported/r26-qa.py
+PASS 1440 six natal, three annual, no invented fourth annual, age toggle
+PASS 1440 Lập Xuân · Bát Tự, Cung Phi, warning cleared
+PASS 1440 Cấu to Tụng, hidden under 2, return at 3, UTC+7, local GET only
+PASS 360 missing grade on natal chart preserved
+PASS 360 six natal, three annual, no invented fourth annual, age toggle
+PASS 360 Lập Xuân · Bát Tự, Cung Phi, warning cleared
+PASS 360 Cấu to Tụng, hidden under 2, return at 3, UTC+7, local GET only
+PASS 768 six natal, three annual, no invented fourth annual, age toggle
+PASS 768 Lập Xuân · Bát Tự, Cung Phi, warning cleared
+PASS 768 Cấu to Tụng, hidden under 2, return at 3, UTC+7, local GET only
++ for check in r30-qa r29-qa r28-qa r27-qa zhou-offline-qa r26-qa r25-qa r24-qa
++ python -u /workspace/scratch/r44/ported/r25-qa.py
+PASS 1440 leap month, life positions, source differences, retained after age change
+PASS 1440 Zhou references, Tết and Lập Xuân, mismatch, near term, partner, day layers, same origin GET only
+PASS 360 leap month, life positions, source differences, retained after age change
+PASS 360 Zhou references, Tết and Lập Xuân, mismatch, near term, partner, day layers, same origin GET only
+PASS 768 leap month, life positions, source differences, retained after age change
+PASS 768 Zhou references, Tết and Lập Xuân, mismatch, near term, partner, day layers, same origin GET only
++ for check in r30-qa r29-qa r28-qa r27-qa zhou-offline-qa r26-qa r25-qa r24-qa
++ python -u /workspace/scratch/r44/ported/r24-qa.py
+PASS 1440 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 1440 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 1440 plate, year, palace pair, split month and Trực
+PASS 1440 Tứ Hóa, axes, private inputs and viewport
+PASS 360 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 360 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 360 plate, year, palace pair, split month and Trực
+PASS 360 Tứ Hóa, axes, private inputs and viewport
+PASS 768 empty POST, no cookies, one receipt, six triples, no-store, normalized question replay
+PASS 768 manual, invalid, Thăng to Tỉnh, PDF, 64 lookup, Mai Hoa 15/8 Ngọ
+PASS 768 plate, year, palace pair, split month and Trực
+PASS 768 Tứ Hóa, axes, private inputs and viewport
+PASS controlled 503, explicit on-device only, no auto retry
++ pdfinfo /workspace/scratch/r44/qa/Thang-Tinh-1440.pdf
++ grep -E 'Pages|Page size'
+Pages:           1
+Page size:       595 x 842 pts (A4)
++ pdftoppm -singlefile -scale-to 600 -png /workspace/scratch/r44/qa/Thang-Tinh-1440.pdf /workspace/scratch/r44/qa/slip-proof
++ echo PASS
+PASS
++ kill -TERM 54599

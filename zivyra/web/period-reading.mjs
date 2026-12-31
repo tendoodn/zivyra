@@ -145,6 +145,8 @@ const title = (d) => 'Tháng ' + d.month + (d.leapMonth ? ' nhuận' : '') + ' �
 function monthLine(c, r, repeat) {
   const { a, p, marks } = r;
   if (!p) return r.text;
+  if (a.age < 16 && repeat)
+    return 'Khi cung ' + vn(p.id) + ' trở lại, hãy để trẻ tự làm một việc lần trước còn cần người lớn giúp.';
   if (a.age < 16)
     return (
       'Người lớn có thể giúp trẻ rèn khả năng ' +
@@ -179,6 +181,7 @@ function monthLine(c, r, repeat) {
   );
 }
 export function monthlyPages(charts, labels, year, dates) {
+  const told = new Set();
   const seen = charts.map(() => new Set());
   return monthsAt(year, dates).map((date) => {
     const rows = charts.map((c, i) => {
@@ -214,6 +217,39 @@ export function monthlyPages(charts, labels, year, dates) {
       .filter(([, g]) => g.length > 1)
       .map(([id, g]) => {
         const people = g.map((i) => labels[i]).join(' và ');
+        if (date.leapMonth) return people + ' cùng trở lại cung ' + vn(id) + ' trong tháng nhuận.';
+        const child = g.find((i) => rows[i].a.age < 18),
+          elder = g.find((i) => rows[i].a.age >= 60),
+          adult = g.find((i) => rows[i].a.age >= 21 && rows[i].a.age < 60);
+        const shared = people + ' cùng vào cung ' + vn(id) + '. ';
+        if (
+          child !== undefined &&
+          adult !== undefined &&
+          !told.has('child' + child) &&
+          told.add('child' + child)
+        )
+          return (
+            shared +
+            'Nếu lịch học của ' +
+            labels[child] +
+            ' thay đổi, ' +
+            labels[adult] +
+            ' có thể cùng thử một tuần rồi mới nhận thêm việc. Khi ở xa, nên giữ một buổi để người trẻ kể cả chuyện chưa làm được.'
+          );
+        if (
+          elder !== undefined &&
+          adult !== undefined &&
+          !told.has('elder' + elder) &&
+          told.add('elder' + elder)
+        )
+          return (
+            shared +
+            'Khi cần người đi cùng, ' +
+            labels[elder] +
+            ' nên được chọn ngày thuận tiện. ' +
+            labels[adult] +
+            ' có thể đặt lịch từ xa, để người ở gần chỉ cần lo chuyến đi.'
+          );
         return (
           people + ' cùng vào cung ' + vn(id) + '. Việc có thể cùng thu xếp là ' + practical[id][0] + '.'
         );
@@ -240,4 +276,106 @@ export function monthlyPages(charts, labels, year, dates) {
       rows.map((r, i) => labels[i] + ' · ' + r.note).join(' / '),
     );
   });
+}
+
+// A lunar year can occupy only part of the twelve-month reading.
+export function connectMonths(pages, charts, labels, start, dates) {
+  if (!Number.isInteger(start)) return;
+  const index = new Map();
+  monthsAt(start, dates).forEach((d, i) => {
+    const offset = d.year - start,
+      annual = pages[5][1][offset],
+      month = pages[6][1][i];
+    if (!annual || !month) return;
+    const active = charts
+      .map((c, j) => ({ pos: monthlyPosition(c, d), name: labels[j], c }))
+      .filter((x) => x.pos);
+    if (!active.length) return;
+    month.jump = [5, offset];
+    const tag = 'Tháng ' + d.month + (d.leapMonth ? ' nhuận' : '');
+    const hits = [];
+    for (const { pos, name, c } of active) {
+      const { p, a, marks } = pos;
+      const reasons = [];
+      if (a.minor === p.branch) reasons.push('tiểu hạn');
+      if (a.decade === p.branch) reasons.push('đại vận');
+      reasons.push(...marks.map((x) => 'Hóa ' + x.label));
+      if (reasons.length) hits.push((name ? name + ' · ' : '') + vn(p.id) + ' (' + reasons.join(', ') + ')');
+    }
+    if (!index.has(offset)) index.set(offset, []);
+    index.get(offset).push({ tag, hits });
+    if (d.leapMonth)
+      month.text = expand(
+        month.text,
+        'Tháng ' +
+          d.month +
+          ' nhuận vẫn xét cùng cung với tháng ' +
+          d.month +
+          ' chính. Hai lần đi qua một cung chỉ là một căn cứ. Nếu đã thử thay đổi cách thu xếp trong tháng chính, hãy nhìn vào kết quả trước khi quyết định tiếp.',
+      );
+    if (i && d.year !== monthsAt(start, dates)[i - 1].year) {
+      month.text = expand(
+        month.text,
+        'Qua Tết ' +
+          d.year +
+          ', tuổi mụ và tiểu hạn được tính lại. ' +
+          active
+            .map(
+              ({ pos, name, c }) =>
+                (name ? name + ' · ' : '') +
+                pos.a.age +
+                ' tuổi mụ, tiểu hạn ở ' +
+                vn(c.palaces[pos.a.minor].id),
+            )
+            .join(' / ') +
+          '.',
+      );
+    }
+    if (charts.length === 1 && !d.leapMonth && active[0].pos.p.branch !== active[0].pos.a.minor) {
+      const { a, p } = active[0].pos;
+      const annualSeat = charts[0].palaces[a.minor];
+      if (a.age < 21 || a.age >= 60) return;
+      if (p.oppositeBranch === a.minor)
+        month.text = expand(
+          month.text,
+          'Cung ' +
+            vn(p.id) +
+            ' của tháng đối diện ' +
+            vn(annualSeat.id) +
+            ' của năm ' +
+            d.year +
+            '. Khi tính chuyện ' +
+            practical[p.id][0] +
+            ', nên giữ lại thời gian cho việc ' +
+            practical[annualSeat.id][0] +
+            '.',
+        );
+      else if (p.trine.includes(a.minor))
+        month.text = expand(
+          month.text,
+          'Tháng ' +
+            d.month +
+            ', ' +
+            vn(p.id) +
+            ' nằm trong tam hợp với ' +
+            vn(annualSeat.id) +
+            ', nơi tiểu hạn năm ' +
+            d.year +
+            ' đi qua. Việc ' +
+            practical[p.id][0] +
+            ' có thể hỗ trợ dự định ' +
+            practical[annualSeat.id][0] +
+            '.',
+        );
+    }
+  });
+  for (const [offset, items] of index) {
+    const hits = items.filter((x) => x.hits.length);
+    if (!hits.length) continue;
+    const row = pages[5][1][offset];
+    row.text += expand(
+      '\n\nĐối chiếu phần 6 · Các tháng có cung trùng hạn hoặc gặp Tứ Hóa năm ' + (start + offset),
+      ...hits.map((x) => x.tag + ' · ' + x.hits.join(' / ')),
+    );
+  }
 }
