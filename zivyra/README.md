@@ -1,4 +1,8 @@
-**R42 · Nhánh phát triển** · [Báo cáo](docs/R42-QA.md) · [Tiếp tục R43](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+**R43 · Nhánh phát triển** · [Báo cáo](docs/R43-QA.md) · [Tiếp tục R44](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Năm bản sách A5 dùng hồ sơ mẫu. Đối chiếu chín chặng đời trên mỗi bản in bằng scripts/compare-ages.py. Chưa triển khai R43.
+
+**R42** · [Báo cáo](docs/R42-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Năm bản sách A5 dùng hồ sơ mẫu. Đối chiếu chín chặng đời trên mỗi bản in bằng scripts/compare-ages.py. Chưa triển khai R42.
 
