@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R44
+# ZIVYRA — Checkpoint R03–R45
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R44** [QA và tài nguyên](docs/R44-QA.md) · [Tiếp tục R45](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R45** [QA và tài nguyên](docs/R45-QA.md) · [Tiếp tục R46](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -1807,6 +1807,66 @@ zivyra/scripts/month-proof.mjs
 zivyra/scripts/paired-stars.mjs
 zivyra/scripts/reading-room.py
 zivyra/tests/r44.test.mjs
+zivyra/web/books.mjs
+zivyra/web/period-reading.mjs
+```
+
+Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
+
+## R45 · Năm nhuận và lời luận tháng
+
+R45 · HEAD 4d0804c8fe5ccde68e5638c94b46a8e7832193d9 · Tree 09238269079ba58f021a87cf9904c03059508edb · Parent 95f25db36355a5489e93170e6cb2ef9b756b1f7b
+
+Bàn giao R44 · HEAD 95f25db36355a5489e93170e6cb2ef9b756b1f7b · Tree b9ee9dc60d812ab117c40cee60a83b1d6311ca06 · Parent d24124e3c18d1b51133462e2ef1493fb002e616c
+
+[QA](docs/R45-QA.md) · [Bản dựng](evidence/r45/dist.log) · [Xuất A5](evidence/r45/newlast.log)
+
+335/335 ứng dụng, 2/2 mô phỏng, 27 lệnh upstream. 900 ranh tháng tiết khí, 120 hoán vị thành viên. Cloud còn 1,38 GB, thiếu 37,20 GB để chứa thêm một bản nén mới. Giữ các HOLD, chờ chuyên gia và máy bàn. Public R24.
+
+```
+zivyra/docs/R45-QA.md
+zivyra/evidence/r45/ages.log
+zivyra/evidence/r45/baseline.log
+zivyra/evidence/r45/boundaries.log
+zivyra/evidence/r45/cal.log
+zivyra/evidence/r45/companion.log
+zivyra/evidence/r45/comparison.log
+zivyra/evidence/r45/dist.log
+zivyra/evidence/r45/extra.log
+zivyra/evidence/r45/family.log
+zivyra/evidence/r45/final-tests.log
+zivyra/evidence/r45/focus.log
+zivyra/evidence/r45/kit.log
+zivyra/evidence/r45/members.log
+zivyra/evidence/r45/month.log
+zivyra/evidence/r45/months.log
+zivyra/evidence/r45/newlast.log
+zivyra/evidence/r45/newvol.log
+zivyra/evidence/r45/older.log
+zivyra/evidence/r45/pair.log
+zivyra/evidence/r45/pdf.log
+zivyra/evidence/r45/periods.csv
+zivyra/evidence/r45/prose.csv
+zivyra/evidence/r45/reader.log
+zivyra/evidence/r45/replay.log
+zivyra/evidence/r45/seats.log
+zivyra/evidence/r45/storage.log
+zivyra/evidence/r45/ui.log
+zivyra/evidence/r45/up.log
+zivyra/evidence/r45/verification.log
+zivyra/scripts/basic-report.mjs
+zivyra/scripts/book-comparison.mjs
+zivyra/scripts/calendar-report.mjs
+zivyra/scripts/check-month-seats.mjs
+zivyra/scripts/check-year-months.mjs
+zivyra/scripts/companion-sample.mjs
+zivyra/scripts/compare-ages.py
+zivyra/scripts/month-proof.mjs
+zivyra/scripts/paired-stars.mjs
+zivyra/scripts/reading-room.py
+zivyra/src/calendar-vn.mjs
+zivyra/tests/r39.test.mjs
+zivyra/tests/r45.test.mjs
 zivyra/web/books.mjs
 zivyra/web/period-reading.mjs
 ```
