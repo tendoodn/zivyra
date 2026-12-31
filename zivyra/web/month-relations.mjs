@@ -44,6 +44,24 @@ export function relation(p, annual, age, year) {
   if (!opposite && !p.trine.includes(annual.branch)) return '';
   const side = (p.branch - annual.branch + 12) % 12 === 4 ? 0 : 1;
   const scene = opposite ? opposites[i % 6][stage] : trines[i % 4][stage][side];
+  const delta = (ids.indexOf(annual.id) - i + 12) % 12;
+  const direction = directions[i][[4, 8, 6].indexOf(delta)];
   return vn(p.id) + ' của tháng ' + (opposite ? 'xung chiếu' : 'tam hợp') + ' với ' +
-    vn(annual.id) + ', cung tiểu hạn năm ' + year + ' (' + age + ' tuổi mụ). ' + scene;
+    vn(annual.id) + ', cung tiểu hạn năm ' + year + ' (' + age + ' tuổi mụ). ' + direction + ' ' + scene;
 }
+
+// Each row starts at the monthly house. Columns point to year +4, +8, +6.
+const directions = [
+  ['Cách mình nhận trách nhiệm tháng này cho thấy vai trò nào ở nơi làm việc có thể theo lâu dài.', 'Biết rõ sở trường giúp định giá công sức và từ chối những khoản thu phải đánh đổi quá nhiều.', 'Ở nơi lạ, điều cần giữ là quyền tự quyết dù mọi người đang mong mình cư xử theo một khuôn khác.'],
+  ['Lời giới thiệu của người đi trước có thể mở đầu một mối hợp tác, còn lòng tin phải do hai bên tự gây dựng.', 'Cách cha mẹ từng dạy mình là điều đáng xét lại trước khi đem áp dụng cho lớp sau.', 'Kỳ vọng của gia đình cần được cân lại với sức mình có thể duy trì mỗi ngày.'],
+  ['Lòng đã yên thì dễ phân biệt chuyến đi thật sự cần thiết với ý muốn tạm lánh một chuyện còn dang dở.', 'Khi hiểu điều gì khiến mình bất an, mình dễ nói rõ với người thân thay vì chờ họ tự đoán.', 'Một khoản chi để yên lòng chỉ có ích nếu sau đó mình vẫn lo được sinh hoạt thường ngày.'],
+  ['Việc sửa chỗ ăn ở có ích nhất khi giúp cả nhà ngủ và nghỉ thuận hơn.', 'Cách dùng nhà chung cần được anh em đồng thuận trước khi ai đó bỏ tiền sửa.', 'Thay đổi không gian sống nên chừa chỗ cho nhu cầu tự lập của người trẻ.'],
+  ['Công việc tháng này đáng xét ở phần thu nhập còn lại sau khi trừ chi phí và thời gian bỏ ra.', 'Qua một việc khó, mình nhận rõ sở trường nào nên bồi đắp cho chặng tới.', 'Một thay đổi giờ làm cần tính cả phần thời gian người ở nhà phải bù vào.'],
+  ['Người cùng làm có thể trở thành người chỉ nghề cho lớp sau nếu hai bên thống nhất cách hướng dẫn.', 'Sự giúp sức từ bên ngoài cần vừa với điều người lớn trong nhà thực sự mong muốn.', 'Giúp bạn bè nên giữ rõ ranh giới với phần trách nhiệm đã nhận cùng anh em.'],
+  ['Lịch đi lại tác động trực tiếp đến những lời hẹn giữa hai người.', 'Sau một lần đổi môi trường, hãy để ý nơi nào giúp mình thực sự thư thái.', 'Cách người ngoài nhìn mình chỉ phản ánh một phần năng lực đã có dịp bộc lộ.'],
+  ['Khi sức một người có hạn, anh em cần biết rõ việc nào đang cần người thay.', 'Điều khiến mình hay mất ngủ có thể là chỗ cần cải thiện trước trong nhà.', 'Giữ nhịp nghỉ đều cũng là điều kiện để việc chăm nom người lớn được bền.'],
+  ['Cách tiêu tiền bộc lộ điều mình thực sự muốn dành công sức theo đuổi.', 'Khi xét việc nhận thêm, cần đối chiếu tiền công với phần trách nhiệm tăng lên.', 'Khoản dư chỉ đem lại sự thảnh thơi khi không phải đánh đổi hết thời gian nghỉ.'],
+  ['Việc dìu dắt người trẻ giúp mình hiểu thêm điều thế hệ trước từng lo cho mình.', 'Trao việc cho người mới cũng là dịp nhìn lại cách cả nhóm phối hợp.', 'Nhu cầu học tập của con trẻ có thể khiến cả nhà phải chia lại không gian sống.'],
+  ['Một thỏa thuận rõ giữa đôi bên giúp gỡ điều vẫn khiến lòng mình bất an.', 'Nhịp sống chung quyết định hai người có thể đi xa hoặc thay đổi nơi ở đến đâu.', 'Điều hai người đã hứa với nhau cần được tính vào lúc lựa chọn công việc.'],
+  ['Việc anh em cùng gánh có thể quyết định chuyện giữ hay đổi chỗ ở.', 'Anh em thay phiên đúng lúc sẽ giúp người thường xuyên đứng ra lo việc được nghỉ.', 'Khi đưa người nhà vào một nhóm làm việc, cần phân biệt tình thân với trách nhiệm của người giới thiệu.'],
+];

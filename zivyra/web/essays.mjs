@@ -1,3 +1,4 @@
+import { gateReading } from './gates.mjs';
 import { jointReading, axisReading, natalSupport } from './synthesis.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
 import { house, majors, title, proof, block, starName } from './reading.mjs';
@@ -210,16 +211,7 @@ export function weighing(c, p, compact = false) {
       effect(frictions, bad) +
       '.'
     : '';
-  const limit = [p.tuan ? 'Tuần' : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' và ');
-  const gate = limit
-    ? limit +
-      ' án tại ' +
-      vn(p.id) +
-      ', ' +
-      (p.triet
-        ? 'cần tính tới khả năng đổi cách làm ngay từ đầu.'
-        : 'thuận lợi thường chậm rõ, trở ngại cũng có thể dịu đi.')
-    : '';
+  const gate = compact ? '' : gateReading(p);
   const weak = local.filter((s) => s.brightness === '陷');
   const caution =
     weak.length && !compact

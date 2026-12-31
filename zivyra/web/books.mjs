@@ -1,3 +1,4 @@
+import { gateReading } from './gates.mjs';
 import { linkYears, pairYears } from './year-links.mjs';
 import { passage, sameYear, legacy, pairWindow, personalChoice } from './turning-points.mjs';
 import { caseReading, sharedCase, season, starNotes, chronicle } from './casebook.mjs';
@@ -27,7 +28,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R47 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R48 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -636,6 +637,16 @@ export function together(charts, labels, family, start, months) {
   const ds = charts.map(stages);
   // Revisit only the changes when a ten-year stem returns. Keep the full source positions in the notes.
   const covered = new Set();
+  function gatesFor(id) {
+    const groups = new Map();
+    charts.forEach((c, i) => {
+      const line = gateReading(house(c, id));
+      if (!line) return;
+      if (!groups.has(line)) groups.set(line, []);
+      groups.get(line).push(labels[i]);
+    });
+    return Array.from(groups, ([line, people]) => people.join(' và ') + ' · ' + line).join('\n\n');
+  }
   const grouped = new Map();
   charts.forEach((c, i) => {
     for (const line of patterns(c, house(c, ids[0]), true)) {
@@ -847,6 +858,7 @@ export function together(charts, labels, family, start, months) {
 
               );
             }),
+            gatesFor(id),
             k === 0 ? Array.from(grouped, ([line, people]) => people.join(' và ') + ' · ' + line).join('\n\n') : '',
             family
               ? ''

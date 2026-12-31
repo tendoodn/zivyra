@@ -107,7 +107,7 @@ export function pairYears(pages, windows, start) {
             a.label +
             ' và ' +
             b.label +
-            ' nên thử sắp lại một việc từng cùng đảm đương. Sau một tháng, hãy tính lại cả thời gian đi lại và phần việc phát sinh.',
+            ' nên thử chia lại một việc từng cùng đảm đương, tính cả thời gian đi lại và những hôm phải về muộn.',
         }[key]
       );
     });

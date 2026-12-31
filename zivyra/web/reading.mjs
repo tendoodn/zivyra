@@ -1,3 +1,4 @@
+import { gateReading } from './gates.mjs';
 import { BRANCH_VN as chi, STEM_VN as can, vn } from './labels.mjs';
 import { domains, principal, pairReadings, cycleLines } from '../src/editorial.mjs';
 import { thaiTueCycle, names } from '../src/vn-tables.mjs';
@@ -157,11 +158,7 @@ export function grade(p) {
     lines.push('Ở thế bình, nên xét thêm các sao hội chiếu trước khi bàn mạnh yếu.');
   for (const s of stars.filter((s) => !s.brightness))
     lines.push('Bàn số thiếu bậc sáng của ' + names[s.ref] + ', nên phần này chỉ xét vị trí.');
-  if (p.tuan || p.triet)
-    lines.push(
-      [p.tuan ? 'Tuần' : '', p.triet ? 'Triệt' : ''].filter(Boolean).join(' và ') +
-        ' án tại đây. Nên chừa một khoảng để xem việc có trắc trở ở bước đầu hay phải đổi cách giữa chừng, chưa thể từ đó định cát hung.',
-    );
+  if (p.tuan || p.triet) lines.push(gateReading(p));
   return lines.join(' ');
 }
 

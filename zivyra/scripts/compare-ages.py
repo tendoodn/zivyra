@@ -33,7 +33,7 @@ for i,key in enumerate(['Tron-Doi','Duyen-Phan','Gia-Dinh','Gia-Dinh-4','Gia-Din
         assert h==k and len(a)>100 and len(b)>100
         expand=' open' if i==0 and n==8 else ''
         print(f'<details{expand}><summary>{html.escape(h)}</summary><div>')
-        for tag,words in [('R46',a),('R47',b)]:
+        for tag,words in [('R47',a),('R48',b)]:
             parts=html.escape(words).split('Căn cứ',1)
             print('<article><b>'+tag+'</b>'+re.sub(r'(?<=\. )((?:Người [AB]|Bố|Mẹ|An|Bình|Chi|Con) · )',r'<br><br>\1',parts[0]))
             if len(parts)>1: print('<aside>Căn cứ'+parts[1]+'</aside>')

@@ -1,0 +1,14 @@
+0cfc86ae49eeb746be494375d0f757fb611aa150 62e08db52bfff3da349f349e67a5c4a5791eff86 5a93c590f990506a11d88d398da8b764375c22e8
+0cfc86ae49eeb746be494375d0f757fb611aa150	refs/heads/dev/zivyra-r01-foundation
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/_routes.json: OK
+dist/_worker.js: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
