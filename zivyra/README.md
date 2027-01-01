@@ -1,3 +1,9 @@
+# ZIVYRA · R53
+
+Đã thêm 42 lời luận theo tuổi và chặng đời cho ba sách, giữ tám mục và engine R52. Xem [QA R53](docs/R53-QA.md) và [tiếp tục R54](PROMPT-R54.md). Gói bàn giao có sáu trích đoạn ở qa/doc-lien.md, đối chiếu Git tại git.log và bản vá complete.patch. Ưu tiên tiếp theo là sửa những câu mở lặp và nối tháng với năm. Giữ R24, FREE ONLY và HOLD dữ liệu theo quyết định R51.
+
+## Lịch sử trước R53
+
 **R52 · Nhánh phát triển** · [QA và tài nguyên](docs/R52-QA.md) · [Bằng chứng](evidence/r52/) · [Tiếp tục R53](PROMPT-R53.md) · [Bộ nhớ](docs/MEMORY.md)
 
 Bản đọc phổ thông có liên kết từ từng chủ đề đến năm tương ứng và chặng đời của từng người. Website công khai giữ R24. Các mốc bên dưới ghi lại lịch sử phát triển.

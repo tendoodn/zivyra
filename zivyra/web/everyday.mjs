@@ -451,7 +451,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
         n === 1
           ? 'Đây là phong tục để tham khảo. Chọn nhà còn cần xem đường đi, ánh sáng và khả năng chi trả. Chọn người đồng hành thì hãy nhìn cách họ giữ lời lúc khó khăn.'
           : n === 2
-            ? 'Một chiều nào đó, khi con cháu tự thu xếp được một việc mà trước kia cả nhà phải đợi mình về, hãy cứ ngồi lại uống hết chén trà. Được cần đến là một niềm vui. Thấy người mình thương tự lo được cho mình cũng là một niềm vui khác.'
+            ? 'Có thể một chiều nào đó, người bạn từng dìu dắt tự thu xếp được việc mà trước kia phải đợi bạn về. Hãy cứ ngồi lại uống hết chén trà. Được cần đến là một niềm vui. Thấy người mình thương tự lo được cho mình cũng là một niềm vui khác.'
             : '',
       );
     }),

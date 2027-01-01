@@ -1,3 +1,9 @@
+# ZIVYRA · R53
+
+Đã thêm 42 lời luận theo tuổi và chặng đời cho ba sách, giữ tám mục và engine R52. Xem [QA R53](R53-QA.md) và [tiếp tục R54](../PROMPT-R54.md). Gói bàn giao có sáu trích đoạn ở qa/doc-lien.md, đối chiếu Git tại git.log và bản vá complete.patch. Ưu tiên tiếp theo là sửa những câu mở lặp và nối tháng với năm. Giữ R24, FREE ONLY và HOLD dữ liệu theo quyết định R51.
+
+## Lịch sử trước R53
+
 # Bộ nhớ bàn giao ZIVYRA · Thiên Thư
 
 ## R52 · Ba sách dễ đọc

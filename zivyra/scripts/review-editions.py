@@ -54,7 +54,7 @@ for n, book in enumerate(['Tron-Doi', 'Duyen-Phan', 'Gia-Dinh', 'Gia-Dinh-4', 'G
         notes.append(f'### {count}. {who} · {b[0][1]} · {similarity(a):.0%} → {similarity(b):.0%}')
         for j, year in enumerate((y, y+12)):
             notes.append(f'**{year} · {b[j][0]} tuổi mụ**')
-            notes.append('- R51 · ' + a[j][2] + '\n- R52 · ' + b[j][2])
+            notes.append(f'- {previous.parent.name} · ' + a[j][2] + f'\n- {current.parent.name} · ' + b[j][2])
 assert count == 12
 (current / 'ra-soat.md').write_text('\n\n'.join(notes) + '\n')
 print('PASS 12 review positions, 1350 annual entries, 1170 comparisons')

@@ -373,7 +373,7 @@ function familyReturn(c, a) {
   const topic = prior.age < 16 ? child[before] : areas[before];
   const intro = [
     'Năm ' + prior.year + ', việc này còn gắn với ' + topic,
-    'Hồi ' + prior.age + ' tuổi, bạn nhìn việc này từ góc độ ' + topic,
+    'Hồi ' + prior.age + ' tuổi, điều cần cân nhắc thêm là ' + topic,
     'Lần trước, vào năm ' + prior.year + ', còn phải xét đến ' + topic,
     'Ở tuổi ' + prior.age + ', trọng tâm của cả chặng là ' + topic,
   ][sceneIndex(a.age) % 4];

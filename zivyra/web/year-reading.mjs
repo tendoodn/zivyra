@@ -1,3 +1,4 @@
+import { crossing } from './life-crossings.mjs';
 // The yearly chapter follows the same branch as the dated entry in part 3.
 // Here the emphasis is on consequences and a test for the decision.
 import { ids, valid, focus } from './essays.mjs';
@@ -232,7 +233,8 @@ export function annual(c, year, now, illustrate) {
           : '';
   const start = age >= 60 ? 3 : bearing.includes('Kỵ') ? 1 : past || bearing.includes('Khoa') ? 2 : 0;
   const examples = [...forks[i].slice(start), ...forks[i].slice(0, start)];
-  const detail = past ? '' : examples.find((text) => illustrate(text));
+  const specific = !past && crossing(i, long, age);
+  const detail = past ? '' : (specific && illustrate(specific)) || examples.find((text) => illustrate(text));
   const check = detail ? '' : illustrate(measures[i]);
   return [
     head + opening,
