@@ -4,7 +4,7 @@ import { house, majors } from './reading.mjs';
 import { names } from '../src/vn-tables.mjs';
 
 // A recurring trait of Mệnh, first at home, then in work, intimacy and retirement.
-const portraits = [
+export const portraits = [
   null,
   [
     'thích chia việc cho cả nhóm',

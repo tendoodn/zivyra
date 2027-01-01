@@ -49,7 +49,7 @@ export function monthlyPosition(c, date) {
   const seat = (first + date.month - 1) % 12;
   return { a, first, p: c.palaces[seat], marks: overlay(c, a.stem).filter((x) => x.branch === seat) };
 }
-const practical = {
+export const practical = {
   命宫: [
     'tự chọn việc vừa sức',
     'Trước khi nhận thêm trách nhiệm, nên dành một buổi làm thử phần khó nhất. Thời gian thực bỏ ra sẽ cho biết mình có thể giữ lời đến đâu.',

@@ -1,3 +1,4 @@
+import { gatePair } from './gate-pairs.mjs';
 import { names } from '../src/vn-tables.mjs';
 import { vn } from './labels.mjs';
 
@@ -48,7 +49,7 @@ export function gateStars(p, opposite, history) {
   }
   const flag = p.tuan && p.triet ? 'Tuần và Triệt' : p.triet ? 'Triệt' : 'Tuần';
   const column = p.tuan && p.triet ? 2 : p.triet ? 1 : 0;
-  return local.map(s => {
+  const individual = local.map(s => {
     const head = names[s.ref] + (s.brightness ? ' (' + vn(s.brightness).toLowerCase() + ')' : '') + ' gặp ' + flag;
     const key = s.ref + '/' + column;
     const first = history?.get(key);
@@ -60,4 +61,5 @@ export function gateStars(p, opposite, history) {
     history?.set(key, p.id);
     return head + '. ' + readings[s.ref][column];
   }).join(' ');
+  return [individual, gatePair(p)].filter(Boolean).join(' ');
 }

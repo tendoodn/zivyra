@@ -1,7 +1,8 @@
+import { everyday } from './everyday.mjs';
 import { gateStars } from './gate-stars.mjs';
 import { gateReading } from './gates.mjs';
 import { linkYears, pairYears } from './year-links.mjs';
-import { passage, sameYear, legacy, pairWindow, personalChoice } from './turning-points.mjs';
+import { yearTurn, passage, sameYear, legacy, pairWindow, personalChoice } from './turning-points.mjs';
 import { caseReading, sharedCase, season, starNotes, chronicle } from './casebook.mjs';
 import { byAge, scene, thread, task } from './life-stages.mjs';
 import { connectMonths, monthIntro, monthlyPages, decadeTheme } from './period-reading.mjs';
@@ -30,7 +31,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R49 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R50 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -181,7 +182,7 @@ function annualPage(c, a, firstYear) {
   return block(
     heading(a) + ' · ' + subjects[ids.indexOf(p.id)],
     expand(
-      bridge,
+      yearTurn(c, a) || bridge,
       revisit || detail,
       layer,
       child
@@ -459,7 +460,7 @@ export function life(c, reading, age, months) {
   if (pages[6][1].length === 13) pages[6][0] = "Mười ba tháng âm lịch, từng tháng";
   pages[6][2] = y ? monthIntro(y, months) : 'Chọn tuổi mụ hợp lệ để xem tháng.';
   pages.push(['Bảy bước tự đọc lá số', guide(c, age)]);
-  return pages;
+  return everyday(pages, [c], ['Bạn'], false, y, months, introOrder, colors);
 }
 export function together(charts, labels, family, start, months) {
   if (charts.some((c) => c.engineVersion !== 'vn-lasotuvi-ace8379-r03')) return null;
@@ -733,7 +734,7 @@ export function together(charts, labels, family, start, months) {
           (a.age < 21 || a.age >= 60 ? 'cần chú ý ' + byAge(k, a.age) : caution(k)) +
           '.';
       if (change) text = change + text[0].toLowerCase() + text.slice(1);
-      return { text: lead + text, note: annualNote(c, a), l, k, p };
+      return { text: lead + text, turn: yearTurn(c, a), note: annualNote(c, a), l, k, p };
     });
     const directions = pairs
       .flatMap(([a, b]) => [
@@ -807,9 +808,16 @@ export function together(charts, labels, family, start, months) {
             '.';
       }
     }
+    const handovers = new Map();
+    rows.forEach(({turn}, i) => {
+      if (!turn) return;
+      if (!handovers.has(turn)) handovers.set(turn, []);
+      handovers.get(turn).push(labels[i]);
+    });
+    const changes = Array.from(handovers, ([turn, people]) => people.join(' và ') + ' · ' + turn);
     return block(
       y + ' · ' + can[(y - 4) % 10] + ' ' + chi[(y - 4) % 12],
-      expand(...rows.map((x) => x.text), theme),
+      expand(...rows.map((x) => x.text), ...changes, theme),
       note((_, i) => rows[i].note),
     );
   }
@@ -1006,7 +1014,7 @@ export function together(charts, labels, family, start, months) {
   connectMonths(pages, charts, labels, start, months);
   if (pages[6][1].length === 13) pages[6][0] = "Mười ba tháng âm lịch, từng tháng";
   pages[6][2] = monthIntro(start, months);
-  return pages;
+  return everyday(pages, charts, labels, family, start, months, introOrder, colors);
 }
 export function reader(root, name, subtitle, pages, node, index = 0) {
   const top = node('div', undefined, 'book-head'),
@@ -1014,7 +1022,8 @@ export function reader(root, name, subtitle, pages, node, index = 0) {
     appendix = node('div', undefined, 'appendix'),
     article = node('article'),
     steps = node('div', undefined, 'steps');
-  top.append(node('p', 'Thiên Thư · ' + name, 'eyebrow'), node('h2', name), node('p', subtitle));
+  const plainSubtitle = subtitle.split(/  ·  |   \/   /).map(x=>x.split(' · Mệnh ')[0]).filter(x=>! /^(Mệnh |Can |An sao |.* cục$)/i.test(x)).join(' · ');
+  top.append(node('p', 'Thiên Thư · ' + name, 'eyebrow'), node('h2', name), node('p', pages.plain ? plainSubtitle : subtitle));
   const actions = node('div', undefined, 'book-actions');
   const print = node('button', 'In hoặc lưu PDF · A5', 'secondary');
   print.type = 'button';
@@ -1029,20 +1038,37 @@ export function reader(root, name, subtitle, pages, node, index = 0) {
     study.onclick = () => open(guideIndex);
     actions.append(study);
   }
+  if (pages.plain) {
+    const easy = node('button', 'In sách dễ đọc · A5', 'plain-print');
+    easy.type = 'button';
+    easy.onclick = () => printVolume(true);
+    actions.append(easy);
+    print.textContent = 'In bản tra cứu · A5';
+  }
   actions.append(print);
   top.append(actions, node('small', 'In toàn sách trên thiết bị. Bản in có thông tin riêng tư.', 'hint'));
   const label = (i) => (i >= 8 ? 'Phụ lục' : i ? 'Phần ' + i : 'Mở đầu');
-  function write(container, i, paper = false) {
+  function write(container, i, paper = false, plain = !paper) {
+    const simple = plain && pages.plain?.parts[i];
     container.replaceChildren(node('small', label(i), 'rubric'), node('h3', pages[i][0]));
-    if (pages[i][2]) container.append(...pages[i][2].split('\n\n').map((t) => node('p', t, 'book-lead')));
-    for (const [n, part] of pages[i][1].entries()) {
+    if (simple) container.append(node("p", pages.plain.leads[i], "book-lead"));
+    else if (pages[i][2]) container.append(...pages[i][2].split('\n\n').map((t) => node('p', t, 'book-lead')));
+    for (const [n, original] of pages[i][1].entries()) {
+      const part = simple ? simple[n] : original;
       const section = node('section', undefined, 'passage');
       const heading = node('h4', (i === 0 ? String(n + 1).padStart(2, '0') + ' · ' : '') + part.title);
       section.append(heading, ...part.text.split('\n\n').map((t) => node('p', t)));
       if (part.note) section.append(node('p', 'Căn cứ · ' + part.note, 'hint'));
-      if (part.jump) {
-        const [ch, partIndex] = part.jump;
-        const dest = pages[ch][1][partIndex];
+      if (simple && !paper) {
+        const more = node('details');
+        more.append(node('summary', 'Xem căn cứ và lời luận chi tiết'), node('strong', original.title),
+          ...original.text.split('\n\n').map(t=>node('p', t)));
+        if (original.note) more.append(node('p', original.note, 'hint'));
+        section.append(more);
+      }
+      if (original.jump) {
+        const [ch, partIndex] = original.jump;
+        const dest = (simple && pages.plain.parts[ch] || pages[ch][1])[partIndex];
         const link = node(
           paper ? 'small' : 'button',
           label(ch) + ' · ' + dest.title + (paper ? '' : ' →'),
@@ -1055,23 +1081,24 @@ export function reader(root, name, subtitle, pages, node, index = 0) {
     }
     if (!paper) container.append(node('p', source + '.', 'hint'));
   }
-  print.onclick = () => {
+  print.onclick = () => printVolume(false);
+  function printVolume(plain) {
     const volume = node('div', undefined, 'volume');
     const cover = node('section', undefined, 'cover');
     cover.append(
       node('small', 'Z I V Y R A    /    T H I Ê N   T H Ư'),
       node('h1', name),
-      node('p', subtitle),
-      node('p', source, 'hint'),
+      node('p', plain ? plainSubtitle : subtitle),
+      node('p', plain ? 'Bản dễ đọc · Các ví dụ để tham khảo, không phải lời tiên đoán.' : source, 'hint'),
     );
     const index = node('ol');
     for (const [i, [name]] of pages.slice(0, 8).entries())
       index.append(node('li', label(i) + '   ·   ' + name));
     cover.append(index);
     volume.append(cover);
-    for (let i = 0; i < pages.length; i++) {
+    for (let i = 0; i < (plain ? 8 : pages.length); i++) {
       const chapter = node('article');
-      write(chapter, i, true);
+      write(chapter, i, true, plain);
       volume.append(chapter);
     }
     document.body.append(volume);

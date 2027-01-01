@@ -1,0 +1,19 @@
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/app.js       1.1mb ⚠️
+  .dist-staging/worker.js  901.0kb
+
+⚡ Done in 6909ms
+Pages loopback 3011
+PASS Sach-Duyen-Phan 8 sections 96 pages 32511 tokens separated by whitespace
+PASS Sach-Gia-Dinh 8 sections 122 pages 42590 tokens separated by whitespace
+PASS Sach-Tron-Doi 8 sections 70 pages 22429 tokens separated by whitespace
+PASS
+360 142 links
+768 142 links
+1440 142 links
+PASS
+PASS
+PASS

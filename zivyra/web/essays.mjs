@@ -48,7 +48,7 @@ export const action = (c, p) =>
   focus(c, p)
     .map((s) => domains[p.id].motifs[s.ref - 1])
     .join(' và ');
-const careers = [
+export const careers = [
   'điều hành, quản lý đội ngũ',
   'kiểm soát chất lượng, pháp chế',
   'chăm sóc khách hàng, dịch vụ',
@@ -64,7 +64,7 @@ const careers = [
   'quản lý hiện trường, xử lý sự cố',
   'tái cơ cấu, phát triển sản phẩm mới',
 ];
-const income = [
+export const income = [
   'điều phối một nhóm cùng chịu trách nhiệm về kết quả',
   'kiểm tra những điều khoản người khác dễ bỏ qua',
   'giữ khách quen nhờ chất lượng phục vụ',
@@ -80,7 +80,7 @@ const income = [
   'đảm đương việc khó có thời hạn rõ ràng',
   'sửa một cách làm đã không còn hiệu quả',
 ];
-const love = [
+export const love = [
   'được dự phần vào những quyết định lớn',
   'sự thủy chung và ranh giới rõ với người ngoài',
   'cảm giác được chiều chuộng khi mỏi mệt',

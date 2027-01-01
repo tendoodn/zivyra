@@ -8,7 +8,7 @@ import { names } from '../src/vn-tables.mjs';
 import { monthlyPosition, monthsAt } from './period-reading.mjs';
 import { overlay } from './method.mjs';
 import { period } from '../src/interpretation.mjs';
-const cases = [
+export const cases = [
   [
     'Tâm tính khi phải tự quyết',
     'Ngày thường, một người có thể rất dễ chiều vì những việc trước mắt chưa chạm đến điều họ quý. Đến lúc phải chọn giữa một chỗ đứng đã quen và một đường đi do mình tự mở, nết người mới lộ rõ. Ở lại vì còn muốn theo nghề khác hẳn ở lại vì ngại phụ lòng người đã cất nhắc.',

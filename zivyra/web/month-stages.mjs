@@ -1,7 +1,7 @@
 // Editorial examples only. The caller supplies the actual minor seat and lunar age.
 import { vn } from './labels.mjs';
 
-const scenes = {
+export const scenes = {
   父母: [
     'Khi có điều khó kể ở lớp, trẻ thường dễ mở lời trong lúc cùng cha mẹ làm một việc quen hơn là khi cả nhà ngồi chờ nghe giải thích.',
     'Nếu ý cha mẹ khác với nghề mình chọn, hãy đưa về nhà một kế hoạch có thời hạn thử và phần chi phí mình tự lo được.',

@@ -13,7 +13,7 @@ a:hover,a:focus,section:target h2{color:white;background:#41331d}
 article{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}
 p{margin:0;padding:22px;background:#1d1915;border:1px solid #413626;border-radius:10px}
 section{padding-top:30px}span{display:block;font-size:14px;margin-bottom:10px}
-</style><main id="top"><small>ZIVYRA　 ·　 ĐỐI CHIẾU R49</small>
+</style><main id="top"><small>ZIVYRA　 ·　 ĐỐI CHIẾU R50</small>
 <h1>Khi cung tháng gặp tiểu hạn năm</h1>
 Chọn một cung để đọc cùng một tình huống qua bốn lứa tuổi. Các ví dụ giả định dùng năm 2027 để minh họa cách viết. Tuổi mụ trong sách được tính từ năm sinh âm lịch của từng người.
 <div>${ids.map((id,i)=>'<a href="#c'+i+'">'+vn(id)+'</a>').join('')}</div>`);

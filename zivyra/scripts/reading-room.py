@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 root = Path(sys.argv[1])
 page = """<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>Thư phòng · Thiên Thư R49</title>
+<title>Thư phòng · Thiên Thư R50</title>
 <style>
 *{box-sizing:border-box}html{background:#100f0d;color:#efe7d7;color-scheme:dark;scroll-padding:4.8rem}
 body{font:19px/1.75 Georgia,serif;margin:0 auto;max-width:45rem;padding:0 5% 30vh;box-sizing:content-box;overflow-wrap:anywhere}
@@ -44,7 +44,7 @@ with sync_playwright() as p:
           return document.body.innerHTML
         }""",i)
     tab.set_content(page+'</html>')
-    assert tab.locator('article').count()==26
+    assert tab.locator('article').count()==(24 if "--plain" in sys.argv else 26)
     assert tab.evaluate("[...document.links].every(a=>document.getElementById(a.hash.slice(1)))")
     for w in [360,768,1440]:
         tab.set_viewport_size({'width':w,'height':900})

@@ -10,7 +10,7 @@ nav{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0}a{padding:6px 12px;text-de
 a:hover,a:focus{background:#4d371c}section{padding:8px 0 30px}section:target h2{color:#f7ce75}
 details{padding:16px;margin:12px 0;border:1px solid #463823;border-radius:10px;background:#1b1814}summary{cursor:pointer;font-weight:600}
 p{padding-top:14px;border-top:1px solid #41372b}section>a{display:inline-block;margin-top:9px}
-</style><main id="top"><small>ZIVYRA　·　ĐỐI CHIẾU R49</small>
+</style><main id="top"><small>ZIVYRA　·　ĐỐI CHIẾU R50</small>
 <h1>Tuần và Triệt trên 12 cung</h1>
 Chọn cung để đọc ba thế án ngữ. Theo lối luận đang thử, Tuần thiên về sự chậm tỏ, Triệt thiên về chỗ phải đổi cách. Cần xem cùng chính tinh, các sao hội chiếu và hoàn cảnh thực. Đây là ví dụ tham khảo văn hóa.
 <nav>${ids.map((id,i)=>'<a href="#c'+i+'">'+vn(id)+'</a>').join('')}</nav>`);

@@ -5,7 +5,7 @@ import { names } from '../src/vn-tables.mjs';
 import { principal } from '../src/editorial.mjs';
 import { overlay } from './method.mjs';
 
-const turns = [
+export const turns = [
   [
     'Một lần chọn lớp, chọn thầy cũng là lúc đứa trẻ tập phân biệt ý mình với điều người lớn mong. Nếu đã theo một môn cả học kỳ mà không tiến, hãy để em tự chỉ ra chỗ vướng trước khi người nhà tìm lớp khác. Biết nói mình chưa hiểu từ đâu là bước đầu của sự tự lập.',
     'Bạn bè thường trở thành tấm gương đầu tiên khi một người trẻ muốn tự biết sức mình. Cùng ôn một kỳ thi, có em học rất nhanh khi được giảng lại cho bạn, nhưng lại mất tự tin lúc so điểm. Hãy nhìn vào bài em đã tự sửa được sau hôm ấy.',
@@ -389,3 +389,51 @@ export function personalChoice(c, p, stages) {
     d ? 'Trong phần 3, xem lại vận ' + vn(p.id) + ' từ ' + year(c, d) + ' đến ' + (year(c, d) + 9) + '.' : '',
   );
 }
+
+// Annual reading at either end of a recorded decade. Compare only the same natal seat.
+export function yearTurn(c, a) {
+  const d = c.palaces[a.decade];
+  if (!d || !d.decade.includes(a.age)) return '';
+  const entering = a.age === d.decade[0];
+  const adjacent = c.palaces.find(x => entering
+    ? x.decade[1] === a.age - 1 : x.decade[0] === a.age + 1);
+  const p = c.palaces[a.minor];
+  const from = entering ? adjacent : d;
+  const to = entering ? d : adjacent;
+  const change = entering
+    ? 'Năm ' + a.year + ' mở vận ' + vn(d.id) + '. ' +
+      (from ? 'Sau chặng đặt nặng ' + issue(from) + ', điều cần dành chỗ trong lịch sống là ' + issue(d) + '.'
+        : 'Đây là chặng đầu tiên được ghi trên lá số.')
+    : 'Năm ' + a.year + ' khép vận ' + vn(d.id) +
+      (to ? ' trước khi sang vận ' + vn(to.id) + ' năm ' + (a.year + 1) : '') + '.';
+  const marks = stem => overlay(c, stem).filter(m => m.branch === p.branch);
+  const annual = marks(a.stem);
+  const decade = marks(d.stem);
+  const evidence = [];
+  for (const m of annual) {
+    const same = decade.find(x => x.ref === m.ref);
+    if (!same) continue;
+    evidence.push(same.label === m.label
+      ? names[m.ref] + ' tại ' + vn(p.id) + ' cùng hóa ' + m.label + ' theo can vận và can năm. Đây là một chủ đề được nhấn lại.'
+      : names[m.ref] + ' tại ' + vn(p.id) + ' hóa ' + same.label + ' theo can đại vận, nhưng hóa ' + m.label + ' theo can năm. Cần xét riêng việc của năm trong bối cảnh cả chặng.');
+  }
+  const step = a.age < 18
+    ? (entering ? 'Người lớn nên cùng trẻ bàn về ' : 'Người lớn nên cùng trẻ nhìn lại ') + issue(p) + '.'
+    : turnScenes[ids.indexOf(p.id)][entering ? 0 : 1];
+  return [change, ...evidence, 'Tiểu hạn năm ' + a.year + ' ở ' + vn(p.id) + '. ' + step].join(' ');
+}
+
+export const turnScenes = [
+  ['Hãy thử tự quyết một việc trước đây vẫn đợi người khác gật đầu, rồi tự chịu phần sửa nếu chưa ổn.', 'Điều đáng mang theo là cách mình đã học được để tự quyết, kể cả khi không còn người quen đứng sau.'],
+  ['Một cuộc nói chuyện sớm với cha mẹ về phần mình có thể thu xếp sẽ giúp đôi bên khỏi chờ nhau đoán ý.', 'Nên trở lại lời hẹn với người lớn còn dang dở, định một ngày cụ thể hoặc nói rõ điều đã thay đổi.'],
+  ['Giữ một buổi đều đặn cho việc giúp lòng lắng xuống trước khi lịch mới bị lấp kín.', 'Có điều đã giải quyết xong từ lâu mà mình vẫn tự trách. Hãy phân biệt phần còn sửa được với phần đã làm hết sức.'],
+  ['Trước khi đổi chỗ ở, nên thử nhịp đi lại của cả nhà vào một ngày bận nhất.', 'Hãy kiểm lại phần sửa chữa, tiền đặt trước và giấy tờ còn chờ xác nhận để việc nhà cũ khỏi kéo dài sang chặng mới.'],
+  ['Việc đầu tiên đáng nhận là việc cho phép mình học một kỹ năng sẽ còn dùng nhiều năm sau.', 'Trước khi đổi vai trò, hãy bàn giao cả những ngoại lệ chỉ người làm lâu mới biết. Đó thường là chỗ người sau cần nhất.'],
+  ['Lần hợp tác đầu nên đủ nhỏ để hai bên thấy cách người kia xử lý một lời hẹn bị lỡ.', 'Nên trả lời dứt điểm những lời nhờ cậy còn bỏ ngỏ để người cùng làm kịp tìm cách khác.'],
+  ['Nếu muốn thử sức nơi khác, hãy giữ một đầu mối ở nơi cũ cho đến khi tự lo được việc thường ngày.', 'Trước khi kết thúc một đợt đi xa, cần nói rõ ai sẽ tiếp tục những việc mình đã nhận tại nơi đến.'],
+  ['Chừa giờ nghỉ trong lịch mới ngay từ tuần đầu để biết sức mình có theo lâu dài được không.', 'Nhìn lại những đợt phải nghỉ bù sẽ giúp mình biết việc nào cần có người thay trong chặng tới.'],
+  ['Theo dõi một kỳ thu chi trọn vẹn trước khi nhận thêm khoản phải trả đều đặn.', 'Nên đối chiếu số tiền đã nhận, số còn chờ và khoản đã hứa chi để biết thực sự còn bao nhiêu cho dự định sau.'],
+  ['Hãy giao cho người trẻ một phần việc có thể tự chọn cách làm rồi cùng hẹn ngày xem kết quả.', 'Lúc kết thúc một chặng dìu dắt, nên để người học tự làm lại một lần mà mình chỉ đứng bên khi cần.'],
+  ['Điều nên bàn sớm với người bạn đời là lịch mới sẽ lấy đi khoảng thời gian nào hai người từng có với nhau.', 'Hãy xem lại thỏa thuận từng đặt ra lúc bận nhất. Có phần một người chỉ nhận làm tạm mà đến nay vẫn chưa được chia lại.'],
+  ['Khi gia đình có việc chung, nên hỏi từng người có thể góp thời gian hay chi phí trước khi chia phần.', 'Anh em nên xác nhận những khoản đã ứng và phần chăm nom đã thay nhau gánh để tránh thiệt thòi âm thầm.'],
+];

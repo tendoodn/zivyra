@@ -1,0 +1,16 @@
+f9d3ac31967d92537badad3100e755296b0dfd18 c917b38a2fb3f9bc805ffd52706a0089c64e9bf6 77bbddc1ed389d19d09e31632c2a57101f6a31ab
+f9d3ac31967d92537badad3100e755296b0dfd18	refs/heads/dev/zivyra-r01-foundation
+dist/NOTICE.txt: OK
+dist/_headers: OK
+dist/_routes.json: OK
+dist/_worker.js: OK
+dist/app.js: OK
+dist/icon.svg: OK
+dist/index.html: OK
+dist/manifest.webmanifest: OK
+dist/serif-vi.woff2: OK
+dist/styles.css: OK
+dist/sw.js: OK
+dist/worker.js: OK
+Filesystem      1B-blocks       Used Available Use% Mounted on
+overlay        8417406976 7679074304 292061184  97% /

@@ -1,0 +1,35 @@
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/app.js       1.1mb ⚠️
+  .dist-staging/worker.js  901.0kb
+
+⚡ Done in 1593ms
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+_routes.json 55 gzip 69
+_worker.js 1247 gzip 625
+app.js 1107989 gzip 321069
+icon.svg 380 gzip 251
+index.html 27693 gzip 8261
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 30138 gzip 7707
+sw.js 1767 gzip 856
+worker.js 922631 gzip 286404
+total bytes 2154242
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
+✔ 24 cặp, ba trạng thái và hai thứ tự sao (4.682394ms)
+✔ Chỉ nối năm đầu và cuối vận có thật (16.494669ms)
+✔ Sách ba thế hệ gắn đúng năm chuyển vận (294.803625ms)
+✔ Ba bản phổ thông đủ từng mục và không buộc người đọc giải mã thuật ngữ (381.455605ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3488.036174
+PASS

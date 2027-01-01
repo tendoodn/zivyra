@@ -96,7 +96,7 @@ export function jointReading(c, p) {
   if (!conjunctions[pair]) return '';
   const where =
     p === source
-      ? 'đồng cung tại ' + title(p)
+      ? 'đồng cung ở ' + title(p)
       : 'cùng chiếu từ ' + title(source) + ' về ' + vn(p.id) + ' vô chính diệu';
   const lead = stars.map(starName).join(' và ') + ' ' + where + '. ';
   if (p !== source) {
