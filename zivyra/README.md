@@ -1,4 +1,8 @@
-**R49 · Nhánh phát triển** · [Báo cáo](docs/R49-QA.md) · [Tiếp tục R50](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+**R50 · Nhánh phát triển** · [Báo cáo](docs/R50-QA.md) · [Tiếp tục R51](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Ba bản phổ thông A5 dài 70, 96 và 122 trang theo hồ sơ mẫu. Năm bản A5 có căn cứ phục vụ đối chiếu. Đối chiếu chín chặng đời trên mỗi bản in bằng scripts/compare-ages.py. Chưa triển khai R50.
+
+**R49** · [Báo cáo](docs/R49-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Năm bản sách A5 dùng hồ sơ mẫu. Đối chiếu chín chặng đời trên mỗi bản in bằng scripts/compare-ages.py. Chưa triển khai R49.
 
