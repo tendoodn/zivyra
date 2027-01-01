@@ -475,6 +475,15 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
         .join('\n\n');
     }
   readingPaths(parts, charts, labels, year, decades);
+  // Link by lunar year, including the extra month and the turn at Tết.
+  for (const [n, item] of parts[6].entries()) {
+    const date = months[n];
+    if (!date || !year || !charts.some(c => monthlyPosition(c,date))) continue;
+    const ch = date.year < year ? 4 : 5;
+    const index = date.year - year + (ch === 4 ? 3 : 0);
+    const target = parts[ch][index];
+    if (target && target.title === String(date.year)) item.paths = [{ch,n:index,names:[]}];
+  }
   Object.defineProperty(pages, 'plain', { value: { parts, leads } });
   return pages;
 }

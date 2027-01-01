@@ -1,3 +1,9 @@
+# ZIVYRA · R54
+
+Đã nối từng tháng về đúng năm âm lịch và bổ sung 42 tình huống tháng theo chủ đề năm hoặc tuổi. [QA R54](R54-QA.md) · [Tiếp tục R55](../PROMPT-R55.md). Giữ R24, FREE ONLY và HOLD dữ liệu R51. Ưu tiên tiếp theo là sửa câu chuyển dài và đọc liền tháng, năm, đại vận. Trong gói có git.log, complete.patch, qa/doc-lien.md và qa/ra-soat.md.
+
+## Lịch sử trước R54
+
 # ZIVYRA · R53
 
 Đã thêm 42 lời luận theo tuổi và chặng đời cho ba sách, giữ tám mục và engine R52. Xem [QA R53](R53-QA.md) và [tiếp tục R54](../PROMPT-R54.md). Gói bàn giao có sáu trích đoạn ở qa/doc-lien.md, đối chiếu Git tại git.log và bản vá complete.patch. Ưu tiên tiếp theo là sửa những câu mở lặp và nối tháng với năm. Giữ R24, FREE ONLY và HOLD dữ liệu theo quyết định R51.

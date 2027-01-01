@@ -192,10 +192,10 @@ export function annual(c, year, now, illustrate) {
       : long?.decade[1] === age
         ? 'Vào năm cuối của chặng này'
         : long === p
-          ? 'Suốt chặng này và nhất là năm nay'
+          ? 'Riêng năm ' + year + ', cũng là lúc chủ đề của cả chặng trở nên rõ nhất'
           : year === now
             ? 'Năm nay'
-            : 'Trong năm này';
+            : 'Năm ' + year;
   // Select the actual host when an annual transformation falls on a natal
   // principal. Otherwise the first portrait anchors the year.
   const subjects = choices(c, p);

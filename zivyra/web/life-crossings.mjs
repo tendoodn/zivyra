@@ -53,3 +53,58 @@ export function crossing(k, decade, age) {
   }[k];
   return cases[k][ids.indexOf(decade.id)];
 }
+
+// The month supplies the decision, the year supplies the reason for it.
+const monthCases = {
+  4: [
+    'Nếu có hai hướng nghề, dành một buổi thử phần khó nhất của mỗi việc. Khi không còn ai góp ý bên cạnh, bạn sẽ nhận ra cách làm nào mình còn muốn theo.',
+    'Nếu đang lo việc của cha mẹ, trước khi đổi ca hãy đánh dấu những buổi cần có mặt ở nhà. Một lịch làm đều có thể quý hơn khoản phụ cấp phải đánh đổi bằng những lần xin nghỉ.',
+    'Cuối mỗi tuần, ghi lại việc khiến mình thấy có ích ngay cả khi không ai khen. Đó là phần nghề đáng giữ nếu bạn sắp đổi chỗ làm.',
+    'Nếu làm việc tại nhà, hãy thử ấn định giờ cất máy. Cả nhà dễ tôn trọng giờ bạn cần tập trung hơn khi biết lúc nào bạn thật sự rảnh.',
+    'Chọn một việc từng phải nhờ người khác sửa. Lần này hãy tự làm lại rồi nhờ họ chỉ ra đúng điểm còn thiếu trước khi nhận thêm trách nhiệm.',
+    'Một lần bàn giao lúc có người nghỉ sẽ cho thấy cả nhóm đang phụ thuộc vào ai. Hãy cùng họ ghi lại bước mà chỉ mình họ biết làm.',
+    'Nếu nhận lời đi làm xa, xin xem trước lịch một tuần bình thường. Lúc tan ca mà đã hết chuyến xe về, mọi tính toán về giờ giấc đều phải làm lại.',
+    'Trước khi nhận thêm việc, hãy giữ nguyên giờ ăn và giờ ngủ trên lịch. Phần còn trống mới là thời gian thực sự có thể hứa với người khác.',
+    'Nếu nhận việc theo đợt, thỏa thuận cả ngày nghiệm thu và ngày thanh toán. Hoàn thành sớm chưa chắc đã giúp bạn có tiền đúng hạn.',
+    'Hãy để người mới thử xử lý một việc từ đầu đến cuối. Chỗ họ dừng lại thường chính là kinh nghiệm bạn làm theo thói quen nên quên chưa chỉ.',
+    'Nếu một lịch làm mới ảnh hưởng đến người bên cạnh, thử sống theo lịch ấy trọn một tuần trước khi đồng ý lâu dài.',
+    'Nếu làm chung với người thân, hãy ghi rõ cách tính công một buổi làm thay. Lúc thanh toán sẽ không ai phải ngại nhắc chuyện tiền.',
+  ],
+  8: [
+    'Chừa một khoản nhỏ mà bạn có thể tự quyết. Nhìn lại cuối tháng sẽ rõ món nào bạn thực sự muốn và món nào chỉ mua vì nể.',
+    'Nếu đang phụ giúp cha mẹ, hỏi khoản nào cần đúng ngày. Chuyển tiền trước hạn đôi khi đỡ cho người nhà cả một lần phải đi vay tạm.',
+    'Một bữa gặp mặt vừa túi tiền thường dễ tổ chức lần nữa. Chọn mức chi mà hôm sau bạn vẫn vui khi nhớ lại.',
+    'Tách tiền sửa phần hỏng khỏi tiền đổi đồ cho đẹp. Chỉ tính phần còn dư sau sửa chữa khi quyết định mua mới.',
+    'Nếu thu nhập phụ thuộc vào số buổi làm, tính thử tháng có nhiều ngày nghỉ nhất. Dùng mức ấy để cân nhắc khoản trả góp đều đặn.',
+    'Khi góp tiền cùng bạn bè, gửi lại từng khoản đã chi ngay trong ngày. Đừng đợi đến khi mỗi người nhớ một con số khác nhau.',
+    'Ghi cả phí đi lại và tiền ăn ngoài trong một tuần ở nơi mới. Đó là phần dễ bị bỏ sót khi chỉ so hai mức thuê nhà.',
+    'Nếu phải bớt việc để nghỉ, nhìn trước những hóa đơn đến hạn trong thời gian ấy. Biết phần đã đủ giúp bạn yên tâm nghỉ ngơi hơn.',
+    'Mở lại ba lần chi gần nhất cho cùng một việc. Nếu giá mỗi lần vẫn thế mà tổng tiền tăng, điều cần điều chỉnh có thể là số lần mua.',
+    'Nếu muốn hỗ trợ người trẻ, cùng họ định khoản đầu tiên có thể tự lo. Một lần tự trả đúng hẹn có ích hơn nhiều lời dặn tiết kiệm.',
+    'Nếu có quỹ chung, mỗi người thử ghi riêng điều mình nghĩ khoản ấy sẽ dùng vào trước. Hai câu trả lời khác nhau là lý do để bàn lại ngay lúc tiền còn nguyên.',
+    'Khi chia tiền lo việc nhà, hãy tính cả khoản người ở gần đã ứng. Hoàn lại phần ấy trước rồi mới bàn mức góp tiếp theo.',
+  ],
+  10: [
+    'Nếu đang tìm hiểu một người, hãy thử nói thật một điều mình chưa muốn làm. Cách họ đón nhận lời từ chối cho thấy bạn có được là mình khi ở cạnh họ.',
+    'Nếu có lời mời từ gia đình, bàn với người cùng đi trước khi nhận. Một dịp vui dễ mất vui khi người kia biết lịch sau cùng.',
+    'Rủ người mình quý trở lại một nơi từng khiến cả hai thấy dễ nói chuyện. Đôi khi cần một buổi không bị ngắt lời hơn là thêm một lời giải thích.',
+    'Nếu tính chuyện ở chung, thử chia cả việc nhỏ như mua đồ khi sắp hết. Người phải nhớ mọi thứ thường mệt trước cả khi bắt tay vào làm.',
+    'Khi công việc làm lỡ một cuộc hẹn, hãy chủ động thu xếp lần sau. Để người kia nhắc mãi dễ khiến họ tưởng chỉ mình còn mong gặp.',
+    'Khi nghe một chuyện về người mình thương qua bạn bè, hãy để họ kể lại bằng lời của họ trước khi kết luận.',
+    'Nếu hai người ở xa, thống nhất một giờ gọi mà cả hai còn tỉnh táo. Một cuộc trò chuyện ngắn nhưng trọn vẹn thường đáng mong hơn một tối vừa nghe vừa làm việc.',
+    'Khi mệt, có người muốn được hỏi han, có người chỉ cần yên tĩnh. Nói rõ mình cần gì trong tối ấy sẽ tránh một lần hiểu nhầm.',
+    'Nếu đang dành dụm cùng nhau, hãy kể điều mình lo nhất khi phải dùng đến khoản ấy. Phía sau một lần bất đồng về tiền có thể là hai cách tìm sự an tâm.',
+    'Nếu cùng chăm trẻ, hãy đổi lượt một buổi để mỗi người có thời gian riêng. Khi gặp lại, cả hai sẽ có thêm chuyện để kể ngoài việc phải lo.',
+    'Sau một lần làm lành, chọn một điều nhỏ đã hứa và làm đúng vào lần tới. Niềm tin thường trở lại từ lúc người kia thôi phải nhắc.',
+    'Nếu anh chị em nhờ giúp đúng ngày đã hẹn, hãy trao đổi với người bị đổi lịch trước. Được cùng quyết định khác hẳn với được báo tin.',
+  ],
+};
+export function monthCase(month, year, age) {
+  if(age < 21 || !monthCases[month]) return '';
+  if(age>=60) return ({
+    4: age>=80?'Nếu có người hỏi chuyện nghề cũ, kể lại một lần bạn phải làm lại từ đầu. Điều người nghe nhớ có thể là cách bạn đứng dậy sau lần ấy.':'Nếu đang cân nhắc bớt việc, thử dành một buổi cho người khác tự đảm nhiệm. Ghi lại việc nào vẫn cần kinh nghiệm của bạn để bàn giao dần.',
+    8: age>=80?'Khi nhờ mua đồ, giữ một tờ ghi rõ số đã đưa và phần nhận lại. Như vậy bạn vẫn tự liệu được khoản riêng mà không phải hỏi nhiều lần.':'Nếu nguồn thu vừa thay đổi, so ngày tiền về với ngày trả khoản lớn nhất. Đổi hạn thanh toán đôi khi đã đủ giúp bạn tránh một tuần chật vật.',
+    10: age>=80?'Nếu nhớ một người ở xa, nhờ người quen nối một cuộc gọi vào giờ mình thấy khỏe nhất. Một chuyện nhỏ trong ngày cũng đủ mở lời.':'Nếu đang thiếu người trò chuyện, thử hẹn một buổi gặp đều đặn với người bạn thấy dễ tâm tình. Một cuộc hẹn cụ thể thường dễ thành hơn lời hứa lúc nào rảnh sẽ gặp.',
+  })[month];
+  return monthCases[month][year] || '';
+}

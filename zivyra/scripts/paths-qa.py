@@ -23,7 +23,13 @@ with sync_playwright() as p:
             assert book.get_attribute('data-chapter') == str(chapter)
             assert book.locator('article .passage').nth(row).evaluate('e=>e===document.activeElement')
             assert tab.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        book.locator('.toc button').nth(6).click()
+        links = book.locator('article .book-paths [data-chapter="5"]')
+        assert links.count() == 12
+        year = links.last.inner_text().split(' · ')[1].split()[0]
+        links.last.click()
+        assert book.locator('article .passage:focus h4').inner_text() == year
         assert not errors, errors
-        print('PASS', route, width, '2 -> 5 -> 3, focus, width, requests')
+        print('PASS', route, width, '2 -> 5 -> 3 and 6 -> 5, focus, width, requests')
         tab.close()
     browser.close()

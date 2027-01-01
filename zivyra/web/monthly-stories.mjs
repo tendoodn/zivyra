@@ -1,3 +1,4 @@
+import { monthCase } from './life-crossings.mjs';
 // Editorial examples. These never change a seat, a date or a yearly mark.
 import { ids } from './essays.mjs';
 import { relation } from './month-relations.mjs';
@@ -86,6 +87,8 @@ export function monthStory(c, position, date, opening, task, illustrate) {
     );
     return lines.join(' ');
   }
+  const example = monthCase(index, ids.indexOf(yearly.id), a.age);
+  if (example && illustrate(example)) return [...lines, example].join(' ');
   if (child) {
     lines.push('Việc vừa sức với em tháng này là ' + task + '.');
   } else if (yearly === p) {
