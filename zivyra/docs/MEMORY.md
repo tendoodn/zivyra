@@ -1,5 +1,9 @@
 # Bộ nhớ bàn giao ZIVYRA · Thiên Thư
 
+## Ghi nhớ phiên kiểm tra nhẹ sau 5b33175
+
+Khi quota thấp, làm từng việc nhỏ và ghi kết quả ngay sau mỗi việc. Đã đối chiếu bốn tài liệu R51, mã băm manifest và danh mục cục bộ. Đủ 66 tên tệp duy nhất, gồm 60 shard lá số. URL và SHA-256 trong danh mục khớp nguồn và bảng mã băm đã lưu. Tổng dung lượng theo danh mục là 38.577.854.830 byte. Chưa kiểm nội dung 60 shard. Chưa chạy R52. Giữ HOLD quyền sử dụng, nhập và công bố dữ liệu ngoài.
+
 ## R51 · Quyết định dữ liệu có hiệu lực
 
 Giữ nguyên mã nguồn và engine tại `8240635`, website R24, FREE ONLY. Quyết định này thay mọi hướng dẫn cũ về việc mang cả kho lên Cloud hoặc máy bàn.
