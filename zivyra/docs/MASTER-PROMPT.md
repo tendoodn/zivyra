@@ -1,3 +1,9 @@
+# ZIVYRA · R55
+
+Đã biên tập các phần 1, 3, 4, 5, 6. Ba mẫu chính giảm 58 xuống 30 lượt lặp nguyên câu dài. Bản gia đình 5 người còn 132 lượt. Tách ví dụ cho trẻ ở web/growing-up.mjs, giữ engine, R24, FREE ONLY và HOLD dữ liệu R51. Xem [QA R55](R55-QA.md) và [tiếp tục R56](../PROMPT-R56.md). Ưu tiên so sánh lời dặn giữa các thế hệ, tránh gán sẵn hoàn cảnh gia đình. Gói có git.log, complete.patch, qa/doc-lien.md và qa/ra-soat.md.
+
+## Trước R55
+
 # ZIVYRA · R54
 
 Đã nối từng tháng về đúng năm âm lịch và bổ sung 42 tình huống tháng theo chủ đề năm hoặc tuổi. [QA R54](R54-QA.md) · [Tiếp tục R55](../PROMPT-R55.md). Giữ R24, FREE ONLY và HOLD dữ liệu R51. Ưu tiên tiếp theo là sửa câu chuyển dài và đọc liền tháng, năm, đại vận. Trong gói có git.log, complete.patch, qa/doc-lien.md và qa/ra-soat.md.

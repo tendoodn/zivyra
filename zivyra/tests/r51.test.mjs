@@ -86,7 +86,7 @@ test('Sang Tết mới nhắc lại trọng tâm năm, tháng nhuận không đ�
   const window = [...dates.slice(-4), ...monthsAt(2026).slice(0, 8)];
   const rows = life(c, chapters(c), age, window).plain.parts[6];
   assert.deepEqual(
-    rows.flatMap((row, i) => (row.text.includes('điều đáng nhìn kỹ') ? [i] : [])),
+    rows.flatMap((row, i) => (row.text.startsWith('Trong năm ' + window[i].year + ', hãy để ý xem ') ? [i] : [])),
     [0, 4],
   );
   assert.doesNotMatch(rows.map((r) => r.text).join(' '), /Cả năm cần chú ý|tam hợp|tiểu hạn|xung chiếu/i);

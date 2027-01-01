@@ -1,3 +1,4 @@
+import { smallChild, firstStep } from './growing-up.mjs';
 // One situation per life stage and domain. Shared years are printed together.
 import { period } from '../src/interpretation.mjs';
 import { overlay } from './method.mjs';
@@ -386,6 +387,10 @@ function snapshot(c, a, p, n, used, told) {
   const task = moves[place][sceneIndex(a.age)];
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
+  if (a.age < 6) {
+    const intro = smallChild(place).split('. ')[0].replace(/\.$/, '');
+    return yearFocus + intro + '. Người nhà có thể ' + firstStep(place) + '.';
+  }
   const band = sceneIndex(a.age);
   const base = scenes[place][band];
   const alternatives = [base, ...sharedScenes[place][band]];
@@ -399,7 +404,17 @@ function snapshot(c, a, p, n, used, told) {
       band === 0
         ? ['Người nhà có thể ', 'Một cách giúp em là ', 'Lúc này, nên ', 'Để em vững lòng hơn, hãy ']
         : ['Em có thể ', 'Ở tuổi này, em nên ', 'Điều em có thể tự làm là ', 'Một việc em có thể thử là '];
-    return yearFocus + example + opening[(place + c.yearBranch + n) % 4] + task + '.';
+    const start =
+      a.age < 9
+        ? 'Để em quen dần, người nhà nên '
+        : a.age < 12
+          ? 'Lúc em muốn tự làm, người lớn có thể '
+          : a.age < 15
+            ? 'Ở tuổi này, em có thể '
+            : a.age < 18
+              ? 'Trước khi nhờ người lớn quyết hộ, em nên '
+              : 'Khi bắt đầu tự lập, em có thể ';
+    return yearFocus + example + (a.age % 2 ? start : opening[(place + c.yearBranch + n) % 4]) + task + '.';
   }
 
   // A mark in an unrelated house is not an explanation of the current topic.
@@ -508,10 +523,8 @@ export function returnVisit(c, first) {
       'Mười hai năm trước, câu chuyện này đi cùng ' + earlier + '. Nay nó gắn với ' + current + '.',
       'Đặt hai năm cạnh nhau sẽ thấy điều cần cân nhắc đã đổi từ ' + earlier + ' sang ' + current + '.',
     ][now.decade % 3] +
-    ' Nếu trước đây điều quan trọng là ' +
-    before +
-    ', lần này đáng để tâm hơn là ' +
-    after +
-    '.'
+    (first >= 60
+      ? ' Ở tuổi ' + first + ', điều đáng giữ là khả năng ' + after + '.'
+      : ' Từ chỗ ' + before + ', đến tuổi ' + first + ' bạn còn cần ' + after + '.')
   );
 }

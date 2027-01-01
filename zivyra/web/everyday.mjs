@@ -1,3 +1,4 @@
+import { firstStep } from './growing-up.mjs';
 import { monthStory } from './monthly-stories.mjs';
 import {
   followThrough,
@@ -319,11 +320,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
           each(
             (c) =>
               [
-                'Từ nhỏ có thể đã ' +
-                  trait(c, 0) +
-                  '. Người lớn có thể giúp bằng cách cho em tập ' +
-                  ageLine(c, house(c, ids[0]), 8) +
-                  '.',
+                'Từ nhỏ có thể đã ' + trait(c, 0) + '.',
                 'Lúc bất đồng trong nhà, bài học đầu tiên là ' +
                   ageLine(c, house(c, ids[1]), 10) +
                   '. Lớn lên, điều ấy còn cần trong tình cảm, nhất là khi phải ' +
@@ -336,6 +333,8 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
                   '.',
               ][n],
           ),
+          n === 0 &&
+            'Người lớn có thể cho trẻ tự chọn một việc nhỏ rồi đợi em làm trọn, kể cả khi tự tay làm thay sẽ nhanh hơn.',
           growing[n],
         );
       if (i === 3)
@@ -360,7 +359,11 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               return (
                 (group ? '' : span(c, p) + '. ') +
                 (prev
-                  ? 'Ở chặng trước, bạn đã có dịp ' + ageLine(c, prev, a - 1) + '. Sang chặng này, bạn nên '
+                  ? 'Ở chặng trước, bạn đã có dịp ' +
+                    ageLine(c, prev, a - 1) +
+                    '. Sang tuổi ' +
+                    a +
+                    ', bạn nên '
                   : 'Điều đáng tập ở chặng đầu là ') +
                 ageLine(c, p, a + 4) +
                 '.'
@@ -383,7 +386,9 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
           ? row(
               String(y),
               each((c) => annual(c, y, year, illustration)),
-              group && charts.some((c) => valid(y - born(c) + 1)) && sharedYears[i === 4 ? n : n + 3],
+              group &&
+                charts.some((c) => valid(y - born(c) + 1) && y - born(c) + 1 >= 21) &&
+                sharedYears[i === 4 ? n : n + 3],
             )
           : raw;
       }
@@ -396,6 +401,12 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
             const r = monthlyPosition(c, d);
             if (!r) return 'Tháng này ngoài khoảng tuổi có thể đọc.';
             const { a, p } = r;
+            if (a.age < 6) {
+              const k = ids.indexOf(p.id);
+              return d.leapMonth
+                ? 'Tháng nhuận, hãy để ý phản ứng của em khi người nhà ' + firstStep(k) + '.'
+                : 'Người chăm em có thể ' + firstStep(k) + '.';
+            }
             const opening = n === 0 || months[n - 1].year !== d.year;
             return [
               monthStory(c, r, d, opening, ageLine(c, p, a.age), illustration),
@@ -478,11 +489,11 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
   // Link by lunar year, including the extra month and the turn at Tết.
   for (const [n, item] of parts[6].entries()) {
     const date = months[n];
-    if (!date || !year || !charts.some(c => monthlyPosition(c,date))) continue;
+    if (!date || !year || !charts.some((c) => monthlyPosition(c, date))) continue;
     const ch = date.year < year ? 4 : 5;
     const index = date.year - year + (ch === 4 ? 3 : 0);
     const target = parts[ch][index];
-    if (target && target.title === String(date.year)) item.paths = [{ch,n:index,names:[]}];
+    if (target && target.title === String(date.year)) item.paths = [{ ch, n: index, names: [] }];
   }
   Object.defineProperty(pages, 'plain', { value: { parts, leads } });
   return pages;

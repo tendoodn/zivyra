@@ -70,7 +70,7 @@ export function monthStory(c, position, date, opening, task, illustrate) {
   const child = a.age < 18;
   const lines = [];
   if (opening && !child)
-    lines.push('Trong năm ' + date.year + ', điều đáng nhìn kỹ là ' + aim[ids.indexOf(yearly.id)] + '.');
+    lines.push('Trong năm ' + date.year + ', hãy để ý xem ' + aim[ids.indexOf(yearly.id)] + '.');
   if (date.leapMonth) {
     lines.push(
       child
@@ -86,6 +86,14 @@ export function monthStory(c, position, date, opening, task, illustrate) {
             '.',
     );
     return lines.join(' ');
+  }
+  if (index === 9 && !child && ids.indexOf(yearly.id) === 2) {
+    const story = illustrate('Nếu có dịp chỉ một người trẻ làm điều bạn yêu thích, hãy để họ tự làm phần cuối. Lần sau, khi họ đủ tự tin chỉ lại cho người khác, bạn sẽ hiểu vì sao một buổi cùng nhau làm việc nhỏ có thể khiến mình vui lâu đến thế.');
+    if (story) return [...lines, story].join(' ');
+  }
+  if (index === 5 && a.age >= 16 && a.age < 21) {
+    const study = illustrate('Khi chọn bạn học cùng, hãy thử đổi bài cho nhau xem. Người biết chỉ đúng chỗ em còn lúng túng và chịu nghe em góp ý sẽ giúp em đi xa hơn người chỉ đưa sẵn đáp án.');
+    if (study) return [...lines, study].join(' ');
   }
   const example = monthCase(index, ids.indexOf(yearly.id), a.age);
   if (example && illustrate(example)) return [...lines, example].join(' ');

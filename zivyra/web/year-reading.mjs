@@ -1,3 +1,4 @@
+import { smallChild, lookingBack } from './growing-up.mjs';
 import { crossing } from './life-crossings.mjs';
 // The yearly chapter follows the same branch as the dated entry in part 3.
 // Here the emphasis is on consequences and a test for the decision.
@@ -163,19 +164,19 @@ export function annual(c, year, now, illustrate) {
     return (
       head +
       (past
-        ? 'Điều đáng nhớ ở tuổi này là cách người nhà đã đáp lại những lần em cần được dỗ dành.'
-        : 'Ở tuổi này, người nhà nên quan sát lúc em cần nghỉ hay cần được vỗ về. Hãy để em làm quen từng thay đổi nhỏ trong sinh hoạt.')
+        ? [
+            'Ở những tháng đầu, điều người nhà có thể nhớ rõ nhất là giọng nói nào từng giúp em dịu lại.',
+            'Lúc em chưa nói được nhiều, một cái quay mặt đi cũng có thể là cách xin nghỉ.',
+            'Một lần em muốn tự cầm thìa dù còn vụng có thể là dấu hiệu đầu tiên của ý muốn tự làm.',
+            'Lúc bắt đầu chơi cùng bạn, chờ đến lượt mình đã là một điều khó.',
+            'Có những việc em làm được khi ở nhà mà còn ngại thử ở chỗ lạ. Sự khác biệt ấy giúp người lớn hiểu em cần gì để thấy yên tâm.',
+          ][age - 1]
+        : smallChild(i))
     );
   if (age < 21) {
     const scene = past ? '' : illustrate(scenes[p.id][age < 18 ? 0 : 1]);
     const line = ageLine(c, p, age);
-    if (past)
-      return (
-        head +
-        'Đây là lúc em còn học cách ' +
-        line +
-        '. Một lần chưa làm được khi ấy ít nói lên khả năng về sau bằng việc em có được chỉ lại và tự làm lần nữa.'
-      );
+    if (past) return head + 'Đây là lúc em còn học cách ' + line + '. ' + lookingBack(i);
     return [
       head + (age < 16 ? 'Việc người lớn nên để em tự thử là ' : 'Bước đáng thử trong năm là ') + line + '.',
       scene,
@@ -191,36 +192,37 @@ export function annual(c, year, now, illustrate) {
       ? 'Bước vào chặng mười năm mới'
       : long?.decade[1] === age
         ? 'Vào năm cuối của chặng này'
-        : long === p
-          ? 'Riêng năm ' + year + ', cũng là lúc chủ đề của cả chặng trở nên rõ nhất'
-          : year === now
-            ? 'Năm nay'
-            : 'Năm ' + year;
+        : year === now
+          ? 'Năm nay'
+          : 'Năm ' + year;
   // Select the actual host when an annual transformation falls on a natal
   // principal. Otherwise the first portrait anchors the year.
   const subjects = choices(c, p);
   const host = focus(c, p).findIndex((s) => marks.some((m) => m.ref === s.ref));
   const what = age >= 60 ? seniorChecks[i] : subjects[Math.max(0, host)];
-  const opening = past
-    ? 'Nhìn lại ' + themes[i] + ', điều đáng nhớ là những lần bạn có dịp ' + what + '.'
-    : frame +
-      ', ' +
-      [
-        'khi tự chọn đường đi, bạn nên ',
-        'khi lo cho cha mẹ, bạn có thể ',
-        'để lòng được thảnh thơi, bạn nên ',
-        'khi thu xếp chỗ ở, bạn nên ',
-        'trong công việc, bạn nên ',
-        'khi làm cùng người khác, bạn nên ',
-        'nếu phải đi xa, bạn có thể ',
-        'để giữ sức, bạn nên ',
-        'khi tính chuyện tiền bạc, bạn nên ',
-        'khi chỉ dẫn người trẻ, bạn có thể ',
-        'trong chuyện tình cảm, bạn nên ',
-        'khi bàn việc với anh chị em, bạn có thể ',
-      ][i] +
-      what +
-      '.';
+  const opening =
+    !past && long === p
+      ? 'Điều đáng lưu tâm suốt chặng này là ' + themes[i] + '. Năm ' + year + ', bạn có thể ' + what + '.'
+      : past
+        ? 'Nhìn lại ' + themes[i] + ', điều đáng nhớ là những lần bạn có dịp ' + what + '.'
+        : frame +
+          ', ' +
+          [
+            'khi tự chọn đường đi, bạn nên ',
+            'khi lo cho cha mẹ, bạn có thể ',
+            'để lòng được thảnh thơi, bạn nên ',
+            'khi thu xếp chỗ ở, bạn nên ',
+            'trong công việc, bạn nên ',
+            'khi làm cùng người khác, bạn nên ',
+            'nếu phải đi xa, bạn có thể ',
+            'để giữ sức, bạn nên ',
+            'khi tính chuyện tiền bạc, bạn nên ',
+            'khi chỉ dẫn người trẻ, bạn có thể ',
+            'trong chuyện tình cảm, bạn nên ',
+            'khi bàn việc với anh chị em, bạn có thể ',
+          ][i] +
+          what +
+          '.';
   const bearing = marks.map((m) => m.label);
   const accent = bearing.includes('Kỵ')
     ? 'Điều dễ làm bạn vướng nhất là ' + costs[i] + '.'
