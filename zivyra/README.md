@@ -1,4 +1,8 @@
-**R50 · Nhánh phát triển** · [Báo cáo](docs/R50-QA.md) · [Tiếp tục R51](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+**R51 · Nhánh phát triển** · [Bộ nhớ bàn giao](docs/MEMORY.md) · [Báo cáo](docs/R51-QA.md) · [Tiếp tục R52](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
+
+Trọn Đời, Duyên Phận và Gia Đình giữ tám mục, có 90 năm cho từng người và tình huống theo tuổi. Ba bản in phổ thông A5 mẫu dài 72, 98 và 125 trang. Bản công khai vẫn ở R24.
+
+**R50** · [Báo cáo](docs/R50-QA.md) · [Bàn giao hiện tại](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Ba bản phổ thông A5 dài 70, 96 và 122 trang theo hồ sơ mẫu. Năm bản A5 có căn cứ phục vụ đối chiếu. Đối chiếu chín chặng đời trên mỗi bản in bằng scripts/compare-ages.py. Chưa triển khai R50.
 

@@ -1,8 +1,8 @@
-# ZIVYRA — Checkpoint R03–R50
+# ZIVYRA — Checkpoint R03–R51
 
 Repository https://github.com/tendoodn/zivyra · nhánh dev/zivyra-r01-foundation · ứng dụng zivyra/.
 
-**Mới nhất · R50** [QA và tài nguyên](docs/R50-QA.md) · [Tiếp tục R51](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
+**Mới nhất · R51** [Bộ nhớ](docs/MEMORY.md) · [QA và tài nguyên](docs/R51-QA.md) · [Tiếp tục R52](SESSION-RECOVERY.md) · Chỉ trên nhánh phát triển.
 
 **Công khai · R24** [Kinh Dịch](https://zivyra.pages.dev/#kinh-dich) · [Kiểm thử và tiến độ](docs/R24-QA.md)
 
@@ -2221,3 +2221,45 @@ zivyra/web/turning-points.mjs
 ```
 
 Commit bàn giao chỉ cập nhật bốn tài liệu. Xem HANDOFF.md, git.log và patches/complete.patch trong gói.
+
+## R51 · Một việc chính trong mỗi năm
+
+R51 · HEAD 2ba3e97a2cf1fefde07d657e40435b43061d30e8 · Tree b856cc2f021940dd1631884cda0b496054e99cc5 · Parent 5710b5a9d4e4f5e1fa72dd94836d034b205c77ec
+
+Bàn giao R50 · HEAD 5710b5a9d4e4f5e1fa72dd94836d034b205c77ec · Tree 962a6d0cc62caccc7accfbd0b2fc0a6eee35ebf7 · Parent 802c46bc33777961d39779b06d0ff4d110b14cff
+
+[Bộ nhớ](docs/MEMORY.md) · [Báo cáo QA](docs/R51-QA.md) · [Dựng](evidence/r51/dist.log) · [Sách](evidence/r51/reading.log) · [Đo câu lặp](evidence/r51/edition.log)
+
+Ứng dụng 357/357, mô phỏng 2/2, Chromium cục bộ. 27 lệnh upstream là kết quả R50. Ba sách 72, 98, 125 trang. Khi bắt đầu đo ở R51, Cloud còn 0,11 GB, thiếu 38,47 GB cho một bản nén đầy đủ. Giữ R24 công khai, chờ đối chứng chuyên môn và máy bàn. Còn câu lặp, chưa phát hành.
+
+```
+zivyra/docs/MEMORY.md
+zivyra/docs/R51-QA.md
+zivyra/evidence/r51/all.log
+zivyra/evidence/r51/before-extra.log
+zivyra/evidence/r51/cards.log
+zivyra/evidence/r51/dist.log
+zivyra/evidence/r51/edition.log
+zivyra/evidence/r51/editor.log
+zivyra/evidence/r51/extra.log
+zivyra/evidence/r51/last-build.log
+zivyra/evidence/r51/paper.log
+zivyra/evidence/r51/pwa.log
+zivyra/evidence/r51/reading.log
+zivyra/evidence/r51/replay.log
+zivyra/evidence/r51/storage.log
+zivyra/evidence/r51/system.log
+zivyra/evidence/r51/ui-dist.log
+zivyra/evidence/r51/ui.log
+zivyra/scripts/audit-plain.py
+zivyra/scripts/reading-room.py
+zivyra/tests/r51.test.mjs
+zivyra/web/books.mjs
+zivyra/web/decade-stories.mjs
+zivyra/web/everyday.mjs
+zivyra/web/month-relations.mjs
+zivyra/web/monthly-stories.mjs
+zivyra/web/shared-scenes.mjs
+```
+
+Commit kế tiếp chỉ cập nhật bốn tệp bàn giao. Mã cuối, kiểm tra Git, các bản vá và prompt nằm trong gói R51.
