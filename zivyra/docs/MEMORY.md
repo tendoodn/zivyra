@@ -1,5 +1,14 @@
 # Bộ nhớ bàn giao ZIVYRA · Thiên Thư
 
+## R51 · Quyết định dữ liệu có hiệu lực
+
+Giữ nguyên mã nguồn và engine tại `8240635`, website R24, FREE ONLY. Quyết định này thay mọi hướng dẫn cũ về việc mang cả kho lên Cloud hoặc máy bàn.
+
+- Giữ Ouranic 38,58 GB tại [GitHub nguồn · final-edition](https://github.com/Renhuai123/ziwei-doushu/releases/tag/final-edition). Chỉ lưu manifest, URL nguồn, kích thước và SHA-256 để đối chiếu. Không tải toàn bộ kho.
+- Khi cần kiểm chứng trên máy bàn, chỉ tải từng shard đã duyệt. Kiểm kích thước và SHA-256 trước khi đọc. Dừng nếu sai. Đọc zstd theo luồng, không giải nén hàng loạt. Chỉ giữ kết quả kiểm chứng và thông tin đối chiếu, không lưu lại nội dung shard.
+- Khách tra cứu bằng engine Zivyra hiện tại, không phụ thuộc GitHub. Không gọi nguồn khi khách tra cứu.
+- **HOLD** quyền sử dụng từng trường nội dung bên ngoài, nhập liệu và công bố nội dung đó. Chưa duyệt shard cụ thể hay thực hiện kiểm chứng shard trong phiên này. Tiếp tục giữ các dị biệt trường phái chờ thẩm định. Chưa duyệt triển khai mới, merge main hay mở dịch vụ trả phí.
+
 **Phiên 01/01/2027 · R51 · Tiếp tục R52**
 Đọc tệp này cùng [báo cáo R51](R51-QA.md), [mốc khôi phục](../SESSION-RECOVERY.md) và [nhật ký](../CHECKPOINT.md). Đây là ghi nhớ của dự án. Mã commit bàn giao cuối cùng có trong gói tải về, ở MEMORY.md, git.log và PROMPT-R52.md.
 
@@ -38,5 +47,3 @@ Thời điểm lập lấy theo Việt Nam, UTC+7. Năm Tử Vi đổi ở Tết
 ## Giới hạn giữ qua phiên
 
 Chỉ làm trong zivyra/ ở nhánh dev/zivyra-r01-foundation. Giữ main, upstream, Cloudflare và bản công khai R24. Chưa duyệt triển khai bản mới. Giữ giá, không PR, không mở thanh toán, không bật tự động hóa, không phát sinh chi phí. Không đưa thông tin riêng của khách lên GitHub. Không thu thập website tham chiếu. Đối chiếu bảng người dùng cung cấp với lasotuvi, giữ khác biệt Canh và Nhâm. Chưa có xác nhận chuyên gia cho toàn bộ trường phái.
-
-Kiểm dung lượng trước mọi thao tác lớn. Kho nén 38,58 GB vẫn dành cho máy bàn. Mới xác minh 4/66 tệp và chưa tải khối nội dung nào trong 60 khối. Ngày 01/01 là mốc dự kiến bàn giao. Chỉ tiếp tục nhập dữ liệu khi có đủ chỗ, đúng tệp, đúng mã băm và có quyền sử dụng từng trường. Giữ nguyên các gói đã giao.
