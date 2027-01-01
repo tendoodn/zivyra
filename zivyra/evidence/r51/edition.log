@@ -1,0 +1,5 @@
+Excess exact sentences >=10 whitespace tokens, monthly subset, exact hits 12 years apart, word Jaccard >=0.60, pairs checked
+Tron-Doi (42, 9, 0, 0, 78) -> (16, 0, 0, 0, 78)
+Duyen-Phan (174, 20, 1, 2, 156) -> (71, 0, 0, 0, 156)
+Gia-Dinh (329, 29, 1, 2, 234) -> (129, 0, 0, 0, 234)
+PASS

@@ -1,0 +1,14 @@
+/workspace/scratch/r51/preview /workspace/repo/zivyra
+/workspace/repo/zivyra
+Pages loopback 3001
+PASS Sach-Gia-Dinh-4 8 sections 143 pages 50736 tokens separated by whitespace
+PASS
+PASS Sach-Gia-Dinh-5 8 sections 162 pages 58232 tokens separated by whitespace
+PASS
+4 members 360 readings 312 pairs with 12 year gap, exact hits 0 word Jaccard >=0.60 3
+4 repeat paragraphs >=25 tokens 0
+PASS A5 no blank pages, 143 pages
+5 members 450 readings 390 pairs with 12 year gap, exact hits 0 word Jaccard >=0.60 9
+5 repeat paragraphs >=25 tokens 0
+PASS A5 no blank pages, 162 pages
+PASS

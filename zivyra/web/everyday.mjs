@@ -1,3 +1,4 @@
+import { monthStory } from './monthly-stories.mjs';
 import {
   followThrough,
   afterYears,
@@ -9,7 +10,7 @@ import {
   monthPractice,
 } from './decisions.mjs';
 import { careers, income, love as needs, counsel } from './essays.mjs';
-import { decadeExamples } from './decade-stories.mjs';
+import { decadeExamples, returnVisit } from './decade-stories.mjs';
 import { pairScenes } from './gate-pairs.mjs';
 // The reader and the annotated edition use the same chart, dates, section order and links.
 import { ids, focus, action, valid } from './essays.mjs';
@@ -184,6 +185,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
     const unique = new Map();
     charts.forEach((c, j) => {
       const t = fn(c, j).trim();
+      if (!t) return;
       if (!unique.has(t)) unique.set(t, []);
       unique.get(t).push(label(c, j));
     });
@@ -219,6 +221,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
     'Phần này theo tháng âm lịch. Việc của cả năm được chia nhỏ để có thể bắt đầu ngay trong tháng. Tháng nhuận là dịp nhìn lại việc của tháng cùng số.',
     'Về sau, điều người thân nhớ lâu thường là cách mình đối xử với họ trong một ngày rất bình thường.',
   ];
+  const yearPhrases = new Map();
   const used = new Set();
   function illustration(text) {
     if (used.has(text)) return '';
@@ -414,7 +417,8 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
             return tip && (group ? labels[j] + ' · ' : '') + tip;
           }),
           ...(n ? turns[n - 1] : []),
-          ...decadeExamples(charts, labels, decades, n),
+          each((c, j) => returnVisit(c, decades[j][n].decade[0])),
+          ...decadeExamples(charts, labels, decades, n, yearPhrases),
         );
       if (i === 4 || i === 5) {
         const y = year + n - (i === 4 ? 3 : 0);
@@ -434,23 +438,14 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
           each((c) => {
             const r = monthlyPosition(c, d);
             if (!r) return 'Tháng này ngoài khoảng tuổi có thể đọc.';
-            const { a, p } = r,
-              yp = c.palaces[a.minor];
-            return (
-              (d.leapMonth
-                ? 'Lần trước đã thử ' +
-                  ageLine(c, p, a.age) +
-                  ' thì tháng này hãy xem việc gì còn cần người giúp. '
-                : yp === p
-                  ? 'Đây là lúc dành thời gian cho việc chính của năm, cụ thể là ' +
-                    ageLine(c, p, a.age) +
-                    '. '
-                  : 'Cả năm cần chú ý đến ' +
-                    subject(yp) +
-                    '. Riêng tháng này hãy thử ' +
-                    ageLine(c, p, a.age) +
-                    '. ') + illustration(d.leapMonth && a.age >= 18 ? practical[p.id][1] : sample(p, a.age))
-            );
+            const { a, p } = r;
+            const opening = n === 0 || months[n - 1].year !== d.year;
+            return [
+              monthStory(c, r, d, opening, ageLine(c, p, a.age), illustration),
+              !d.leapMonth && illustration(sample(p, a.age)),
+            ]
+              .filter(Boolean)
+              .join(' ');
           }),
           ...charts.map((c, j) => {
             const r = monthlyPosition(c, d);

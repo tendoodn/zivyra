@@ -1,0 +1,42 @@
+# Bộ nhớ bàn giao ZIVYRA · Thiên Thư
+
+**Phiên 01/01/2027 · R51 · Tiếp tục R52**
+Đọc tệp này cùng [báo cáo R51](R51-QA.md), [mốc khôi phục](../SESSION-RECOVERY.md) và [nhật ký](../CHECKPOINT.md). Đây là ghi nhớ của dự án. Mã commit bàn giao cuối cùng có trong gói tải về, ở MEMORY.md, git.log và PROMPT-R52.md.
+
+## Điều người đọc đã yêu cầu
+
+Anh muốn cả Trọn Đời, Duyên Phận và Gia Đình đọc được ngay khi chưa học Tử Vi. Anh chê những bản đầu lan man, ngắn, rời rạc, đề mục khác mẫu và dùng câu hỏi thay cho lời luận. Mốc cuối là **gấp đôi bản phổ thông ban đầu**. Đã vượt mốc đó trên ba mẫu A5. Mỗi lần biên tập sau ưu tiên chất lượng lời văn, tránh tự tăng gấp đôi sau mỗi phiên.
+
+Viết cho người đang sống trong hoàn cảnh ấy. Cho họ thấy điều đáng chú ý, vì sao có thể vướng, điều kiện nào làm tình hình thay đổi và một việc có thể làm. Khi nói về tiền trong nhà, phân biệt khoản hỗ trợ một lần với cam kết hằng tháng. Khi nói về người âm thầm giúp đỡ, chỉ ra công sức dễ bị bỏ sót và cách ghi nhận. Tránh bắt người đọc tự kể ai đã giúp mình. Tránh gán cho họ một biến cố, nghề nghiệp, bệnh tật hay hoàn cảnh hôn nhân chưa biết.
+
+Lớp đọc phổ thông mở trước. Người muốn kiểm tra có thể mở căn cứ, xem cung, sao, độ sáng, sao đi cùng, năm và quy ước. Giữ hai nút in A5 riêng. Những ví dụ theo tuổi chỉ làm sáng nghĩa, không tham gia tính ngày hay an sao. Khi chưa đủ dữ liệu, ghi giới hạn. Không tự chuyển sang một hồ sơ gần giống.
+
+## Đề mục cần giữ
+
+Giữ mục **Luận giải cơ bản** và **Những gì lá số cho thấy**, bốn kết luận về công việc và công danh, tiền bạc và nhà đất, tình duyên và gia đạo, sức khỏe và phúc đức. Mỗi mặt cần có lời luận khi thuận và khi gặp lực cản. Hình tham chiếu quy định đề mục, còn mốc tuổi và năm lấy từ từng lá số.
+
+| Thứ tự | Tên mục và phạm vi |
+|---|---|
+| Mở đầu | Mười lời đúc kết chính. Người đọc có thể theo đường dẫn tới phần giải thích. |
+| Phần 1 | Những năm đầu đời |
+| Phần 2 | Mười hai cung và cách cục của lá số |
+| Phần 3 | Từng đại vận. Chín chặng, mỗi chặng mười năm cho từng người. Ghi năm và tuổi mụ. |
+| Phần 4 | Ba năm vừa qua, từng năm |
+| Phần 5 | Năm nay và mười năm tới, từng năm. Gia Đình có mười hai năm tiếp theo. |
+| Phần 6 | Mười hai tháng tới, từng tháng. Nếu chọn cả năm âm có tháng nhuận, trình bày đủ 13 tháng. |
+| Phần 7 | Lời dặn và hậu vận |
+
+Thời điểm lập lấy theo Việt Nam, UTC+7. Năm Tử Vi đổi ở Tết. Năm Bát Tự đổi ở Lập Xuân. Giữ hai mốc riêng. Các PDF dùng hồ sơ giả lập cố định để so từng phiên. Tháng nhuận quay lại chủ đề tháng chính và xem xét phần đã thử. Quy tắc an nguyệt hạn này còn chờ đối chứng riêng.
+
+## Nơi sửa tiếp
+
+- `web/everyday.mjs` dựng phần dễ đọc. `web/books.mjs` nối với giao diện và bản in. `web/decade-stories.mjs` xử lý từng năm, 108 hoàn cảnh và mốc nhìn lại sau 12 năm. `web/shared-scenes.mjs` thêm 216 góc kể cho sách chung. Khi đã dùng đủ ba góc kể, nếu hai chặng cách nhau 12 năm có đủ căn cứ thì giải thích bối cảnh cũ và mới của chính người ấy. Với người còn nhỏ hoặc thiếu mốc tương ứng, lược ví dụ cũ và giữ lời luận riêng.
+- `web/monthly-stories.mjs` và `web/month-relations.mjs` nối tháng với năm. `tests/r51.test.mjs` kiểm hai bảng Tứ Hóa, tháng nhuận, Tết, năm cách nhau 12 tuổi và tình huống dùng chung.
+- Chạy `node --test tests/r50.test.mjs tests/r51.test.mjs` trước khi sửa. Dùng `scripts/everyday-qa.py` trên bản dựng cục bộ. Chạy `python scripts/check-everyday.py THU_MUC`, `python scripts/reading-room.py THU_MUC --plain` và `python scripts/audit-plain.py MAU_R50 THU_MUC`. Đầu vào cho phép đo cuối là ba tệp .fragment trong mỗi thư mục.
+- R52 nên đọc liền từng chương. Ưu tiên chỗ cùng lời khuyên xuất hiện ở phần 2, 3 và 5, hai người trùng năm, gia đình 4–5 người và tình huống ông bà sống xa con cháu. Xem lại những câu chủ yếu đổi cách mở đầu. Kiểm từng tên, từng năm ở cả bản in và giao diện. Đọc qa/ra-soat.md trong gói R51 để đọc trước và sau ở 12 cặp năm đã đánh dấu. Đo trước và sau bằng cùng hồ sơ. Phép đếm trùng nguyên văn không nhận ra được mọi câu cùng nghĩa.
+
+## Giới hạn giữ qua phiên
+
+Chỉ làm trong zivyra/ ở nhánh dev/zivyra-r01-foundation. Giữ main, upstream, Cloudflare và bản công khai R24. Chưa duyệt triển khai bản mới. Giữ giá, không PR, không mở thanh toán, không bật tự động hóa, không phát sinh chi phí. Không đưa thông tin riêng của khách lên GitHub. Không thu thập website tham chiếu. Đối chiếu bảng người dùng cung cấp với lasotuvi, giữ khác biệt Canh và Nhâm. Chưa có xác nhận chuyên gia cho toàn bộ trường phái.
+
+Kiểm dung lượng trước mọi thao tác lớn. Kho nén 38,58 GB vẫn dành cho máy bàn. Mới xác minh 4/66 tệp và chưa tải khối nội dung nào trong 60 khối. Ngày 01/01 là mốc dự kiến bàn giao. Chỉ tiếp tục nhập dữ liệu khi có đủ chỗ, đúng tệp, đúng mã băm và có quyền sử dụng từng trường. Giữ nguyên các gói đã giao.

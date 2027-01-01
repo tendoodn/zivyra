@@ -2,6 +2,7 @@
 import { period } from '../src/interpretation.mjs';
 import { overlay } from './method.mjs';
 import { ids, action } from './essays.mjs';
+import { sharedScenes } from './shared-scenes.mjs';
 import { byAge } from './life-stages.mjs';
 
 const chapters = [
@@ -140,9 +141,9 @@ const areas = [
   'cách sống với cha mẹ',
   'niềm vui trong gia đình',
   'nơi ăn chốn ở',
-  'việc học nghề và làm việc',
+  'học hành và công việc',
   'tình bạn và cách hợp tác',
-  'những thay đổi khi ra ngoài',
+  'đi xa và làm quen chỗ mới',
   'giờ giấc và sức khỏe',
   'cách dùng tiền',
   'việc dìu dắt người nhỏ tuổi',
@@ -156,16 +157,16 @@ const child = [
   'góc học tập',
   'việc học',
   'bạn cùng lớp',
-  'chỗ chơi mới',
+  'làm quen chỗ mới',
   'giờ ăn ngủ',
   'tiền tiêu vặt',
-  'việc giúp bạn nhỏ',
-  'cách người lớn bày tỏ tình cảm',
+  'giúp người nhỏ tuổi hơn',
+  'cách bày tỏ tình cảm',
   'tình cảm anh em',
 ];
 const gains = [
   'được tự chọn một việc hợp sức',
-  'có dịp gần gũi cha mẹ',
+  'gần gũi cha mẹ hơn',
   'tìm lại một niềm vui từng bỏ quên',
   'thu xếp được một chỗ ở thuận tiện',
   'tiến bộ nhờ làm đến nơi đến chốn',
@@ -191,82 +192,352 @@ const risks = [
   'chờ người mình thương tự hiểu',
   'so phần mình đóng góp với anh chị em',
 ];
-const skill = [
-  'nói rõ lựa chọn của mình',
-  'bàn bạc với người lớn',
-  'giữ hòa khí trong nhà',
-  'sắp xếp sinh hoạt chung',
-  'trình bày kết quả đã làm',
-  'kết nối những người chưa quen',
-  'tự tìm đường ở nơi mới',
-  'giữ một nếp sinh hoạt đều',
-  'tính trước những khoản cần chi',
-  'truyền lại điều đã học',
-  'lắng nghe điều người thân còn ngại nói',
-  'chia việc công bằng cho người nhà',
+// The same area returns after twelve years. Illustrations change with age.
+// The dates always come from period(). No event below is a biographical claim.
+const scenes = [
+  [
+    'Có khi trẻ rất quả quyết ở nhà mà ra ngoài lại đợi người lớn chọn hộ',
+    'Một quyết định đầu đời đáng quý ở chỗ em hiểu vì sao mình chọn, kể cả khi phải làm lại',
+    'Chọn một hướng ít người ủng hộ sẽ nhẹ lòng hơn nếu bạn biết mình có thể thử đến lúc nào',
+    'Sau vài lần đổi ý, người ta dễ ở lại một chỗ chỉ vì ngại phải giải thích với người thân',
+    'Càng được tin cậy, bạn càng dễ nhận cả những việc làm mình xa dần điều từng muốn theo đuổi',
+    'Có những việc bạn vẫn làm rất giỏi nhưng giờ đã có người khác đủ sức nhận thay',
+    'Khi bớt bận, điều khó đôi khi là tự chọn cách dùng một ngày mà chẳng ai chờ mình làm gì',
+    'Người thân có thể lo chu đáo mà vẫn vô tình thu xếp hết những việc bạn muốn tự làm',
+    'Đôi khi được tự chọn giờ thức dậy hay người muốn gặp cũng quý như được giúp một việc lớn',
+  ],
+  [
+    'Khi một việc được người này cho phép rồi lại bị người kia trách, trẻ dễ ngại thưa chuyện lần sau',
+    'Có điều cha mẹ nhắc vì lo, còn em lại nghe thành lời chê mình chưa biết suy nghĩ',
+    'Lời khuyên của cha mẹ dễ nghe hơn khi bạn biết các cụ đã từng gặp cảnh gì giống mình',
+    'Khi mới tự lo được cho mình, nhiều người muốn đền đáp cha mẹ bằng một lời hứa vượt quá sức',
+    'Việc chăm cha mẹ thường khó nhất ở những ngày bình thường, khi ai cũng bận và chẳng có việc gì thật gấp',
+    'Có khi điều cha mẹ mong ở con cái chỉ là được báo sớm mỗi lần cả nhà sắp đổi kế hoạch',
+    'Nhìn người trẻ tự chọn đường đi, bạn có thể hiểu thêm nỗi lo của cha mẹ ngày mình rời nhà',
+    'Một món đồ cha mẹ từng giữ lại sẽ có ý nghĩa hơn khi con cháu biết vì sao nó quý',
+    'Câu chuyện về một lần cha mẹ đổi ý có thể giúp người trẻ hiểu rằng nếp nhà cũng từng thay đổi',
+  ],
+  [
+    'Trẻ dễ tìm lại niềm vui sau một ngày khó chịu nếu trong nhà có một việc quen thuộc để cùng làm',
+    'Áp lực học hành có thể theo em về tận bữa cơm nếu cả nhà chỉ nhắc đến kết quả',
+    'Khi bắt đầu sống theo giờ giấc riêng, người ta thường bỏ trước những cuộc gặp từng làm mình vui',
+    'Một dịp sum họp dễ thành gánh nặng nếu người đứng ra lo chẳng còn lúc nào ngồi với người thân',
+    'Có những chuyện cũ nhắc lại chỉ vài phút mà khiến người trong nhà ngại gặp nhau cả năm',
+    'Khi gia đình mỗi người một nơi, một cuộc gọi đúng hẹn có thể giữ được điều mà một dịp lễ lớn bỏ sót',
+    'Niềm vui sau những năm bận rộn có khi đến từ việc trở lại một thú quen đã bỏ dở',
+    'Bữa cơm ít người mà có thời gian kể hết một câu chuyện có thể đem lại cảm giác gần gũi hơn một buổi tiệc đông',
+    'Một ngày bình yên thường bắt đầu từ những điều nhỏ mà người nhà biết bạn vẫn mong chờ',
+  ],
+  [
+    'Một góc riêng được giữ nguyên sau mỗi buổi học giúp trẻ thấy đồ mình quý cũng được tôn trọng',
+    'Ở chung với nhiều người, em có thể khó tập trung dù ai cũng muốn giúp việc học',
+    'Nơi ở rẻ hơn một chút có thể lấy mất cả buổi tối nếu đường đi về quá xa',
+    'Trước khi dồn tiền vào chỗ ở mới, nên thử hình dung một ngày bận nhất của từng người trong nhà',
+    'Một lần sửa nhà hay kéo theo nhiều khoản nhỏ vì mỗi người nhân dịp ấy muốn thay thêm một thứ',
+    'Căn nhà từng vừa vặn lúc đông người có thể thành gánh lo khi người chăm nom ít dần',
+    'Những bậc thềm, lối đi và khoảng sáng thường ảnh hưởng đến đời sống nhiều hơn đồ đạc mới',
+    'Khi tính chuyện dọn đến gần người thân, hãy tính cả những người hàng xóm bạn sẽ ít gặp đi',
+    'Một căn phòng thuận cho người chăm nom vẫn cần giữ được chỗ riêng cho người ở',
+  ],
+  [
+    'Khi một bài làm bị sửa quá nhiều, trẻ có thể quên mất phần mình đã tự làm đúng',
+    'Cảm giác thích một môn học sẽ rõ hơn sau lần em phải làm cả phần khó và buồn tẻ nhất',
+    'Người mới vào nghề thường được khen vì làm nhanh, nhưng muốn đi xa còn phải hiểu vì sao có việc cần làm chậm',
+    'Một lời mời làm việc hấp dẫn cần được cân nhắc cả ở chỗ sau một năm bạn sẽ học thêm được nghề gì',
+    'Khi được giao việc lớn hơn, điều nên bàn trước là bạn có quyền quyết đến đâu nếu kế hoạch gặp khó',
+    'Chỗ khó của người giỏi nghề là chịu để một người khác thử cách mình chưa quen',
+    'Khi muốn giảm giờ làm, nên giữ lại phần việc người khác còn cần đến kinh nghiệm riêng của bạn',
+    'Người mới vào nghề thường học được nhiều từ một lần bạn sửa sai hơn từ mười lời dặn chung',
+    'Một câu chuyện nghề đáng truyền lại thường có cả lúc người trong cuộc phải thay đổi điều mình từng tin chắc',
+  ],
+  [
+    'Một lần bị bỏ ngoài cuộc chơi dễ làm trẻ nghĩ cả nhóm đều không thích mình',
+    'Có lúc em ngại nói mình chưa hiểu chỉ vì những người bạn còn lại đều gật đầu',
+    'Làm việc với bạn thân dễ vướng nhất lúc một người muốn nghỉ mà người kia vẫn muốn tiếp tục',
+    'Một người bạn đáng tin thường báo sớm việc họ không làm kịp để mình còn kịp xoay xở',
+    'Khi hợp tác lâu năm, có những phần công chẳng ai nhắc vì trước giờ vẫn một người tự làm',
+    'Bạn bè càng có nhiều việc chung càng cần một dịp gặp mà không phải giải quyết gì cho nhau',
+    'Khi thôi gặp hằng ngày, tình bạn thường được giữ bằng người chịu chủ động hẹn lần kế tiếp',
+    'Một người đã lâu không tới chơi có thể chỉ ngại làm phiền vào giờ nghỉ của bạn',
+    'Có những người bạn chỉ cần ngồi cùng một lát là cả hai thấy gần gũi như thuở trước',
+  ],
+  [
+    'Trẻ có thể rất háo hức trước một chuyến đi rồi lại lúng túng khi đến chỗ đông người',
+    'Ở một nơi chưa quen, có sẵn một người để hỏi đường về giúp em mạnh dạn thử việc mới',
+    'Nhận một cơ hội ở xa cũng là học cách xoay xở vào những ngày không có người quen ở cạnh',
+    'Một nơi có nhiều cơ hội làm việc chưa chắc thuận để cả nhà cùng ổn định cuộc sống',
+    'Những chuyến đi lẻ tẻ có thể lấy mất nhiều ngày ở nhà hơn một chuyến dài đã định trước',
+    'Khi đổi môi trường sau nhiều năm, điều dễ làm mình lúng túng là những quy ước chẳng ai nói thành lời',
+    'Có chuyến đi rất đáng mong mà chỉ riêng lịch di chuyển đã khiến người trong cuộc ngại nhận lời',
+    'Trở lại chốn cũ thường dễ chịu hơn khi còn đủ thời gian ghé thăm người mình quý',
+    'Khi việc đi xa trở nên bất tiện, gặp riêng một người từ nơi ấy về cũng có thể đem lại niềm vui',
+  ],
+  [
+    'Nếu cuối buổi em dễ cáu hơn thường lệ, người lớn nên xem lại giờ ăn nghỉ trước khi trách',
+    'Một tối thức khuya để kịp việc có thể làm em khó tập trung trong cả buổi học hôm sau',
+    'Những hôm lịch bị đổi bất ngờ thường cho thấy thói quen nào giúp bạn trở lại nhịp sống cũ',
+    'Khi công việc dồn lại, giờ ăn và giấc ngủ thường bị đem ra đánh đổi trước tiên',
+    'Một tuần đã kín lịch từ sáng tới tối thì chỉ cần thêm một việc bất ngờ là chẳng còn lúc nghỉ',
+    'Có khi việc vẫn vừa sức nhưng những quãng đi lại giữa hai việc đã làm mình mệt',
+    'Lời nhờ trông nom người thân sẽ dễ nhận hơn khi đã có người cùng thay lượt',
+    'Những ngày có khách dễ vui quá mà quên dành thời gian nghỉ sau khi tiễn khách',
+    'Người nhà dễ giúp đúng ý khi biết lúc nào bạn thích có người bên cạnh và lúc nào muốn nghỉ yên',
+  ],
+  [
+    'Khi tự để dành được một khoản nhỏ, trẻ bắt đầu hiểu vì sao có món mình thích mà chưa mua ngay',
+    'Một khoản tiền được tự quyết giúp em học cách chọn giữa hai thứ mình đều thích',
+    'Khi mới có thu nhập, những khoản hẹn trả hằng tháng dễ khiến phần tiền thật sự được dùng ít hơn dự tính',
+    'Hai người cùng lo một mái nhà vẫn có thể hiểu khác nhau về số tiền cần để dành',
+    'Có những năm thu nhập tăng mà cuối tháng chẳng dư thêm vì số việc mình nhận lo cũng tăng theo',
+    'Giúp người trong nhà một lần và nhận lo đều mỗi tháng là hai lời hứa có sức nặng khác nhau',
+    'Khi nguồn thu thay đổi, những khoản nhỏ nhưng kéo dài nhiều năm càng đáng xem lại',
+    'Giữ một khoản được tự quyết giúp bạn thoải mái hơn ngay cả khi đã có người thân cùng lo',
+    'Nếu nhờ người khác chi hộ, bạn vẫn có quyền biết tiền đã dùng vào đâu và còn lại bao nhiêu',
+  ],
+  [
+    'Khi được chỉ cho bạn nhỏ một trò vừa học, trẻ nhận ra mình cũng có điều để người khác học theo',
+    'Muốn giảng cho bạn một bài khó, em cần biết bạn vướng từ bước nào',
+    'Người mới học thường ngại thú nhận mình chưa hiểu sau khi đã được chỉ vài lần',
+    'Có lúc điều người nhỏ tuổi cần nhất là được thử lại mà không bị nhắc mãi lần làm sai',
+    'Khi người mình dìu dắt chọn một lối khác, hãy xem họ đã hiểu điều phải đánh đổi đến đâu',
+    'Trao trách nhiệm cho người sau thường khó nhất ở lần đầu họ tự quyết khác ý mình',
+    'Người trẻ đôi khi chỉ kể một dự tính để được lắng nghe trước khi tự tìm cách làm',
+    'Một lời khuyên thường dễ được đón nhận hơn khi người trẻ có quyền chọn lúc cần nghe',
+    'Cho người sau biết vì sao bạn từng bỏ một con đường có thể giúp họ tự cân nhắc đường đi của mình',
+  ],
+  [
+    'Trẻ học cách làm lành rất nhiều từ lần nhìn thấy người lớn biết nhận lỗi với nhau',
+    'Khi bắt đầu quý một người, em có thể ngại từ chối cả những điều mình chưa sẵn lòng',
+    'Lúc mới gắn bó, một lần đổi hẹn thường cho thấy hai người biết nghĩ đến thời giờ của nhau đến đâu',
+    'Khi hai người tính chuyện ở chung, cách xử lý một ngày bận rộn đáng để bàn kỹ như chuyện chi tiêu',
+    'Một người có thể đang cố kiếm thêm cho gia đình trong lúc người kia mong nhất một buổi tối có nhau',
+    'Sau nhiều năm quen cách sống của nhau, hai người dễ quên rằng điều mỗi người cần cũng đã thay đổi',
+    'Khi có nhiều giờ ở cạnh nhau hơn, cả hai có thể phải học lại cách dành cho nhau một khoảng riêng',
+    'Một lời cảm ơn cho việc người kia vẫn làm mỗi sáng giúp cả hai thấy công sức của mình được nhìn nhận',
+    'Nếu cần thêm người chăm sóc, hai người vẫn nên có lúc được nói với nhau những chuyện riêng',
+  ],
+  [
+    'Trẻ dễ để bụng khi lần nào có chuyện người lớn cũng bảo đứa lớn hơn phải nhường',
+    'Việc học và việc nhà dễ làm anh chị em so bì nếu ai cũng chỉ thấy phần mình phải làm',
+    'Khi mỗi người bắt đầu tự lập, giúp nhau đúng lúc có khi chỉ là giữ kín một chuyện được tin cậy kể riêng',
+    'Anh chị em đã có lịch riêng thường khó thu xếp về nhà cùng lúc dù ai cũng muốn góp sức',
+    'Người ở gần cha mẹ thường lo nhiều việc nhỏ đến mức người ở xa khó hình dung hết',
+    'Khi bàn việc chung trong họ, nên để người chưa có mặt kịp nói ý mình trước khi cả nhà quyết định',
+    'Có điều hai anh em nhớ khác nhau suốt mấy chục năm chỉ vì ngày ấy mỗi người biết một phần',
+    'Một cuộc gặp ngắn giữa anh chị em đôi khi gợi lại những chuyện mà lớp trẻ trong nhà chưa từng nghe',
+    'Khi khó đi lại, một tin nhắn được đọc cho nhau nghe vẫn có thể giữ nếp hỏi thăm trong nhà',
+  ],
 ];
-function snapshot(c, a, p, n) {
+
+// Describe the concrete cost of the same pressure at different ages.
+const studentRisks = [
+  'chọn theo nhóm bạn rồi mới biết mình không thích',
+  'sợ cha mẹ lo nên giấu cả chuyện cần người lớn giúp',
+  'buồn vì một lời so sánh rồi ngại về thăm họ hàng',
+  'phải đợi mọi người đi ngủ mới có chỗ học yên',
+  'vội bỏ một môn yêu thích vì một lần làm bài kém',
+  'làm thay cả phần bạn học đã nhận',
+  'nhận lời đi xa khi chưa tính cách trở về',
+  'thức thêm nhiều đêm liền trước kỳ thi',
+  'dùng hết tiền cho buổi đi chơi rồi thiếu tiền đi lại',
+  'đưa luôn đáp án khiến bạn chưa học được cách làm',
+  'bỏ hẹn với bạn bè chỉ để chiều một người',
+  'phải gác việc học vì giờ trông em cứ kéo dài',
+];
+const olderRisks = [
+  'để người khác quyết thay cả những điều mình còn muốn tự chọn',
+  'cất kỹ kỷ vật đến mức người sau chẳng biết chúng gắn với ai',
+  'mải lo tiếp khách đến lúc mọi người ra về vẫn chưa được trò chuyện',
+  'giữ nguyên cách bày đồ dù việc đi lại đã bất tiện',
+  'nhận chỉ dẫn một việc rồi phải đứng ra làm thay',
+  'lỡ dịp gặp bạn cũ vì cứ nghĩ người kia bận',
+  'mệt từ chặng đầu vì xếp quá nhiều nơi phải ghé trong ngày',
+  'ngại nhờ người thay phiên nên phải làm cả vào lúc cần nghỉ',
+  'hứa giúp lâu dài rồi phải lấy đến tiền sinh hoạt của mình',
+  'giục người trẻ quyết định khi họ còn chưa kịp cân nhắc',
+  'quen chăm người bên cạnh rồi quên cả giờ nghỉ của mình',
+  'để một chuyện chia phần ngày trước làm lỡ mất dịp gặp nhau',
+];
+
+function firstUse(used, choices, start = 0) {
+  for (let i = 0; i < choices.length; i++) {
+    const line = choices[(start + i) % choices.length];
+    if (!used.has(line)) {
+      used.add(line);
+      return line;
+    }
+  }
+  return choices[start % choices.length];
+}
+// Bands have at most 12 years each so a return never reuses its scene.
+// They select examples only, independently of the chart's decade boundaries.
+function sceneIndex(age) {
+  const i = [12, 21, 31, 41, 51, 60, 72, 84].findIndex((limit) => age < limit);
+  return i < 0 ? 8 : i;
+}
+// When the first three examples have already been told, read the same
+// subject against the person's earlier decade instead of borrowing a story.
+const familyContext = [
+  'tự chọn việc mình còn muốn làm, kể cả khi người nhà muốn lo thay',
+  'dành chỗ cho ý kiến của hai thế hệ trước khi hứa với gia đình',
+  'giữ một dịp để người trong nhà gần nhau sau những ngày bận rộn',
+  'thu xếp chỗ ở sao cho người chịu ảnh hưởng nhiều nhất cũng thấy thuận tiện',
+  'tính cả thời gian cần cho công việc lẫn phần sức còn lại khi về nhà',
+  'chọn người có thể cùng lo đến cuối, nhất là khi việc kéo dài hơn dự tính',
+  'cân nhắc quãng đi về và người có thể giúp lúc ở xa',
+  'biết sức mình tới đâu để đừng nhận việc bằng cả phần giờ đáng lẽ được nghỉ',
+  'giữ đủ khoản thiết yếu nếu có một thời gian tiền về chậm',
+  'để người trẻ tự thử trước khi mình can thiệp',
+  'bàn riêng với người cùng sống trước khi nhận lời với bên ngoài',
+  'chia việc theo khả năng của từng người, kể cả người ở xa',
+];
+function familyReturn(c, a) {
+  if (a.age < 21) return '';
+  const prior = period(c, a.age - 12);
+  if (a.minor !== prior.minor || prior.decade == null || a.decade == null) return '';
+  const old = ids.indexOf(c.palaces[prior.decade].id);
+  const next = ids.indexOf(c.palaces[a.decade].id);
+  if (old === next) return '';
+  const past = prior.age < 16 ? child[old] : areas[old];
+  const focus = familyContext[next];
+  return [
+    'Năm ' + prior.year + ', chuyện này còn gắn với ' + past + '. Lần này nên ' + focus + '. ',
+    'Từ năm ' + prior.year + ' đến nay, điều cần tính cùng việc này đã đổi. Trước kia là ' + past +
+      ', nay đáng lưu ý hơn là ' + focus + '. ',
+    'Ở tuổi ' + prior.age + ' vào năm ' + prior.year + ', điều phải lo cùng lúc là ' + past +
+      '. Ở tuổi ' + a.age + ', bạn cần ' + focus + '. ',
+  ][a.decade % 3];
+}
+function snapshot(c, a, p, n, used, told) {
   const [g, q, k, r] = overlay(c, a.stem).map((x) => ids.indexOf(c.palaces[x.branch].id));
   const place = ids.indexOf(p.id);
   const subject = (a.age < 16 ? child : areas)[place];
   const task = byAge(p, a.age, action(c, p));
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
+  const band = sceneIndex(a.age);
+  const base = scenes[place][band];
+  const alternatives = [base, ...sharedScenes[place][band]];
+  // Keep year, topic and personal response identical to the solo edition.
+  // Reuse no illustration already heard, even across decade boundaries.
+  const fresh = alternatives.find((line) => !told.has(line));
+  if (fresh) told.add(fresh);
+  const example = fresh ? fresh + '. ' : familyReturn(c, a);
   if (a.age < 16)
     return (
-      yearFocus +
+      yearFocus + example +
       [
-        'Người lớn có thể để em thử ' + task + '. Điều cần giúp thêm là ' + skill[q] + '.',
-        'Lúc em tập ' + task + ', hãy để em có dịp ' + skill[k] + '.',
-        'Em có thể tiến bộ khi biết ' + skill[k] + '. Việc vừa sức để tập lúc này là ' + task + '.',
-        'Một cách giúp trẻ tự tin là để em ' + task + '. Cũng nên để em tập ' + skill[q] + '.',
-      ][place % 4]
+        'Người lớn có thể giúp bằng cách để em ' + task + '.',
+        'Hãy cho em thời gian để ' + task + '.',
+        'Điều vừa sức với em lúc này là ' + task + '.',
+        'Khi có người ở bên hướng dẫn, em sẽ dễ ' + task + ' hơn.',
+      ][(place + (a.age < 12 ? 0 : 1)) % 4]
     );
-  const point = [
-    'Lúc bắt đầu, nên thử ' + task + '.',
-    'Điều có thể bắt tay vào làm là ' + task + '.',
-    'Muốn đi đường dài, nên tập ' + task + '.',
-    'Khi có nhiều việc cùng đến, hãy ưu tiên ' + task + '.',
-    'Phần đáng dành công sức hơn cả là ' + task + '.',
-    'Hãy dành lại thời gian để ' + task + '.',
-    'Điều bạn có thể chủ động thu xếp là ' + task + '.',
-    'Tùy sức mình, bạn vẫn có thể ' + task + '.',
-    'Sự chủ động lúc này có thể đơn giản là ' + task + '.',
-    'Điều nên giữ trong tầm tay là ' + task + '.',
-    'Bạn sẽ đỡ bị động hơn nếu biết ' + task + '.',
-    'Trong việc này, nên bắt đầu bằng cách ' + task + '.',
-    'Một điều có thể thử ngay là ' + task + '.',
-    'Hãy chú ý hơn đến việc ' + task + '.',
-    'Sẽ dễ thu xếp hơn nếu bạn ' + task + '.',
-    'Việc cần kiên nhẫn nhất là ' + task + '.',
-    'Điều thiết thực lúc này là ' + task + '.',
-  ][(a.age + 2 * n + c.yearBranch) % 17];
-  const advice = [
-    'Cơ hội nằm ở chỗ ' + gains[g] + '. Điều đáng tránh là ' + risks[r] + '.',
-    'Bạn dễ được tin cậy nhờ biết ' + skill[k] + '. Đừng vì vậy mà ' + risks[r] + '.',
-    'Nếu chủ động ' + skill[q] + ', bạn dễ ' + gains[g] + '.',
-    'Khi thấy mình bắt đầu ' + risks[r] + ', nên dành sức cho việc ' + skill[q] + ' trước.',
-    'Điểm đáng quý là khả năng ' + skill[k] + '. Mặt thuận khác là bạn ' + gains[g] + '.',
-    'Dễ có lúc bạn ' + risks[r] + '. Việc có thể tự quyết lúc này là ' + skill[q] + '.',
-    'Một chuyển biến đáng mong là ' + gains[g] + '. Hãy bắt đầu từ việc ' + skill[k] + '.',
-    'Nên thử ' + skill[q] + ' trong phạm vi nhỏ. Chỗ dễ quá tay là ' + risks[r] + '.',
-    'Người khác có thể nhận ra ở bạn khả năng ' + skill[k] + '. Đây cũng là dịp để ' + skill[q] + '.',
-    'Bạn dễ ' + gains[g] + ', nhưng vẫn cần đề phòng việc ' + risks[r] + '.',
+
+  // A mark in an unrelated house is not an explanation of the current topic.
+  // Keep the response in the same domain even when no annual mark lands here.
+  const points = [
+    'Điều nên làm sớm là ',
+    'Bạn có thể thử ',
+    'Năm này, bạn nên chú ý ',
+    'Một việc đáng dành thời gian là ',
+    'Khi phải lựa chọn, hãy ưu tiên ',
+    'Sẽ thuận hơn nếu bạn ',
+    'Điều bạn có thể chủ động làm là ',
+    'Tùy sức mình, bạn vẫn có thể ',
+    'Lúc này, bạn có thể bắt đầu bằng việc ',
+    'Việc cần tính trước là ',
+    'Bạn sẽ đỡ bị động hơn nếu biết ',
+    'Bạn có thể tìm cách ',
+    'Một cách giải quyết là ',
+    'Hãy chú ý hơn đến việc ',
+    'Sẽ dễ thu xếp hơn nếu bạn ',
+    'Việc cần kiên nhẫn nhất là ',
+    'Điều thiết thực lúc này là ',
   ];
-  const detail = advice[(a.age + n * 3 + c.yearBranch) % 10];
-  return yearFocus + (a.age % 2 ? point + ' ' + detail : detail + ' ' + point);
+  const risk = (a.age < 21 ? studentRisks : a.age >= 60 ? olderRisks : risks)[r];
+  const leads = [];
+  if (place === g && place === r)
+    leads.push('Bạn có cơ hội ' + gains[g] + ', nhưng cũng dễ ' + risk + '. Điều cần làm trước là ');
+  else if (place === r)
+    leads.push('Điều dễ vướng ở đây là ' + risk + '. Để tránh điều ấy, nên ', 'Để khỏi ' + risk + ', bạn có thể ');
+  else if (place === g)
+    leads.push('Bạn có dịp ' + gains[g] + '. Muốn vậy, nên ', 'Bạn có cơ hội ' + gains[g] + ' nếu biết ');
+  if (place === q)
+    leads.push('Bạn có thể tự mình ', 'Muốn giữ quyền quyết định trong tay, bạn nên ');
+  if (place === k)
+    leads.push('Điều khiến người khác tin cậy bạn là khả năng ', 'Đây là dịp để người khác thấy bạn biết ');
+  // A repeated warning can hide in two otherwise distinct paragraphs.
+  const unused = leads.filter((line) => !used.has(line.split('. ')[0]));
+  const choices = unused.length ? unused : leads.length ? leads : points;
+  const offset = leads.length ? 0 : (a.age + 2 * n + c.yearBranch) % points.length;
+  const response = firstUse(used, choices.map((start) => start + task + '.'), offset);
+  used.add(response.split('. ')[0]);
+  return yearFocus + example + response;
 }
-export function decadeExamples(charts, labels, decades, n) {
+export function decadeExamples(charts, labels, decades, n, histories = new Map()) {
   const examples = new Map();
+  if (!histories.has('illustrations')) histories.set('illustrations', new Set());
+  const told = histories.get('illustrations');
   charts.forEach((c, j) => {
+    if (!histories.has(j)) histories.set(j, new Set());
     const first = decades[j][n].decade[0];
     for (let a = first; a < first + 10; a++) {
       const year = period(c, a),
         p = c.palaces[year.minor],
         k = ids.indexOf(p.id);
       if (!examples.has(k)) examples.set(k, []);
-      examples.get(k).push((charts.length > 1 ? labels[j] + ' · ' : '') + snapshot(c, year, p, n));
+      examples
+        .get(k)
+        .push((charts.length > 1 ? labels[j] + ' · ' : '') + snapshot(c, year, p, n, histories.get(j), told));
     }
   });
   return [...examples].flatMap(([k, people]) => [...people, chapters[n][k]]);
+}
+// The person can revisit the same area after twelve years with a different
+// decade and a different set of annual marks. Only quote verified returns.
+const perspective = [
+  ['tự chọn một việc vừa sức', 'biết lựa chọn nào còn ảnh hưởng đến người khác'],
+  ['nghe lời khuyên của cha mẹ', 'hiểu phần nào giờ đây cha mẹ cần mình cùng lo'],
+  ['tìm được chỗ dựa tinh thần', 'giữ cho mình một nếp sống dễ chịu khi có chuyện trái ý'],
+  ['có một chỗ ở ổn định', 'xem chỗ ấy có còn thuận cho những người đang sống cùng nhau'],
+  ['làm thật tốt phần việc trong tay', 'chọn việc nên tự làm và việc có thể hướng dẫn người khác'],
+  ['tìm người cùng chí hướng', 'xem ai còn đáng tin lúc đôi bên bất đồng'],
+  ['học cách thích nghi ở một nơi mới', 'chọn nơi mình có thể sống lâu mà vẫn giữ được những mối thân tình'],
+  ['cố theo kịp một lịch trình', 'biết đổi lịch để còn sức làm điều mình yêu thích'],
+  ['dành dụm cho một dự tính gần', 'giữ được tiền cho cả những năm nguồn thu thay đổi'],
+  ['chỉ cho người sau cách bắt đầu', 'để họ tự chọn cách làm và nhận trách nhiệm tới cùng'],
+  ['nói được điều mình mong muốn', 'xem hai người đã giữ được những lời hẹn nhỏ đến đâu'],
+  ['biết chia sẻ với anh chị em', 'tìm cách giúp nhau mà vẫn chu toàn với gia đình riêng'],
+];
+export function returnVisit(c, first) {
+  if (first < 21) return '';
+  const past = period(c, first - 12),
+    now = period(c, first);
+  if (past.minor !== now.minor) return '';
+  const key = ids.indexOf(c.palaces[now.minor].id);
+  const [before, after] = perspective[key];
+  const oldFocus = ids.indexOf(c.palaces[past.decade]?.id);
+  const newFocus = ids.indexOf(c.palaces[now.decade]?.id);
+  if (oldFocus < 0 || newFocus < 0 || oldFocus === newFocus) return '';
+  const label = past.year + ' và ' + now.year + ' · ';
+  const earlier = past.age < 16 ? child[oldFocus] : areas[oldFocus];
+  const current = areas[newFocus];
+  return (
+    label +
+    [
+      'Cùng một chuyện, nhưng trong chặng trước, bạn còn phải để tâm đến ' +
+        earlier +
+        '. Bây giờ, hãy tính thêm chuyện ' +
+        current +
+        ' trước khi quyết định.',
+      'Mười hai năm trước, câu chuyện này đi cùng ' + earlier + '. Nay nó gắn với ' + current + '.',
+      'Đặt hai năm cạnh nhau sẽ thấy điều cần cân nhắc đã đổi từ ' + earlier + ' sang ' + current + '.',
+    ][now.decade % 3] +
+    ' Nếu trước đây điều quan trọng là ' +
+    before +
+    ', lần này đáng để tâm hơn là ' +
+    after +
+    '.'
+  );
 }

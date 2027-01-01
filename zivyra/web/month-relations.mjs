@@ -37,7 +37,7 @@ const opposites = [
   ['Khi bài nhóm và lời hẹn với bạn cùng đến một lúc, em cần tập báo sớm và hẹn lại cho rõ.', 'Lúc một người mới vào nghề phải đổi ca liên tục, giữ được một lời hẹn nhỏ đều đặn sẽ đáng tin hơn lời hứa bù vào dịp khác.', 'Một cơ hội thăng tiến có thể đổi giờ về của cả nhà. Trước khi nhận, hai người nên tính phần việc ai phải gánh thêm và trong bao lâu.', 'Khi bớt việc bên ngoài, nên cùng bàn lại nhịp sinh hoạt để cả hai vẫn còn những khoảng riêng.'],
   ['Nếu bạn và anh chị cùng muốn em đứng về một phía, em có thể kể điều mình thấy mà không nhận lỗi thay ai.', 'Khi người nhà và bạn thân cùng rủ làm chung, nên chọn theo phần việc và trách nhiệm đã thỏa thuận.', 'Nếu giới thiệu anh em vào nhóm làm việc, hãy để một người khác đánh giá kết quả để tránh khó xử cho cả hai bên.', 'Khi người quen nhờ chuyển lời về chuyện riêng của anh em, nên để hai bên tự gặp nhau trước khi mình góp ý.'],
 ];
-export function relation(p, annual, age, year) {
+export function relation(p, annual, age, year, plain = false) {
   const i = ids.indexOf(p.id);
   const stage = age < 18 ? 0 : age < 35 ? 1 : age < 60 ? 2 : 3;
   const opposite = p.oppositeBranch === annual.branch;
@@ -57,6 +57,7 @@ export function relation(p, annual, age, year) {
   const scene = stage === 1 && !(opposite && p.id === '父母') ? young[p.id] || example : example;
   const delta = (ids.indexOf(annual.id) - i + 12) % 12;
   const direction = directions[i][[4, 8, 6].indexOf(delta)];
+  if (plain) return (stage === 0 ? '' : direction + ' ') + scene;
   return vn(p.id) + ' của tháng ' + (opposite ? 'xung chiếu' : 'tam hợp') + ' với ' +
     vn(annual.id) + ', cung tiểu hạn năm ' + year + ' (' + age + ' tuổi mụ). ' + direction + ' ' + scene;
 }
