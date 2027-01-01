@@ -1,9 +1,9 @@
 // One situation per life stage and domain. Shared years are printed together.
 import { period } from '../src/interpretation.mjs';
 import { overlay } from './method.mjs';
-import { ids, action } from './essays.mjs';
+import { ids } from './essays.mjs';
 import { sharedScenes } from './shared-scenes.mjs';
-import { byAge } from './life-stages.mjs';
+import { moves, reasons } from './year-actions.mjs';
 
 const chapters = [
   [
@@ -330,20 +330,6 @@ const scenes = [
 ];
 
 // Describe the concrete cost of the same pressure at different ages.
-const studentRisks = [
-  'chọn theo nhóm bạn rồi mới biết mình không thích',
-  'sợ cha mẹ lo nên giấu cả chuyện cần người lớn giúp',
-  'buồn vì một lời so sánh rồi ngại về thăm họ hàng',
-  'phải đợi mọi người đi ngủ mới có chỗ học yên',
-  'vội bỏ một môn yêu thích vì một lần làm bài kém',
-  'làm thay cả phần bạn học đã nhận',
-  'nhận lời đi xa khi chưa tính cách trở về',
-  'thức thêm nhiều đêm liền trước kỳ thi',
-  'dùng hết tiền cho buổi đi chơi rồi thiếu tiền đi lại',
-  'đưa luôn đáp án khiến bạn chưa học được cách làm',
-  'bỏ hẹn với bạn bè chỉ để chiều một người',
-  'phải gác việc học vì giờ trông em cứ kéo dài',
-];
 const olderRisks = [
   'để người khác quyết thay cả những điều mình còn muốn tự chọn',
   'cất kỹ kỷ vật đến mức người sau chẳng biết chúng gắn với ai',
@@ -375,44 +361,29 @@ function sceneIndex(age) {
   const i = [12, 21, 31, 41, 51, 60, 72, 84].findIndex((limit) => age < limit);
   return i < 0 ? 8 : i;
 }
-// When the first three examples have already been told, read the same
-// subject against the person's earlier decade instead of borrowing a story.
-const familyContext = [
-  'tự chọn việc mình còn muốn làm, kể cả khi người nhà muốn lo thay',
-  'dành chỗ cho ý kiến của hai thế hệ trước khi hứa với gia đình',
-  'giữ một dịp để người trong nhà gần nhau sau những ngày bận rộn',
-  'thu xếp chỗ ở sao cho người chịu ảnh hưởng nhiều nhất cũng thấy thuận tiện',
-  'tính cả thời gian cần cho công việc lẫn phần sức còn lại khi về nhà',
-  'chọn người có thể cùng lo đến cuối, nhất là khi việc kéo dài hơn dự tính',
-  'cân nhắc quãng đi về và người có thể giúp lúc ở xa',
-  'biết sức mình tới đâu để đừng nhận việc bằng cả phần giờ đáng lẽ được nghỉ',
-  'giữ đủ khoản thiết yếu nếu có một thời gian tiền về chậm',
-  'để người trẻ tự thử trước khi mình can thiệp',
-  'bàn riêng với người cùng sống trước khi nhận lời với bên ngoài',
-  'chia việc theo khả năng của từng người, kể cả người ở xa',
-];
+// When siblings share a theme, explain the decision in this age band.
 function familyReturn(c, a) {
-  if (a.age < 21) return '';
+  const place = ids.indexOf(c.palaces[a.minor].id);
+  const reason = reasons[place][sceneIndex(a.age)];
+  if (a.age < 21) return reason + '. ';
   const prior = period(c, a.age - 12);
-  if (a.minor !== prior.minor || prior.decade == null || a.decade == null) return '';
-  const old = ids.indexOf(c.palaces[prior.decade].id);
-  const next = ids.indexOf(c.palaces[a.decade].id);
-  if (old === next) return '';
-  const past = prior.age < 16 ? child[old] : areas[old];
-  const focus = familyContext[next];
-  return [
-    'Năm ' + prior.year + ', chuyện này còn gắn với ' + past + '. Lần này nên ' + focus + '. ',
-    'Từ năm ' + prior.year + ' đến nay, điều cần tính cùng việc này đã đổi. Trước kia là ' + past +
-      ', nay đáng lưu ý hơn là ' + focus + '. ',
-    'Ở tuổi ' + prior.age + ' vào năm ' + prior.year + ', điều phải lo cùng lúc là ' + past +
-      '. Ở tuổi ' + a.age + ', bạn cần ' + focus + '. ',
-  ][a.decade % 3];
+  if (a.minor !== prior.minor || prior.decade == null || a.decade == null || prior.decade === a.decade)
+    return reason + '. ';
+  const before = ids.indexOf(c.palaces[prior.decade].id);
+  const topic = prior.age < 16 ? child[before] : areas[before];
+  const intro = [
+    'Năm ' + prior.year + ', việc này còn gắn với ' + topic,
+    'Hồi ' + prior.age + ' tuổi, bạn nhìn việc này từ góc độ ' + topic,
+    'Lần trước, vào năm ' + prior.year + ', còn phải xét đến ' + topic,
+    'Ở tuổi ' + prior.age + ', trọng tâm của cả chặng là ' + topic,
+  ][sceneIndex(a.age) % 4];
+  return intro + '. ' + reason + '. ';
 }
 function snapshot(c, a, p, n, used, told) {
   const [g, q, k, r] = overlay(c, a.stem).map((x) => ids.indexOf(c.palaces[x.branch].id));
   const place = ids.indexOf(p.id);
   const subject = (a.age < 16 ? child : areas)[place];
-  const task = byAge(p, a.age, action(c, p));
+  const task = moves[place][sceneIndex(a.age)];
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
   const band = sceneIndex(a.age);
@@ -423,22 +394,19 @@ function snapshot(c, a, p, n, used, told) {
   const fresh = alternatives.find((line) => !told.has(line));
   if (fresh) told.add(fresh);
   const example = fresh ? fresh + '. ' : familyReturn(c, a);
-  if (a.age < 16)
-    return (
-      yearFocus + example +
-      [
-        'Người lớn có thể giúp bằng cách để em ' + task + '.',
-        'Hãy cho em thời gian để ' + task + '.',
-        'Điều vừa sức với em lúc này là ' + task + '.',
-        'Khi có người ở bên hướng dẫn, em sẽ dễ ' + task + ' hơn.',
-      ][(place + (a.age < 12 ? 0 : 1)) % 4]
-    );
+  if (a.age < 21) {
+    const opening =
+      band === 0
+        ? ['Người nhà có thể ', 'Một cách giúp em là ', 'Lúc này, nên ', 'Để em vững lòng hơn, hãy ']
+        : ['Em có thể ', 'Ở tuổi này, em nên ', 'Điều em có thể tự làm là ', 'Một việc em có thể thử là '];
+    return yearFocus + example + opening[(place + c.yearBranch + n) % 4] + task + '.';
+  }
 
   // A mark in an unrelated house is not an explanation of the current topic.
   // Keep the response in the same domain even when no annual mark lands here.
   const points = [
     'Điều nên làm sớm là ',
-    'Bạn có thể thử ',
+    'Bạn có thể ',
     'Năm này, bạn nên chú ý ',
     'Một việc đáng dành thời gian là ',
     'Khi phải lựa chọn, hãy ưu tiên ',
@@ -455,23 +423,29 @@ function snapshot(c, a, p, n, used, told) {
     'Việc cần kiên nhẫn nhất là ',
     'Điều thiết thực lúc này là ',
   ];
-  const risk = (a.age < 21 ? studentRisks : a.age >= 60 ? olderRisks : risks)[r];
+  const risk = (a.age >= 60 ? olderRisks : risks)[r];
   const leads = [];
   if (place === g && place === r)
     leads.push('Bạn có cơ hội ' + gains[g] + ', nhưng cũng dễ ' + risk + '. Điều cần làm trước là ');
   else if (place === r)
-    leads.push('Điều dễ vướng ở đây là ' + risk + '. Để tránh điều ấy, nên ', 'Để khỏi ' + risk + ', bạn có thể ');
+    leads.push(
+      'Điều dễ vướng ở đây là ' + risk + '. Để tránh điều ấy, nên ',
+      'Để khỏi ' + risk + ', bạn có thể ',
+    );
   else if (place === g)
     leads.push('Bạn có dịp ' + gains[g] + '. Muốn vậy, nên ', 'Bạn có cơ hội ' + gains[g] + ' nếu biết ');
-  if (place === q)
-    leads.push('Bạn có thể tự mình ', 'Muốn giữ quyền quyết định trong tay, bạn nên ');
+  if (place === q) leads.push('Bạn có thể chủ động ', 'Nếu muốn tự quyết phần của mình, bạn nên ');
   if (place === k)
-    leads.push('Điều khiến người khác tin cậy bạn là khả năng ', 'Đây là dịp để người khác thấy bạn biết ');
+    leads.push('Muốn giữ lòng tin của người khác, bạn có thể ', 'Một việc có thể giúp đôi bên yên tâm là ');
   // A repeated warning can hide in two otherwise distinct paragraphs.
   const unused = leads.filter((line) => !used.has(line.split('. ')[0]));
   const choices = unused.length ? unused : leads.length ? leads : points;
-  const offset = leads.length ? 0 : (a.age + 2 * n + c.yearBranch) % points.length;
-  const response = firstUse(used, choices.map((start) => start + task + '.'), offset);
+  const offset = (a.age + 2 * n + c.yearBranch) % choices.length;
+  const response = firstUse(
+    used,
+    choices.map((start) => start + task + '.'),
+    offset,
+  );
   used.add(response.split('. ')[0]);
   return yearFocus + example + response;
 }

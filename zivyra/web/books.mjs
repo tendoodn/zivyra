@@ -31,7 +31,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R51 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R52 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
@@ -1076,6 +1076,20 @@ export function reader(root, name, subtitle, pages, node, index = 0) {
         );
         if (!paper) link.onclick = () => open(ch, true, partIndex);
         section.append(link);
+      }
+      if (simple && part.paths?.length) {
+        const nav = node('div', undefined, 'book-paths');
+        for (const { ch, n: target, names } of part.paths) {
+          const title = pages.plain.parts[ch][target].title;
+          const who = names.length ? names.join(', ') + ' · ' : '';
+          const link = node(paper ? 'small' : 'button',
+            label(ch) + ' · ' + who + title + (paper ? '' : ' →'), 'crossref');
+          link.dataset.chapter = ch;
+          link.dataset.row = target;
+          if (!paper) link.onclick = () => open(ch, true, target);
+          nav.append(link);
+        }
+        section.append(nav);
       }
       container.append(section);
     }

@@ -1,4 +1,14 @@
-# Bàn giao quyết định dữ liệu R51
+# Bàn giao R52
+
+## R52 · Ba sách dễ đọc
+
+Mốc trước phiên là 541d169 trên dev/zivyra-r01-foundation. Giữ engine tại 8240635. Đã sửa lời luận 12 cung, phân biệt hành động và lý do ở chín nhóm tuổi, thêm liên kết giữa phần 2, 3, 4, 5. Mỗi người có 90 năm. Khi cùng đọc một sách, tên trùng vẫn phân biệt được. Đã kiểm 12 vị trí của R51. PASS 361/361 kiểm thử ứng dụng và 2/2 hạ tầng cục bộ. Bản mẫu A5 có 73, 100 và 126 trang. Đọc báo cáo và kiểm tra dung lượng trước khi làm tiếp.
+
+Ưu tiên R53 là đọc liền từng đường dẫn trong sách, sửa các ý còn trùng và lời khuyên chưa hợp tuổi. Không mặc định người đọc đã lập gia đình. FREE ONLY, giữ R24, không merge main. Quyết định dữ liệu R51 vẫn có hiệu lực, không tải Ouranic. Chưa có quyền nhập hoặc công bố nội dung ngoài. Những hướng dẫn cũ trái với quyết định này chỉ có giá trị lịch sử.
+
+[QA và tài nguyên](docs/R52-QA.md) · [Bằng chứng](evidence/r52/) · [Tiếp tục R53](PROMPT-R53.md) · [Bộ nhớ](docs/MEMORY.md)
+
+Trong gói R52, xem git.log và complete.patch ở cấp ngoài thư mục mã nguồn. Đọc ba sách mẫu bằng doc-sach.html ngay cả khi không có mạng.
 
 ## R51 · Quyết định dữ liệu có hiệu lực
 
@@ -9,6 +19,6 @@ Giữ nguyên mã nguồn và engine tại `8240635`, website R24, FREE ONLY. Qu
 - Khách tra cứu bằng engine Zivyra hiện tại, không phụ thuộc GitHub. Không gọi nguồn khi khách tra cứu.
 - **HOLD** quyền sử dụng từng trường nội dung bên ngoài, nhập liệu và công bố nội dung đó. Chưa duyệt shard cụ thể hay thực hiện kiểm chứng shard trong phiên này. Tiếp tục giữ các dị biệt trường phái chờ thẩm định. Chưa duyệt triển khai mới, merge main hay mở dịch vụ trả phí.
 
-Chỉ cập nhật tài liệu. Không chạy R52, QA nặng, tải shard, triển khai hay thay giá. Kết quả 357/357 là của R51 trước đó.
+Riêng phiên R51 chỉ cập nhật tài liệu. Không chạy R52, QA nặng, tải shard, triển khai hay thay giá. Kết quả 357/357 là của R51 trước đó.
 
 [Bộ nhớ](docs/MEMORY.md) · [Mốc](CHECKPOINT.md) · [Tiếp tục](PROMPT-R52.md)

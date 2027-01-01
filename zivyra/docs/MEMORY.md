@@ -1,5 +1,17 @@
 # Bộ nhớ bàn giao ZIVYRA · Thiên Thư
 
+## R52 · Ba sách dễ đọc
+
+Mốc trước phiên là 541d169 trên dev/zivyra-r01-foundation. Giữ engine tại 8240635. Đã sửa lời luận 12 cung, phân biệt hành động và lý do ở chín nhóm tuổi, thêm liên kết giữa phần 2, 3, 4, 5. Mỗi người có 90 năm. Khi cùng đọc một sách, tên trùng vẫn phân biệt được. Đã kiểm 12 vị trí của R51. PASS 361/361 kiểm thử ứng dụng và 2/2 hạ tầng cục bộ. Bản mẫu A5 có 73, 100 và 126 trang. Đọc báo cáo và kiểm tra dung lượng trước khi làm tiếp.
+
+Ưu tiên R53 là đọc liền từng đường dẫn trong sách, sửa các ý còn trùng và lời khuyên chưa hợp tuổi. Không mặc định người đọc đã lập gia đình. FREE ONLY, giữ R24, không merge main. Quyết định dữ liệu R51 vẫn có hiệu lực, không tải Ouranic. Chưa có quyền nhập hoặc công bố nội dung ngoài. Những hướng dẫn cũ trái với quyết định này chỉ có giá trị lịch sử.
+
+[QA và tài nguyên](R52-QA.md) · [Bằng chứng](../evidence/r52/) · [Tiếp tục R53](../PROMPT-R53.md)
+
+Sửa lời nhận xét tại web/plain-portrait.mjs, cặp hành động và lý do tại web/year-actions.mjs, phần 4–5 và đích liên kết tại web/year-reading.mjs. Khi viết cho gia đình đông người, mỗi ví dụ thêm vào phải giải thích được chính việc người đọc cần cân nhắc. Bản thử chỉ nhắc lại việc của 12 năm trước cho thấy câu khác chữ vẫn có thể lặp ý. R52 giữ mốc cũ nhưng đã thay phần nhắc lại bằng lý do ở độ tuổi mới. Dùng scripts/review-editions.py để so các bản. Các chỉ số không thay thế biên tập.
+
+## Mốc trước khi biên tập
+
 ## Ghi nhớ phiên kiểm tra nhẹ sau 5b33175
 
 Khi quota thấp, làm từng việc nhỏ và ghi kết quả ngay sau mỗi việc. Đã đối chiếu bốn tài liệu R51, mã băm manifest và danh mục cục bộ. Đủ 66 tên tệp duy nhất, gồm 60 shard lá số. URL và SHA-256 trong danh mục khớp nguồn và bảng mã băm đã lưu. Tổng dung lượng theo danh mục là 38.577.854.830 byte. Chưa kiểm nội dung 60 shard. Chưa chạy R52. Giữ HOLD quyền sử dụng, nhập và công bố dữ liệu ngoài.

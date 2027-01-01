@@ -1695,3 +1695,28 @@ legend {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+.book-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin-bottom: .7rem;
+}
+.book-paths .crossref {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+@media print {
+  .volume .book-paths { gap: 0 8pt; }
+  .volume .book-paths .crossref { font-size: 9pt; margin: 0; }
+}
+@media print {
+  .volume article:last-child .passage:last-child p:nth-last-child(2) {
+    break-after: avoid;
+  }
+  .volume article:last-child .passage:last-child p:nth-last-child(-n+2) {
+    break-inside: avoid;
+  }
+}

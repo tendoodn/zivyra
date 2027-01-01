@@ -13,14 +13,15 @@ import { careers, income, love as needs, counsel } from './essays.mjs';
 import { decadeExamples, returnVisit } from './decade-stories.mjs';
 import { pairScenes } from './gate-pairs.mjs';
 // The reader and the annotated edition use the same chart, dates, section order and links.
-import { ids, focus, action, valid } from './essays.mjs';
+import { ids, focus, valid } from './essays.mjs';
 import { house } from './reading.mjs';
 import { cases } from './casebook.mjs';
-import { portraits, scene, byAge } from './life-stages.mjs';
-import { turns, turnScenes } from './turning-points.mjs';
+import { portraits, scene } from './life-stages.mjs';
+import { turns } from './turning-points.mjs';
 import { scenes } from './month-stages.mjs';
 import { practical, monthsAt, monthlyPosition } from './period-reading.mjs';
-import { period } from '../src/interpretation.mjs';
+import { annual, ageLine, readingPaths, costs } from './year-reading.mjs';
+import { choices, describe, otherSide } from './plain-portrait.mjs';
 import { overlay } from './method.mjs';
 import { principal } from '../src/editorial.mjs';
 import { BRANCH_VN as chi } from './labels.mjs';
@@ -132,53 +133,14 @@ stories[9][0] =
   'Với con cái, học trò hay người mới vào nghề, chỗ khó nhất của người đi trước là đã thấy trước một sai sót, lại biết người sau chỉ thật sự học được khi có dịp tự làm và tự sửa.';
 const join = (...p) => p.filter(Boolean).join('\n\n');
 const born = (c) => c.normalized.effective.year;
-const subject = (p) => topics[ids.indexOf(p.id)][0].toLocaleLowerCase('vi');
 const trait = (c, i) =>
   focus(c, house(c, ids[0]))
     .map((s) => portraits[s.ref][i])
     .join(' và ');
-const ageLine = (c, p, a) => byAge(p, a, action(c, p));
 const row = (title, ...text) => ({ title, text: join(...text) });
 const sample = (p, a) => scenes[p.id][a < 18 ? 0 : a < 35 ? 1 : a < 60 ? 2 : 3];
 const span = (c, p) =>
   p.decade.map((a) => born(c) + a - 1).join('–') + ' (' + p.decade.join('–') + ' tuổi mụ)';
-const issue = (p) => practical[p.id][0];
-function annual(c, y, illustrate) {
-  const age = y - born(c) + 1;
-  if (!valid(age))
-    return age < 1 ? 'Năm này còn trước năm sinh.' : 'Năm này nằm ngoài khoảng tuổi có thể đọc.';
-  const a = period(c, age),
-    p = c.palaces[a.minor],
-    long = c.palaces[a.decade];
-  const [good, , , risk] = overlay(c, a.stem).map((x) => c.palaces[x.branch]);
-  const start = long?.decade[0] === age,
-    end = long?.decade[1] === age;
-  return join(
-    age +
-      ' tuổi mụ. ' +
-      (start
-        ? 'Bước vào mười năm mới, điều đáng tập trước tiên là '
-        : end
-          ? 'Trước khi khép lại chặng này, hãy dành thời gian để '
-          : long === p
-            ? 'Điều quan trọng của cả chặng mười năm cũng là việc nên ưu tiên năm nay, cụ thể là '
-            : long
-              ? 'Trong những năm học cách ' + ageLine(c, long, age) + ', riêng năm này nên '
-              : 'Điều nên để tâm năm này là ') +
-      ageLine(c, p, age) +
-      '.',
-    illustrate(age < 18 || age >= 60 ? sample(p, age) : practical[p.id][1]),
-    (good === p ? 'Chuyện ấy cũng là chỗ dễ có tiến triển nếu biết ' : 'Một việc khác có thể tiến được là ') +
-      ageLine(c, good, age) +
-      '. ' +
-      (risk === p
-        ? 'Chỗ dễ vướng cũng nằm ngay trong việc chính của năm. '
-        : risk === good
-          ? 'Vì thế càng cần để ý mặt khó của chính việc này. '
-          : 'Riêng chuyện ' + subject(risk) + ', nên đi chậm hơn. ') +
-      (age < 18 ? sample(risk, age) : turnScenes[ids.indexOf(risk.id)][end ? 1 : 0]),
-  );
-}
 export function everyday(pages, charts, labels, family, year, dates, order, colors) {
   const group = charts.length > 1;
   const each = (fn, label = (_, j) => labels[j]) => {
@@ -248,8 +210,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
           [name, main, example] = topics[k],
           id = ids[k];
         const reading = each((c) => {
-          const p = house(c, id),
-            refs = focus(c, p).map((s) => principal[s.ref]);
+          const p = house(c, id);
           if (i === 0)
             return (
               [
@@ -261,12 +222,12 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
                 'Khi cùng làm, bạn thường biết ',
                 'Ở nơi mới, bạn có thể ',
                 'Để bớt quá sức, bạn nên ',
-                'Bạn có lợi thế khi biết ',
+                'Trong chi tiêu, bạn thường ',
                 'Khi chỉ dẫn người khác, bạn có thể ',
                 'Cách bạn vun đắp tình cảm là ',
                 'Trong chuyện anh em, bạn có thể ',
               ][k] +
-              action(c, p) +
+              choices(c, p)[0] +
               '.'
             );
           const pair =
@@ -278,45 +239,16 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
                 .join(',')
             ];
           const extra = pair && (p.tuan || p.triet) ? pair[p.tuan && p.triet ? 2 : p.triet ? 1 : 0] : '';
-          const strength = refs.map((r) => r[0]).join(' và ');
-          const risk = refs.at(-1)[1],
-            tip = refs[0][3];
-          const body = [
-            'Khi cần ' +
-              issue(p) +
-              ', bạn có lợi thế ở khả năng ' +
-              strength +
-              '. Nhưng bạn cũng dễ ' +
-              risk +
-              '. Vì vậy, nên ' +
-              tip +
-              '.',
-            'Bạn có xu hướng ' +
-              strength +
-              '. Điều ấy giúp bạn biết ' +
-              action(c, p) +
-              '. Chỗ khó là bạn dễ ' +
-              risk +
-              '. Sẽ thuận hơn nếu bạn ' +
-              tip +
-              '.',
-            'Ở chuyện này, biết ' +
-              strength +
-              ' là một điểm mạnh. Lúc căng thẳng, bạn có thể ' +
-              risk +
-              '. Để tránh điều đó, hãy ' +
-              tip +
-              '.',
-          ][k % 3];
-          return [body, extra].filter(Boolean).join(' ');
+          const caution = illustration('Điều cần tránh là ' + costs[k] + '.');
+          return [describe(c, p), caution, extra].filter(Boolean).join(' ');
         });
         const ties = [];
         if (group && i === 2)
           for (let a = 0; a < charts.length; a++)
             for (let b = a + 1; b < charts.length; b++) {
               if (k !== (family ? 11 : 10)) continue;
-              const x = action(charts[a], house(charts[a], id)),
-                z = action(charts[b], house(charts[b], id));
+              const x = choices(charts[a], house(charts[a], id))[0],
+                z = choices(charts[b], house(charts[b], id))[0];
               ties.push(
                 labels[a] +
                   ' và ' +
@@ -333,7 +265,10 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
                       labels[b] +
                       ' lại thiên về việc ' +
                       z +
-                      '. Khi bàn việc chung, mỗi người nên kể điều mình sợ sẽ bị bỏ sót trước khi chọn cách làm.'),
+                      '. ' +
+                      (illustration(
+                        'Khi bàn việc chung, mỗi người nên kể điều mình sợ sẽ bị bỏ sót trước khi chọn cách làm.',
+                      ) || '')),
               );
             }
         return i === 0
@@ -343,6 +278,28 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               group ? (family ? home : love)[k] : example,
               reading,
               profession(k),
+              otherSide(k),
+              each((c) => {
+                const p = house(c, ids[(k + 6) % 12]);
+                return (
+                  [
+                    'Ở nơi chưa có ai quen biết, bạn có thể ',
+                    'Để còn sức chăm lo lâu dài, bạn nên ',
+                    'Khi thu xếp chi tiêu, bạn có thể ',
+                    'Lúc hướng dẫn người nhỏ tuổi, bạn nên ',
+                    'Để giữ sự gần gũi, bạn có thể ',
+                    'Khi bàn với anh chị em, bạn nên ',
+                    'Lúc tự cân nhắc đường đi, bạn có thể ',
+                    'Trong chuyện với cha mẹ, bạn có thể ',
+                    'Để lòng được nhẹ hơn, bạn có thể ',
+                    'Khi thu xếp chỗ ở, bạn nên ',
+                    'Về phía công việc, bạn có thể ',
+                    'Khi cần hợp sức, bạn có thể ',
+                  ][k] +
+                  choices(c, p)[0] +
+                  '.'
+                );
+              }),
               ...ties,
               ...stories[k],
               decisions[k],
@@ -372,7 +329,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
                   '. Lớn lên, điều ấy còn cần trong tình cảm, nhất là khi phải ' +
                   trait(c, 2) +
                   '.',
-                'Đến tuổi tự lập, nên thử ' +
+                'Đến tuổi tự lập, bạn có thể ' +
                   ageLine(c, house(c, ids[4]), 19) +
                   '. Sau này khi đã vững nghề, điều khó hơn là ' +
                   trait(c, 1) +
@@ -403,7 +360,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               return (
                 (group ? '' : span(c, p) + '. ') +
                 (prev
-                  ? 'Sau những năm tập ' + ageLine(c, prev, a - 1) + ', điều cần học thêm là '
+                  ? 'Ở chặng trước, bạn đã có dịp ' + ageLine(c, prev, a - 1) + '. Sang chặng này, bạn nên '
                   : 'Điều đáng tập ở chặng đầu là ') +
                 ageLine(c, p, a + 4) +
                 '.'
@@ -425,7 +382,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
         return year
           ? row(
               String(y),
-              each((c) => annual(c, y, illustration)),
+              each((c) => annual(c, y, year, illustration)),
               group && charts.some((c) => valid(y - born(c) + 1)) && sharedYears[i === 4 ? n : n + 3],
             )
           : raw;
@@ -517,6 +474,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
         })
         .join('\n\n');
     }
+  readingPaths(parts, charts, labels, year, decades);
   Object.defineProperty(pages, 'plain', { value: { parts, leads } });
   return pages;
 }

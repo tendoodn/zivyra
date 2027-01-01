@@ -1,3 +1,7 @@
+**R52 · Nhánh phát triển** · [QA và tài nguyên](docs/R52-QA.md) · [Bằng chứng](evidence/r52/) · [Tiếp tục R53](PROMPT-R53.md) · [Bộ nhớ](docs/MEMORY.md)
+
+Bản đọc phổ thông có liên kết từ từng chủ đề đến năm tương ứng và chặng đời của từng người. Website công khai giữ R24. Các mốc bên dưới ghi lại lịch sử phát triển.
+
 **R51 · Nhánh phát triển** · [Bộ nhớ bàn giao](docs/MEMORY.md) · [Báo cáo](docs/R51-QA.md) · [Tiếp tục R52](SESSION-RECOVERY.md) · [Các mốc](CHECKPOINT.md)
 
 Trọn Đời, Duyên Phận và Gia Đình giữ tám mục, có 90 năm cho từng người và tình huống theo tuổi. Ba bản in phổ thông A5 mẫu dài 72, 98 và 125 trang. Bản công khai vẫn ở R24.

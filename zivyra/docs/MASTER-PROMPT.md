@@ -1,4 +1,14 @@
-# ZIVYRA — Thiên Thư · chỉ dẫn tiếp tục sau R51
+# ZIVYRA · Thiên Thư từ R52
+
+## R52 · Ba sách dễ đọc
+
+Mốc trước phiên là 541d169 trên dev/zivyra-r01-foundation. Giữ engine tại 8240635. Đã sửa lời luận 12 cung, phân biệt hành động và lý do ở chín nhóm tuổi, thêm liên kết giữa phần 2, 3, 4, 5. Mỗi người có 90 năm. Khi cùng đọc một sách, tên trùng vẫn phân biệt được. Đã kiểm 12 vị trí của R51. PASS 361/361 kiểm thử ứng dụng và 2/2 hạ tầng cục bộ. Bản mẫu A5 có 73, 100 và 126 trang. Đọc báo cáo và kiểm tra dung lượng trước khi làm tiếp.
+
+Ưu tiên R53 là đọc liền từng đường dẫn trong sách, sửa các ý còn trùng và lời khuyên chưa hợp tuổi. Không mặc định người đọc đã lập gia đình. FREE ONLY, giữ R24, không merge main. Quyết định dữ liệu R51 vẫn có hiệu lực, không tải Ouranic. Chưa có quyền nhập hoặc công bố nội dung ngoài. Những hướng dẫn cũ trái với quyết định này chỉ có giá trị lịch sử.
+
+[QA và tài nguyên](R52-QA.md) · [Bằng chứng](../evidence/r52/) · [Tiếp tục R53](../PROMPT-R53.md)
+
+## Hồ sơ trước R52
 
 Owner Louis. Vai trò Lead Developer & Architect. Dự án độc lập AutoTax. Thấu hiểu bản mệnh – Khai mở tương lai.
 
