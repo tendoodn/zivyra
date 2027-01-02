@@ -1,3 +1,4 @@
+import { adultStep, handover, retirementScene } from './adult-steps.mjs';
 import { schoolStep } from './household.mjs';
 import { careScene, careTask } from './care.mjs';
 import { nextStep } from './family-steps.mjs';
@@ -120,7 +121,7 @@ const chapters = [
     'Muốn đến dự một ngày vui ở xa, hãy để người đi cùng biết trước lúc nào mình muốn về. Có phương án về sớm giúp người lớn tuổi yên tâm nhận lời mà không ngại cả nhà phải bỏ dở cuộc vui.',
     'Nhiều người cùng chăm dễ nhắc lại một việc mà bỏ quên việc khác. Có thể ghi những thay đổi cần trao đổi với bác sĩ vào cùng một cuốn sổ. Người được chăm nên được nghe và tham gia mọi quyết định liên quan đến mình.',
     'Những khoản đóng tự động hằng tháng dễ bị quên khi đổi số điện thoại hoặc đổi chỗ ở. Nhờ một người tin cậy cùng rà lại tên dịch vụ, ngày thu và nơi liên hệ. Mật khẩu và mã xác nhận vẫn cần giữ riêng.',
-    'Cháu lớn dần ít ghé nhà có khi vì đang tập sống tự lập. Một lời mời cùng nấu món cháu thích vào ngày cháu tự chọn giúp hai bên gặp nhau với tâm thế thoải mái hơn việc nhắc đã bao lâu cháu chưa về.',
+    'Khi người trẻ bắt đầu tự lập, những lần ghé thăm có thể thưa hơn. Một lời mời cùng nấu món họ thích vào ngày họ tự chọn thường dễ đón nhận hơn lời nhắc đã bao lâu rồi chưa về.',
     'Khi sức đi lại khác nhau, hai người có thể giữ thói quen cũ bằng một cách nhẹ hơn. Quãng đường từng đi hết mỗi sáng nay chỉ cần đi đến ghế đá gần nhà, ngồi một lát rồi cùng về khi cả hai còn thấy vui.',
     'Có một người anh hoặc chị vẫn gọi đúng cái tên thời bé là điều rất riêng. Nếu lâu rồi chỉ nghe tin qua con cháu, hãy nhờ nối một cuộc gọi trực tiếp. Đôi câu chuyện vụn có thể giúp cả hai thấy mình gần nhà hơn.',
   ],
@@ -395,7 +396,8 @@ function snapshot(c, a, p, n, used, told) {
   const place = ids.indexOf(p.id);
   const subject = (a.age < 16 ? child : areas)[place];
   const practice = a.age >= 4 && a.age < 12 ? childPractice(place, a.age, focus(c,p)[0].ref) : undefined;
-  const task = practice?.step ?? schoolStep(place, a.age) ?? careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
+  const mentor = place === 9 && a.age >= 67 && a.age < 72 ? focus(c, p)[0].ref : undefined;
+  const task = adultStep(place, a.age, mentor) ?? practice?.step ?? schoolStep(place, a.age) ?? careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
     nextStep(place, a.age, moves[place][sceneIndex(a.age)]));
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
@@ -405,7 +407,7 @@ function snapshot(c, a, p, n, used, told) {
   }
   const band = sceneIndex(a.age);
   const base = scenes[place][band];
-  const alternatives = [careScene(place, a.age), base, ...sharedScenes[place][band]].filter(Boolean);
+  const alternatives = [retirementScene(place, a.age), careScene(place, a.age), base, ...sharedScenes[place][band]].filter(Boolean);
   // Keep year, topic and personal response identical to the solo edition.
   // Reuse no illustration already heard, even across decade boundaries.
   const fresh = alternatives.find((line) => !told.has(line));
@@ -450,17 +452,18 @@ function snapshot(c, a, p, n, used, told) {
     'Việc cần kiên nhẫn nhất là ',
     'Điều thiết thực lúc này là ',
   ];
+  const gain = (place === 9 && g === 9 ? handover(a.age, mentor)?.[0] : place === 4 && a.age >= 60 ? 'tiếp tục dùng kinh nghiệm của mình mà vẫn giữ được thời gian riêng' : undefined) ?? gains[g];
   const risk = (a.age >= 60 ? olderRisks : risks)[r];
   const leads = [];
   if (place === g && place === r)
-    leads.push('Bạn có cơ hội ' + gains[g] + ', nhưng cũng dễ ' + risk + '. Điều cần làm trước là ');
+    leads.push('Bạn có cơ hội ' + gain + ', nhưng cũng dễ ' + risk + '. Điều cần làm trước là ');
   else if (place === r)
     leads.push(
       'Điều dễ vướng ở đây là ' + risk + '. Để tránh điều ấy, nên ',
       'Để khỏi ' + risk + ', bạn có thể ',
     );
   else if (place === g)
-    leads.push('Bạn có dịp ' + gains[g] + '. Muốn vậy, nên ', 'Bạn có cơ hội ' + gains[g] + ' nếu biết ');
+    leads.push('Bạn có dịp ' + gain + '. Muốn vậy, nên ', 'Bạn có cơ hội ' + gain + ' nếu biết ');
   if (place === q) leads.push('Bạn có thể chủ động ', 'Nếu muốn tự quyết phần của mình, bạn nên ');
   if (place === k)
     leads.push('Muốn giữ lòng tin của người khác, bạn có thể ', 'Một việc có thể giúp đôi bên yên tâm là ');

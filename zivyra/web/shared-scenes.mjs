@@ -107,7 +107,7 @@ export const sharedScenes = [
     ['Một lời hứa nhỏ với trẻ dễ bị quên vào hôm người lớn bận nhất nhưng lại là điều trẻ chờ cả ngày', 'Người ít tuổi có thể giấu một lần làm hỏng nếu lần nào kể ra cũng bị so với người khác'],
     ['Thành tích trước mắt có thể làm người lớn quên hỏi người trẻ còn muốn theo đuổi việc ấy tới đâu', 'Có khi đổi người hướng dẫn giúp trẻ nói ra điều vẫn ngại thưa với cha mẹ'],
     ['Lúc người trẻ mới tự lo được cuộc sống, góp ý liên tục dễ làm họ ngại kể cả tin vui', 'Giúp người sau đứng vững có thể bắt đầu bằng việc nói trước khi nào bạn sẽ rút dần sự hỗ trợ'],
-    ['Khi con cháu mang tới một cách làm mới, bạn có thể đề nghị xem thử kết quả trước khi góp ý', 'Điều người trẻ hay nhớ về người dìu dắt là cách họ được đối xử trong lần vấp ngã đầu tiên'],
+    ['Khi người trẻ chọn một cách làm khác, nỗi lo họ gặp khó dễ khiến bạn nhận lại cả phần việc đã trao', 'Điều người trẻ hay nhớ về người dìu dắt là cách họ được đối xử trong lần vấp ngã đầu tiên'],
     ['Trao lại một nghề thường thuận hơn khi người học được chọn phần họ thật sự muốn học', 'Một lần để người trẻ dạy mình dùng món đồ mới cũng có thể làm hai thế hệ gần nhau'],
     ['Trẻ nhỏ thường thích nghe chuyện người lớn từng nghịch và từng làm sai giống mình', 'Một lời nhắn riêng cho người trẻ đang đi xa có thể được giữ lại lâu hơn lời dặn trước đông người'],
   ],
