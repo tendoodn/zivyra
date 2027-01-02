@@ -1,0 +1,7 @@
+Excess sentences >=10 tokens, monthly subset, same sentence across 12 years, Jaccard >=60%, pairs
+Tron-Doi (0, 0, 0, 0, 78) -> (0, 0, 0, 0, 78)
+Duyen-Phan (4, 0, 0, 0, 156) -> (3, 0, 0, 0, 156)
+Gia-Dinh (19, 0, 0, 0, 234) -> (18, 0, 0, 0, 234)
+Gia-Dinh-4 (29, 0, 0, 0, 312) -> (21, 0, 0, 0, 312)
+Gia-Dinh-5 (44, 0, 0, 0, 390) -> (35, 0, 0, 0, 390)
+PASS 12 review positions, 1350 annual entries, 1170 comparisons

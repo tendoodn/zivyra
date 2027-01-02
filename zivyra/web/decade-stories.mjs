@@ -6,7 +6,8 @@ import { smallChild, guidedStep, preschoolScene } from './growing-up.mjs';
 // One situation per life stage and domain. Shared years are printed together.
 import { period } from '../src/interpretation.mjs';
 import { overlay } from './method.mjs';
-import { ids } from './essays.mjs';
+import { childPractice } from './family-practice.mjs';
+import { focus, ids } from './essays.mjs';
 import { sharedScenes } from './shared-scenes.mjs';
 import { moves, reasons } from './year-actions.mjs';
 
@@ -393,13 +394,14 @@ function snapshot(c, a, p, n, used, told) {
   const [g, q, k, r] = overlay(c, a.stem).map((x) => ids.indexOf(c.palaces[x.branch].id));
   const place = ids.indexOf(p.id);
   const subject = (a.age < 16 ? child : areas)[place];
-  const task = schoolStep(place, a.age) ?? careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
+  const practice = a.age >= 4 && a.age < 12 ? childPractice(place, a.age, focus(c,p)[0].ref) : undefined;
+  const task = practice?.step ?? schoolStep(place, a.age) ?? careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
     nextStep(place, a.age, moves[place][sceneIndex(a.age)]));
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
   if (a.age < 6) {
-    const intro = preschoolScene(place, a.age) ?? smallChild(place).split('. ')[0].replace(/\.$/, '');
-    return yearFocus + intro + '. Người nhà có thể ' + guidedStep(place, a.age) + '.';
+    const intro = practice?.scene ?? preschoolScene(place, a.age) ?? smallChild(place).split('. ')[0].replace(/\.$/, '');
+    return yearFocus + intro + '. Người nhà có thể ' + (practice?.step ?? guidedStep(place, a.age)) + '.';
   }
   const band = sceneIndex(a.age);
   const base = scenes[place][band];

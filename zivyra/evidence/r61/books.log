@@ -1,0 +1,36 @@
+
+> zivyra-foundation@0.2.0 build
+> node scripts/build.mjs
+
+
+  .dist-staging/app.js       1.3mb ⚠️
+  .dist-staging/worker.js  901.0kb
+
+⚡ Done in 383ms
+NOTICE.txt 25083 gzip 6514
+_headers 417 gzip 247
+_routes.json 55 gzip 69
+_worker.js 1247 gzip 625
+app.js 1359737 gzip 376728
+icon.svg 380 gzip 251
+index.html 27693 gzip 8261
+manifest.webmanifest 242 gzip 206
+serif-vi.woff2 36600 gzip 36633
+styles.css 30665 gzip 7802
+sw.js 1767 gzip 855
+worker.js 922631 gzip 286404
+total bytes 2406517
+PASS artifact allowlist, size, CSP directives, text-only DOM and bundled license notices
+Pages loopback 3001
+PASS Sach-Duyen-Phan 8 sections 103 pages 35452 tokens separated by whitespace
+PASS Sach-Gia-Dinh 8 sections 131 pages 45987 tokens separated by whitespace
+PASS Sach-Tron-Doi 8 sections 74 pages 24552 tokens separated by whitespace
+PASS
+Tron-Doi pages 35 -> 74 whitespace tokens 9139 -> 24552 annual readings 90 duplicate paragraphs >=25 tokens 0
+Duyen-Phan pages 45 -> 103 whitespace tokens 13873 -> 35452 annual readings 180 duplicate paragraphs >=25 tokens 0
+Gia-Dinh pages 59 -> 131 whitespace tokens 18797 -> 45987 annual readings 270 duplicate paragraphs >=25 tokens 0
+PASS
+360 411 links
+768 411 links
+1440 411 links
+PASS

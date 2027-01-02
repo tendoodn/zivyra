@@ -1,3 +1,4 @@
+import { familyMemory } from './family-practice.mjs';
 import { sharedChores } from './growing-up.mjs';
 import { smallChild, lookingBack } from './growing-up.mjs';
 import { crossing } from './life-crossings.mjs';
@@ -241,7 +242,7 @@ export function annual(c, year, now, illustrate) {
   const detail = past ? '' : (specific && illustrate(specific)) || examples.find((text) => illustrate(text));
   const check = detail ? '' : illustrate(measures[i]);
   return [
-    head + opening,
+    head + (past && i === 1 ? familyMemory(age, what) : opening),
     accent && (!past || bearing.includes('Kỵ')) && illustrate(accent),
     past
       ? bearing.includes('Kỵ')
