@@ -1,3 +1,4 @@
+import { lifeDecision } from './life-decisions.mjs';
 import { annualChoice } from './first-choices.mjs';
 import { familyMemory } from './family-practice.mjs';
 import { sharedChores } from './growing-up.mjs';
@@ -242,7 +243,8 @@ export function annual(c, year, now, illustrate) {
   const start = age >= 60 ? 3 : bearing.includes('Kỵ') ? 1 : past || bearing.includes('Khoa') ? 2 : 0;
   const examples = [...forks[i].slice(start), ...forks[i].slice(0, start)];
   const specific = !past && crossing(i, long, age);
-  const detail = past ? '' : (specific && illustrate(specific)) || examples.find((text) => illustrate(text));
+  const follow = !past && lifeDecision(i, age)?.[2];
+  const detail = past ? '' : (follow && illustrate(follow)) || (specific && illustrate(specific)) || examples.find((text) => illustrate(text));
   const check = detail ? '' : illustrate(measures[i]);
   return [
     head + (past && i === 1 ? familyMemory(age, what) : opening),

@@ -1,3 +1,4 @@
+import { lifeDecision, practicalStep } from './life-decisions.mjs';
 import { firstChoice } from "./first-choices.mjs";
 import { adultStep, handover, retirementScene } from './adult-steps.mjs';
 import { schoolStep } from './household.mjs';
@@ -372,7 +373,9 @@ function sceneIndex(age) {
 // When siblings share a theme, explain the decision in this age band.
 function familyReturn(c, a, told) {
   const place = ids.indexOf(c.palaces[a.minor].id);
-  const first = reasons[place][sceneIndex(a.age)];
+  const first = place === 5 && a.age === 50
+    ? 'Khi kể lại một việc đã thành, người ta thường nhớ lúc bàn giao hơn những lần cả nhóm suýt phải làm lại'
+    : reasons[place][sceneIndex(a.age)];
   const second = occasion(place, a.age);
   const reason = told.has(first) && !told.has(second) ? second : first;
   told.add(reason);
@@ -398,8 +401,9 @@ function snapshot(c, a, p, n, used, told) {
   const subject = (a.age < 16 ? child : areas)[place];
   const practice = a.age >= 4 && a.age < 12 ? childPractice(place, a.age, focus(c,p)[0].ref) : undefined;
   const mentor = place === 9 && a.age >= 67 && a.age < 72 ? focus(c, p)[0].ref : undefined;
-  const task = adultStep(place, a.age, mentor) ?? practice?.step ?? schoolStep(place, a.age) ?? careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
-    nextStep(place, a.age, moves[place][sceneIndex(a.age)]));
+  const choice = lifeDecision(place, a.age);
+  const task = practicalStep(place, a.age, place === 6 ? focus(c, p)[0].ref : undefined) ?? adultStep(place, a.age, mentor) ?? practice?.step ?? schoolStep(place, a.age) ?? careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
+    choice?.[1] ?? nextStep(place, a.age, moves[place][sceneIndex(a.age)]));
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
   if (a.age < 6) {
@@ -408,7 +412,7 @@ function snapshot(c, a, p, n, used, told) {
   }
   const band = sceneIndex(a.age);
   const base = scenes[place][band];
-  const alternatives = [retirementScene(place, a.age), careScene(place, a.age), base, ...sharedScenes[place][band]].filter(Boolean);
+  const alternatives = [careScene(place, a.age), choice?.[0], retirementScene(place, a.age), base, ...sharedScenes[place][band]].filter(Boolean);
   // Keep year, topic and personal response identical to the solo edition.
   // Reuse no illustration already heard, even across decade boundaries.
   const fresh = alternatives.find((line) => !told.has(line));
@@ -454,8 +458,12 @@ function snapshot(c, a, p, n, used, told) {
     'Việc cần kiên nhẫn nhất là ',
     'Điều thiết thực lúc này là ',
   ];
-  const gain = (place === 9 && g === 9 ? handover(a.age, mentor)?.[0] : place === 4 && a.age >= 60 ? 'tiếp tục dùng kinh nghiệm của mình mà vẫn giữ được thời gian riêng' : undefined) ?? gains[g];
-  const risk = (a.age >= 60 ? olderRisks : risks)[r];
+  const gain = (place === 3 && a.age >= 56 && a.age < 60 ? 'giảm được công chăm nom nhà cửa' : place === 9 && g === 9 ? handover(a.age, mentor)?.[0] : place === 4 && a.age >= 60 ? 'tiếp tục dùng kinh nghiệm của mình mà vẫn giữ được thời gian riêng' : undefined) ?? gains[g];
+  const risk = r === 7 && a.age >= 50 && a.age < 60
+    ? 'nhận thêm việc vào đúng giờ đã dành để nghỉ'
+    : r === 7 && a.age >= 80
+      ? 'ngại nói mình đã mệt khi có người ghé thăm'
+      : (a.age >= 60 ? olderRisks : risks)[r];
   const leads = [];
   if (place === g && place === r)
     leads.push('Bạn có cơ hội ' + gain + ', nhưng cũng dễ ' + risk + '. Điều cần làm trước là ');
