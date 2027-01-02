@@ -1,3 +1,4 @@
+import { occasion } from './later-life.mjs';
 import { smallChild, firstStep } from './growing-up.mjs';
 // One situation per life stage and domain. Shared years are printed together.
 import { period } from '../src/interpretation.mjs';
@@ -363,9 +364,12 @@ function sceneIndex(age) {
   return i < 0 ? 8 : i;
 }
 // When siblings share a theme, explain the decision in this age band.
-function familyReturn(c, a) {
+function familyReturn(c, a, told) {
   const place = ids.indexOf(c.palaces[a.minor].id);
-  const reason = reasons[place][sceneIndex(a.age)];
+  const first = reasons[place][sceneIndex(a.age)];
+  const second = occasion(place, a.age);
+  const reason = told.has(first) && !told.has(second) ? second : first;
+  told.add(reason);
   if (a.age < 21) return reason + '. ';
   const prior = period(c, a.age - 12);
   if (a.minor !== prior.minor || prior.decade == null || a.decade == null || prior.decade === a.decade)
@@ -398,7 +402,7 @@ function snapshot(c, a, p, n, used, told) {
   // Reuse no illustration already heard, even across decade boundaries.
   const fresh = alternatives.find((line) => !told.has(line));
   if (fresh) told.add(fresh);
-  const example = fresh ? fresh + '. ' : familyReturn(c, a);
+  const example = fresh ? fresh + '. ' : familyReturn(c, a, told);
   if (a.age < 21) {
     const opening =
       band === 0
@@ -512,19 +516,13 @@ export function returnVisit(c, first) {
   const label = past.year + ' và ' + now.year + ' · ';
   const earlier = past.age < 16 ? child[oldFocus] : areas[oldFocus];
   const current = areas[newFocus];
-  return (
-    label +
-    [
-      'Cùng một chuyện, nhưng trong chặng trước, bạn còn phải để tâm đến ' +
-        earlier +
-        '. Bây giờ, hãy tính thêm chuyện ' +
-        current +
-        ' trước khi quyết định.',
-      'Mười hai năm trước, câu chuyện này đi cùng ' + earlier + '. Nay nó gắn với ' + current + '.',
-      'Đặt hai năm cạnh nhau sẽ thấy điều cần cân nhắc đã đổi từ ' + earlier + ' sang ' + current + '.',
-    ][now.decade % 3] +
-    (first >= 60
-      ? ' Ở tuổi ' + first + ', điều đáng giữ là khả năng ' + after + '.'
-      : ' Từ chỗ ' + before + ', đến tuổi ' + first + ' bạn còn cần ' + after + '.')
-  );
+  const transition =
+    first < 41
+      ? 'Khi còn phải lo đến ' + earlier + ', việc cần học là ' + before + '.'
+      : 'Mười hai năm trước, ' + earlier + ' cũng ảnh hưởng tới cách bạn thu xếp việc này.';
+  const focus =
+    first >= 60
+      ? 'Ở tuổi ' + first + ', khi nghĩ đến ' + current + ', điều đáng làm là ' + after + '.'
+      : 'Sang tuổi ' + first + ', khi cân nhắc về ' + current + ', bạn còn cần ' + after + '.';
+  return label + transition + ' ' + focus;
 }

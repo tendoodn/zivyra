@@ -1,3 +1,4 @@
+import { laterLife } from './later-life.mjs';
 import { firstStep } from './growing-up.mjs';
 import { monthStory } from './monthly-stories.mjs';
 import {
@@ -456,7 +457,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               '. Đến khi tóc bạc, niềm vui lại nằm ở chỗ biết ' +
               trait(c, 3) +
               '. ' +
-              sample(house(c, ids[2]), 70),
+              illustration(laterLife(focus(c, house(c, ids[2]))[0].ref)),
           ][n];
         }),
         n === 1
@@ -469,7 +470,14 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
   );
   const end = parts[7][2];
   const last = end.text.split('\n\n');
-  last.splice(-1, 0, ...afterYears);
+  last.splice(
+    -1,
+    0,
+    ...afterYears,
+    'Nếu sống một mình, hãy chọn một người bạn thấy thoải mái khi nhờ vả, dù đó là bạn cũ hay người hàng xóm mới quen. Hai người có thể hẹn nhau một việc nhỏ, như thay nhau tưới cây mỗi lần đi vắng. Tình thân đôi khi được nuôi bằng những lần qua lại giản dị ấy, từ lâu trước khi ai cần một bàn tay đỡ.',
+    'Nếu ở chung nhiều thế hệ, hãy dành một buổi thư thả để nghe người lớn tuổi nói rõ việc họ muốn tự lo và lúc nào cần người khác giúp. Có người cần một chuyến xe tới chợ nhưng vẫn muốn tự chọn mớ rau và trả tiền. Tôn trọng phần họ muốn giữ sẽ giúp lời đề nghị chăm sóc dễ được đón nhận hơn.',
+    'Cũng có lúc người từng ngồi bên mình qua bao bữa cơm đã đi xa. Những ngày nhớ nhất chưa hẳn là ngày giỗ. Có khi chỉ là buổi sáng nhìn thấy món họ thích ngoài chợ. Nếu muốn, bạn cứ nấu món ấy, mời một người thân quen và kể một chuyện vui. Nếu hôm đó chỉ muốn ngồi yên, bạn cũng không cần cố vui cho người khác yên lòng.',
+  );
   end.text = join(...last);
   // Do not print a long example twice when members share a pattern.
   const seenExamples = new Set();

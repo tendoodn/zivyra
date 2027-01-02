@@ -1,3 +1,9 @@
+# ZIVYRA · R56
+
+Từ a53e6b3, thêm 60 ví dụ theo tuổi và chủ đề, 14 lời hậu vận theo chính tinh dùng khi đọc Phúc Đức. Bản gia đình năm người còn 77 lượt lặp câu dài. Xem [QA R56](docs/R56-QA.md) và [tiếp tục R57](PROMPT-R57.md). Giữ R24, FREE ONLY và quyết định R51 về Ouranic. Chỉ dùng bản bàn giao hoặc Git để khôi phục, không phụ thuộc tệp thử trong scratch. Gói có git.log, complete.patch, qa/doc-lien.md và qa/ra-soat.md.
+
+## Trước R56
+
 # ZIVYRA · R55
 
 Đã biên tập các phần 1, 3, 4, 5, 6. Ba mẫu chính giảm 58 xuống 30 lượt lặp nguyên câu dài. Bản gia đình 5 người còn 132 lượt. Tách ví dụ cho trẻ ở web/growing-up.mjs, giữ engine, R24, FREE ONLY và HOLD dữ liệu R51. Xem [QA R55](docs/R55-QA.md) và [tiếp tục R56](PROMPT-R56.md). Ưu tiên so sánh lời dặn giữa các thế hệ, tránh gán sẵn hoàn cảnh gia đình. Gói có git.log, complete.patch, qa/doc-lien.md và qa/ra-soat.md.
