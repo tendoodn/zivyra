@@ -1,3 +1,4 @@
+import { closing } from './care.mjs';
 import { laterLife } from './later-life.mjs';
 import { firstStep } from './growing-up.mjs';
 import { monthStory } from './monthly-stories.mjs';
@@ -21,7 +22,7 @@ import { cases } from './casebook.mjs';
 import { portraits, scene } from './life-stages.mjs';
 import { turns } from './turning-points.mjs';
 import { scenes } from './month-stages.mjs';
-import { practical, monthsAt, monthlyPosition } from './period-reading.mjs';
+import { monthsAt, monthlyPosition } from './period-reading.mjs';
 import { annual, ageLine, readingPaths, costs } from './year-reading.mjs';
 import { choices, describe, otherSide } from './plain-portrait.mjs';
 import { overlay } from './method.mjs';
@@ -438,7 +439,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               '. Hãy tập ' +
               r[3] +
               '. ' +
-              practical[c.palaces[overlay(c, c.yearStem)[3].branch].id][1],
+              closing[ids.indexOf(c.palaces[overlay(c, c.yearStem)[3].branch].id)],
             'Tuổi ' +
               chi[b] +
               '. Màu và hướng thường được nhắc đến là ' +

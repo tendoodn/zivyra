@@ -1,3 +1,4 @@
+import { careScene, careTask } from './care.mjs';
 import { nextStep } from './family-steps.mjs';
 import { occasion } from './later-life.mjs';
 import { smallChild, firstStep } from './growing-up.mjs';
@@ -391,7 +392,8 @@ function snapshot(c, a, p, n, used, told) {
   const [g, q, k, r] = overlay(c, a.stem).map((x) => ids.indexOf(c.palaces[x.branch].id));
   const place = ids.indexOf(p.id);
   const subject = (a.age < 16 ? child : areas)[place];
-  const task = nextStep(place, a.age, moves[place][sceneIndex(a.age)]);
+  const task = careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
+    nextStep(place, a.age, moves[place][sceneIndex(a.age)]));
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
   if (a.age < 6) {
@@ -400,7 +402,7 @@ function snapshot(c, a, p, n, used, told) {
   }
   const band = sceneIndex(a.age);
   const base = scenes[place][band];
-  const alternatives = [base, ...sharedScenes[place][band]];
+  const alternatives = [careScene(place, a.age), base, ...sharedScenes[place][band]].filter(Boolean);
   // Keep year, topic and personal response identical to the solo edition.
   // Reuse no illustration already heard, even across decade boundaries.
   const fresh = alternatives.find((line) => !told.has(line));

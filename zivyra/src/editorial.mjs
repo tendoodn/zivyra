@@ -227,7 +227,7 @@ export const domains = {
     'Cung Tử Tức có thể đọc ở mối duyên với thế hệ sau. Dù là con trong nhà hay học trò theo nghề, người mới lớn cần có việc vừa sức để tự chịu trách nhiệm.',
     'Khi một đứa trẻ làm đổ nước, đưa cho nó chiếc khăn trước khi giảng giải là cho nó một dịp biết rằng mình có thể sửa việc mình vừa gây ra.',
     'Dành một lần chỉ làm mẫu bước khó nhất rồi để người học tự hoàn tất phần sau.',
-    'trao cho người trẻ một phần tự chủ|giữ lời hứa với con trẻ|học cùng nhau qua sinh hoạt|dạy cách quý sức lao động|làm gương bằng việc mình làm|giúp người học tự tìm lời giải|tích lũy phương tiện học tập|nghe điều người trẻ khó thổ lộ|cho thử nhiều môn trước khi chọn|để con trẻ hỏi lại điều người lớn dạy|giữ công bằng giữa các con|truyền một nghề bằng sự kiên nhẫn|để người trẻ tự quyết trong giới hạn an toàn|tôn trọng đường đi khác với thế hệ trước',
+    'trao cho người trẻ một phần tự chủ|giữ lời hứa với con trẻ|học cùng nhau qua sinh hoạt|dạy cách quý sức lao động|làm gương bằng việc mình làm|giúp người học tự tìm lời giải|tích lũy phương tiện học tập|nghe điều người trẻ khó thổ lộ|cho thử nhiều môn trước khi chọn|để con trẻ hỏi lại điều người lớn dạy|đối xử công bằng với người trẻ mình dìu dắt|truyền một nghề bằng sự kiên nhẫn|để người trẻ tự quyết trong giới hạn an toàn|tôn trọng đường đi khác với thế hệ trước',
   ),
   夫妻: domain(
     'đạo nghĩa giữa hai người',

@@ -1,3 +1,13 @@
+# ZIVYRA · R58
+
+Nhánh dev/zivyra-r01-foundation sau f4f6c74. [QA](docs/R58-QA.md) · [Tiếp tục R59](PROMPT-R59.md).
+
+Phần 7 có 12 lời kết riêng. Phần 3 thêm cảnh ở tuổi mụ 51–55 và từ 88, phân biệt năm cuối chặng với các năm trước cho ba chủ đề ở tuổi 51–55. Đã sửa cách gọi người trẻ ở nguồn lời luận. Bản năm người còn 52 lượt lặp nguyên câu dài. R59 đọc lại phần 4 khi trẻ cùng tuổi, phần 3 khi câu chốt lặp câu dẫn và cách nối ví dụ ở phần 7. Kiểm dung lượng, HEAD, tree, nhánh từ xa trước khi tiếp tục. Giữ các gói cũ.
+
+FREE ONLY. Giữ R24, giá, cấu hình và engine. Quyết định R51 thay mọi chỉ dẫn dữ liệu cũ trái với nó. Ouranic chỉ giữ manifest, URL, dung lượng và SHA-256. Máy bàn kiểm từng shard được duyệt trước khi đọc zstd theo luồng. HOLD quyền từng trường, nhập và công bố nội dung ngoài, dị biệt trường phái và xác nhận chuyên gia.
+
+## Trước R58
+
 # ZIVYRA · R57
 
 Nhánh dev/zivyra-r01-foundation, sau 8b99e57. [QA](docs/R57-QA.md) · [Tiếp tục R58](PROMPT-R58.md).
