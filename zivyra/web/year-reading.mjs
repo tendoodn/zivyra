@@ -1,3 +1,4 @@
+import { sharedChores } from './growing-up.mjs';
 import { smallChild, lookingBack } from './growing-up.mjs';
 import { crossing } from './life-crossings.mjs';
 // The yearly chapter follows the same branch as the dated entry in part 3.
@@ -174,6 +175,7 @@ export function annual(c, year, now, illustrate) {
         : smallChild(i))
     );
   if (age < 21) {
+    if (past && age >= 16 && i === 11) return head + sharedChores(age, illustrate);
     const scene = past ? '' : illustrate(scenes[p.id][age < 18 ? 0 : 1]);
     const line = ageLine(c, p, age);
     if (past) return head + 'Đây là lúc em còn học cách ' + line + '. ' + lookingBack(i);

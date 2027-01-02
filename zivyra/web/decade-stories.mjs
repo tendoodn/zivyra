@@ -1,7 +1,7 @@
 import { careScene, careTask } from './care.mjs';
 import { nextStep } from './family-steps.mjs';
 import { occasion } from './later-life.mjs';
-import { smallChild, firstStep } from './growing-up.mjs';
+import { smallChild, guidedStep, preschoolScene } from './growing-up.mjs';
 // One situation per life stage and domain. Shared years are printed together.
 import { period } from '../src/interpretation.mjs';
 import { overlay } from './method.mjs';
@@ -397,8 +397,8 @@ function snapshot(c, a, p, n, used, told) {
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
   if (a.age < 6) {
-    const intro = smallChild(place).split('. ')[0].replace(/\.$/, '');
-    return yearFocus + intro + '. Người nhà có thể ' + firstStep(place) + '.';
+    const intro = preschoolScene(place, a.age) ?? smallChild(place).split('. ')[0].replace(/\.$/, '');
+    return yearFocus + intro + '. Người nhà có thể ' + guidedStep(place, a.age) + '.';
   }
   const band = sceneIndex(a.age);
   const base = scenes[place][band];

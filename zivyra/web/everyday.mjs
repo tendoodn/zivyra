@@ -438,8 +438,7 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               r[1] +
               '. Hãy tập ' +
               r[3] +
-              '. ' +
-              closing[ids.indexOf(c.palaces[overlay(c, c.yearStem)[3].branch].id)],
+              '.',
             'Tuổi ' +
               chi[b] +
               '. Màu và hướng thường được nhắc đến là ' +
@@ -460,11 +459,12 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               '.',
           ][n];
         }),
+        n === 0 && each((c) => closing[ids.indexOf(c.palaces[overlay(c, c.yearStem)[3].branch].id)]),
         n === 2 && each((c) => laterLife(focus(c, house(c, ids[2]))[0].ref)),
         n === 1
           ? 'Đây là phong tục để tham khảo. Chọn nhà còn cần xem đường đi, ánh sáng và khả năng chi trả. Chọn người đồng hành thì hãy nhìn cách họ giữ lời lúc khó khăn.'
           : n === 2
-            ? 'Có thể một chiều nào đó, người bạn từng dìu dắt tự thu xếp được việc mà trước kia phải đợi bạn về. Hãy cứ ngồi lại uống hết chén trà. Được cần đến là một niềm vui. Thấy người mình thương tự lo được cho mình cũng là một niềm vui khác.'
+            ? 'Khi về già, có những việc bạn muốn tự làm dù người khác làm nhanh hơn. Nếu sống một mình, bạn có thể hẹn một người tin cậy gọi vào giờ thuận tiện và bàn trước cách liên lạc khi lỡ hẹn. Nếu ở cùng người thân, hãy nói rõ lúc nào bạn muốn có người bên cạnh, lúc nào muốn được yên tĩnh. Được nhờ cậy mà vẫn tự quyết nhịp sống của mình cũng là một cách giữ lòng thanh thản.'
             : '',
       );
     }),

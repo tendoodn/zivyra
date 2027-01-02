@@ -52,7 +52,7 @@ export function careTask(place, age, last, original) {
   if (age < 51 || age > 55) return original;
   if (place === 9) return last
     ? 'để người học tự chọn cách làm rồi cùng xem lại kết quả trước khi bạn rút dần sự trợ giúp'
-    : 'chỉ cho người học một dấu hiệu cần dừng lại và giải thích vì sao bạn đổi cách làm';
+    : 'đưa ra hai trường hợp gần giống nhau để người học thử chọn cách xử lý cho từng trường hợp';
   if (place === 10) return last
     ? 'xem lại những buổi một người phải hủy hẹn vì việc nhà để chia lại phần chăm nom'
     : 'bàn trước cách thay phiên nếu cả hai đều bận đúng ngày người thân cần giúp';
