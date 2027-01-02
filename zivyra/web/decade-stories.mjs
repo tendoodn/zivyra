@@ -1,3 +1,4 @@
+import { schoolStep } from './household.mjs';
 import { careScene, careTask } from './care.mjs';
 import { nextStep } from './family-steps.mjs';
 import { occasion } from './later-life.mjs';
@@ -392,7 +393,7 @@ function snapshot(c, a, p, n, used, told) {
   const [g, q, k, r] = overlay(c, a.stem).map((x) => ids.indexOf(c.palaces[x.branch].id));
   const place = ids.indexOf(p.id);
   const subject = (a.age < 16 ? child : areas)[place];
-  const task = careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
+  const task = schoolStep(place, a.age) ?? careTask(place, a.age, a.age === c.palaces[a.decade].decade[1],
     nextStep(place, a.age, moves[place][sceneIndex(a.age)]));
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';

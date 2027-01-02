@@ -1,3 +1,4 @@
+import { contrasts, orderedExamples } from './household.mjs';
 import { closing } from './care.mjs';
 import { laterLife } from './later-life.mjs';
 import { firstStep } from './growing-up.mjs';
@@ -146,13 +147,15 @@ const span = (c, p) =>
   p.decade.map((a) => born(c) + a - 1).join('–') + ' (' + p.decade.join('–') + ' tuổi mụ)';
 export function everyday(pages, charts, labels, family, year, dates, order, colors) {
   const group = charts.length > 1;
-  const each = (fn, label = (_, j) => labels[j]) => {
+  const each = (fn, label = (_, j) => labels[j], clauses = false) => {
     const unique = new Map();
     charts.forEach((c, j) => {
       const t = fn(c, j).trim();
       if (!t) return;
-      if (!unique.has(t)) unique.set(t, []);
-      unique.get(t).push(label(c, j));
+      for (const line of clauses && group ? t.split(/(?<=\.) /) : [t]) {
+        if (!unique.has(line)) unique.set(line, []);
+        unique.get(line).push(label(c, j));
+      }
     });
     return join(
       ...Array.from(
@@ -242,9 +245,9 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
                 .join(',')
             ];
           const extra = pair && (p.tuan || p.triet) ? pair[p.tuan && p.triet ? 2 : p.triet ? 1 : 0] : '';
-          const caution = illustration('Điều cần tránh là ' + costs[k] + '.');
+          const caution = group ? '' : 'Điều cần tránh là ' + costs[k] + '.';
           return [describe(c, p), caution, extra].filter(Boolean).join(' ');
-        });
+        }, undefined, i === 2);
         const ties = [];
         if (group && i === 2)
           for (let a = 0; a < charts.length; a++)
@@ -280,6 +283,8 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               name,
               group ? (family ? home : love)[k] : example,
               reading,
+              group && 'Điều cần tránh là ' + costs[k] + '.',
+              contrasts[k],
               profession(k),
               otherSide(k),
               each((c) => {
@@ -384,10 +389,13 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
         );
       if (i === 4 || i === 5) {
         const y = year + n - (i === 4 ? 3 : 0);
+        const past = year && i === 4 && group
+          ? orderedExamples(labels, j => annual(charts[j], y, year, illustration))
+          : null;
         return year
           ? row(
               String(y),
-              each((c) => annual(c, y, year, illustration)),
+              each((c, j) => past ? past[j] : annual(c, y, year, illustration)),
               group &&
                 charts.some((c) => valid(y - born(c) + 1) && y - born(c) + 1 >= 21) &&
                 sharedYears[i === 4 ? n : n + 3],
