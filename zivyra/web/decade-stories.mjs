@@ -1,3 +1,4 @@
+import { firstChoice } from "./first-choices.mjs";
 import { adultStep, handover, retirementScene } from './adult-steps.mjs';
 import { schoolStep } from './household.mjs';
 import { careScene, careTask } from './care.mjs';
@@ -414,6 +415,7 @@ function snapshot(c, a, p, n, used, told) {
   if (fresh) told.add(fresh);
   const example = fresh ? fresh + '. ' : familyReturn(c, a, told);
   if (a.age < 21) {
+    if (a.age >= 13) return yearFocus + example + firstChoice(place, a.age, focus(c, p)[0].ref, focus(c, c.palaces.find(h => h.id === ids[0]))[0].ref);
     const opening =
       band === 0
         ? ['Người nhà có thể ', 'Một cách giúp em là ', 'Lúc này, nên ', 'Để em vững lòng hơn, hãy ']

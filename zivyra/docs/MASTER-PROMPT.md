@@ -1,3 +1,13 @@
+# ZIVYRA · R63
+
+Nhánh dev/zivyra-r01-foundation sau 201ed82. [QA](R63-QA.md) · [Tiếp tục R64](../PROMPT-R64.md).
+
+Phần 3 bổ sung lời thực hành ở tuổi 13–14, 15–17 và 18–20. Phần 5 có ví dụ theo tuổi cho chi phí đi xa, hướng dẫn và nhận lời hộ. Mẫu năm người còn 7 lượt lặp câu dài. R64 đọc kỹ tính liền mạch giữa ví dụ và lời khuyên. Kiểm dung lượng, HEAD, tree, nhánh từ xa trước khi tiếp tục. Giữ các gói cũ.
+
+FREE ONLY. Giữ R24, giá, cấu hình và engine. Quyết định R51 thay mọi chỉ dẫn dữ liệu cũ trái với nó. Ouranic chỉ giữ manifest, URL, dung lượng và SHA-256. Máy bàn kiểm từng shard được duyệt trước khi đọc zstd theo luồng. HOLD quyền từng trường, nhập và công bố nội dung ngoài, dị biệt trường phái và xác nhận chuyên gia.
+
+## Trước R63
+
 # ZIVYRA · R62
 
 Nhánh dev/zivyra-r01-foundation sau 4365a35. [QA](R62-QA.md) · [Tiếp tục R63](../PROMPT-R63.md).

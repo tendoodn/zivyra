@@ -1,3 +1,4 @@
+import { annualChoice } from './first-choices.mjs';
 import { familyMemory } from './family-practice.mjs';
 import { sharedChores } from './growing-up.mjs';
 import { smallChild, lookingBack } from './growing-up.mjs';
@@ -203,7 +204,9 @@ export function annual(c, year, now, illustrate) {
   const subjects = choices(c, p);
   const host = focus(c, p).findIndex((s) => marks.some((m) => m.ref === s.ref));
   const what = age >= 60 ? seniorChecks[i] : subjects[Math.max(0, host)];
+  const decision = !past && long !== p && annualChoice(i, age, what);
   const opening =
+    decision ? frame + ', ' + decision[0].toLowerCase() + decision.slice(1) + '.' :
     !past && long === p
       ? 'Điều đáng lưu tâm suốt chặng này là ' + themes[i] + '. Năm ' + year + ', bạn có thể ' + what + '.'
       : past
