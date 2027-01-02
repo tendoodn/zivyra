@@ -97,7 +97,7 @@ export const moves = [
     'xem lại những khoản hỗ trợ một lần đã thành đều đặn từ bao giờ',
     'đánh dấu những tháng nhiều khoản đến hạn cùng lúc',
     'tính riêng tiền sinh hoạt trong năm đầu nguồn thu thay đổi',
-    'thống nhất cách ghi lại khoản chi hộ để tránh trả hai lần',
+    'nhờ người đi mua hộ gửi lại hóa đơn để bạn tự đối chiếu giá và số tiền còn dư',
     'giữ cách tự xem số còn lại sau mỗi lần nhờ người mua giúp',
   ],
   [

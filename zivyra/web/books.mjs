@@ -31,7 +31,7 @@ import {
   money,
 } from './essays.mjs';
 export { house, majors, highlights } from './reading.mjs';
-const source = 'Lời bàn của ZIVYRA · Bản thử R56 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
+const source = 'Lời bàn của ZIVYRA · Bản thử R57 · Tham khảo văn hóa, chưa qua thẩm định trường phái';
 const birth = (c) => c.normalized.effective.year;
 const ageAt = (c, y) => y - birth(c) + 1;
 const sequence = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));

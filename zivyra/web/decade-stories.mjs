@@ -1,3 +1,4 @@
+import { nextStep } from './family-steps.mjs';
 import { occasion } from './later-life.mjs';
 import { smallChild, firstStep } from './growing-up.mjs';
 // One situation per life stage and domain. Shared years are printed together.
@@ -382,13 +383,15 @@ function familyReturn(c, a, told) {
     'Lần trước, vào năm ' + prior.year + ', còn phải xét đến ' + topic,
     'Ở tuổi ' + prior.age + ', trọng tâm của cả chặng là ' + topic,
   ][sceneIndex(a.age) % 4];
+  if (told.has(intro)) return reason + '. ';
+  told.add(intro);
   return intro + '. ' + reason + '. ';
 }
 function snapshot(c, a, p, n, used, told) {
   const [g, q, k, r] = overlay(c, a.stem).map((x) => ids.indexOf(c.palaces[x.branch].id));
   const place = ids.indexOf(p.id);
   const subject = (a.age < 16 ? child : areas)[place];
-  const task = moves[place][sceneIndex(a.age)];
+  const task = nextStep(place, a.age, moves[place][sceneIndex(a.age)]);
   const y = a.year + ' · ' + a.age + ' tuổi mụ';
   const yearFocus = y + ' · ' + subject + '. ';
   if (a.age < 6) {

@@ -456,10 +456,10 @@ export function everyday(pages, charts, labels, family, year, dates, order, colo
               trait(c, 0) +
               '. Đến khi tóc bạc, niềm vui lại nằm ở chỗ biết ' +
               trait(c, 3) +
-              '. ' +
-              illustration(laterLife(focus(c, house(c, ids[2]))[0].ref)),
+              '.',
           ][n];
         }),
+        n === 2 && each((c) => laterLife(focus(c, house(c, ids[2]))[0].ref)),
         n === 1
           ? 'Đây là phong tục để tham khảo. Chọn nhà còn cần xem đường đi, ánh sáng và khả năng chi trả. Chọn người đồng hành thì hãy nhìn cách họ giữ lời lúc khó khăn.'
           : n === 2

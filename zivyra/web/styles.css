@@ -1713,10 +1713,10 @@ legend {
   .volume .book-paths .crossref { font-size: 9pt; margin: 0; }
 }
 @media print {
-  .volume article:last-child .passage:last-child p:nth-last-child(2) {
+  .volume article .passage:last-child p:nth-last-child(2) {
     break-after: avoid;
   }
-  .volume article:last-child .passage:last-child p:nth-last-child(-n+2) {
+  .volume article .passage:last-child p:nth-last-child(-n+2) {
     break-inside: avoid;
   }
 }

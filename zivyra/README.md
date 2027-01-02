@@ -1,3 +1,13 @@
+# ZIVYRA · R57
+
+Nhánh dev/zivyra-r01-foundation, sau 8b99e57. [QA](docs/R57-QA.md) · [Tiếp tục R58](PROMPT-R58.md).
+
+Đã tách lời khuyên theo tuổi ở phần 3, ghi đủ tên trong ví dụ chung phần 7 và chỉnh ngắt trang A5. Trang 92 bản ba người nay có ba đoạn, vẫn còn khoảng trắng cuối chương. Bản năm người còn 65 lượt lặp nguyên câu dài. R58 ưu tiên đối chiếu các lời khuyên khác chữ nhưng cùng ý. Kiểm HEAD, tree, nhánh từ xa và dung lượng trước khi tiếp tục. Giữ gói cũ.
+
+FREE ONLY. Giữ R24, giá và engine. Quyết định R51 thay các chỉ dẫn dữ liệu cũ. Ouranic chỉ giữ manifest, URL, dung lượng và SHA-256. Máy bàn kiểm từng shard được duyệt trước khi đọc zstd theo luồng. HOLD quyền sử dụng, nhập và công bố nội dung ngoài, dị biệt phái và xác nhận chuyên gia.
+
+## Trước R57
+
 # ZIVYRA · R56
 
 Từ a53e6b3, thêm 60 ví dụ theo tuổi và chủ đề, 14 lời hậu vận theo chính tinh dùng khi đọc Phúc Đức. Bản gia đình năm người còn 77 lượt lặp câu dài. Xem [QA R56](docs/R56-QA.md) và [tiếp tục R57](PROMPT-R57.md). Giữ R24, FREE ONLY và quyết định R51 về Ouranic. Chỉ dùng bản bàn giao hoặc Git để khôi phục, không phụ thuộc tệp thử trong scratch. Gói có git.log, complete.patch, qa/doc-lien.md và qa/ra-soat.md.
